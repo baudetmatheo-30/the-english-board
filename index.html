@@ -151,11 +151,19 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 #timer .face{position:relative;display:grid;place-items:center;padding:6px 16px}
 #timer svg.ring{width:100%;max-width:230px;aspect-ratio:1}
 #timer.big svg.ring{max-width:420px}
-#timer .tt{position:absolute;inset:0;display:grid;place-items:center;font-family:Outfit,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;font-size:56px;letter-spacing:-.02em;cursor:text}
-#timer.big .tt{font-size:104px}
-#timer.done .tt{color:#ff6b6b;animation:blink 1s steps(2) infinite}
+#timer .tt{position:absolute;inset:0;display:grid;place-items:center;font-family:Outfit,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;font-size:40px;letter-spacing:-.02em;cursor:text;color:#1d2a52}
+#timer .th .bb{width:13px;height:21px;flex:none}
+#timer #tSweep{transform-origin:60px 60px;animation:sweep 60s linear infinite;animation-play-state:paused}
+#timer.run #tSweep{animation-play-state:running}
+@keyframes sweep{to{transform:rotate(360deg)}}
+#timer.done .face{animation:ring .5s ease-in-out 6}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+#timer.done svg.ring{filter:drop-shadow(0 0 18px rgba(242,193,78,.75))}
+#timer .tt small{display:block;margin-top:.15em;font:italic 700 .36em/1 Fraunces,Georgia,serif;color:#e0313f;text-align:center;letter-spacing:0}
+#timer.big .tt{font-size:76px}
+#timer.done .tt{color:#c8102e;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
-@media(prefers-reduced-motion:reduce){#timer.done .tt{animation:none}}
+@media(prefers-reduced-motion:reduce){#timer.done .tt,#timer.done .face,#timer #tSweep{animation:none}}
 #timer .pre,#timer .ctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:4px 12px 10px}
 #timer .pre button{min-height:34px;padding:2px 10px;font-size:14px;background:#163a37;border-color:#2d5a55;color:#fff}
 #timer .ctl button{min-height:42px;font-size:15px;padding:6px 11px;background:#163a37;border-color:#2d5a55;color:#fff}
@@ -208,11 +216,17 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 </footer>
 
 <div id="timer" role="dialog" aria-label="Minuteur">
-  <div class="th" id="tDrag"><span>Minuteur · déplace-moi</span>
-    <button type="button" id="tSize" aria-label="Agrandir">⤢</button><button type="button" id="tHide" aria-label="Fermer">✕</button></div>
+  <div class="th" id="tDrag"><svg class="bb" viewBox="0 0 20 32" aria-hidden="true"><path d="M10 0l2 7h-4z" fill="#f2c14e"/><rect x="6" y="7" width="8" height="25" rx="1" fill="#c9a24a"/><circle cx="10" cy="13" r="3" fill="#f4ead2" stroke="#3b2a12" stroke-width=".8"/><path d="M10 13V11M10 13h1.6" stroke="#3b2a12" stroke-width=".7"/><path d="M7.5 19h5M7.5 23h5M7.5 27h5" stroke="#8a6a22" stroke-width=".8"/></svg><span>Minuteur · déplace-moi</span>
+    <button type="button" id="tSnd" aria-label="Son de fin">🔔</button><button type="button" id="tSize" aria-label="Agrandir">⤢</button><button type="button" id="tHide" aria-label="Fermer">✕</button></div>
   <div class="face">
-    <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#1d403c" stroke-width="8"/>
-      <circle id="tArc" cx="60" cy="60" r="52" fill="none" stroke="#f2c14e" stroke-width="8" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+    <svg class="ring" viewBox="0 0 120 120"><defs><radialGradient id="tFace" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadcb8"/></radialGradient></defs>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#1d403c" stroke-width="8"/>
+      <circle id="tArc" cx="60" cy="60" r="52" fill="none" stroke="#e0313f" stroke-width="8" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.7" stroke-dashoffset="0"/>
+      <circle cx="60" cy="60" r="45" fill="url(#tFace)" stroke="#c9a24a" stroke-width="2.2"/>
+      <circle cx="60" cy="60" r="41.5" fill="none" stroke="#c9a24a" stroke-width=".5"/>
+      <g id="tTicks" stroke="#2a2340" stroke-linecap="round"></g>
+      <g font-family="Fraunces,Georgia,serif" font-weight="700" font-size="7.5" fill="#2a2340" text-anchor="middle"><text x="60" y="27">XII</text><text x="93.5" y="62.6">III</text><text x="60" y="98">VI</text><text x="26.5" y="62.6">IX</text></g>
+      <g id="tSweep"><circle cx="60" cy="18.5" r="2.2" fill="#e0313f"/></g></svg>
     <div class="tt" id="tTxt" title="Clique pour taper une durée">5:00</div>
   </div>
   <div class="pre" id="tPre"></div>
@@ -547,24 +561,36 @@ function quizPlay(q){
 const T = (() => {
   const el = $('#timer'), txt = $('#tTxt'), arc = $('#tArc'), go = $('#tGo');
   const C = 326.7;
-  let st = {on: false, x: null, y: null, big: false, total: 300, left: 300, end: 0, run: false};
+  let st = {on: false, x: null, y: null, big: false, total: 300, left: 300, end: 0, run: false, snd: 'bigben'};
   try { Object.assign(st, JSON.parse(store.get('teb-timer') || '{}')); } catch(e) {}
   const save = () => store.set('teb-timer', JSON.stringify(st));
   const fmt = s => { s = Math.max(0, Math.ceil(s)); const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); };
   let ac = null;
-  function beep(){
-    try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      [0, .35, .7].forEach(t => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination);
-        g.gain.setValueAtTime(.0001, ac.currentTime + t); g.gain.exponentialRampToValueAtTime(.4, ac.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + t + .3);
-        o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .32); });
-    } catch(e) {}
+  const SND = ['bigben', 'bip', 'off'], SNDI = {bigben: '🔔', bip: '🎵', off: '🔕'}, SNDL = {bigben: 'Big Ben', bip: 'Bip', off: 'Muet'};
+  const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch(e) {} return ac; };
+  addEventListener('pointerdown', audio, {passive: true}); addEventListener('keydown', audio);
+  function bell(f, t, dur, vol){
+    [[1, 1], [2, .5], [2.76, .3], [4.07, .18], [.5, .25]].forEach(([m, a]) => {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m; o.connect(g); g.connect(ac.destination);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol * a, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur / m ** .4);
+      o.start(t); o.stop(t + dur + .1);
+    });
+  }
+  function beep(preview){
+    if (st.snd === 'off' || !audio()) return;
+    const t0 = ac.currentTime + .05;
+    if (st.snd === 'bip') { [0, .35, .7].forEach(t => bell(880, t0 + t, .3, .35)); return; }
+    const N = {G: 415.3, F: 369.99, E: 329.63, B: 246.94};
+    const tune = preview ? 'GFEB' : 'GFEBEGFB';
+    [...tune].forEach((n, i) => bell(N[n], t0 + i * .6 + (i > 3 ? .5 : 0), 2.2, .22));
+    if (!preview) [0, 1.8].forEach(t => bell(164.81, t0 + 5.8 + t, 4, .35));
   }
   function left(){ return st.run ? (st.end - Date.now()) / 1000 : st.left; }
   function paint(){
     const l = left();
     if (st.run && l <= 0) { st.run = false; st.left = 0; save(); el.classList.add('done'); beep(); }
-    txt.textContent = fmt(left());
+    if (el.classList.contains('done') && left() <= 0) txt.innerHTML = `<span>0:00<small>Time's up!</small></span>`; else txt.textContent = fmt(left());
+    el.classList.toggle('run', st.run);
     arc.style.strokeDashoffset = String(C * (1 - Math.max(0, left()) / (st.total || 1)));
     go.textContent = st.run ? 'Pause' : (left() > 0 && left() < st.total ? 'Reprendre' : 'Start');
   }
@@ -573,11 +599,16 @@ const T = (() => {
     if (st.x !== null) { el.style.left = Math.min(Math.max(0, st.x), innerWidth - 120) + 'px'; el.style.top = Math.min(Math.max(0, st.y), innerHeight - 80) + 'px'; }
   }
   function set(sec){ st.total = st.left = Math.max(5, Math.round(sec)); st.run = false; el.classList.remove('done'); save(); paint(); }
+  const sndBtn = $('#tSnd');
+  const sndUI = () => { if (!SND.includes(st.snd)) st.snd = 'bigben'; sndBtn.textContent = SNDI[st.snd]; sndBtn.title = 'Son de fin : ' + SNDL[st.snd] + ' (clique pour changer)'; };
+  sndBtn.addEventListener('click', () => { st.snd = SND[(SND.indexOf(st.snd) + 1) % SND.length]; save(); sndUI(); beep(true); });
+  sndUI();
+  $('#tTicks').innerHTML = Array.from({length: 60}, (_, i) => { const a = i * Math.PI / 30, r1 = i % 5 ? 39 : 37, r2 = 41; return i % 15 === 0 ? '' : `<line x1="${(60 + r1 * Math.sin(a)).toFixed(2)}" y1="${(60 - r1 * Math.cos(a)).toFixed(2)}" x2="${(60 + r2 * Math.sin(a)).toFixed(2)}" y2="${(60 - r2 * Math.cos(a)).toFixed(2)}" stroke-width="${i % 5 ? .5 : 1.2}"/>`; }).join('');
   $('#tPre').innerHTML = [30, 60, 120, 180, 300, 600, 900].map(s => `<button type="button" data-s="${s}">${s < 60 ? s + ' s' : s / 60 + ' min'}</button>`).join('');
   $('#tPre').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) set(+b.dataset.s); });
   go.addEventListener('click', () => {
     if (st.run) { st.left = left(); st.run = false; }
-    else { if (left() <= 0) st.left = st.total; st.end = Date.now() + st.left * 1000; st.run = true; el.classList.remove('done'); try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} }
+    else { if (left() <= 0) st.left = st.total; st.end = Date.now() + st.left * 1000; st.run = true; el.classList.remove('done'); audio(); }
     save(); paint();
   });
   const bump = d => { if (st.run) { st.end += d * 1000; if (left() > st.total) st.total = left(); } else { st.left = Math.max(0, st.left + d); if (st.left > st.total) st.total = st.left; } el.classList.remove('done'); save(); paint(); };
@@ -589,7 +620,7 @@ const T = (() => {
   txt.addEventListener('click', () => {
     if (st.run) return;
     const inp = document.createElement('input'); inp.value = fmt(st.left); inp.setAttribute('aria-label', 'Durée (minutes:secondes)');
-    inp.style.cssText = 'width:60%;font-size:inherit;font-weight:800;text-align:center;background:transparent;color:#fff;border:0;border-bottom:2px solid #f2c14e;outline:none';
+    inp.style.cssText = 'width:60%;font-size:inherit;font-weight:800;text-align:center;background:transparent;color:#1d2a52;border:0;border-bottom:2px solid #f2c14e;outline:none';
     txt.textContent = ''; txt.appendChild(inp); inp.select();
     const ok = () => { const m = inp.value.trim().match(/^(\d+)(?:[:.,](\d{1,2}))?$/); if (m) set(+m[1] * 60 + +(m[2] || 0)); else paint(); };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); if (e.key === 'Escape') { inp.value = fmt(st.left); inp.blur(); } });

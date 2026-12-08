@@ -303,7 +303,42 @@ window.BOARD = {
       id: "2nde", nom: "2nde", groupe: "lycee", sousTitre: "Seconde", decor: "sydney", couleur: "#c2571a",
       photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg", credit: {"auteur": "Benh LIEU SONG (Flickr)", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=82284289", "titre": "Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21"},
       axes: [
-        { titre: "Représentation de soi et rapport à autrui", sequences: [] },
+        { titre: "Représentation de soi et rapport à autrui", sequences: [
+          { titre: "Beauty standards in the USA", seances: [
+            { id: "2nde-bs-1", titre: "Séance 1 : What's beautiful about you?", objectif: "Anticipation. Critères de beauté physiques et non physiques : inner beauty / outer beauty. La beauté est subjective.", ressources: [
+              { type: "document", titre: "La séquence : problématique et parcours", fichier: "documents/beauty/00-route.html" },
+              { type: "document", titre: "Consignes et tableau inner / outer beauty", fichier: "documents/beauty/01-whats-beautiful.html" },
+              { type: "video", titre: "Vidéo : What's Beautiful About You?", youtube: "CTf9x0DB8M4" },
+              { type: "document", titre: "Fiche de route vocabulaire", fichier: "documents/beauty/10-vocabulary.html" }
+            ]},
+            { id: "2nde-bs-2", titre: "Séance 2 : Good American, une campagne inclusive ?", objectif: "Repérer les stéréotypes liés à l'apparence. Lexique : curvy, plus-size, inclusive, body shape. Décrire au présent.", ressources: [
+              { type: "document", titre: "Guess her job + mini article + tableau de comparaison", fichier: "documents/beauty/02-good-american.html" }
+            ]},
+            { id: "2nde-bs-3", titre: "Séance 3 : Iconic beauties", objectif: "Marilyn Monroe, icône des années 1950. Installer le vocabulaire, relever le prétérit.", ressources: [
+              { type: "document", titre: "Consignes : Iconic beauties?", fichier: "documents/beauty/03-iconic-beauties.html" }
+            ]},
+            { id: "2nde-bs-4", titre: "Séance 4 : Timothée Chalamet, « the right body »", objectif: "Compréhension de l'oral (entraînement) : méthodologie, raconter une évolution. Prétérit, present perfect, présent.", ressources: [
+              { type: "video", titre: "Interview de Timothée Chalamet", youtube: "qNypmouyqe0" },
+              { type: "document", titre: "Fiche d'écoute (PDF)", fichier: "documents/beauty/fiche-co-chalamet.pdf" },
+              { type: "document", titre: "Grille PAST / NOW / NEXT et les temps", fichier: "documents/beauty/04-past-now-next.html" }
+            ]},
+            { id: "2nde-bs-5", titre: "Séance 5 : Ashley Graham (évaluation de CO)", objectif: "Test de compréhension de l'oral, puis reconstitution du sens du document en anglais.", ressources: [
+              { type: "video", titre: "Vidéo : Ashley Graham", youtube: "Gw4Gk9GEEGM" }
+            ]},
+            { id: "2nde-bs-6", titre: "Séance 6 : Accepting one's body", objectif: "Filtres et réseaux sociaux, puis Billie Eilish. Lexique : filtered, retouched, self-esteem, to embrace.", ressources: [
+              { type: "document", titre: "Consignes et Vocabulary spot", fichier: "documents/beauty/06-filters.html" }
+            ]},
+            { id: "2nde-bs-7", titre: "Séance 7 : Spot and fix the mistakes", objectif: "Remédiation à partir des copies de la tâche intermédiaire. Choisir le temps qui convient. Présentation de la tâche finale.", ressources: [
+              { type: "document", titre: "Spot and fix the mistakes (corrections cachées)", fichier: "documents/beauty/07-mistakes.html" },
+              { type: "document", titre: "Sujet de la tâche finale", fichier: "documents/beauty/08-teen-vogue.html" }
+            ]},
+            { id: "2nde-bs-8", titre: "Séance 8 : Tâche finale, article pour Teen Vogue", objectif: "Expression écrite en classe, 1 h, 100 mots minimum.", ressources: [
+              { type: "document", titre: "Sujet et checklist", fichier: "documents/beauty/08-teen-vogue.html" },
+              { type: "document", titre: "Barème", fichier: "documents/beauty/09-bareme.html" },
+              { type: "document", titre: "Vocabulaire de la séquence", fichier: "documents/beauty/10-vocabulary.html" }
+            ]}
+          ]}
+        ]},
         { titre: "Vivre entre générations", sequences: [] },
         { titre: "Le passé dans le présent", sequences: [] },
         { titre: "Défis et transitions", sequences: [
@@ -398,6 +433,24 @@ window.BOARD = {
         { q: "Which question asks about the weather?", choix: ["How are you?", "What's the weather like?", "What time is it?", "Where are you from?"], bonne: 1 },
         { q: "There are lots of clouds. It's…", choix: ["cloudy", "snowing", "sunny", "stormy"], bonne: 0 },
         { q: "\"It's snowing\" in French is…", choix: ["Il pleut", "Il neige", "Il fait beau", "Il y a du vent"], bonne: 1 }
+      ]
+    },
+    {
+      id: "beauty-2nde", titre: "Beauty standards in the USA", classe: "2nde",
+      texte: "Vocabulary and tenses of the unit.",
+      questions: [
+        { q: "A model who wears bigger sizes is a…", choix: ["plus-size model", "slender model", "fair model", "homely model"], bonne: 0 },
+        { q: "\"Self-esteem\" means…", choix: ["l'estime de soi", "la timidité", "la célébrité", "la jalousie"], bonne: 0 },
+        { q: "A photo that has been changed on a computer is…", choix: ["unretouched", "retouched", "inclusive", "curvy"], bonne: 1 },
+        { q: "\"To embrace your body\" means…", choix: ["to hide it", "to change it", "to accept and love it", "to compare it"], bonne: 2 },
+        { q: "A brand that sells clothes for all bodies is…", choix: ["exclusive", "inclusive", "skinny", "filtered"], bonne: 1 },
+        { q: "In the 1950s, Marilyn Monroe ___ a beauty icon.", choix: ["is", "has been", "was", "were"], bonne: 2 },
+        { q: "Beauty standards ___ a lot since the 1950s.", choix: ["changed", "have changed", "change", "are change"], bonne: 1 },
+        { q: "Today, many teenagers ___ filters on social media.", choix: ["use", "used", "uses", "have use"], bonne: 0 },
+        { q: "Timothée Chalamet was ___ because he didn't have \"the right body\".", choix: ["empowered", "rejected", "embraced", "retouched"], bonne: 1 },
+        { q: "\"Body shaming\" is…", choix: ["loving your body", "criticizing someone's body", "a fashion brand", "a type of filter"], bonne: 1 },
+        { q: "Where is the stress? self-confident", choix: ["SELF-confident", "self-CONfident", "self-confiDENT", "no stress"], bonne: 1 },
+        { q: "Choose the right linker: Marilyn Monroe was curvy, ___ models were very thin in the 1990s.", choix: ["whereas", "because", "so", "as well as"], bonne: 0 }
       ]
     }
   ]
