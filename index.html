@@ -13,24 +13,24 @@
    PICTURE: layered illustrated landscapes of English-speaking places (or the teacher's own photos).
    COLOUR and TYPE: each class keeps its poster colour; warm paper ground; Outfit for titles, Atkinson Hyperlegible for text.
    LAYOUT: poster hero, then Collège / Lycée / Spécialités poster grids; class page = banner + axes grid. */
-:root{color-scheme:dark;--bg:#0c2326;--card:#12312f;--ink:#eef4f1;--soft:#a6bdb7;--line:#244a47;--accent:#f2c14e}
+:root{color-scheme:light;--bg:#fbf3e4;--card:#fffaf2;--ink:#2e2620;--soft:#77695c;--line:#ecdcc2;--accent:#eba542;--accent-ink:#8f5310}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#1d4a44 0,transparent 60%),radial-gradient(900px 500px at -10% 30%,#183d4a 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#fde3b5 0,transparent 60%),radial-gradient(900px 500px at -10% 30%,#fbdcc4 0,transparent 60%),radial-gradient(900px 600px at 50% 110%,#f6e8c8 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.brand,.big{font-family:Fraunces,Georgia,serif;font-weight:800;font-optical-sizing:auto;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px;font-weight:700}
 a{color:inherit}
 button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:700}
-button:hover,.btn:hover{background:var(--bg)}
+button:hover,.btn:hover{background:#f7ead3}
 :focus-visible{outline:3px solid #2b6cff;outline-offset:3px}
 .primary{background:var(--c,#1b1f2a);border-color:var(--c,#1b1f2a);color:#fff}.primary:hover{background:var(--c,#1b1f2a);filter:brightness(1.12)}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
 .brand{font-size:27px;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
-.brand svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
-.brand em{font-style:italic;font-weight:600;font-size:.62em;color:var(--accent);display:block;line-height:1;margin-bottom:-2px}
+.brand svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 2px 6px rgba(80,50,20,.25))}
+.brand em{font-style:italic;font-weight:600;font-size:.62em;color:var(--accent-ink);display:block;line-height:1;margin-bottom:-2px}
 .brand b{font-weight:800;display:block;line-height:1}
 nav{display:flex;flex-wrap:wrap;gap:6px}
 nav a{padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:var(--soft)}
-nav a:hover,nav a.on{color:var(--ink);background:var(--bg)}
+nav a:hover,nav a.on{color:var(--ink);background:#f6e3c2}
 main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 /* scenes */
 .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -73,9 +73,9 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .poster .info b{font-family:Outfit,sans-serif;font-size:17px}
 .credit{position:absolute;right:8px;top:8px;z-index:3;font-size:11px;color:#fff;background:rgba(0,0,0,.4);padding:1px 7px;border-radius:999px;opacity:.8}
 .credits{margin-top:10px;font-size:13px;line-height:1.6}.credits a{color:var(--soft)}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:color-mix(in srgb,var(--c) 45%,#fff);background:color-mix(in srgb,var(--c) 30%,transparent);padding:3px 10px;border-radius:999px;justify-self:start}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:color-mix(in srgb,var(--c) 80%,#000);background:color-mix(in srgb,var(--c) 16%,#fff);padding:3px 10px;border-radius:999px;justify-self:start}
 .meta{font-size:14px;color:var(--soft)}
-@media(prefers-reduced-motion:no-preference){.poster,.axe,.seance,.res{transition:transform .25s ease,box-shadow .25s ease}.poster:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(0,0,0,.35)}.poster .scene{transition:transform 1.2s ease}.poster:hover .scene,.poster:hover .ph{transform:scale(1.04)}}
+@media(prefers-reduced-motion:no-preference){.poster,.axe,.seance,.res{transition:transform .25s ease,box-shadow .25s ease}.poster:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(90,60,20,.35)}.poster .scene{transition:transform 1.2s ease}.poster:hover .scene,.poster:hover .ph{transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.hero .slide{transition:none}}
 /* class page */
 .banner{position:relative;margin-top:24px;border-radius:28px;overflow:hidden;min-height:clamp(240px,34vh,340px);color:#fff;display:flex;align-items:flex-end}
@@ -86,14 +86,14 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .tag{display:inline-block;margin-top:12px;background:rgba(255,255,255,.92);color:#1b1f2a;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px}
 .axes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
 .axe{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;overflow:hidden}
-.axe .n{font-family:Fraunces,serif;font-weight:800;font-size:52px;line-height:.9;color:color-mix(in srgb,var(--c) 50%,#fff);grid-row:span 2}
+.axe .n{font-family:Fraunces,serif;font-weight:800;font-size:52px;line-height:.9;color:var(--c);grid-row:span 2}
 .axe h3{align-self:end}
 .axe .meta{grid-column:2}
 .axe.culture{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card))}
 .axe:hover{box-shadow:0 12px 28px -14px rgba(0,0,0,.35);transform:translateY(-2px)}
 .soon{display:inline-block;font-size:13px;font-weight:700;color:var(--soft);border:1px dashed var(--line);border-radius:999px;padding:1px 9px}
 .pagehead{margin:8px 0 6px;font-size:clamp(34px,5vw,52px)}
-.pagehead small{display:block;font-size:18px;color:color-mix(in srgb,var(--c) 50%,#fff);font-family:Outfit,sans-serif;font-weight:700;margin-bottom:6px}
+.pagehead small{display:block;font-size:18px;color:color-mix(in srgb,var(--c) 85%,#000);font-family:Outfit,sans-serif;font-weight:700;margin-bottom:6px}
 .lead{color:var(--soft);margin:.4em 0 1.6em;max-width:65ch}
 .seq{margin-top:30px}.seq h2{font-size:26px;margin-bottom:14px}
 .seance{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;padding:16px 18px;margin-bottom:12px;text-decoration:none}
@@ -103,7 +103,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .empty .mini{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden}
 .empty p{margin:.3em 0 0;color:var(--soft)}
 .res{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
-.res .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 30%,transparent);color:color-mix(in srgb,var(--c) 45%,#fff)}
+.res .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 85%,#000)}
 .res .ico svg{width:26px;height:26px}
 .res b{display:block}.res small{color:var(--soft)}
 .go{display:flex;flex-wrap:wrap;gap:8px}
@@ -123,7 +123,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
 .tool{display:grid;gap:6px;align-content:start;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
 .tool:hover{border-color:var(--accent)}
-.tool .ti{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent);margin-bottom:6px}
+.tool .ti{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 22%,#fff);color:var(--accent-ink);margin-bottom:6px}
 .tool b{font-family:Fraunces,serif;font-size:22px}.tool span{color:var(--soft);font-size:15px}
 .qcard .chip{--c:#2f8f83}
 .qz{max-width:900px;margin:24px auto 0;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,40px)}
@@ -137,37 +137,39 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .qz .ch button.ko{border-color:#ff6b6b;background:color-mix(in srgb,#ff6b6b 22%,var(--bg))}
 .qz .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:22px;min-height:44px}
 .qz .fb{font-weight:700;font-size:20px}
-.qz .score{font-family:Fraunces,serif;font-size:clamp(64px,10vw,120px);line-height:1;color:var(--accent)}
+.qz .score{font-family:Fraunces,serif;font-size:clamp(64px,10vw,120px);line-height:1;color:var(--accent-ink)}
 .go-accent{background:var(--accent);border-color:var(--accent);color:#1b1f2a}
 /* floating timer */
-#timer{position:fixed;z-index:50;left:24px;top:90px;width:300px;background:#0f2a28;color:#fff;border:1px solid #2d5a55;border-radius:22px;box-shadow:0 24px 50px -16px rgba(0,0,0,.7);display:none;user-select:none;touch-action:none}
+#timer{position:fixed;z-index:50;left:24px;top:90px;width:320px;background:#fffaf1;color:var(--ink);border:1px solid #ead7b6;border-radius:24px;box-shadow:0 24px 50px -18px rgba(110,70,20,.45);display:none;user-select:none;touch-action:none;overflow:hidden}
 #timer.on{display:block}
-#timer.big{width:520px}
-#timer .th{display:flex;align-items:center;gap:6px;padding:8px 8px 0 14px;cursor:grab;font-size:13px;color:#a6bdb7;font-weight:700}
+#timer.big{width:560px}
+#timer .th{display:flex;align-items:center;gap:6px;padding:8px 8px 6px 16px;cursor:grab;font-size:13px;color:var(--soft);font-weight:700}
 #timer .th:active{cursor:grabbing}
 #timer .th span{margin-right:auto}
-#timer .th button{min-height:32px;width:32px;padding:0;justify-content:center;border:0;background:transparent;color:#cfe0dc;font-size:18px;border-radius:8px}
-#timer .th button:hover{background:#1d403c}
-#timer .face{position:relative;display:grid;place-items:center;padding:6px 16px}
-#timer svg.ring{width:100%;max-width:230px;aspect-ratio:1}
-#timer.big svg.ring{max-width:420px}
-#timer .tt{position:absolute;inset:0;display:grid;place-items:center;font-family:Outfit,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;font-size:40px;letter-spacing:-.02em;cursor:text;color:#1d2a52}
-#timer .th .bb{width:13px;height:21px;flex:none}
-#timer #tSweep{transform-origin:60px 60px;animation:sweep 60s linear infinite;animation-play-state:paused}
-#timer.run #tSweep{animation-play-state:running}
-@keyframes sweep{to{transform:rotate(360deg)}}
-#timer.done .face{animation:ring .5s ease-in-out 6}
-@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
-#timer.done svg.ring{filter:drop-shadow(0 0 18px rgba(242,193,78,.75))}
-#timer .tt small{display:block;margin-top:.15em;font:italic 700 .36em/1 Fraunces,Georgia,serif;color:#e0313f;text-align:center;letter-spacing:0}
-#timer.big .tt{font-size:76px}
-#timer.done .tt{color:#c8102e;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:.25}}
-@media(prefers-reduced-motion:reduce){#timer.done .tt,#timer.done .face,#timer #tSweep{animation:none}}
+#timer .th button{min-height:32px;width:32px;padding:0;justify-content:center;border:0;background:transparent;color:var(--soft);font-size:17px;border-radius:8px}
+#timer .th button:hover{background:#f6e6c9}
+#timer .scene-bb{display:block;width:100%;height:auto;border-top:1px solid #f1e3c8;border-bottom:1px solid #f1e3c8}
+#timer .tt{font-family:Outfit,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;font-size:52px;line-height:1;letter-spacing:-.02em;text-align:center;padding:12px 0 4px;cursor:text;color:#3a2a1c}
+#timer.big .tt{font-size:96px}
+#timer .tt small{display:block;margin-top:4px;font:italic 700 20px/1 Fraunces,Georgia,serif;color:#c0552b;letter-spacing:0}
+#timer.done .tt{color:#c0552b}
+#timer .clouds{animation:drift 26s linear infinite;animation-play-state:paused}
+#timer.run .clouds{animation-play-state:running}
+@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+#timer .tower{transform-box:fill-box;transform-origin:50% 100%}
+#timer.done .tower{animation:sway .6s ease-in-out 5}
+@keyframes sway{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.6deg)}75%{transform:rotate(1.6deg)}}
+#timer .note{opacity:0}
+#timer.done .note{animation:note 2.4s ease-out infinite}
+#timer.done .note:nth-of-type(2){animation-delay:.6s}#timer.done .note:nth-of-type(3){animation-delay:1.2s}#timer.done .note:nth-of-type(4){animation-delay:1.8s}
+@keyframes note{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-46px)}}
+@media(prefers-reduced-motion:reduce){#timer .clouds,#timer.done .tower,#timer.done .note{animation:none}}
 #timer .pre,#timer .ctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:4px 12px 10px}
-#timer .pre button{min-height:34px;padding:2px 10px;font-size:14px;background:#163a37;border-color:#2d5a55;color:#fff}
-#timer .ctl button{min-height:42px;font-size:15px;padding:6px 11px;background:#163a37;border-color:#2d5a55;color:#fff}
-#timer .ctl .go{background:var(--accent);border-color:var(--accent);color:#1b1f2a;min-width:96px;justify-content:center}
+#timer .pre button{min-height:34px;padding:2px 10px;font-size:14px;background:#fbefd9;border:1px solid #ecd6b0;color:#4a3826}
+#timer .pre button:hover{background:#f6e1bb}
+#timer .ctl{padding-bottom:14px}
+#timer .ctl button{min-height:44px;font-size:15px;padding:6px 12px;background:#fbefd9;border:1px solid #ecd6b0;color:#4a3826}
+#timer .ctl .go{background:var(--accent);border-color:var(--accent);color:#2e1d0a;min-width:104px;justify-content:center}
 #timer input{width:100%;font:inherit;font-size:16px}
 footer{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 48px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 footer code{background:var(--card);padding:1px 6px;border-radius:6px}
@@ -216,19 +218,38 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 </footer>
 
 <div id="timer" role="dialog" aria-label="Minuteur">
-  <div class="th" id="tDrag"><svg class="bb" viewBox="0 0 20 32" aria-hidden="true"><path d="M10 0l2 7h-4z" fill="#f2c14e"/><rect x="6" y="7" width="8" height="25" rx="1" fill="#c9a24a"/><circle cx="10" cy="13" r="3" fill="#f4ead2" stroke="#3b2a12" stroke-width=".8"/><path d="M10 13V11M10 13h1.6" stroke="#3b2a12" stroke-width=".7"/><path d="M7.5 19h5M7.5 23h5M7.5 27h5" stroke="#8a6a22" stroke-width=".8"/></svg><span>Minuteur · déplace-moi</span>
+  <div class="th" id="tDrag"><span>Minuteur · déplace-moi</span>
     <button type="button" id="tSnd" aria-label="Son de fin">🔔</button><button type="button" id="tSize" aria-label="Agrandir">⤢</button><button type="button" id="tHide" aria-label="Fermer">✕</button></div>
-  <div class="face">
-    <svg class="ring" viewBox="0 0 120 120"><defs><radialGradient id="tFace" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadcb8"/></radialGradient></defs>
-      <circle cx="60" cy="60" r="52" fill="none" stroke="#1d403c" stroke-width="8"/>
-      <circle id="tArc" cx="60" cy="60" r="52" fill="none" stroke="#e0313f" stroke-width="8" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.7" stroke-dashoffset="0"/>
-      <circle cx="60" cy="60" r="45" fill="url(#tFace)" stroke="#c9a24a" stroke-width="2.2"/>
-      <circle cx="60" cy="60" r="41.5" fill="none" stroke="#c9a24a" stroke-width=".5"/>
-      <g id="tTicks" stroke="#2a2340" stroke-linecap="round"></g>
-      <g font-family="Fraunces,Georgia,serif" font-weight="700" font-size="7.5" fill="#2a2340" text-anchor="middle"><text x="60" y="27">XII</text><text x="93.5" y="62.6">III</text><text x="60" y="98">VI</text><text x="26.5" y="62.6">IX</text></g>
-      <g id="tSweep"><circle cx="60" cy="18.5" r="2.2" fill="#e0313f"/></g></svg>
-    <div class="tt" id="tTxt" title="Clique pour taper une durée">5:00</div>
-  </div>
+  <svg class="scene-bb" viewBox="0 -22 320 212" aria-hidden="true">
+    <defs><linearGradient id="bbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe2b6"/><stop offset="1" stop-color="#fff6e6"/></linearGradient>
+      <linearGradient id="bbStone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e7c37f"/><stop offset=".55" stop-color="#d9ae62"/><stop offset="1" stop-color="#c39549"/></linearGradient></defs>
+    <rect y="-22" width="320" height="212" fill="url(#bbSky)"/>
+    <circle cx="258" cy="46" r="20" fill="#fff3d6"/>
+    <g class="clouds" fill="#fff"><ellipse cx="58" cy="44" rx="26" ry="9"/><ellipse cx="76" cy="38" rx="16" ry="9"/><ellipse cx="236" cy="96" rx="22" ry="7"/><ellipse cx="250" cy="91" rx="13" ry="7"/></g>
+    <path d="M0 150h22v-10h6v10h14v-16h6v16h20v-8h6v8h22v-12h6v12h20v40H0zM196 150h22v-12h6v12h20v-8h6v8h22v-16h6v16h14v-10h6v10h22v40H196z" fill="#ecd3a6"/>
+    <path d="M0 176c40-6 80 6 120 0s80-6 120 0 60 4 80 0v14H0z" fill="#f3dfb8"/>
+    <g class="tower">
+      <rect x="140" y="92" width="40" height="98" fill="url(#bbStone)"/>
+      <path d="M146 100v86M153 100v86M160 100v86M167 100v86M174 100v86" stroke="#b98d45" stroke-width="1"/>
+      <path d="M140 120h40M140 145h40M140 170h40" stroke="#b98d45" stroke-width="1.5"/>
+      <rect x="131" y="42" width="58" height="54" rx="2" fill="url(#bbStone)"/>
+      <rect x="128" y="38" width="6" height="58" fill="#c79a4d"/><rect x="186" y="38" width="6" height="58" fill="#c79a4d"/>
+      <path d="M128 38l3-8 3 8zM186 38l3-8 3 8z" fill="#8a6a3a"/>
+      <rect x="128" y="94" width="64" height="5" fill="#b98d45"/>
+      <rect x="136" y="22" width="48" height="20" fill="#d8ad60"/>
+      <path d="M143 40v-12a3 3 0 0 1 6 0v12M157 40v-12a3 3 0 0 1 6 0v12M171 40v-12a3 3 0 0 1 6 0v12" fill="#7a5a2c"/>
+      <path d="M134 22L160 -6 186 22z" fill="#6b7280"/><path d="M160 -6L170 22H186z" fill="#5a6070"/>
+      <path d="M160 -8v-6" stroke="#d9a63a" stroke-width="2"/>
+      <circle cx="160" cy="69" r="22" fill="#b98d45"/>
+      <circle cx="160" cy="69" r="19" fill="#fffaf0" stroke="#e2b862" stroke-width="1.5"/>
+      <path id="tPie" fill="#f2a65a" fill-opacity=".55" d=""/>
+      <g id="tTicks" stroke="#3a2a1c" stroke-linecap="round"></g>
+      <line id="tHand" x1="160" y1="69" x2="160" y2="53" stroke="#2e2218" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="160" cy="69" r="2.2" fill="#c49a3c"/>
+    </g>
+    <g fill="#c0552b" font-family="Georgia,serif" font-size="16" font-weight="700"><text class="note" x="122" y="34" style="--dx:-14px">♪</text><text class="note" x="190" y="30" style="--dx:12px">♫</text><text class="note" x="114" y="54" style="--dx:-18px">♫</text><text class="note" x="198" y="52" style="--dx:16px">♪</text></g>
+  </svg>
+  <div class="tt" id="tTxt" title="Clique pour taper une durée">5:00</div>
   <div class="pre" id="tPre"></div>
   <div class="ctl"><button type="button" id="tMinus">−30 s</button><button type="button" class="go" id="tGo">Start</button><button type="button" id="tPlus">+30 s</button><button type="button" id="tReset" aria-label="Remettre à zéro">↺</button></div>
 </div>
@@ -260,7 +281,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js"></script>
+<script src="data.js?v=5"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -559,8 +580,9 @@ function quizPlay(q){
 
 /* ---------- Floating timer (state kept across pages and reloads) ---------- */
 const T = (() => {
-  const el = $('#timer'), txt = $('#tTxt'), arc = $('#tArc'), go = $('#tGo');
-  const C = 326.7;
+  const el = $('#timer'), txt = $('#tTxt'), go = $('#tGo'), pie = $('#tPie'), hand = $('#tHand');
+  const CX = 160, CY = 69, PR = 17;
+  const pt = (a, r) => [(CX + r * Math.sin(a)).toFixed(2), (CY - r * Math.cos(a)).toFixed(2)];
   let st = {on: false, x: null, y: null, big: false, total: 300, left: 300, end: 0, run: false, snd: 'bigben'};
   try { Object.assign(st, JSON.parse(store.get('teb-timer') || '{}')); } catch(e) {}
   const save = () => store.set('teb-timer', JSON.stringify(st));
@@ -591,7 +613,9 @@ const T = (() => {
     if (st.run && l <= 0) { st.run = false; st.left = 0; save(); el.classList.add('done'); beep(); }
     if (el.classList.contains('done') && left() <= 0) txt.innerHTML = `<span>0:00<small>Time's up!</small></span>`; else txt.textContent = fmt(left());
     el.classList.toggle('run', st.run);
-    arc.style.strokeDashoffset = String(C * (1 - Math.max(0, left()) / (st.total || 1)));
+    const fr = Math.min(1, Math.max(0, left()) / (st.total || 1)), ang = fr * 2 * Math.PI, [ex, ey] = pt(ang, PR), [hx, hy] = pt(ang, 15);
+    pie.setAttribute('d', fr >= .999 ? `M${CX} ${CY - PR}A${PR} ${PR} 0 1 1 ${CX - .01} ${CY - PR}Z` : fr <= 0 ? '' : `M${CX} ${CY}L${CX} ${CY - PR}A${PR} ${PR} 0 ${fr > .5 ? 1 : 0} 1 ${ex} ${ey}Z`);
+    hand.setAttribute('x2', hx); hand.setAttribute('y2', hy);
     go.textContent = st.run ? 'Pause' : (left() > 0 && left() < st.total ? 'Reprendre' : 'Start');
   }
   function place(){
@@ -603,7 +627,7 @@ const T = (() => {
   const sndUI = () => { if (!SND.includes(st.snd)) st.snd = 'bigben'; sndBtn.textContent = SNDI[st.snd]; sndBtn.title = 'Son de fin : ' + SNDL[st.snd] + ' (clique pour changer)'; };
   sndBtn.addEventListener('click', () => { st.snd = SND[(SND.indexOf(st.snd) + 1) % SND.length]; save(); sndUI(); beep(true); });
   sndUI();
-  $('#tTicks').innerHTML = Array.from({length: 60}, (_, i) => { const a = i * Math.PI / 30, r1 = i % 5 ? 39 : 37, r2 = 41; return i % 15 === 0 ? '' : `<line x1="${(60 + r1 * Math.sin(a)).toFixed(2)}" y1="${(60 - r1 * Math.cos(a)).toFixed(2)}" x2="${(60 + r2 * Math.sin(a)).toFixed(2)}" y2="${(60 - r2 * Math.cos(a)).toFixed(2)}" stroke-width="${i % 5 ? .5 : 1.2}"/>`; }).join('');
+  $('#tTicks').innerHTML = Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6, [x1, y1] = pt(a, i % 3 ? 15.5 : 14), [x2, y2] = pt(a, 17.5); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${i % 3 ? .8 : 1.6}"/>`; }).join('');
   $('#tPre').innerHTML = [30, 60, 120, 180, 300, 600, 900].map(s => `<button type="button" data-s="${s}">${s < 60 ? s + ' s' : s / 60 + ' min'}</button>`).join('');
   $('#tPre').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) set(+b.dataset.s); });
   go.addEventListener('click', () => {
@@ -620,7 +644,7 @@ const T = (() => {
   txt.addEventListener('click', () => {
     if (st.run) return;
     const inp = document.createElement('input'); inp.value = fmt(st.left); inp.setAttribute('aria-label', 'Durée (minutes:secondes)');
-    inp.style.cssText = 'width:60%;font-size:inherit;font-weight:800;text-align:center;background:transparent;color:#1d2a52;border:0;border-bottom:2px solid #f2c14e;outline:none';
+    inp.style.cssText = 'width:60%;font-size:inherit;font-weight:800;text-align:center;background:transparent;color:#3a2a1c;border:0;border-bottom:2px solid #eba542;outline:none';
     txt.textContent = ''; txt.appendChild(inp); inp.select();
     const ok = () => { const m = inp.value.trim().match(/^(\d+)(?:[:.,](\d{1,2}))?$/); if (m) set(+m[1] * 60 + +(m[2] || 0)); else paint(); };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); if (e.key === 'Escape') { inp.value = fmt(st.left); inp.blur(); } });

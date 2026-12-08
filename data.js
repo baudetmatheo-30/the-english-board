@@ -312,7 +312,8 @@ window.BOARD = {
               { type: "document", titre: "Fiche de route vocabulaire", fichier: "documents/beauty/10-vocabulary.html" }
             ]},
             { id: "2nde-bs-2", titre: "Séance 2 : Good American, une campagne inclusive ?", objectif: "Repérer les stéréotypes liés à l'apparence. Lexique : curvy, plus-size, inclusive, body shape. Décrire au présent.", ressources: [
-              { type: "document", titre: "Guess her job + mini article + tableau de comparaison", fichier: "documents/beauty/02-good-american.html" }
+              { type: "document", titre: "Guess her job + mini article + tableau de comparaison", fichier: "documents/beauty/02-good-american.html" },
+              { type: "lien", titre: "Kahoot : Everybody, Good American!", url: "https://create.kahoot.it/share/everybody-good-american/6211258e-22f8-4b25-aacc-4ac336e8dd65" }
             ]},
             { id: "2nde-bs-3", titre: "Séance 3 : Iconic beauties", objectif: "Marilyn Monroe, icône des années 1950. Installer le vocabulaire, relever le prétérit.", ressources: [
               { type: "document", titre: "Consignes : Iconic beauties?", fichier: "documents/beauty/03-iconic-beauties.html" }
@@ -418,7 +419,7 @@ window.BOARD = {
   /* Liens vers des outils externes (rubrique Outils) */
   outils: [
     { titre: "Wheel of Names", texte: "Tirer un élève ou une question au sort.", url: "https://wheelofnames.com/" },
-    { titre: "Kahoot!", texte: "Mes quiz Kahoot.", url: "https://kahoot.com/" }
+    { titre: "Kahoot! · Good American", texte: "Quiz Kahoot de la séquence Beauty standards (2nde).", url: "https://create.kahoot.it/share/everybody-good-american/6211258e-22f8-4b25-aacc-4ac336e8dd65" }
   ],
 
   /* Quiz (rubrique Quiz). "bonne" = numéro de la bonne réponse, en partant de 0. */
