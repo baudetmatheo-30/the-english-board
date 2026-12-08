@@ -6,18 +6,17 @@
 <title>The English Board</title>
 <meta name="claude:search" content="Site de cours d'anglais pour le collège et le lycée, organisé par classe, axe du programme, séquence et séance, illustré d'affiches de voyage de pays anglophones. Chaque document s'ouvre en mode projection plein écran avec un bloc-notes à côté qu'on peut sauvegarder ou non.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 /* VOICE: warm, confident, a teacher's own travel-poster collection; readable from the back of the room.
    IDEA: a series of travel posters, one per class, each opening onto its programme.
    PICTURE: layered illustrated landscapes of English-speaking places (or the teacher's own photos).
    COLOUR and TYPE: each class keeps its poster colour; warm paper ground; Outfit for titles, Atkinson Hyperlegible for text.
    LAYOUT: poster hero, then Collège / Lycée / Spécialités poster grids; class page = banner + axes grid. */
-:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#12151b);--card:light-dark(#fff,#1b2029);--ink:light-dark(#1b1f2a,#eceff5);--soft:light-dark(#5d6473,#a2aabb);--line:light-dark(#e3dfd6,#2b3240);--accent:light-dark(#b3261e,#ff8a7a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c2326;--card:#12312f;--ink:#eef4f1;--soft:#a6bdb7;--line:#244a47;--accent:#f2c14e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.brand,.big{font-family:Outfit,system-ui,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#1d4a44 0,transparent 60%),radial-gradient(900px 500px at -10% 30%,#183d4a 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.big{font-family:Fraunces,Georgia,serif;font-weight:800;font-optical-sizing:auto;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px;font-weight:700}
 a{color:inherit}
 button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:700}
@@ -25,8 +24,10 @@ button:hover,.btn:hover{background:var(--bg)}
 :focus-visible{outline:3px solid #2b6cff;outline-offset:3px}
 .primary{background:var(--c,#1b1f2a);border-color:var(--c,#1b1f2a);color:#fff}.primary:hover{background:var(--c,#1b1f2a);filter:brightness(1.12)}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
-.brand{font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand i{width:30px;height:30px;border-radius:9px;background:conic-gradient(#b3261e 0 25%,#1f7a5a 0 50%,#1d4fa8 0 75%,#c2571a 0);flex:none}
+.brand{font-size:27px;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.brand svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.brand em{font-style:italic;font-weight:600;font-size:.62em;color:var(--accent);display:block;line-height:1;margin-bottom:-2px}
+.brand b{font-weight:800;display:block;line-height:1}
 nav{display:flex;flex-wrap:wrap;gap:6px}
 nav a{padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:var(--soft)}
 nav a:hover,nav a.on{color:var(--ink);background:var(--bg)}
@@ -37,7 +38,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,22,.55),rgba(10,14,22,.06) 50%,transparent)}
 .scrim.side{background:linear-gradient(90deg,rgba(10,14,22,.62),rgba(10,14,22,.22) 45%,transparent 75%)}
 /* hero */
-.hero{position:relative;margin:24px 0 8px;border-radius:28px;overflow:hidden;min-height:clamp(340px,52vh,520px);color:#fff;isolation:isolate}
+.hero{position:relative;margin:24px 0 8px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);border-radius:28px;overflow:hidden;min-height:clamp(340px,52vh,520px);color:#fff;isolation:isolate}
 .hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .hero .slide.on{opacity:1}
 .hero .txt{position:relative;z-index:2;padding:clamp(24px,5vw,56px);display:flex;flex-direction:column;justify-content:flex-end;min-height:inherit;max-width:760px}
@@ -52,13 +53,15 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .ghead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:18px}
 .ghead p{margin:0;color:var(--soft)}
 .posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
-.poster{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.18)}
+.poster{display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--c) 22%,var(--card)));border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px -14px rgba(0,0,0,.6)}
 .poster .art{position:relative;aspect-ratio:4/3;overflow:hidden}
 .poster .art .big{position:absolute;left:18px;bottom:12px;color:#fff;font-size:clamp(46px,6vw,62px);z-index:2;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .poster.small .art .big{font-size:clamp(30px,3.6vw,38px)}
 .poster .info{padding:14px 18px 18px;display:grid;gap:6px}
 .poster .info b{font-family:Outfit,sans-serif;font-size:17px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:3px 10px;border-radius:999px;justify-self:start}
+.credit{position:absolute;right:8px;top:8px;z-index:3;font-size:11px;color:#fff;background:rgba(0,0,0,.4);padding:1px 7px;border-radius:999px;opacity:.8}
+.credits{margin-top:10px;font-size:13px;line-height:1.6}.credits a{color:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:color-mix(in srgb,var(--c) 45%,#fff);background:color-mix(in srgb,var(--c) 30%,transparent);padding:3px 10px;border-radius:999px;justify-self:start}
 .meta{font-size:14px;color:var(--soft)}
 @media(prefers-reduced-motion:no-preference){.poster,.axe,.seance,.res{transition:transform .25s ease,box-shadow .25s ease}.poster:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(0,0,0,.35)}.poster .scene{transition:transform 1.2s ease}.poster:hover .scene,.poster:hover .ph{transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.hero .slide{transition:none}}
@@ -71,14 +74,14 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .tag{display:inline-block;margin-top:12px;background:rgba(255,255,255,.92);color:#1b1f2a;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px}
 .axes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
 .axe{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;overflow:hidden}
-.axe .n{font-family:Outfit,sans-serif;font-weight:800;font-size:48px;line-height:.9;color:var(--c);grid-row:span 2}
+.axe .n{font-family:Fraunces,serif;font-weight:800;font-size:52px;line-height:.9;color:color-mix(in srgb,var(--c) 50%,#fff);grid-row:span 2}
 .axe h3{align-self:end}
 .axe .meta{grid-column:2}
 .axe.culture{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card))}
 .axe:hover{box-shadow:0 12px 28px -14px rgba(0,0,0,.35);transform:translateY(-2px)}
 .soon{display:inline-block;font-size:13px;font-weight:700;color:var(--soft);border:1px dashed var(--line);border-radius:999px;padding:1px 9px}
 .pagehead{margin:8px 0 6px;font-size:clamp(34px,5vw,52px)}
-.pagehead small{display:block;font-size:18px;color:var(--c);font-weight:700;margin-bottom:6px}
+.pagehead small{display:block;font-size:18px;color:color-mix(in srgb,var(--c) 50%,#fff);font-family:Outfit,sans-serif;font-weight:700;margin-bottom:6px}
 .lead{color:var(--soft);margin:.4em 0 1.6em;max-width:65ch}
 .seq{margin-top:30px}.seq h2{font-size:26px;margin-bottom:14px}
 .seance{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;padding:16px 18px;margin-bottom:12px;text-decoration:none}
@@ -88,7 +91,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .empty .mini{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden}
 .empty p{margin:.3em 0 0;color:var(--soft)}
 .res{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
-.res .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c)}
+.res .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 30%,transparent);color:color-mix(in srgb,var(--c) 45%,#fff)}
 .res .ico svg{width:26px;height:26px}
 .res b{display:block}.res small{color:var(--soft)}
 .go{display:flex;flex-wrap:wrap;gap:8px}
@@ -129,13 +132,23 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 </head>
 <body>
 <header>
-  <a class="brand" href="#accueil"><i aria-hidden="true"></i>The English Board</a>
+  <a class="brand" href="#accueil" aria-label="The English Board, accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#2f8f83"/><circle cx="32" cy="32" r="31" fill="none" stroke="#f2c14e" stroke-width="2.5"/>
+<clipPath id="av"><circle cx="32" cy="32" r="30"/></clipPath><g clip-path="url(#av)">
+<path d="M5 66c0-13 9-21 22-21s22 8 22 21z" fill="#1c2230"/><path d="M19 46q8 6 16 0" stroke="#3a4256" stroke-width="2.5" fill="none"/>
+<circle cx="27" cy="30" r="13.5" fill="#ffcf3f"/><ellipse cx="21.5" cy="35.5" rx="2.6" ry="1.6" fill="#ff9a6b" opacity=".6"/><ellipse cx="33" cy="35.5" rx="2.6" ry="1.6" fill="#ff9a6b" opacity=".6"/>
+<ellipse cx="22.5" cy="30.5" rx="1.7" ry="2.3" fill="#2a2420"/><ellipse cx="31.5" cy="30.5" rx="1.7" ry="2.3" fill="#2a2420"/><path d="M22.5 36q4.5 4 9 0" stroke="#2a2420" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M13 29c-2-10 6-16 14-16 9-1 16 5 14 15-1-4-4-6-7-6-2 2-6 2-9 0-3 2-7 3-9 6z" fill="#2b1d17"/><circle cx="17" cy="18.5" r="3.2" fill="#2b1d17"/><circle cx="23" cy="14.5" r="3.4" fill="#2b1d17"/><circle cx="30" cy="13.5" r="3.4" fill="#2b1d17"/><circle cx="36.5" cy="16.5" r="3.2" fill="#2b1d17"/>
+<path d="M49 52l3-27M49 52l-3-17" stroke="#8a6040" stroke-width="1.7"/>
+<g transform="translate(51 17)"><rect width="12" height="8.5" fill="#012169"/><path d="M0 0l12 8.5M12 0L0 8.5" stroke="#fff" stroke-width="1.9"/><path d="M0 0l12 8.5M12 0L0 8.5" stroke="#c8102e" stroke-width=".7"/><path d="M6 0v8.5M0 4.25h12" stroke="#fff" stroke-width="2.7"/><path d="M6 0v8.5M0 4.25h12" stroke="#c8102e" stroke-width="1.5"/></g>
+<g transform="translate(45 28)"><rect width="12" height="8.5" fill="#fff"/><path d="M0 .65h12M0 3.1h12M0 5.5h12M0 7.9h12" stroke="#b22234" stroke-width="1.2"/><rect width="5.4" height="4.6" fill="#3c3b6e"/></g>
+<circle cx="49" cy="52" r="4.2" fill="#ffcf3f"/></g></svg><span><em>The</em><b>English Board</b></span></a>
   <nav id="nav"></nav>
 </header>
 <main id="app"><p style="padding:40px 0">Chargement…</p></main>
 <footer>
   Programmes : collège et lycée (tronc commun) d'après le BO n°22 du 29 mai 2025 ; spécialités LLCER et AMC d'après leurs programmes en vigueur.
-  Illustrations dessinées pour ce site. Tes photos : dossier <code>photos</code>.
+  Photos de l'Irlande et de l'accueil : photos personnelles. Autres photos : Wikimedia Commons, sous licences libres.
+  <div class="credits" id="credits"></div>
 </footer>
 
 <section id="proj" aria-label="Mode projection">
@@ -260,7 +273,7 @@ const SCENES = {
 };
 const sceneSVG = name => `<svg class="scene" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(SCENES[name] || SCENES.village)()}</svg>`;
 const PLACE = {london: 'Londres', ireland: 'Irlande', usa: 'New York', sydney: 'Sydney', canada: 'Rocheuses canadiennes', scotland: 'Highlands écossais', village: 'Campagne anglaise', library: 'Oxford'};
-const art = c => sceneSVG(c.decor) + (c.photo ? `<img class="ph" src="${esc(c.photo)}" alt="" loading="lazy"${c.photoPos ? ` style="object-position:${esc(c.photoPos)}"` : ''}>` : '');
+const art = c => sceneSVG(c.decor) + (c.credit ? `<span class="credit">© ${esc(c.credit.auteur.split(' (')[0])}</span>` : '') + (c.photo ? `<img class="ph" src="${esc(c.photo)}" alt="" loading="lazy"${c.photoPos ? ` style="object-position:${esc(c.photoPos)}"` : ''}>` : '');
 function dropMissingPhotos(root){
   root.querySelectorAll('img.ph').forEach(i => {
     if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove());
@@ -289,17 +302,17 @@ let heroTimer = null;
 function home(focus){
   renderNav(focus);
   const decors = ['ireland', 'london', 'usa', 'sydney', 'scotland', 'canada'];
+  const photos = B.accueil || [];
   $('#app').innerHTML = `
     <section class="hero">
-      ${decors.map((d, i) => `<div class="slide${i ? '' : ' on'}" data-place="${esc(PLACE[d])}">${sceneSVG(d)}</div>`).join('')}
-      ${B.photoAccueil ? `<div class="slide photo"><img class="ph" src="${esc(B.photoAccueil)}" alt=""></div>` : ''}
+      ${(photos.length ? photos : decors.map(d => ({legende: PLACE[d], decor: d}))).map((p, i) => `<div class="slide${i ? '' : ' on'}" data-place="${esc(p.legende)}">${sceneSVG(p.decor || decors[i % decors.length])}${p.url ? `<img class="ph" src="${esc(p.url)}" alt="" ${i ? 'loading="lazy"' : ''}>` : ''}</div>`).join('')}
       <div class="scrim side"></div>
       <div class="txt">
         <h1>The English Board</h1>
         <p>Mes cours d'anglais, du collège au lycée : documents, vidéos et séances, prêts à projeter.</p>
         <div class="jump">${B.groupes.map(g => `<a href="#g-${esc(g.id)}">${esc(g.titre)}</a>`).join('')}</div>
       </div>
-      <div class="place" id="place">${esc(PLACE[decors[0]])}</div>
+      <div class="place" id="place">${esc(photos[0] ? photos[0].legende : PLACE[decors[0]])}</div>
     </section>
     ${B.groupes.map(g => {
       const cls = B.classes.filter(c => c.groupe === g.id);
@@ -316,16 +329,14 @@ function home(focus){
         }).join('')}</div></section>`;
     }).join('')}`;
   dropMissingPhotos($('#app'));
-  const ph = $('.hero .slide.photo img');
-  const slides = () => [...document.querySelectorAll('.hero .slide')].filter(s => !s.classList.contains('photo') || s.querySelector('img'));
-  if (ph) ph.addEventListener('load', () => { document.querySelectorAll('.hero .slide').forEach(s => s.classList.remove('on')); ph.parentNode.classList.add('on'); $('#place').textContent = B.legendeAccueil || 'Mes photos'; });
+  const slides = () => [...document.querySelectorAll('.hero .slide')];
   clearInterval(heroTimer);
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     heroTimer = setInterval(() => {
       const s = slides(); if (!document.body.contains(s[0])) return clearInterval(heroTimer);
       const i = s.findIndex(x => x.classList.contains('on'));
       s[i]?.classList.remove('on'); const nx = s[(i + 1) % s.length]; nx.classList.add('on');
-      $('#place').textContent = nx.classList.contains('photo') ? (B.legendeAccueil || 'Mes photos') : nx.dataset.place;
+      $('#place').textContent = nx.dataset.place;
     }, 6000);
   }
   if (focus) document.getElementById('g-' + focus)?.scrollIntoView();
@@ -472,6 +483,7 @@ function route(){
   if (!ok) home();
   window.scrollTo(0, 0);
 }
+$('#credits').innerHTML = 'Crédits photos : ' + B.classes.filter(c => c.credit).map(c => `<a href="${esc(c.credit.source)}" target="_blank" rel="noopener">${esc(c.credit.titre)}</a>, ${esc(c.credit.auteur)} (${esc(c.credit.licence)})`).join(' · ');
 window.addEventListener('hashchange', route);
 route();
 }

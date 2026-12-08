@@ -18,8 +18,33 @@
    ============================================================ */
 
 window.BOARD = {
-  photoAccueil: "photos/accueil.jpg",
-  legendeAccueil: "Connemara, Irlande (photo perso)",
+  /* Photos de la grande image d'accueil (elles défilent). La 1re est la tienne. */
+  accueil: [
+      {
+          "url": "photos/accueil.jpg",
+          "legende": "Connemara, Irlande (photo perso)"
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Tower_Bridge%2CLondon_Getting_Opened_2.jpg/1280px-Tower_Bridge%2CLondon_Getting_Opened_2.jpg",
+          "legende": "Tower Bridge, Londres"
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg/1280px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg",
+          "legende": "Manhattan, New York"
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg",
+          "legende": "Sydney, Australie"
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG/1280px-Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG",
+          "legende": "Eilean Donan, Écosse"
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg/1280px-Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg",
+          "legende": "Moraine Lake, Canada"
+      }
+  ],
   groupes: [
     { id: "college", titre: "Collège", texte: "Programmes de langues vivantes 2025, de la 6e à la 3e." },
     { id: "lycee", titre: "Lycée", texte: "Tronc commun, nouveaux programmes 2025." },
@@ -29,7 +54,7 @@ window.BOARD = {
     /* ---------------- COLLÈGE ---------------- */
     {
       id: "6e", nom: "6e", groupe: "college", sousTitre: "Cycle 3", decor: "village", couleur: "#2f7d4f",
-      photo: "photos/6e.jpg", programme: "Nouveau programme depuis la rentrée 2025",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Castle_combe_cotswolds.jpg/1280px-Castle_combe_cotswolds.jpg", credit: {"auteur": "Saffron Blaze", "licence": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/w/index.php?curid=18256670", "titre": "Castle combe cotswolds"}, programme: "Nouveau programme depuis la rentrée 2025",
       axes: [
         { titre: "Personnes et personnages", sequences: [
           { titre: "Hello, nice to meet you!", seances: [
@@ -52,7 +77,7 @@ window.BOARD = {
     },
     {
       id: "5e", nom: "5e", groupe: "college", sousTitre: "Cycle 4", decor: "london", couleur: "#b3261e",
-      photo: "photos/5e.jpg", programme: "Nouveau programme depuis la rentrée 2026",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Tower_Bridge%2CLondon_Getting_Opened_2.jpg/1280px-Tower_Bridge%2CLondon_Getting_Opened_2.jpg", credit: {"auteur": "Mvkulkarni23", "licence": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/w/index.php?curid=16088292", "titre": "Tower Bridge,London Getting Opened 2"}, programme: "Nouveau programme depuis la rentrée 2026",
       axes: [
         { titre: "Portrait, autoportrait", sequences: [] },
         { titre: "Le quotidien : lieux, rythmes, saisons", sequences: [] },
@@ -100,7 +125,7 @@ window.BOARD = {
     },
     {
       id: "3e", nom: "3e", groupe: "college", sousTitre: "Cycle 4", decor: "usa", couleur: "#1d4fa8",
-      photo: "photos/3e.jpg", programme: "Nouveau programme à la rentrée 2028",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg/1280px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg", credit: {"auteur": "Fred Hsu on en.wikipedia", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=112382958", "titre": "NYC Downtown Manhattan Skyline seen from Paulus Hook 2019-12-20 IMG 7347 FRD (cropped)"}, programme: "Nouveau programme à la rentrée 2028",
       axes: [
         { titre: "À la rencontre de l'autre", sequences: [] },
         { titre: "Travailler hier, aujourd'hui, demain", sequences: [] },
@@ -114,7 +139,7 @@ window.BOARD = {
     /* ---------------- LYCÉE ---------------- */
     {
       id: "2nde", nom: "2nde", groupe: "lycee", sousTitre: "Seconde", decor: "sydney", couleur: "#c2571a",
-      photo: "photos/2nde.jpg", programme: "Nouveau programme depuis la rentrée 2025",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg", credit: {"auteur": "Benh LIEU SONG (Flickr)", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=82284289", "titre": "Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21"}, programme: "Nouveau programme depuis la rentrée 2025",
       axes: [
         { titre: "Représentation de soi et rapport à autrui", sequences: [] },
         { titre: "Vivre entre générations", sequences: [] },
@@ -133,7 +158,7 @@ window.BOARD = {
     },
     {
       id: "1re", nom: "1re", groupe: "lycee", sousTitre: "Première", decor: "canada", couleur: "#0f6e7a",
-      photo: "photos/1re.jpg", programme: "Nouveau programme depuis la rentrée 2026",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg/1280px-Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg", credit: {"auteur": "Redd Angelo reddangelo16", "licence": "CC0", "source": "https://commons.wikimedia.org/w/index.php?curid=61849922", "titre": "Moraine Lake, Canada (Unsplash O1lz53oVK2M)"}, programme: "Nouveau programme depuis la rentrée 2026",
       axes: [
         { titre: "Identités et échanges", sequences: [] },
         { titre: "Diversité et inclusion", sequences: [] },
@@ -145,7 +170,7 @@ window.BOARD = {
     },
     {
       id: "tle", nom: "Tle", groupe: "lycee", sousTitre: "Terminale", decor: "scotland", couleur: "#5b3f9a",
-      photo: "photos/tle.jpg", programme: "Nouveau programme depuis la rentrée 2026",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG/1280px-Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG", credit: {"auteur": "Marshallhenrie", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=44371817", "titre": "Piper at Eilean Donan Castle, Scotland"}, programme: "Nouveau programme depuis la rentrée 2026",
       axes: [
         { titre: "Espace privé et espace public", sequences: [] },
         { titre: "Territoire et mémoire", sequences: [] },
@@ -159,7 +184,7 @@ window.BOARD = {
     /* ---------------- SPÉCIALITÉS ---------------- */
     {
       id: "llcer-1re", nom: "LLCER 1re", groupe: "specialites", sousTitre: "Langues, littératures et cultures étrangères", decor: "library", couleur: "#8a2c4f",
-      photo: "photos/llcer-1re.jpg", programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Radcliffe_Camera_Oxford_2018_03.jpg/1280px-Radcliffe_Camera_Oxford_2018_03.jpg", credit: {"auteur": "Julian Herzog (Website)", "licence": "CC BY 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=137711161", "titre": "Radcliffe Camera Oxford 2018 03"}, programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
       axes: [
         { titre: "Imaginaires", sequences: [] },
         { titre: "Rencontres", sequences: [] }
@@ -176,7 +201,7 @@ window.BOARD = {
     },
     {
       id: "amc-1re", nom: "AMC 1re", groupe: "specialites", sousTitre: "Anglais, monde contemporain", decor: "usa", couleur: "#20507a",
-      photo: "photos/amc-1re.jpg", programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD.jpg/1280px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD.jpg", credit: {"auteur": "Fred Hsu on en.wikipedia", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=87090471", "titre": "NYC Downtown Manhattan Skyline seen from Paulus Hook 2019-12-20 IMG 7347 FRD"}, programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
       axes: [
         { titre: "Savoirs, création, innovation", sequences: [] },
         { titre: "Représentations", sequences: [] }
@@ -184,7 +209,7 @@ window.BOARD = {
     },
     {
       id: "amc-tle", nom: "AMC Tle", groupe: "specialites", sousTitre: "Anglais, monde contemporain", decor: "london", couleur: "#9c3d1c",
-      photo: "photos/amc-tle.jpg", programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Bushfire_smoke_over_the_Sydney_Opera_House_and_Harbour_Bridge_in_December_2019.jpg/1280px-Bushfire_smoke_over_the_Sydney_Opera_House_and_Harbour_Bridge_in_December_2019.jpg", credit: {"auteur": "Nick-D", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=85718721", "titre": "Bushfire smoke over the Sydney Opera House and Harbour Bridge in December 2019"}, programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
       axes: [
         { titre: "Faire société", sequences: [] },
         { titre: "Environnements en mutation", sequences: [] },
