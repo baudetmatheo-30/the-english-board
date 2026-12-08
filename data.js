@@ -304,39 +304,28 @@ window.BOARD = {
       photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg", credit: {"auteur": "Benh LIEU SONG (Flickr)", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=82284289", "titre": "Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21"},
       axes: [
         { titre: "Représentation de soi et rapport à autrui", sequences: [
-          { titre: "Beauty standards in the USA", seances: [
-            { id: "2nde-bs-1", titre: "Séance 1 : What's beautiful about you?", objectif: "Anticipation. Critères de beauté physiques et non physiques : inner beauty / outer beauty. La beauté est subjective.", ressources: [
-              { type: "document", titre: "La séquence : problématique et parcours", fichier: "documents/beauty/00-route.html" },
-              { type: "document", titre: "Consignes et tableau inner / outer beauty", fichier: "documents/beauty/01-whats-beautiful.html" },
-              { type: "video", titre: "Vidéo : What's Beautiful About You?", youtube: "CTf9x0DB8M4" },
-              { type: "document", titre: "Fiche de route vocabulaire", fichier: "documents/beauty/10-vocabulary.html" }
+          { titre: "#everyBODY", sousTitre: "How are beauty standards in the USA being questioned?", photo: "documents/beauty/good-american.jpg", photoPos: "center 30%", seances: [
+            { id: "2nde-bs-1", titre: "Séance 1 : What's beautiful about you?", objectif: "Anticipation. Critères de beauté physiques et non physiques : inner beauty / outer beauty.", ressources: [
+              { type: "video", titre: "What's Beautiful About You?", youtube: "CTf9x0DB8M4" }
             ]},
-            { id: "2nde-bs-2", titre: "Séance 2 : Good American, une campagne inclusive ?", objectif: "Repérer les stéréotypes liés à l'apparence. Lexique : curvy, plus-size, inclusive, body shape. Décrire au présent.", ressources: [
-              { type: "document", titre: "Guess her job + mini article + tableau de comparaison", fichier: "documents/beauty/02-good-american.html" },
+            { id: "2nde-bs-2", titre: "Séance 2 : Good American", objectif: "Repérer les stéréotypes liés à l'apparence. Lexique : curvy, plus-size, inclusive, body shape.", ressources: [
+              { type: "image", titre: "Campagne Good American", fichier: "documents/beauty/good-american.jpg" },
               { type: "lien", titre: "Kahoot : Everybody, Good American!", url: "https://create.kahoot.it/share/everybody-good-american/6211258e-22f8-4b25-aacc-4ac336e8dd65" }
             ]},
-            { id: "2nde-bs-3", titre: "Séance 3 : Iconic beauties", objectif: "Marilyn Monroe, icône des années 1950. Installer le vocabulaire, relever le prétérit.", ressources: [
-              { type: "document", titre: "Consignes : Iconic beauties?", fichier: "documents/beauty/03-iconic-beauties.html" }
-            ]},
-            { id: "2nde-bs-4", titre: "Séance 4 : Timothée Chalamet, « the right body »", objectif: "Compréhension de l'oral (entraînement) : méthodologie, raconter une évolution. Prétérit, present perfect, présent.", ressources: [
+            { id: "2nde-bs-3", titre: "Séance 3 : Iconic beauties", objectif: "Marilyn Monroe, icône des années 1950. Installer le vocabulaire, relever le prétérit.", ressources: []},
+            { id: "2nde-bs-4", titre: "Séance 4 : Timothée Chalamet", objectif: "Compréhension de l'oral (entraînement) : raconter une évolution. Prétérit, present perfect, présent.", ressources: [
               { type: "video", titre: "Interview de Timothée Chalamet", youtube: "qNypmouyqe0" },
-              { type: "document", titre: "Fiche d'écoute (PDF)", fichier: "documents/beauty/fiche-co-chalamet.pdf" },
-              { type: "document", titre: "Grille PAST / NOW / NEXT et les temps", fichier: "documents/beauty/04-past-now-next.html" }
+              { type: "document", titre: "Fiche d'écoute", fichier: "documents/beauty/fiche-co-chalamet.pdf" }
             ]},
             { id: "2nde-bs-5", titre: "Séance 5 : Ashley Graham (évaluation de CO)", objectif: "Test de compréhension de l'oral, puis reconstitution du sens du document en anglais.", ressources: [
-              { type: "video", titre: "Vidéo : Ashley Graham", youtube: "Gw4Gk9GEEGM" }
+              { type: "video", titre: "Ashley Graham", youtube: "Gw4Gk9GEEGM" }
             ]},
-            { id: "2nde-bs-6", titre: "Séance 6 : Accepting one's body", objectif: "Filtres et réseaux sociaux, puis Billie Eilish. Lexique : filtered, retouched, self-esteem, to embrace.", ressources: [
-              { type: "document", titre: "Consignes et Vocabulary spot", fichier: "documents/beauty/06-filters.html" }
-            ]},
-            { id: "2nde-bs-7", titre: "Séance 7 : Spot and fix the mistakes", objectif: "Remédiation à partir des copies de la tâche intermédiaire. Choisir le temps qui convient. Présentation de la tâche finale.", ressources: [
-              { type: "document", titre: "Spot and fix the mistakes (corrections cachées)", fichier: "documents/beauty/07-mistakes.html" },
-              { type: "document", titre: "Sujet de la tâche finale", fichier: "documents/beauty/08-teen-vogue.html" }
+            { id: "2nde-bs-6", titre: "Séance 6 : Accepting one's body", objectif: "Filtres et réseaux sociaux, puis Billie Eilish. Lexique : filtered, retouched, self-esteem, to embrace.", ressources: []},
+            { id: "2nde-bs-7", titre: "Séance 7 : Spot and fix the mistakes", objectif: "Remédiation à partir des copies de la tâche intermédiaire. Présentation de la tâche finale.", ressources: [
+              { type: "image", titre: "Spot and fix the mistakes", fichier: "documents/beauty/spot-and-fix-the-mistakes.png" }
             ]},
             { id: "2nde-bs-8", titre: "Séance 8 : Tâche finale, article pour Teen Vogue", objectif: "Expression écrite en classe, 1 h, 100 mots minimum.", ressources: [
-              { type: "document", titre: "Sujet et checklist", fichier: "documents/beauty/08-teen-vogue.html" },
-              { type: "document", titre: "Barème", fichier: "documents/beauty/09-bareme.html" },
-              { type: "document", titre: "Vocabulaire de la séquence", fichier: "documents/beauty/10-vocabulary.html" }
+              { type: "document", titre: "Sujet et grille d'évaluation", fichier: "documents/beauty/bareme-tache-finale.pdf" }
             ]}
           ]}
         ]},
@@ -418,11 +407,15 @@ window.BOARD = {
 
   /* Liens vers des outils externes (rubrique Outils) */
   outils: [
-    { titre: "Wheel of Names", texte: "Tirer un élève ou une question au sort.", url: "https://wheelofnames.com/" },
-    { titre: "Kahoot! · Good American", texte: "Quiz Kahoot de la séquence Beauty standards (2nde).", url: "https://create.kahoot.it/share/everybody-good-american/6211258e-22f8-4b25-aacc-4ac336e8dd65" }
+    { titre: "Wheel of Names", texte: "Tirer un élève ou une question au sort.", url: "https://wheelofnames.com/" }
   ],
 
   /* Quiz (rubrique Quiz). "bonne" = numéro de la bonne réponse, en partant de 0. */
+  tous: [
+    { id: "tous-eval", titre: "Évaluation", texte: "Pour toutes les classes.", ressources: [
+      { type: "document", titre: "Grille d'auto-évaluation de l'oral (note de participation)", fichier: "documents/tous/grille-auto-evaluation-oral.pdf" }
+    ]}
+  ],
   quiz: [
     {
       id: "weather-6e", titre: "What's the weather like?", classe: "6e",
