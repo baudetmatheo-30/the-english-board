@@ -92,6 +92,16 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .res .ico svg{width:26px;height:26px}
 .res b{display:block}.res small{color:var(--soft)}
 .go{display:flex;flex-wrap:wrap;gap:8px}
+/* gallery */
+.gal{margin-top:44px}.gal h2{margin-bottom:6px}.gal p{margin:0 0 16px;color:var(--soft)}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));grid-auto-rows:clamp(140px,15vw,200px);grid-auto-flow:dense;gap:12px}
+.gal-grid button{all:unset;cursor:pointer;position:relative;border-radius:16px;overflow:hidden;display:block;background:var(--line)}
+.gal-grid button:focus-visible{outline:3px solid #2b6cff;outline-offset:3px}
+.gal-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-grid span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;color:#fff;font-size:14px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.gal-grid button:first-child{grid-column:span 2;grid-row:span 2}
+@media(max-width:600px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.gal-grid img{transition:transform .6s ease}.gal-grid button:hover img{transform:scale(1.05)}}
 footer{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 48px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 footer code{background:var(--card);padding:1px 6px;border-radius:6px}
 /* projection */
@@ -250,7 +260,7 @@ const SCENES = {
 };
 const sceneSVG = name => `<svg class="scene" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${(SCENES[name] || SCENES.village)()}</svg>`;
 const PLACE = {london: 'Londres', ireland: 'Irlande', usa: 'New York', sydney: 'Sydney', canada: 'Rocheuses canadiennes', scotland: 'Highlands écossais', village: 'Campagne anglaise', library: 'Oxford'};
-const art = c => sceneSVG(c.decor) + (c.photo ? `<img class="ph" src="${esc(c.photo)}" alt="" loading="lazy">` : '');
+const art = c => sceneSVG(c.decor) + (c.photo ? `<img class="ph" src="${esc(c.photo)}" alt="" loading="lazy"${c.photoPos ? ` style="object-position:${esc(c.photoPos)}"` : ''}>` : '');
 function dropMissingPhotos(root){
   root.querySelectorAll('img.ph').forEach(i => {
     if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove());
@@ -308,14 +318,14 @@ function home(focus){
   dropMissingPhotos($('#app'));
   const ph = $('.hero .slide.photo img');
   const slides = () => [...document.querySelectorAll('.hero .slide')].filter(s => !s.classList.contains('photo') || s.querySelector('img'));
-  if (ph) ph.addEventListener('load', () => { document.querySelectorAll('.hero .slide').forEach(s => s.classList.remove('on')); ph.parentNode.classList.add('on'); $('#place').textContent = 'Mes photos'; });
+  if (ph) ph.addEventListener('load', () => { document.querySelectorAll('.hero .slide').forEach(s => s.classList.remove('on')); ph.parentNode.classList.add('on'); $('#place').textContent = B.legendeAccueil || 'Mes photos'; });
   clearInterval(heroTimer);
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     heroTimer = setInterval(() => {
       const s = slides(); if (!document.body.contains(s[0])) return clearInterval(heroTimer);
       const i = s.findIndex(x => x.classList.contains('on'));
       s[i]?.classList.remove('on'); const nx = s[(i + 1) % s.length]; nx.classList.add('on');
-      $('#place').textContent = nx.classList.contains('photo') ? 'Mes photos' : nx.dataset.place;
+      $('#place').textContent = nx.classList.contains('photo') ? (B.legendeAccueil || 'Mes photos') : nx.dataset.place;
     }, 6000);
   }
   if (focus) document.getElementById('g-' + focus)?.scrollIntoView();
@@ -334,8 +344,14 @@ function classView(c){
       return `<a class="axe${culture ? ' culture' : ''}" href="#a-${esc(slug(c.id))}-${i + 1}" style="--c:${esc(c.couleur)}">
         <span class="n">${i + 1}</span><h3>${esc(ax.titre)}</h3>
         <span class="meta">${culture ? 'Aire culturelle · ' : ''}${nq ? `${plural(nq, 'séquence')} · ${plural(ns, 'séance')}` : '<span class="soon">À venir</span>'}</span></a>`;
-    }).join('')}</div>`;
+    }).join('')}</div>
+    ${(c.galerie || []).length ? `<section class="gal"><h2>${esc(c.galerieTitre || 'Photos')}</h2>
+      <p>Clique sur une photo pour la projeter en grand, avec le bloc-notes.</p>
+      <div class="gal-grid">${c.galerie.map((g, i) => `<button type="button" data-g="${i}" aria-label="Projeter : ${esc(g.legende)}">
+        <img src="${esc(g.fichier.replace(/([^/]+)$/, 'min/$1'))}" alt="${esc(g.legende)}" loading="lazy"><span>${esc(g.legende)}</span></button>`).join('')}</div></section>` : ''}`;
   dropMissingPhotos($('#app'));
+  const gs = {id: 'galerie-' + c.id, ressources: (c.galerie || []).map(g => ({type: 'image', titre: g.legende, fichier: g.fichier}))};
+  $('#app').querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => openProj(gs, +b.dataset.g, c)));
 }
 
 function axeView(c, i){

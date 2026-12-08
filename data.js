@@ -19,6 +19,7 @@
 
 window.BOARD = {
   photoAccueil: "photos/accueil.jpg",
+  legendeAccueil: "Connemara, Irlande (photo perso)",
   groupes: [
     { id: "college", titre: "Collège", texte: "Programmes de langues vivantes 2025, de la 6e à la 3e." },
     { id: "lycee", titre: "Lycée", texte: "Tronc commun, nouveaux programmes 2025." },
@@ -64,6 +65,28 @@ window.BOARD = {
     {
       id: "4e", nom: "4e", groupe: "college", sousTitre: "Cycle 4", decor: "ireland", couleur: "#1f7a5a",
       photo: "photos/4e.jpg", programme: "Nouveau programme à la rentrée 2027",
+      /* Galerie : tes photos d'Irlande, projetables en classe. Corrige les légendes si besoin. */
+      galerieTitre: "L'Irlande en photos",
+      galerie: [
+        { fichier: "photos/irlande/17.jpg", legende: "Cliffs of Moher" },
+        { fichier: "photos/irlande/16.jpg", legende: "Cliffs of Moher" },
+        { fichier: "photos/irlande/14.jpg", legende: "Cliffs of Moher" },
+        { fichier: "photos/irlande/07.jpg", legende: "Kylemore Abbey, Connemara" },
+        { fichier: "photos/irlande/03.jpg", legende: "Connemara" },
+        { fichier: "photos/irlande/04.jpg", legende: "Diamond Hill, Connemara National Park" },
+        { fichier: "photos/irlande/01.jpg", legende: "Connemara ponies" },
+        { fichier: "photos/irlande/05.jpg", legende: "A sheep in Connemara" },
+        { fichier: "photos/irlande/06.jpg", legende: "Rhododendron" },
+        { fichier: "photos/irlande/08.jpg", legende: "Boats in a harbour" },
+        { fichier: "photos/irlande/12.jpg", legende: "Sunset over Galway Bay" },
+        { fichier: "photos/irlande/13.jpg", legende: "Mutton Light Famine Memorial, Galway" },
+        { fichier: "photos/irlande/19.jpg", legende: "Menlo Castle, Galway" },
+        { fichier: "photos/irlande/20.jpg", legende: "An old stone ruin" },
+        { fichier: "photos/irlande/18.jpg", legende: "The Campanile, Trinity College Dublin" },
+        { fichier: "photos/irlande/10.jpg", legende: "Glasnevin Cemetery, Dublin" },
+        { fichier: "photos/irlande/11.jpg", legende: "National Botanic Gardens, Dublin" },
+        { fichier: "photos/irlande/15.jpg", legende: "A small memorial by the path" }
+      ],
       axes: [
         { titre: "Sport et société", sequences: [] },
         { titre: "Voyages et explorations", sequences: [] },
@@ -142,7 +165,7 @@ window.BOARD = {
     },
     {
       id: "llcer-tle", nom: "LLCER Tle", groupe: "specialites", sousTitre: "Langues, littératures et cultures étrangères", decor: "ireland", couleur: "#6d2a8a",
-      photo: "photos/llcer-tle.jpg", programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
+      photo: "photos/llcer-tle.jpg", photoPos: "center 70%", programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
       axes: [
         { titre: "Arts et débats d'idées", sequences: [] },
         { titre: "Expression et construction de soi", sequences: [] },
