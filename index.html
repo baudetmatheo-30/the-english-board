@@ -44,7 +44,11 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .hero .txt{position:relative;z-index:2;padding:clamp(24px,5vw,56px);display:flex;flex-direction:column;justify-content:flex-end;min-height:inherit;max-width:760px}
 .hero h1{font-size:clamp(44px,7.5vw,92px);text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .hero p{font-size:clamp(17px,1.8vw,21px);margin:.6em 0 0;max-width:46ch;text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.hero .place{position:absolute;z-index:2;right:18px;bottom:16px;font-size:14px;background:rgba(0,0,0,.35);padding:4px 12px;border-radius:999px}
+.hnav{position:absolute;z-index:3;right:16px;bottom:14px;display:flex;align-items:center;gap:8px;font-size:14px;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);padding:4px;border-radius:999px;max-width:calc(100% - 32px)}
+.hnav span{padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hnav button{min-height:40px;width:40px;padding:0;justify-content:center;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#1b1f2a;font-size:24px;line-height:1}
+.hnav button:hover{background:#fff}
+@media(max-width:600px){.hero .txt{padding-bottom:72px}}
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .jump a{background:rgba(255,255,255,.92);color:#1b1f2a;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
 .jump a:hover{background:#fff}
@@ -57,6 +61,14 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .poster .art{position:relative;aspect-ratio:4/3;overflow:hidden}
 .poster .art .big{position:absolute;left:18px;bottom:12px;color:#fff;font-size:clamp(46px,6vw,62px);z-index:2;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .poster.small .art .big{font-size:clamp(30px,3.6vw,38px)}
+.art.sober{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;
+  background:radial-gradient(120% 90% at 50% 110%,color-mix(in srgb,var(--c) 85%,#fff 10%),color-mix(in srgb,var(--c) 70%,#081a1c) 70%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.art.sober::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;pointer-events:none}
+.art.sober::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 14px);pointer-events:none}
+.art.sober .num{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(84px,10vw,124px);line-height:.9;letter-spacing:-.04em;text-shadow:0 6px 24px rgba(0,0,0,.25)}
+.art.sober sup{font-size:.36em;vertical-align:.95em;margin-left:.04em;letter-spacing:0;font-style:italic;font-weight:600}
+.art.sober .pre{font-family:Outfit,sans-serif;font-weight:700;letter-spacing:.02em;font-size:18px;opacity:.85}
 .poster .info{padding:14px 18px 18px;display:grid;gap:6px}
 .poster .info b{font-family:Outfit,sans-serif;font-size:17px}
 .credit{position:absolute;right:8px;top:8px;z-index:3;font-size:11px;color:#fff;background:rgba(0,0,0,.4);padding:1px 7px;border-radius:999px;opacity:.8}
@@ -187,7 +199,6 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 <g transform="translate(45 28)"><rect width="12" height="8.5" fill="#fff"/><path d="M0 .65h12M0 3.1h12M0 5.5h12M0 7.9h12" stroke="#b22234" stroke-width="1.2"/><rect width="5.4" height="4.6" fill="#3c3b6e"/></g>
 <circle cx="49" cy="52" r="4.2" fill="#ffcf3f"/></g></svg><span><em>The</em><b>English Board</b></span></a>
   <nav id="nav"></nav>
-  <button type="button" id="tBtn" class="tbtn" aria-label="Minuteur"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Minuteur</button>
 </header>
 <main id="app"><p style="padding:40px 0">Chargement…</p></main>
 <footer>
@@ -337,6 +348,10 @@ function dropMissingPhotos(root){
   });
 }
 
+const bigName = n => {
+  const m = String(n).match(/^(.*?)\s*(\d+|T)(e|nde|re|le)$/i);
+  return m ? `${m[1] ? `<span class="pre">${esc(m[1])}</span>` : ''}<span class="num">${esc(m[2])}<sup>${esc(m[3])}</sup></span>` : `<span class="num">${esc(n)}</span>`;
+};
 /* ---------- Data helpers ---------- */
 const all = [];
 B.classes.forEach(c => c.axes.forEach((ax, ai) => (ax.sequences || []).forEach(sq => (sq.seances || []).forEach(s => all.push({c, ax, ai, sq, s})))));
@@ -360,7 +375,7 @@ let heroTimer = null;
 function home(focus){
   renderNav(focus);
   const decors = ['ireland', 'london', 'usa', 'sydney', 'scotland', 'canada'];
-  const photos = (B.accueil || []).slice(0, 1).concat((B.accueil || []).slice(1).map(p => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map(x => x[1]));
+  const photos = (B.accueil || []).map(p => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   $('#app').innerHTML = `
     <section class="hero">
       ${(photos.length ? photos : decors.map(d => ({legende: PLACE[d], decor: d}))).map((p, i) => `<div class="slide${i ? '' : ' on'}" data-place="${esc(p.legende)}">${sceneSVG(p.decor || decors[i % decors.length])}${p.url ? `<img class="ph" src="${esc(p.url)}" alt="" ${i ? 'loading="lazy"' : ''}>` : ''}</div>`).join('')}
@@ -370,7 +385,7 @@ function home(focus){
         <p>Mes cours d'anglais, du collège au lycée : documents, vidéos et séances, prêts à projeter.</p>
         <div class="jump">${B.groupes.map(g => `<a href="#g-${esc(g.id)}">${esc(g.titre)}</a>`).join('')}</div>
       </div>
-      <div class="place" id="place">${esc(photos[0] ? photos[0].legende : PLACE[decors[0]])}</div>
+      <div class="hnav"><button type="button" id="hPrev" aria-label="Photo précédente">‹</button><span id="place">${esc(photos[0] ? photos[0].legende : PLACE[decors[0]])}</span><button type="button" id="hNext" aria-label="Photo suivante">›</button></div>
     </section>
     ${B.groupes.map(g => {
       const cls = B.classes.filter(c => c.groupe === g.id);
@@ -381,22 +396,31 @@ function home(focus){
           const last = c.axes[c.axes.length - 1];
           const culture = c.axes.length === 6 ? `<span class="chip">${esc(last.titre)}</span>` : '';
           return `<a class="poster${c.nom.length > 4 ? ' small' : ''}" href="#c-${esc(slug(c.id))}" style="--c:${esc(c.couleur)}">
-            <div class="art">${art(c)}<div class="scrim"></div><div class="big">${esc(c.nom)}</div></div>
+            <div class="art sober">${bigName(c.nom)}</div>
             <div class="info"><b>${esc(c.sousTitre)}</b>${culture}
               <span class="meta">${plural(c.axes.length, motAxe(c).toLowerCase())} · ${n ? plural(n, 'séance') : 'séquences à venir'}</span></div></a>`;
         }).join('')}</div></section>`;
-    }).join('')}`;
+    }).join('')}
+    <section class="group" id="g-outils"><div class="ghead"><h2>Outils & quiz</h2><p>Pour gérer la classe en un clic.</p></div>
+      <div class="tools">
+        <button type="button" class="tool" id="hTimer"><span class="ti">${TI.timer}</span><b>Minuteur</b><span>Déplaçable, il reste affiché sur toutes les pages.</span></button>
+        ${(B.outils || []).map(o => `<a class="tool" href="${esc(o.url)}" target="_blank" rel="noopener"><span class="ti">${TI.link}</span><b>${esc(o.titre)} ↗</b><span>${esc(o.texte || '')}</span></a>`).join('')}
+        <a class="tool" href="#quiz"><span class="ti">${TI.quiz}</span><b>Quiz</b><span>Les quiz de la classe.</span></a>
+      </div></section>`;
+  $('#hTimer').addEventListener('click', () => T.show());
   dropMissingPhotos($('#app'));
   const slides = () => [...document.querySelectorAll('.hero .slide')];
-  clearInterval(heroTimer);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    heroTimer = setInterval(() => {
-      const s = slides(); if (!document.body.contains(s[0])) return clearInterval(heroTimer);
-      const i = s.findIndex(x => x.classList.contains('on'));
-      s[i]?.classList.remove('on'); const nx = s[(i + 1) % s.length]; nx.classList.add('on');
-      $('#place').textContent = nx.dataset.place;
-    }, 6000);
-  }
+  const go = d => {
+    const s = slides(); if (!document.body.contains(s[0])) return clearInterval(heroTimer);
+    const i = s.findIndex(x => x.classList.contains('on'));
+    s[i]?.classList.remove('on'); const nx = s[(i + d + s.length) % s.length]; nx.classList.add('on');
+    nx.querySelector('img')?.removeAttribute('loading');
+    $('#place').textContent = nx.dataset.place;
+  };
+  const auto = () => { clearInterval(heroTimer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) heroTimer = setInterval(() => go(1), 7000); };
+  $('#hPrev').addEventListener('click', () => { go(-1); auto(); });
+  $('#hNext').addEventListener('click', () => { go(1); auto(); });
+  auto();
   if (focus) document.getElementById('g-' + focus)?.scrollIntoView();
 }
 
@@ -584,7 +608,6 @@ const T = (() => {
   place(); paint();
   return { show(){ st.on = true; save(); place(); paint(); }, toggle(){ st.on = !st.on; save(); place(); paint(); } };
 })();
-$('#tBtn').addEventListener('click', () => T.toggle());
 
 /* ---------- Projection + notes (keys kept from v1) ---------- */
 let cur = null, fs = +(store.get('teb-fs') || 26);
