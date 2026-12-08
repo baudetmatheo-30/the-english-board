@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The English Board</title>
-<meta name="claude:search" content="Site de cours d'anglais pour le collège et le lycée, organisé par classe, axe du programme, séquence et séance, illustré d'affiches de voyage de pays anglophones. Chaque document s'ouvre en mode projection plein écran avec un bloc-notes à côté qu'on peut sauvegarder ou non.">
+<meta name="description" content="Cours d'anglais du collège au lycée : documents, vidéos, quiz et outils pour la classe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -105,6 +105,50 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .gal-grid button:first-child{grid-column:span 2;grid-row:span 2}
 @media(max-width:600px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.gal-grid img{transition:transform .6s ease}.gal-grid button:hover img{transform:scale(1.05)}}
+/* tools + quiz */
+.tbtn{margin-left:auto;background:var(--accent);border-color:var(--accent);color:#1b1f2a;min-height:40px;padding:6px 14px}
+.tbtn:hover{background:var(--accent);filter:brightness(1.08)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.tool{display:grid;gap:6px;align-content:start;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.tool:hover{border-color:var(--accent)}
+.tool .ti{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent);margin-bottom:6px}
+.tool b{font-family:Fraunces,serif;font-size:22px}.tool span{color:var(--soft);font-size:15px}
+.qcard .chip{--c:#2f8f83}
+.qz{max-width:900px;margin:24px auto 0;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,40px)}
+.qz .bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-bottom:22px}.qz .bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.qz .qn{color:var(--soft);font-weight:700;font-size:15px}
+.qz h2{font-size:clamp(28px,4vw,44px);margin:.3em 0 .8em}
+.qz .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.qz .ch button{justify-content:flex-start;text-align:left;font-size:clamp(18px,2.2vw,24px);min-height:72px;padding:12px 18px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px}
+.qz .ch button b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--line);flex:none;font-size:18px}
+.qz .ch button.ok{border-color:#3fbf7f;background:color-mix(in srgb,#3fbf7f 25%,var(--bg))}
+.qz .ch button.ko{border-color:#ff6b6b;background:color-mix(in srgb,#ff6b6b 22%,var(--bg))}
+.qz .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:22px;min-height:44px}
+.qz .fb{font-weight:700;font-size:20px}
+.qz .score{font-family:Fraunces,serif;font-size:clamp(64px,10vw,120px);line-height:1;color:var(--accent)}
+.go-accent{background:var(--accent);border-color:var(--accent);color:#1b1f2a}
+/* floating timer */
+#timer{position:fixed;z-index:50;left:24px;top:90px;width:300px;background:#0f2a28;color:#fff;border:1px solid #2d5a55;border-radius:22px;box-shadow:0 24px 50px -16px rgba(0,0,0,.7);display:none;user-select:none;touch-action:none}
+#timer.on{display:block}
+#timer.big{width:520px}
+#timer .th{display:flex;align-items:center;gap:6px;padding:8px 8px 0 14px;cursor:grab;font-size:13px;color:#a6bdb7;font-weight:700}
+#timer .th:active{cursor:grabbing}
+#timer .th span{margin-right:auto}
+#timer .th button{min-height:32px;width:32px;padding:0;justify-content:center;border:0;background:transparent;color:#cfe0dc;font-size:18px;border-radius:8px}
+#timer .th button:hover{background:#1d403c}
+#timer .face{position:relative;display:grid;place-items:center;padding:6px 16px}
+#timer svg.ring{width:100%;max-width:230px;aspect-ratio:1}
+#timer.big svg.ring{max-width:420px}
+#timer .tt{position:absolute;inset:0;display:grid;place-items:center;font-family:Outfit,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;font-size:56px;letter-spacing:-.02em;cursor:text}
+#timer.big .tt{font-size:104px}
+#timer.done .tt{color:#ff6b6b;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){#timer.done .tt{animation:none}}
+#timer .pre,#timer .ctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:4px 12px 10px}
+#timer .pre button{min-height:34px;padding:2px 10px;font-size:14px;background:#163a37;border-color:#2d5a55;color:#fff}
+#timer .ctl button{min-height:42px;font-size:15px;padding:6px 11px;background:#163a37;border-color:#2d5a55;color:#fff}
+#timer .ctl .go{background:var(--accent);border-color:var(--accent);color:#1b1f2a;min-width:96px;justify-content:center}
+#timer input{width:100%;font:inherit;font-size:16px}
 footer{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 48px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 footer code{background:var(--card);padding:1px 6px;border-radius:6px}
 /* projection */
@@ -143,13 +187,26 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 <g transform="translate(45 28)"><rect width="12" height="8.5" fill="#fff"/><path d="M0 .65h12M0 3.1h12M0 5.5h12M0 7.9h12" stroke="#b22234" stroke-width="1.2"/><rect width="5.4" height="4.6" fill="#3c3b6e"/></g>
 <circle cx="49" cy="52" r="4.2" fill="#ffcf3f"/></g></svg><span><em>The</em><b>English Board</b></span></a>
   <nav id="nav"></nav>
+  <button type="button" id="tBtn" class="tbtn" aria-label="Minuteur"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Minuteur</button>
 </header>
 <main id="app"><p style="padding:40px 0">Chargement…</p></main>
 <footer>
-  Programmes : collège et lycée (tronc commun) d'après le BO n°22 du 29 mai 2025 ; spécialités LLCER et AMC d'après leurs programmes en vigueur.
-  Photos de l'Irlande et de l'accueil : photos personnelles. Autres photos : Wikimedia Commons, sous licences libres.
+  Programmes : collège et lycée (tronc commun) d'après le BO n°22 du 29 mai 2025 (6e et 2nde depuis 2025 ; 5e, 1re et Tle depuis 2026 ; 4e en 2027 ; 3e en 2028) ; spécialités LLCER et AMC d'après leurs programmes en vigueur.
+  Photos d'Irlande : Teacher's Gallery. Autres photos : Wikimedia Commons, sous licences libres.
   <div class="credits" id="credits"></div>
 </footer>
+
+<div id="timer" role="dialog" aria-label="Minuteur">
+  <div class="th" id="tDrag"><span>Minuteur · déplace-moi</span>
+    <button type="button" id="tSize" aria-label="Agrandir">⤢</button><button type="button" id="tHide" aria-label="Fermer">✕</button></div>
+  <div class="face">
+    <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#1d403c" stroke-width="8"/>
+      <circle id="tArc" cx="60" cy="60" r="52" fill="none" stroke="#f2c14e" stroke-width="8" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+    <div class="tt" id="tTxt" title="Clique pour taper une durée">5:00</div>
+  </div>
+  <div class="pre" id="tPre"></div>
+  <div class="ctl"><button type="button" id="tMinus">−30 s</button><button type="button" class="go" id="tGo">Start</button><button type="button" id="tPlus">+30 s</button><button type="button" id="tReset" aria-label="Remettre à zéro">↺</button></div>
+</div>
 
 <section id="proj" aria-label="Mode projection">
   <div class="pbar">
@@ -294,7 +351,8 @@ const LABEL = {document:'Document', image:'Image', video:'Vidéo YouTube', lien:
 const motAxe = c => c.motAxe || 'Axe';
 
 function renderNav(groupe){
-  $('#nav').innerHTML = B.groupes.map(g => `<a href="#g-${esc(g.id)}" class="${groupe === g.id ? 'on' : ''}">${esc(g.titre)}</a>`).join('');
+  $('#nav').innerHTML = B.groupes.map(g => `<a href="#g-${esc(g.id)}" class="${groupe === g.id ? 'on' : ''}">${esc(g.titre)}</a>`).join('') +
+    `<a href="#quiz" class="${groupe === 'quiz' ? 'on' : ''}">Quiz</a><a href="#outils" class="${groupe === 'outils' ? 'on' : ''}">Outils</a>`;
 }
 
 /* ---------- Views ---------- */
@@ -302,7 +360,7 @@ let heroTimer = null;
 function home(focus){
   renderNav(focus);
   const decors = ['ireland', 'london', 'usa', 'sydney', 'scotland', 'canada'];
-  const photos = B.accueil || [];
+  const photos = (B.accueil || []).slice(0, 1).concat((B.accueil || []).slice(1).map(p => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map(x => x[1]));
   $('#app').innerHTML = `
     <section class="hero">
       ${(photos.length ? photos : decors.map(d => ({legende: PLACE[d], decor: d}))).map((p, i) => `<div class="slide${i ? '' : ' on'}" data-place="${esc(p.legende)}">${sceneSVG(p.decor || decors[i % decors.length])}${p.url ? `<img class="ph" src="${esc(p.url)}" alt="" ${i ? 'loading="lazy"' : ''}>` : ''}</div>`).join('')}
@@ -348,7 +406,7 @@ function classView(c){
   $('#app').innerHTML = `
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#g-${esc(c.groupe)}">${esc(g ? g.titre : '')}</a> › ${esc(c.nom)}</div>
     <section class="banner" style="--c:${esc(c.couleur)}">${art(c)}<div class="scrim side"></div>
-      <div class="txt"><h1>${esc(c.nom)}</h1><p>${esc(c.sousTitre)}</p><span class="tag">${esc(c.programme || '')}</span></div></section>
+      <div class="txt"><h1>${esc(c.nom)}</h1><p>${esc(c.sousTitre)}</p></div></section>
     <div class="axes">${c.axes.map((ax, i) => {
       const nq = (ax.sequences || []).length, ns = countSeances(ax.sequences || []);
       const culture = c.axes.length === 6 && i === 5;
@@ -377,7 +435,7 @@ function axeView(c, i){
         <span class="count">${plural(s.ressources.length, 'ressource')} ›</span></a>`).join('') || '<p class="lead">Aucune séance pour l\'instant.</p>'}
     </section>`).join('')
     : `<div class="empty"><div class="mini">${art(c)}</div><div><h3>Pas encore de séquence ici</h3>
-        <p>Les séquences de cet axe apparaîtront ici. Pour en ajouter une, complète <b>data.js</b> ou demande à Claude.</p></div></div>`}`;
+        <p>Les séquences de cet axe apparaîtront ici. Revenez bientôt !</p></div></div>`}`;
   dropMissingPhotos($('#app'));
 }
 
@@ -398,6 +456,135 @@ function seanceView(x){
     }).join('') : '<p class="lead">Aucune ressource pour l\'instant.</p>'}</div>`;
   $('#app').querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openProj(s, +b.dataset.i, c)));
 }
+
+/* ---------- Tools page ---------- */
+const TI = {
+  timer: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+  link: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  quiz: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg>'
+};
+function toolsView(){
+  renderNav('outils');
+  $('#app').innerHTML = `
+    <h1 class="pagehead" style="margin-top:32px">Outils</h1>
+    <p class="lead">Pour gérer la classe, sur n'importe quelle page.</p>
+    <div class="tools">
+      <button type="button" class="tool" id="openTimer"><span class="ti">${TI.timer}</span><b>Minuteur</b><span>Un minuteur que tu peux déplacer, qui reste affiché d'une page à l'autre et même en projection.</span></button>
+      ${(B.outils || []).map(o => `<a class="tool" href="${esc(o.url)}" target="_blank" rel="noopener"><span class="ti">${TI.link}</span><b>${esc(o.titre)} ↗</b><span>${esc(o.texte || '')}</span></a>`).join('')}
+      <a class="tool" href="#quiz"><span class="ti">${TI.quiz}</span><b>Quiz</b><span>Les quiz de la classe, à faire ensemble ou en autonomie.</span></a>
+    </div>`;
+  $('#openTimer').addEventListener('click', () => T.show());
+}
+
+/* ---------- Quiz ---------- */
+function quizList(){
+  renderNav('quiz');
+  const Q = B.quiz || [];
+  $('#app').innerHTML = `
+    <h1 class="pagehead" style="margin-top:32px">Quiz</h1>
+    <p class="lead">Des quiz rapides à faire en classe ou en autonomie.</p>
+    <div class="tools">${Q.map(q => `<a class="tool qcard" href="#q-${esc(slug(q.id))}"><span class="ti">${TI.quiz}</span>
+      <b>${esc(q.titre)}</b><span>${esc(q.classe ? q.classe + ' · ' : '')}${plural(q.questions.length, 'question')}${q.texte ? ' · ' + esc(q.texte) : ''}</span></a>`).join('') || '<p class="lead">Bientôt des quiz ici !</p>'}</div>`;
+}
+function quizPlay(q){
+  renderNav('quiz');
+  let i = 0, score = 0;
+  const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+  function step(){
+    if (i >= q.questions.length) {
+      $('#app').innerHTML = `<div class="crumbs"><a href="#quiz">Quiz</a> › ${esc(q.titre)}</div>
+        <div class="qz" style="text-align:center"><div class="qn">${esc(q.titre)}</div><div class="score">${score} / ${q.questions.length}</div>
+        <h2>${score === q.questions.length ? 'Perfect!' : score >= q.questions.length / 2 ? 'Well done!' : 'Keep practising!'}</h2>
+        <div class="foot" style="justify-content:center"><button type="button" class="go-accent" id="again">Recommencer</button><a class="btn" href="#quiz">Autres quiz</a></div></div>`;
+      $('#again').addEventListener('click', () => { i = 0; score = 0; step(); });
+      return;
+    }
+    const it = q.questions[i];
+    const opts = shuffle(it.choix.map((c, k) => ({c, ok: k === it.bonne})));
+    $('#app').innerHTML = `<div class="crumbs"><a href="#quiz">Quiz</a> › ${esc(q.titre)}</div>
+      <div class="qz"><div class="bar"><i style="width:${i / q.questions.length * 100}%"></i></div>
+      <div class="qn">Question ${i + 1} / ${q.questions.length}</div><h2>${esc(it.q)}</h2>
+      <div class="ch">${opts.map((o, k) => `<button type="button" data-k="${k}"><b>${'ABCD'[k] || k + 1}</b>${esc(o.c)}</button>`).join('')}</div>
+      <div class="foot"><span class="fb" id="fb" role="status"></span><button type="button" class="go-accent" id="next" hidden>${i + 1 < q.questions.length ? 'Next ›' : 'Score'}</button></div></div>`;
+    const btns = [...document.querySelectorAll('.ch button')];
+    btns.forEach(b => b.addEventListener('click', () => {
+      if (btns.some(x => x.disabled)) return;
+      const o = opts[+b.dataset.k];
+      btns.forEach((x, k) => { x.disabled = true; if (opts[k].ok) x.classList.add('ok'); });
+      if (o.ok) { score++; $('#fb').textContent = 'Correct!'; } else { b.classList.add('ko'); $('#fb').textContent = 'Oops!'; }
+      $('#next').hidden = false; $('#next').focus();
+    }));
+    $('#next').addEventListener('click', () => { i++; step(); });
+  }
+  step();
+}
+
+/* ---------- Floating timer (state kept across pages and reloads) ---------- */
+const T = (() => {
+  const el = $('#timer'), txt = $('#tTxt'), arc = $('#tArc'), go = $('#tGo');
+  const C = 326.7;
+  let st = {on: false, x: null, y: null, big: false, total: 300, left: 300, end: 0, run: false};
+  try { Object.assign(st, JSON.parse(store.get('teb-timer') || '{}')); } catch(e) {}
+  const save = () => store.set('teb-timer', JSON.stringify(st));
+  const fmt = s => { s = Math.max(0, Math.ceil(s)); const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); };
+  let ac = null;
+  function beep(){
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      [0, .35, .7].forEach(t => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination);
+        g.gain.setValueAtTime(.0001, ac.currentTime + t); g.gain.exponentialRampToValueAtTime(.4, ac.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + t + .3);
+        o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .32); });
+    } catch(e) {}
+  }
+  function left(){ return st.run ? (st.end - Date.now()) / 1000 : st.left; }
+  function paint(){
+    const l = left();
+    if (st.run && l <= 0) { st.run = false; st.left = 0; save(); el.classList.add('done'); beep(); }
+    txt.textContent = fmt(left());
+    arc.style.strokeDashoffset = String(C * (1 - Math.max(0, left()) / (st.total || 1)));
+    go.textContent = st.run ? 'Pause' : (left() > 0 && left() < st.total ? 'Reprendre' : 'Start');
+  }
+  function place(){
+    el.classList.toggle('on', st.on); el.classList.toggle('big', st.big);
+    if (st.x !== null) { el.style.left = Math.min(Math.max(0, st.x), innerWidth - 120) + 'px'; el.style.top = Math.min(Math.max(0, st.y), innerHeight - 80) + 'px'; }
+  }
+  function set(sec){ st.total = st.left = Math.max(5, Math.round(sec)); st.run = false; el.classList.remove('done'); save(); paint(); }
+  $('#tPre').innerHTML = [30, 60, 120, 180, 300, 600, 900].map(s => `<button type="button" data-s="${s}">${s < 60 ? s + ' s' : s / 60 + ' min'}</button>`).join('');
+  $('#tPre').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) set(+b.dataset.s); });
+  go.addEventListener('click', () => {
+    if (st.run) { st.left = left(); st.run = false; }
+    else { if (left() <= 0) st.left = st.total; st.end = Date.now() + st.left * 1000; st.run = true; el.classList.remove('done'); try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} }
+    save(); paint();
+  });
+  const bump = d => { if (st.run) { st.end += d * 1000; if (left() > st.total) st.total = left(); } else { st.left = Math.max(0, st.left + d); if (st.left > st.total) st.total = st.left; } el.classList.remove('done'); save(); paint(); };
+  $('#tPlus').addEventListener('click', () => bump(30));
+  $('#tMinus').addEventListener('click', () => bump(-30));
+  $('#tReset').addEventListener('click', () => set(st.total));
+  $('#tHide').addEventListener('click', () => { st.on = false; save(); place(); });
+  $('#tSize').addEventListener('click', () => { st.big = !st.big; save(); place(); });
+  txt.addEventListener('click', () => {
+    if (st.run) return;
+    const inp = document.createElement('input'); inp.value = fmt(st.left); inp.setAttribute('aria-label', 'Durée (minutes:secondes)');
+    inp.style.cssText = 'width:60%;font-size:inherit;font-weight:800;text-align:center;background:transparent;color:#fff;border:0;border-bottom:2px solid #f2c14e;outline:none';
+    txt.textContent = ''; txt.appendChild(inp); inp.select();
+    const ok = () => { const m = inp.value.trim().match(/^(\d+)(?:[:.,](\d{1,2}))?$/); if (m) set(+m[1] * 60 + +(m[2] || 0)); else paint(); };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); if (e.key === 'Escape') { inp.value = fmt(st.left); inp.blur(); } });
+    inp.addEventListener('blur', ok, {once: true});
+  });
+  let drag = null;
+  $('#tDrag').addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    const r = el.getBoundingClientRect(); drag = {dx: e.clientX - r.left, dy: e.clientY - r.top}; $('#tDrag').setPointerCapture(e.pointerId);
+  });
+  $('#tDrag').addEventListener('pointermove', e => { if (!drag) return; st.x = e.clientX - drag.dx; st.y = e.clientY - drag.dy; place(); });
+  $('#tDrag').addEventListener('pointerup', () => { if (drag) { drag = null; save(); } });
+  addEventListener('resize', place);
+  addEventListener('storage', e => { if (e.key === 'teb-timer') { try { Object.assign(st, JSON.parse(e.newValue || '{}')); } catch(_) {} place(); paint(); } });
+  setInterval(() => { if (st.on) paint(); }, 250);
+  place(); paint();
+  return { show(){ st.on = true; save(); place(); paint(); }, toggle(){ st.on = !st.on; save(); place(); paint(); } };
+})();
+$('#tBtn').addEventListener('click', () => T.toggle());
 
 /* ---------- Projection + notes (keys kept from v1) ---------- */
 let cur = null, fs = +(store.get('teb-fs') || 26);
@@ -474,6 +661,9 @@ function route(){
   const h = location.hash.slice(1);
   let ok = false;
   if (h.startsWith('g-')) { home(h.slice(2)); return; }
+  if (h === 'outils') { toolsView(); window.scrollTo(0, 0); return; }
+  if (h === 'quiz') { quizList(); window.scrollTo(0, 0); return; }
+  if (h.startsWith('q-')) { const q = (B.quiz || []).find(q => slug(q.id) === h.slice(2)); if (q) { quizPlay(q); window.scrollTo(0, 0); return; } }
   if (h.startsWith('c-')) { const c = B.classes.find(c => slug(c.id) === h.slice(2)); if (c) { classView(c); ok = true; } }
   else if (h.startsWith('a-')) {
     const m = h.slice(2).match(/^(.*)-(\d+)$/);
@@ -483,7 +673,8 @@ function route(){
   if (!ok) home();
   window.scrollTo(0, 0);
 }
-$('#credits').innerHTML = 'Crédits photos : ' + B.classes.filter(c => c.credit).map(c => `<a href="${esc(c.credit.source)}" target="_blank" rel="noopener">${esc(c.credit.titre)}</a>, ${esc(c.credit.auteur)} (${esc(c.credit.licence)})`).join(' · ');
+{ const seen = new Set(); const cr = B.classes.map(c => c.credit).concat((B.accueil || []).map(p => p.credit)).filter(c => c && !seen.has(c.source) && seen.add(c.source));
+  $('#credits').innerHTML = 'Crédits photos : ' + cr.map(c => `<a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.titre)}</a>, ${esc(c.auteur)} (${esc(c.licence)})`).join(' · '); }
 window.addEventListener('hashchange', route);
 route();
 }

@@ -1,7 +1,5 @@
 /* ============================================================
-   THE ENGLISH BOARD — le contenu du site
-   C'est le SEUL fichier à modifier pour ajouter tes cours
-   (ou demande simplement à Claude de le faire).
+   THE ENGLISH BOARD — contenu du site
 
    Organisation : classe → axe du programme → séquence → séance → ressources
 
@@ -10,51 +8,215 @@
      { type: "image",    titre: "...", fichier: "documents/mon-image.jpg" }
      { type: "video",    titre: "...", youtube: "6awYQud4bEo" }  (code après "v=" dans le lien)
      { type: "lien",     titre: "...", url: "https://..." }
-
-   Photos : dépose tes photos dans le dossier "photos" avec le nom
-   indiqué par "photo" (ex. photos/4e.jpg). Sans photo, une illustration s'affiche.
-
-   Programmes : BO n°22 du 29 mai 2025 (collège et lycée, tronc commun).
    ============================================================ */
 
 window.BOARD = {
-  /* Photos de la grande image d'accueil (elles défilent). La 1re est la tienne. */
   accueil: [
       {
           "url": "photos/accueil.jpg",
-          "legende": "Connemara, Irlande (photo perso)"
+          "legende": "Connemara, Ireland · Teacher's Gallery"
       },
       {
           "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Tower_Bridge%2CLondon_Getting_Opened_2.jpg/1280px-Tower_Bridge%2CLondon_Getting_Opened_2.jpg",
-          "legende": "Tower Bridge, Londres"
+          "legende": "Tower Bridge, England",
+          "credit": {
+              "auteur": "Mvkulkarni23",
+              "licence": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=16088292",
+              "titre": "Tower Bridge,London Getting Opened 2"
+          }
       },
       {
           "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg/1280px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg",
-          "legende": "Manhattan, New York"
+          "legende": "Manhattan, New York, USA",
+          "credit": {
+              "auteur": "Fred Hsu on en.wikipedia",
+              "licence": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=112382958",
+              "titre": "NYC Downtown Manhattan Skyline seen from Paulus Hook 2019-12-20 IMG 7347 FRD (cropped)"
+          }
       },
       {
           "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg",
-          "legende": "Sydney, Australie"
+          "legende": "Sydney, Australia",
+          "credit": {
+              "auteur": "Benh LIEU SONG (Flickr)",
+              "licence": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=82284289",
+              "titre": "Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21"
+          }
       },
       {
           "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG/1280px-Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG",
-          "legende": "Eilean Donan, Écosse"
+          "legende": "Eilean Donan, Scotland",
+          "credit": {
+              "auteur": "Marshallhenrie",
+              "licence": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=44371817",
+              "titre": "Piper at Eilean Donan Castle, Scotland"
+          }
       },
       {
           "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg/1280px-Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg",
-          "legende": "Moraine Lake, Canada"
+          "legende": "Moraine Lake, Canada",
+          "credit": {
+              "auteur": "Redd Angelo reddangelo16",
+              "licence": "CC0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=61849922",
+              "titre": "Moraine Lake, Canada (Unsplash O1lz53oVK2M)"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Big_Ben%2C_Westminster_Abbey%2C_London.jpg/1280px-Big_Ben%2C_Westminster_Abbey%2C_London.jpg",
+          "legende": "Big Ben & Westminster Abbey, England",
+          "credit": {
+              "auteur": "Naturpuur",
+              "licence": "CC BY 4.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=131422485",
+              "titre": "Big Ben, Westminster Abbey, London"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg",
+          "legende": "Taj Mahal, India",
+          "credit": {
+              "auteur": "Yann; edited by Jim Carter",
+              "licence": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=36310839",
+              "titre": "Taj Mahal (Edited)"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Milford_Sound_%28New_Zealand%29.JPG/1280px-Milford_Sound_%28New_Zealand%29.JPG",
+          "legende": "Milford Sound, New Zealand",
+          "credit": {
+              "auteur": "Maros M r a z (Maros)",
+              "licence": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=996862",
+              "titre": "Milford Sound (New Zealand)"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/ABSA_Centre_and_Table_Mountain%2C_Cape_Town_%282017%29.jpg/1280px-ABSA_Centre_and_Table_Mountain%2C_Cape_Town_%282017%29.jpg",
+          "legende": "Table Mountain, South Africa",
+          "credit": {
+              "auteur": "Olga Ernst",
+              "licence": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=71871427",
+              "titre": "ABSA Centre and Table Mountain, Cape Town (2017)"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Giants_Causeway_looking_northwards.jpg/1280px-Giants_Causeway_looking_northwards.jpg",
+          "legende": "Giant's Causeway, Northern Ireland",
+          "credit": {
+              "auteur": "Martinvl",
+              "licence": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=64878936",
+              "titre": "Giants Causeway looking northwards"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru_--_2019_--_3688.jpg/1280px-Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru_--_2019_--_3688.jpg",
+          "legende": "Uluru, Australia",
+          "credit": {
+              "auteur": "Dietmar Rabich",
+              "licence": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=84651727",
+              "titre": "Petermann Ranges (AU), Uluru-Kata Tjuta National Park, Uluru -- 2019 -- 3688"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Toronto_Skyline_viewed_from_Algonquin_Island_%2816-9_crop%29.jpg/1280px-Toronto_Skyline_viewed_from_Algonquin_Island_%2816-9_crop%29.jpg",
+          "legende": "Toronto, Canada",
+          "credit": {
+              "auteur": "K6ka",
+              "licence": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=166883713",
+              "titre": "Toronto Skyline viewed from Algonquin Island (16-9 crop)"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/1280px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+          "legende": "Golden Gate Bridge, USA",
+          "credit": {
+              "auteur": "Frank Schulenburg",
+              "licence": "CC BY-SA 4.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=60353189",
+              "titre": "Golden Gate Bridge as seen from Battery East"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Mount_Kenya_2010.jpg/1280px-Mount_Kenya_2010.jpg",
+          "legende": "Mount Kenya, Kenya",
+          "credit": {
+              "auteur": "Radu Vatcu, uploaded by Utilizator:Radu.vatcu at ro.wikipedia",
+              "licence": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=14933087",
+              "titre": "Mount Kenya 2010"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Sunset_over_Snowdonia%26Padarn_country_park._%2816661612713%29.jpg/1280px-Sunset_over_Snowdonia%26Padarn_country_park._%2816661612713%29.jpg",
+          "legende": "Snowdonia, Wales",
+          "credit": {
+              "auteur": "Hefin Owen from Wales",
+              "licence": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=104865982",
+              "titre": "Sunset over Snowdonia&Padarn country park. (16661612713)"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Aerial_of_Marina_Bay_Singapore_%2835925244794%29.jpg/1280px-Aerial_of_Marina_Bay_Singapore_%2835925244794%29.jpg",
+          "legende": "Marina Bay, Singapore",
+          "credit": {
+              "auteur": "dronepicr",
+              "licence": "CC BY 2.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=61959026",
+              "titre": "Aerial of Marina Bay Singapore (35925244794)"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Grand_Canyon_Powell_Point_Evening_Light_02_2013.jpg/1280px-Grand_Canyon_Powell_Point_Evening_Light_02_2013.jpg",
+          "legende": "Grand Canyon, USA",
+          "credit": {
+              "auteur": "Tuxyso",
+              "licence": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=28512316",
+              "titre": "Grand Canyon Powell Point Evening Light 02 2013"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Edinburgh_old_town_dsc06355.jpg/1280px-Edinburgh_old_town_dsc06355.jpg",
+          "legende": "Edinburgh, Scotland",
+          "credit": {
+              "auteur": "David Monniaux",
+              "licence": "CC BY-SA 3.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=228032",
+              "titre": "Edinburgh old town dsc06355"
+          }
+      },
+      {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Valletta%2C_Malta_-_2018_%2839570984425%29.jpg/1280px-Valletta%2C_Malta_-_2018_%2839570984425%29.jpg",
+          "legende": "Valletta, Malta",
+          "credit": {
+              "auteur": "Dion Hinchcliffe",
+              "licence": "CC BY-SA 2.0",
+              "source": "https://commons.wikimedia.org/w/index.php?curid=66777466",
+              "titre": "Valletta, Malta - 2018 (39570984425)"
+          }
       }
   ],
   groupes: [
-    { id: "college", titre: "Collège", texte: "Programmes de langues vivantes 2025, de la 6e à la 3e." },
-    { id: "lycee", titre: "Lycée", texte: "Tronc commun, nouveaux programmes 2025." },
+    { id: "college", titre: "Collège", texte: "De la 6e à la 3e." },
+    { id: "lycee", titre: "Lycée", texte: "Seconde, Première, Terminale." },
     { id: "specialites", titre: "Spécialités", texte: "LLCER anglais et Anglais, monde contemporain." }
   ],
   classes: [
     /* ---------------- COLLÈGE ---------------- */
     {
       id: "6e", nom: "6e", groupe: "college", sousTitre: "Cycle 3", decor: "village", couleur: "#2f7d4f",
-      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Castle_combe_cotswolds.jpg/1280px-Castle_combe_cotswolds.jpg", credit: {"auteur": "Saffron Blaze", "licence": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/w/index.php?curid=18256670", "titre": "Castle combe cotswolds"}, programme: "Nouveau programme depuis la rentrée 2025",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Castle_combe_cotswolds.jpg/1280px-Castle_combe_cotswolds.jpg", credit: {"auteur": "Saffron Blaze", "licence": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/w/index.php?curid=18256670", "titre": "Castle combe cotswolds"},
       axes: [
         { titre: "Personnes et personnages", sequences: [
           { titre: "Hello, nice to meet you!", seances: [
@@ -77,7 +239,7 @@ window.BOARD = {
     },
     {
       id: "5e", nom: "5e", groupe: "college", sousTitre: "Cycle 4", decor: "london", couleur: "#b3261e",
-      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Tower_Bridge%2CLondon_Getting_Opened_2.jpg/1280px-Tower_Bridge%2CLondon_Getting_Opened_2.jpg", credit: {"auteur": "Mvkulkarni23", "licence": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/w/index.php?curid=16088292", "titre": "Tower Bridge,London Getting Opened 2"}, programme: "Nouveau programme depuis la rentrée 2026",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Tower_Bridge%2CLondon_Getting_Opened_2.jpg/1280px-Tower_Bridge%2CLondon_Getting_Opened_2.jpg", credit: {"auteur": "Mvkulkarni23", "licence": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/w/index.php?curid=16088292", "titre": "Tower Bridge,London Getting Opened 2"},
       axes: [
         { titre: "Portrait, autoportrait", sequences: [] },
         { titre: "Le quotidien : lieux, rythmes, saisons", sequences: [] },
@@ -89,9 +251,9 @@ window.BOARD = {
     },
     {
       id: "4e", nom: "4e", groupe: "college", sousTitre: "Cycle 4", decor: "ireland", couleur: "#1f7a5a",
-      photo: "photos/4e.jpg", programme: "Nouveau programme à la rentrée 2027",
-      /* Galerie : tes photos d'Irlande, projetables en classe. Corrige les légendes si besoin. */
-      galerieTitre: "L'Irlande en photos",
+      photo: "photos/4e.jpg",
+      
+      galerieTitre: "Teacher's Gallery · Ireland",
       galerie: [
         { fichier: "photos/irlande/17.jpg", legende: "Cliffs of Moher" },
         { fichier: "photos/irlande/16.jpg", legende: "Cliffs of Moher" },
@@ -125,7 +287,7 @@ window.BOARD = {
     },
     {
       id: "3e", nom: "3e", groupe: "college", sousTitre: "Cycle 4", decor: "usa", couleur: "#1d4fa8",
-      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg/1280px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg", credit: {"auteur": "Fred Hsu on en.wikipedia", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=112382958", "titre": "NYC Downtown Manhattan Skyline seen from Paulus Hook 2019-12-20 IMG 7347 FRD (cropped)"}, programme: "Nouveau programme à la rentrée 2028",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg/1280px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg", credit: {"auteur": "Fred Hsu on en.wikipedia", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=112382958", "titre": "NYC Downtown Manhattan Skyline seen from Paulus Hook 2019-12-20 IMG 7347 FRD (cropped)"},
       axes: [
         { titre: "À la rencontre de l'autre", sequences: [] },
         { titre: "Travailler hier, aujourd'hui, demain", sequences: [] },
@@ -139,7 +301,7 @@ window.BOARD = {
     /* ---------------- LYCÉE ---------------- */
     {
       id: "2nde", nom: "2nde", groupe: "lycee", sousTitre: "Seconde", decor: "sydney", couleur: "#c2571a",
-      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg", credit: {"auteur": "Benh LIEU SONG (Flickr)", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=82284289", "titre": "Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21"}, programme: "Nouveau programme depuis la rentrée 2025",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg", credit: {"auteur": "Benh LIEU SONG (Flickr)", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=82284289", "titre": "Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21"},
       axes: [
         { titre: "Représentation de soi et rapport à autrui", sequences: [] },
         { titre: "Vivre entre générations", sequences: [] },
@@ -158,7 +320,7 @@ window.BOARD = {
     },
     {
       id: "1re", nom: "1re", groupe: "lycee", sousTitre: "Première", decor: "canada", couleur: "#0f6e7a",
-      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg/1280px-Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg", credit: {"auteur": "Redd Angelo reddangelo16", "licence": "CC0", "source": "https://commons.wikimedia.org/w/index.php?curid=61849922", "titre": "Moraine Lake, Canada (Unsplash O1lz53oVK2M)"}, programme: "Nouveau programme depuis la rentrée 2026",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg/1280px-Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg", credit: {"auteur": "Redd Angelo reddangelo16", "licence": "CC0", "source": "https://commons.wikimedia.org/w/index.php?curid=61849922", "titre": "Moraine Lake, Canada (Unsplash O1lz53oVK2M)"},
       axes: [
         { titre: "Identités et échanges", sequences: [] },
         { titre: "Diversité et inclusion", sequences: [] },
@@ -170,7 +332,7 @@ window.BOARD = {
     },
     {
       id: "tle", nom: "Tle", groupe: "lycee", sousTitre: "Terminale", decor: "scotland", couleur: "#5b3f9a",
-      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG/1280px-Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG", credit: {"auteur": "Marshallhenrie", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=44371817", "titre": "Piper at Eilean Donan Castle, Scotland"}, programme: "Nouveau programme depuis la rentrée 2026",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG/1280px-Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG", credit: {"auteur": "Marshallhenrie", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=44371817", "titre": "Piper at Eilean Donan Castle, Scotland"},
       axes: [
         { titre: "Espace privé et espace public", sequences: [] },
         { titre: "Territoire et mémoire", sequences: [] },
@@ -184,7 +346,7 @@ window.BOARD = {
     /* ---------------- SPÉCIALITÉS ---------------- */
     {
       id: "llcer-1re", nom: "LLCER 1re", groupe: "specialites", sousTitre: "Langues, littératures et cultures étrangères", decor: "library", couleur: "#8a2c4f",
-      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Radcliffe_Camera_Oxford_2018_03.jpg/1280px-Radcliffe_Camera_Oxford_2018_03.jpg", credit: {"auteur": "Julian Herzog (Website)", "licence": "CC BY 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=137711161", "titre": "Radcliffe Camera Oxford 2018 03"}, programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Radcliffe_Camera_Oxford_2018_03.jpg/1280px-Radcliffe_Camera_Oxford_2018_03.jpg", credit: {"auteur": "Julian Herzog (Website)", "licence": "CC BY 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=137711161", "titre": "Radcliffe Camera Oxford 2018 03"}, motAxe: "Thématique",
       axes: [
         { titre: "Imaginaires", sequences: [] },
         { titre: "Rencontres", sequences: [] }
@@ -192,7 +354,7 @@ window.BOARD = {
     },
     {
       id: "llcer-tle", nom: "LLCER Tle", groupe: "specialites", sousTitre: "Langues, littératures et cultures étrangères", decor: "ireland", couleur: "#6d2a8a",
-      photo: "photos/llcer-tle.jpg", photoPos: "center 70%", programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
+      photo: "photos/llcer-tle.jpg", photoPos: "center 70%", motAxe: "Thématique",
       axes: [
         { titre: "Arts et débats d'idées", sequences: [] },
         { titre: "Expression et construction de soi", sequences: [] },
@@ -201,7 +363,7 @@ window.BOARD = {
     },
     {
       id: "amc-1re", nom: "AMC 1re", groupe: "specialites", sousTitre: "Anglais, monde contemporain", decor: "usa", couleur: "#20507a",
-      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD.jpg/1280px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD.jpg", credit: {"auteur": "Fred Hsu on en.wikipedia", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=87090471", "titre": "NYC Downtown Manhattan Skyline seen from Paulus Hook 2019-12-20 IMG 7347 FRD"}, programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD.jpg/1280px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD.jpg", credit: {"auteur": "Fred Hsu on en.wikipedia", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=87090471", "titre": "NYC Downtown Manhattan Skyline seen from Paulus Hook 2019-12-20 IMG 7347 FRD"}, motAxe: "Thématique",
       axes: [
         { titre: "Savoirs, création, innovation", sequences: [] },
         { titre: "Représentations", sequences: [] }
@@ -209,11 +371,33 @@ window.BOARD = {
     },
     {
       id: "amc-tle", nom: "AMC Tle", groupe: "specialites", sousTitre: "Anglais, monde contemporain", decor: "london", couleur: "#9c3d1c",
-      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Bushfire_smoke_over_the_Sydney_Opera_House_and_Harbour_Bridge_in_December_2019.jpg/1280px-Bushfire_smoke_over_the_Sydney_Opera_House_and_Harbour_Bridge_in_December_2019.jpg", credit: {"auteur": "Nick-D", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=85718721", "titre": "Bushfire smoke over the Sydney Opera House and Harbour Bridge in December 2019"}, programme: "Thématiques du programme de spécialité", motAxe: "Thématique",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Bushfire_smoke_over_the_Sydney_Opera_House_and_Harbour_Bridge_in_December_2019.jpg/1280px-Bushfire_smoke_over_the_Sydney_Opera_House_and_Harbour_Bridge_in_December_2019.jpg", credit: {"auteur": "Nick-D", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=85718721", "titre": "Bushfire smoke over the Sydney Opera House and Harbour Bridge in December 2019"}, motAxe: "Thématique",
       axes: [
         { titre: "Faire société", sequences: [] },
         { titre: "Environnements en mutation", sequences: [] },
         { titre: "Relation au monde", sequences: [] }
+      ]
+    }
+  ],
+
+  /* Liens vers des outils externes (rubrique Outils) */
+  outils: [
+    { titre: "Wheel of Names", texte: "Tirer un élève ou une question au sort.", url: "https://wheelofnames.com/" },
+    { titre: "Kahoot!", texte: "Mes quiz Kahoot.", url: "https://kahoot.com/" }
+  ],
+
+  /* Quiz (rubrique Quiz). "bonne" = numéro de la bonne réponse, en partant de 0. */
+  quiz: [
+    {
+      id: "weather-6e", titre: "What's the weather like?", classe: "6e",
+      texte: "Weather vocabulary. Quiz d'exemple.",
+      questions: [
+        { q: "The sun is shining. It's…", choix: ["sunny", "rainy", "snowy", "foggy"], bonne: 0 },
+        { q: "Take your umbrella! It's…", choix: ["windy", "raining", "sunny", "hot"], bonne: 1 },
+        { q: "Brr! It's very…", choix: ["hot", "warm", "cold", "sunny"], bonne: 2 },
+        { q: "Which question asks about the weather?", choix: ["How are you?", "What's the weather like?", "What time is it?", "Where are you from?"], bonne: 1 },
+        { q: "There are lots of clouds. It's…", choix: ["cloudy", "snowing", "sunny", "stormy"], bonne: 0 },
+        { q: "\"It's snowing\" in French is…", choix: ["Il pleut", "Il neige", "Il fait beau", "Il y a du vent"], bonne: 1 }
       ]
     }
   ]
