@@ -1,0 +1,9 @@
+Dépose ici tes photos (format .jpg), avec exactement ces noms :
+
+  accueil.jpg   → grande image de la page d'accueil
+  6e.jpg  5e.jpg  4e.jpg  3e.jpg
+  2nde.jpg  1re.jpg  tle.jpg
+  llcer-1re.jpg  llcer-tle.jpg  amc-1re.jpg  amc-tle.jpg
+
+Une photo présente remplace automatiquement l'illustration.
+Conseil : photos en paysage (horizontales), environ 1600 px de large.
