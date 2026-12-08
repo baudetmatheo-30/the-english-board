@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The English Board</title>
+<meta name="claude:search" content="Site de cours d'anglais pour projeter des documents au tableau, classés par classe, séquence et séance. Chaque ressource s'ouvre en mode projection plein écran avec un bloc-notes à côté qu'on peut sauvegarder ou non. Ressemble à un tableau blanc de classe avec des feutres de couleur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* VOICE: friendly, clear, made for a projector at the back of a classroom.
+   IDEA: a classroom whiteboard — marker colours, a tray, cards pinned up.
+   PICTURE: the board itself: classes as big marker-coloured cards; projection mode = the board.
+   COLOUR and TYPE: white board, ink #14213d, blue marker #1d4ed8, red marker #d7263d; Patrick Hand titles, Atkinson Hyperlegible body.
+   LAYOUT: top bar with class tabs, content up to 1240px, projection = document | notes split. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0f1420);--board:light-dark(#fff,#161d2e);--ink:light-dark(#14213d,#e8ecf5);--soft:light-dark(#5b6478,#9aa4bb);--line:light-dark(#d9dee8,#2a3450);--blue:light-dark(#1d4ed8,#7aa2ff);--red:light-dark(#d7263d,#ff7a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Patrick Hand","Comic Sans MS",cursive;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px}h3{font-size:24px}
+a{color:var(--blue)}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--board);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:hover,.btn:hover{background:var(--bg)}
+button:focus-visible,.btn:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.primary{background:var(--blue);border-color:var(--blue);color:#fff}.primary:hover{background:var(--blue);filter:brightness(1.1)}
+header{position:sticky;top:0;z-index:5;background:var(--board);border-bottom:2px solid var(--line);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.brand{font-size:30px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:38px;height:38px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--ink);border:2px solid var(--line);font-weight:700}
+nav a.on{border-color:var(--c);background:var(--c);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 64px}
+.lead{color:var(--soft);margin:.5em 0 1.6em;max-width:65ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.class{display:block;text-decoration:none;color:var(--ink);background:var(--board);border:2px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.class .big{font-family:"Patrick Hand",cursive;font-size:clamp(64px,9vw,96px);line-height:1;color:var(--c)}
+.class .stroke{height:10px;border-radius:6px;background:var(--c);margin:10px 0 12px;width:70%;transform:rotate(-1.5deg)}
+.class:hover{border-color:var(--c)}
+.crumbs{font-size:15px;color:var(--soft);margin-bottom:12px}.crumbs a{color:var(--soft)}
+.seq{margin-top:34px}.seq h2{border-bottom:3px solid var(--c);display:inline-block;padding-bottom:2px;margin-bottom:14px}
+.seance{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--board);border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;text-decoration:none;color:var(--ink)}
+.seance:hover{border-color:var(--c)}.seance small{color:var(--soft);display:block}
+.count{font-size:14px;color:var(--soft);white-space:nowrap}
+.res{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--board);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.res .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--bg);color:var(--c)}
+.res .ico svg{width:26px;height:26px}
+.res b{display:block}.res small{color:var(--soft)}
+.empty{color:var(--soft);font-style:italic}
+.help{margin-top:48px;padding:18px 20px;border:2px dashed var(--line);border-radius:14px;color:var(--soft);font-size:15px}
+.help code{background:var(--bg);padding:1px 6px;border-radius:6px;color:var(--ink)}
+/* Projection */
+#proj{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;grid-template-rows:auto minmax(0,1fr)}
+#proj.open{display:grid}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:var(--board);border-bottom:2px solid var(--line)}
+.pbar .t{font-family:"Patrick Hand",cursive;font-size:24px;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,var(--nw,32%));min-height:0}
+.split.nonotes{grid-template-columns:minmax(0,1fr)}.split.nonotes .notes{display:none}
+.view{background:#fff;min-height:0;position:relative}
+.view iframe,.view img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#fff}
+.vfall{position:absolute;left:12px;bottom:12px;background:var(--board);border:2px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.notes{display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-left:2px solid var(--line);background:var(--board);min-height:0}
+.nhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-bottom:2px solid var(--line)}
+.nhead h3{margin-right:auto}
+.nhead button{min-height:40px;padding:4px 12px}
+textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(--fs,26px)/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--board)}
+.nfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-top:2px solid var(--line);font-size:15px}
+.nfoot label{display:flex;align-items:center;gap:8px;margin-right:auto;cursor:pointer}
+.nfoot input{width:22px;height:22px;accent-color:var(--blue)}
+.nfoot button{min-height:40px;padding:4px 12px;font-size:15px}
+#msg{font-size:14px;color:var(--soft);width:100%}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.3fr) minmax(0,1fr)}.notes{border-left:0;border-top:2px solid var(--line)}.res{grid-template-columns:40px minmax(0,1fr)}.res .go{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.res .ico{width:40px;height:40px}}
+@media(prefers-reduced-motion:no-preference){.class,.seance,.res{transition:border-color .15s,transform .15s}.class:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#accueil" aria-label="Accueil">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M9 21c4-7 7-7 10-2s6 4 12-6" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/><path d="M8 33h24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="24" y="31" width="7" height="3" rx="1" fill="#d7263d"/></svg>
+    The English Board
+  </a>
+  <nav id="nav"></nav>
+</header>
+<main id="app"><p>Chargement…</p></main>
+
+<section id="proj" aria-label="Mode projection">
+  <div class="pbar">
+    <div class="t" id="ptitle"></div>
+    <button id="bNotes" type="button">Masquer les notes</button>
+    <button id="bFull" type="button">Plein écran</button>
+    <button id="bClose" type="button" class="primary">Fermer ✕</button>
+  </div>
+  <div class="split" id="split">
+    <div class="view" id="view"></div>
+    <aside class="notes">
+      <div class="nhead">
+        <h3>Notes</h3>
+        <button type="button" id="aMinus" aria-label="Texte plus petit">A−</button>
+        <button type="button" id="aPlus" aria-label="Texte plus grand">A+</button>
+      </div>
+      <textarea id="ta" placeholder="Écris ici pendant le cours…" spellcheck="true"></textarea>
+      <div class="nfoot">
+        <label><input type="checkbox" id="keep"> Sauvegarder sur cet ordi</label>
+        <button type="button" id="bCopy">Copier</button>
+        <button type="button" id="bDl">Télécharger</button>
+        <button type="button" id="bClear">Effacer</button>
+        <div id="msg" role="status"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script>
+{
+const B = window.BOARD || {classes: []};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); return true; } catch(e){ return false; } },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+const ICONS = {
+  document:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg>',
+  image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
+  lien:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'
+};
+const LABEL = {document:'Document', image:'Image', video:'Vidéo YouTube', lien:'Lien externe'};
+
+const all = [];
+B.classes.forEach(c => c.sequences.forEach(sq => sq.seances.forEach(s => all.push({c, sq, s}))));
+const findClass = id => B.classes.find(c => c.id === id);
+const findSeance = id => all.find(x => x.s.id === id);
+const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
+
+function renderNav(active){
+  $('#nav').innerHTML = B.classes.map(c =>
+    `<a href="#c-${esc(slug(c.id))}" style="--c:${esc(c.couleur)}" class="${active===c.id?'on':''}">${esc(c.nom)}</a>`).join('');
+}
+
+function home(){
+  renderNav(null);
+  $('#app').innerHTML = `
+    <h1>Mes classes</h1>
+    <p class="lead">Choisis une classe, puis une séance. Chaque document s'ouvre en grand pour le tableau, avec un bloc-notes à côté.</p>
+    <div class="grid">${B.classes.map(c => {
+      const n = c.sequences.reduce((a,sq) => a + sq.seances.length, 0);
+      return `<a class="class" href="#c-${esc(slug(c.id))}" style="--c:${esc(c.couleur)}">
+        <div class="big">${esc(c.nom)}</div><div class="stroke"></div>
+        <div>${c.sequences.length} séquence${c.sequences.length>1?'s':''} · ${n} séance${n>1?'s':''}</div></a>`;
+    }).join('')}</div>
+    <div class="help"><b>Ajouter du contenu :</b> dépose tes fichiers dans le dossier <code>documents</code>, puis ajoute-les dans <code>data.js</code>. Les explications sont en haut de ce fichier, ou demande à Claude de le faire pour toi.</div>`;
+}
+
+function classView(c){
+  renderNav(c.id);
+  $('#app').innerHTML = `
+    <div class="crumbs"><a href="#accueil">Accueil</a> › ${esc(c.nom)}</div>
+    <h1 style="color:${esc(c.couleur)}">${esc(c.nom)}</h1>
+    ${c.sequences.map(sq => `<section class="seq" style="--c:${esc(c.couleur)}">
+      <h2>${esc(sq.titre)}</h2>
+      ${sq.seances.length ? sq.seances.map(s => `<a class="seance" href="#s-${esc(slug(s.id))}" style="--c:${esc(c.couleur)}">
+        <span><b>${esc(s.titre)}</b><small>${esc(s.objectif||'')}</small></span>
+        <span class="count">${s.ressources.length} ressource${s.ressources.length>1?'s':''} ›</span></a>`).join('')
+        : '<p class="empty">Aucune séance pour l\'instant.</p>'}
+    </section>`).join('')}`;
+}
+
+function seanceView(x){
+  const {c, sq, s} = x;
+  renderNav(c.id);
+  $('#app').innerHTML = `
+    <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › ${esc(sq.titre)}</div>
+    <h1>${esc(s.titre)}</h1>
+    <p class="lead">${esc(s.objectif||'')}</p>
+    ${s.ressources.length ? s.ressources.map((r,i) => {
+      const ext = r.type === 'lien';
+      const yt = r.type === 'video' ? `https://www.youtube.com/watch?v=${encodeURIComponent(r.youtube)}` : '';
+      return `<div class="res" style="--c:${esc(c.couleur)}">
+        <div class="ico">${ICONS[r.type]||ICONS.document}</div>
+        <div><b>${esc(r.titre)}</b><small>${LABEL[r.type]||''}</small></div>
+        <div class="go">${ext
+          ? `<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Ouvrir ↗</a>`
+          : `<button type="button" class="primary" data-i="${i}">Projeter</button>${yt?` <a class="btn" href="${esc(yt)}" target="_blank" rel="noopener">YouTube ↗</a>`:''}`}</div>
+      </div>`;
+    }).join('') : '<p class="empty">Aucune ressource pour l\'instant.</p>'}`;
+  $('#app').querySelectorAll('button[data-i]').forEach(b =>
+    b.addEventListener('click', () => openProj(s, +b.dataset.i)));
+}
+
+/* ---------- Projection + notes ---------- */
+let cur = null, fs = +(store.get('teb-fs') || 26);
+const ta = $('#ta'), msg = $('#msg');
+const keyOf = () => `teb-notes-${cur.s.id}-${cur.i}`;
+const say = t => { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => msg.textContent = '', 3500); };
+function applyFs(){ document.documentElement.style.setProperty('--fs', fs + 'px'); }
+applyFs();
+
+function openProj(s, i){
+  const r = s.ressources[i];
+  cur = {s, i, r};
+  $('#ptitle').textContent = r.titre;
+  const v = $('#view');
+  if (r.type === 'video') {
+    const id = encodeURIComponent(r.youtube);
+    v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${esc(r.titre)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <div class="vfall">La vidéo ne s'affiche pas ? <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a></div>`;
+  } else if (r.type === 'image') {
+    v.innerHTML = `<img src="${esc(r.fichier)}" alt="${esc(r.titre)}">`;
+  } else {
+    v.innerHTML = `<iframe src="${esc(r.fichier)}" title="${esc(r.titre)}"></iframe>`;
+  }
+  const saved = store.get(keyOf());
+  $('#keep').checked = saved !== null;
+  ta.value = saved || '';
+  msg.textContent = saved ? 'Notes retrouvées sur cet ordi.' : '';
+  $('#proj').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  ta.focus();
+}
+function closeProj(){
+  if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  $('#proj').classList.remove('open');
+  $('#view').innerHTML = '';
+  document.body.style.overflow = '';
+  cur = null;
+}
+function persist(){
+  if (!cur) return;
+  if ($('#keep').checked) { if (!store.set(keyOf(), ta.value)) say('Sauvegarde impossible sur ce navigateur : utilise Copier ou Télécharger.'); }
+}
+ta.addEventListener('input', persist);
+$('#keep').addEventListener('change', e => {
+  if (e.target.checked) { persist(); say('Les notes seront gardées sur cet ordi.'); }
+  else { store.del(keyOf()); say('Notes non sauvegardées : elles disparaîtront à la fermeture.'); }
+});
+$('#bClose').addEventListener('click', closeProj);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur && !document.fullscreenElement) closeProj(); });
+$('#bNotes').addEventListener('click', e => {
+  const hidden = $('#split').classList.toggle('nonotes');
+  e.target.textContent = hidden ? 'Afficher les notes' : 'Masquer les notes';
+});
+$('#bFull').addEventListener('click', () => {
+  const p = $('#proj');
+  const go = document.fullscreenElement ? document.exitFullscreen() : (p.requestFullscreen ? p.requestFullscreen() : Promise.reject());
+  Promise.resolve(go).catch(() => say('Plein écran indisponible ici : essaie la touche F11.'));
+});
+$('#aPlus').addEventListener('click', () => { fs = Math.min(60, fs + 4); applyFs(); store.set('teb-fs', fs); });
+$('#aMinus').addEventListener('click', () => { fs = Math.max(14, fs - 4); applyFs(); store.set('teb-fs', fs); });
+$('#bCopy').addEventListener('click', () => {
+  (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject())
+    .then(() => say('Notes copiées.'))
+    .catch(() => { ta.select(); say('Sélectionné : fais Ctrl+C pour copier.'); });
+});
+$('#bDl').addEventListener('click', () => {
+  try {
+    const d = new Date(), p = n => String(n).padStart(2,'0');
+    const name = `notes-${slug(cur.s.id)}-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.txt`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ta.value], {type:'text/plain'}));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    say('Téléchargement lancé : ' + name);
+  } catch(e) { say('Téléchargement impossible ici : utilise Copier.'); }
+});
+$('#bClear').addEventListener('click', e => {
+  if (e.target.dataset.sure) {
+    ta.value = ''; persist(); delete e.target.dataset.sure; e.target.textContent = 'Effacer'; say('Notes effacées.');
+  } else {
+    e.target.dataset.sure = '1'; e.target.textContent = 'Sûr ? Re-clique';
+    setTimeout(() => { delete e.target.dataset.sure; e.target.textContent = 'Effacer'; }, 3000);
+  }
+});
+
+/* ---------- Routing (#accueil, #c-6e, #s-6e-s1-1) ---------- */
+function route(){
+  if (cur) closeProj();
+  const h = location.hash.slice(1);
+  let found = false;
+  if (h.startsWith('c-')) { const c = B.classes.find(c => slug(c.id) === h.slice(2)); if (c) { classView(c); found = true; } }
+  else if (h.startsWith('s-')) { const x = all.find(x => slug(x.s.id) === h.slice(2)); if (x) { seanceView(x); found = true; } }
+  if (!found) home();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
