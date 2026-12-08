@@ -74,6 +74,8 @@ window.BOARD = {
         { fichier: "photos/irlande/07.jpg", legende: "Kylemore Abbey, Connemara" },
         { fichier: "photos/irlande/03.jpg", legende: "Connemara" },
         { fichier: "photos/irlande/04.jpg", legende: "Diamond Hill, Connemara National Park" },
+        { fichier: "photos/irlande/02.jpg", legende: "Hiking in Connemara National Park" },
+        { fichier: "photos/irlande/09.jpg", legende: "Looking over the Connemara mountains" },
         { fichier: "photos/irlande/01.jpg", legende: "Connemara ponies" },
         { fichier: "photos/irlande/05.jpg", legende: "A sheep in Connemara" },
         { fichier: "photos/irlande/06.jpg", legende: "Rhododendron" },
