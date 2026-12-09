@@ -105,6 +105,21 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .sqtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .sqtags span{font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}
 /* WordReference */
+.wc{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:12px;height:calc(100vh - 150px);min-height:480px}
+.wc:fullscreen{height:100vh;border-radius:0;padding:24px;background:var(--card)}
+.wctop{display:flex;gap:10px;align-items:center}
+.wcq{flex:1;min-width:0;font:800 clamp(22px,3vw,40px)/1.15 Fraunces,Georgia,serif;color:var(--ink);border:0;border-bottom:2px dashed var(--line);background:transparent;padding:6px 4px}
+.wcq:focus{outline:none;border-bottom-color:var(--accent)}
+.wcarea{position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at center,#fff 0,color-mix(in srgb,var(--bg) 70%,#fff) 70%)}
+.wcw{position:absolute;all:unset;position:absolute;cursor:pointer;font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;white-space:nowrap;padding:2px 4px;border-radius:8px}
+.wcw:hover{background:rgba(0,0,0,.05);text-decoration:line-through}
+@media(prefers-reduced-motion:no-preference){.wcw{transition:left .45s ease,top .45s ease,font-size .45s ease}}
+.wcempty{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--soft);font-size:20px}
+.wcbar{display:flex;flex-wrap:wrap;gap:8px}
+.wcbar input{flex:1 1 260px;font:inherit;font-size:20px;min-height:52px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.wcbar input:focus{border-color:var(--accent);outline:none}
+.wcbar button{min-height:52px}
+.wchint{margin:0;font-size:14px;color:var(--soft)}
 .wrf{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .wrf input{flex:1 1 140px;font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 .wrf button{min-height:44px;padding:6px 12px;font-size:14px}
@@ -624,13 +639,15 @@ function seanceView(x){
 
 /* ---------- Tools page ---------- */
 const TI = {
+  cloud: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/><path d="M9 14h3M14 12h2"/></svg>',
   timer: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
   link: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   dico: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M8 7h8M8 11h6"/></svg>',
   quiz: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg>'
 };
 function toolCards(){
-  return `<form class="tool wr" target="_blank"><span class="ti">${TI.dico}</span><b>WordReference</b><span>Dictionnaire anglais ↔ français.</span>
+  return `<a class="tool" href="#nuage"><span class="ti">${TI.cloud}</span><b>Nuage de mots</b><span>Noter les idées et les hypothèses des élèves : les mots qui reviennent grossissent.</span></a>
+    <form class="tool wr" target="_blank"><span class="ti">${TI.dico}</span><b>WordReference</b><span>Dictionnaire anglais ↔ français.</span>
       <div class="wrf"><input name="w" placeholder="a word / un mot" aria-label="Mot à chercher" autocomplete="off"><button type="submit" value="enfr">EN → FR</button><button type="submit" value="fren">FR → EN</button></div></form>
     ${(B.outils || []).map(o => `<a class="tool" href="${esc(o.url)}" target="_blank" rel="noopener"><span class="ti">${TI.link}</span><b>${esc(o.titre)} ↗</b><span>${esc(o.texte || '')}</span></a>`).join('')}
     <a class="tool" href="#quiz"><span class="ti">${TI.quiz}</span><b>Quiz</b><span>Les quiz de la classe, à faire ensemble ou en autonomie.</span></a>`;
@@ -641,6 +658,69 @@ function wireWR(){
     const w = f.w.value.trim(), d = (e.submitter && e.submitter.value) || 'enfr';
     window.open(w ? `https://www.wordreference.com/${d}/${encodeURIComponent(w)}` : `https://www.wordreference.com/${d}/`, '_blank', 'noopener');
   }));
+}
+/* ---------- Word cloud ---------- */
+function cloudView(){
+  renderNav('outils');
+  const K = 'teb-nuage';
+  let st = {q: '', w: []};
+  try { Object.assign(st, JSON.parse(store.get(K) || '{}')); } catch(e) {}
+  const save = () => store.set(K, JSON.stringify(st));
+  const PAL = ['#a52f52', '#c2571a', '#2f7d4f', '#1d4fa8', '#6d2a8a', '#0f6e7a', '#b3182a', '#8a6a22'];
+  $('#app').innerHTML = `
+    <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#outils">Outils</a> › Nuage de mots</div>
+    <section class="wc" id="wc" style="--c:#a52f52">
+      <div class="wctop"><input id="wcQ" class="wcq" placeholder="La question ou le document (ex. What does the red ribbon mean?)" aria-label="Question" value="${esc(st.q)}">
+        <button type="button" id="wcFull">Plein écran</button></div>
+      <div class="wcarea" id="wcArea" aria-live="polite"></div>
+      <form class="wcbar" id="wcForm"><input id="wcIn" placeholder="Taper une idée d'élève, puis Entrée" aria-label="Ajouter un mot" autocomplete="off" maxlength="40">
+        <button type="submit" class="primary">Ajouter</button><button type="button" id="wcUndo">Annuler</button><button type="button" id="wcClear">Nouveau nuage</button></form>
+      <p class="wchint">Un mot déjà noté grossit à chaque fois qu'il revient. Clique sur un mot pour l'enlever une fois.</p>
+    </section>`;
+  const area = $('#wcArea'), inp = $('#wcIn');
+  const key = s => s.toLowerCase().replace(/\s+/g, ' ').trim();
+  function draw(){
+    const W = area.clientWidth, H = area.clientHeight;
+    area.innerHTML = st.w.length ? '' : '<p class="wcempty">Les idées des élèves apparaîtront ici.</p>';
+    if (!st.w.length) return;
+    const list = st.w.map((x, i) => ({...x, i})).sort((a, b) => b.n - a.n || a.i - b.i);
+    const max = list[0].n, base = Math.max(18, Math.min(W, H * 1.6) / 22), placed = [];
+    list.forEach((x, k) => {
+      const el = document.createElement('button'); el.type = 'button'; el.className = 'wcw'; el.textContent = x.t; el.title = x.n + ' fois · clique pour enlever';
+      el.style.color = PAL[x.i % PAL.length];
+      let fs = base * (1 + 1.9 * (max > 1 ? (x.n - 1) / (max - 1) : 0)) * (k === 0 && max > 1 ? 1.15 : 1);
+      area.appendChild(el);
+      for (let tries = 0; tries < 6; tries++, fs *= .85) {
+        el.style.fontSize = fs + 'px';
+        const w = el.offsetWidth, h = el.offsetHeight; let ok = null;
+        for (let t = 0; t < 900 && !ok; t++) {
+          const a = t * .35, r = t * 1.6, x0 = W / 2 + r * Math.cos(a) * 1.4 - w / 2, y0 = H / 2 + r * Math.sin(a) - h / 2;
+          if (x0 < 4 || y0 < 4 || x0 + w > W - 4 || y0 + h > H - 4) continue;
+          if (!placed.some(p => x0 < p.x + p.w + 6 && x0 + w + 6 > p.x && y0 < p.y + p.h && y0 + h > p.y)) ok = {x: x0, y: y0, w, h};
+        }
+        if (ok) { placed.push(ok); el.style.left = ok.x + 'px'; el.style.top = ok.y + 'px'; break; }
+        if (tries === 5) el.remove();
+      }
+      el.addEventListener('click', () => { const it = st.w.find(y => key(y.t) === key(x.t)); if (it) { it.n--; if (it.n <= 0) st.w = st.w.filter(y => y !== it); } save(); draw(); });
+    });
+  }
+  let last = [];
+  $('#wcForm').addEventListener('submit', e => {
+    e.preventDefault();
+    inp.value.split(/[,;\n]/).map(s => s.trim()).filter(Boolean).forEach(t => {
+      const it = st.w.find(y => key(y.t) === key(t));
+      if (it) it.n++; else st.w.push({t, n: 1});
+      last.push(key(t));
+    });
+    inp.value = ''; save(); draw(); inp.focus();
+  });
+  $('#wcUndo').addEventListener('click', () => { const k = last.pop(); if (!k) return; const it = st.w.find(y => key(y.t) === k); if (it) { it.n--; if (it.n <= 0) st.w = st.w.filter(y => y !== it); } save(); draw(); });
+  $('#wcClear').addEventListener('click', () => { if (st.w.length && !confirm('Effacer ce nuage et en commencer un nouveau ?')) return; st = {q: '', w: []}; last = []; $('#wcQ').value = ''; save(); draw(); });
+  $('#wcQ').addEventListener('input', e => { st.q = e.target.value; save(); });
+  $('#wcFull').addEventListener('click', () => { const s = $('#wc'); if (document.fullscreenElement) document.exitFullscreen(); else s.requestFullscreen && s.requestFullscreen().catch(() => {}); });
+  document.addEventListener('fullscreenchange', () => setTimeout(draw, 60));
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if ($('#wcArea')) draw(); }, 150); });
+  draw(); inp.focus();
 }
 function toolsView(){
   renderNav('outils');
@@ -860,6 +940,7 @@ function route(){
   let ok = false;
   if (h.startsWith('g-')) { home(h.slice(2)); return; }
   if (h === 'outils') { toolsView(); window.scrollTo(0, 0); return; }
+  if (h === 'nuage') { cloudView(); window.scrollTo(0, 0); return; }
   if (h === 'quiz') { quizList(); window.scrollTo(0, 0); return; }
   if (h === 'tous') { tousView(); window.scrollTo(0, 0); return; }
   if (h.startsWith('sq-')) { const m = h.slice(3).match(/^(.*)-(\d+)-(\d+)$/); const c = m && B.classes.find(c => slug(c.id) === m[1]);
