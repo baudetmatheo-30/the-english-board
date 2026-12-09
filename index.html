@@ -2366,7 +2366,7 @@ const WM = (() => {
   function load(){
     if (M) return Promise.resolve();
     if (loading) return loading;
-    return loading = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'world/world.js?v=1'; s.onload = () => { M = window.WMAP; build(); ok(); }; s.onerror = ko; document.head.appendChild(s); });
+    return loading = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'world/world.js?v=2'; s.onload = () => { M = window.WMAP; build(); ok(); }; s.onerror = ko; document.head.appendChild(s); });
   }
   function el(tag, at, parent){ const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
   function build(){
