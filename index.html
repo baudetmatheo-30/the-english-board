@@ -97,6 +97,11 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .profbox{margin-top:10px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:18px;padding:18px 22px}
 .phead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
 .phead button,.pfiles button{min-height:38px;font-size:14px;padding:4px 12px;border-color:var(--line)}
+.pd{border-top:1px solid var(--line);padding:10px 0}
+.pdh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.pdh span{display:flex;flex-wrap:wrap;gap:6px}
+.pdh button{min-height:38px;font-size:14px;padding:4px 12px;border-color:var(--line)}
+.pview iframe{width:100%;height:75vh;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#fff}
+.ptext{white-space:pre-wrap;font-size:16px;line-height:1.55;border-top:1px solid var(--line);padding-top:12px}
 .pfiles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .pdoc{font-size:16px;line-height:1.5;overflow-x:auto}
 .pdoc h2{font-size:24px;margin:18px 0 8px;color:var(--c)}
@@ -798,13 +803,22 @@ function wireProf(url){
   const btn = $('#profOpen'), form = $('#profForm'), box = $('#profBox'), msg = $('#profMsg');
   const show = (d, code) => {
     sessionStorage.setItem('teb-prof', code);
+    const blob = (b64, type) => URL.createObjectURL(new Blob([b64u8(b64)], type ? {type} : {}));
     box.innerHTML = `<div class="phead"><b>Espace prof</b><button type="button" id="profLock">Verrouiller</button></div>
+      ${(d.docs || []).map((x, i) => `<div class="pd"><div class="pdh"><b>${esc(x.titre)}</b><span>
+        ${x.pdf ? `<button type="button" data-v="${i}">Voir</button><button type="button" data-o="${i}">Ouvrir ↗</button>` : ''}
+        ${x.orig ? `<button type="button" data-d="${i}">⬇ ${esc(x.orig.name)}</button>` : ''}</span></div><div class="pview" id="pv${i}" hidden></div></div>`).join('')}
       ${(d.files || []).length ? `<div class="pfiles">${d.files.map((f, i) => `<button type="button" data-f="${i}">⬇ ${esc(f.name)}</button>`).join('')}</div>` : ''}
-      <div class="pdoc">${d.html}</div>`;
+      ${d.text ? `<div class="ptext">${esc(d.text)}</div>` : ''}${d.html ? `<div class="pdoc">${d.html}</div>` : ''}`;
     box.hidden = false; form.hidden = true; btn.hidden = true;
-    box.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
-      const f = d.files[+b.dataset.f], a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([b64u8(f.b64)])); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    const dl = f => { const a = document.createElement('a'); a.href = blob(f.b64); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    box.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => dl(d.files[+b.dataset.f])));
+    box.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => dl(d.docs[+b.dataset.d].orig)));
+    box.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => window.open(blob(d.docs[+b.dataset.o].pdf, 'application/pdf'), '_blank')));
+    box.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+      const v = $('#pv' + b.dataset.v), open = v.hidden;
+      v.hidden = !open; b.textContent = open ? 'Masquer' : 'Voir';
+      if (open && !v.firstChild) v.innerHTML = `<iframe src="${blob(d.docs[+b.dataset.v].pdf, 'application/pdf')}" title="Document"></iframe>`;
     }));
     $('#profLock').addEventListener('click', () => { sessionStorage.removeItem('teb-prof'); box.hidden = true; box.innerHTML = ''; btn.hidden = false; });
   };
