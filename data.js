@@ -344,6 +344,10 @@ window.BOARD = {
           { titre: "The Commonwealth", sousTitre: "Héritages, unité, diversité", seances: [
             { id: "2nde-cw-0", titre: "Séance 0 : Your Commonwealth country", objectif: "Chaque élève reçoit un pays du Commonwealth.", ressources: [
               { type: "document", titre: "Les pays par région (avec tirage au sort)", fichier: "documents/commonwealth/pays.html" }
+            ]},
+            { id: "2nde-cw-1", titre: "Séance 1 : What is the Commonwealth?", objectif: "Compréhension de l'oral : vidéo BBC What's New.", ressources: [
+              { type: "video", titre: "What is the Commonwealth? (BBC What's New)", youtube: "aWsvHuuV-qE" },
+              { type: "document", titre: "Transcript de la vidéo", fichier: "documents/commonwealth/transcript-what-is-the-commonwealth.html" }
             ]}
           ]}
         ]}
