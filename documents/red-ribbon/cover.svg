@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1824"/><stop offset=".6" stop-color="#2f1a28"/><stop offset="1" stop-color="#4a1f2e"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5a6e" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a6e" stop-opacity="0"/></radialGradient>
+<linearGradient id="rA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a3101f"/><stop offset=".45" stop-color="#e3263a"/><stop offset="1" stop-color="#b0141f"/></linearGradient>
+<linearGradient id="rB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d0c18"/><stop offset=".5" stop-color="#c41a2c"/><stop offset="1" stop-color="#8e0e1b"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".45"/></filter>
+<clipPath id="cut"><path d="M0 0H1600V900H0z M860 860 L960 812 L960 900 L860 900Z M1120 812 L1220 860 L1220 900 L1120 900Z" clip-rule="evenodd"/></clipPath>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".07"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect width="1600" height="900" fill="url(#dots)"/>
+<circle cx="1110" cy="450" r="300" fill="url(#glow)"/>
+<g transform="translate(1110 450) scale(.58) translate(-1040 -510)"><g clip-path="url(#cut)" filter="url(#sh)">
+  <path d="M1040 140 C 1105 140, 1178 215, 1150 380 C 1122 545, 1030 700, 900 880" fill="none" stroke="url(#rB)" stroke-width="84"/>
+  <path d="M1040 140 C 975 140, 902 215, 930 380 C 958 545, 1050 700, 1180 880" fill="none" stroke="url(#rA)" stroke-width="84"/>
+  <path d="M948 330 C 948 470, 1010 600, 1090 720" fill="none" stroke="#ff8a96" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>
+</g></g>
+<g font-family="Georgia,serif" fill="#f6c9cf">
+  <line x1="80" y1="800" x2="820" y2="800" stroke="#f6c9cf" stroke-opacity=".35" stroke-width="2"/>
+  <g font-size="26" opacity=".75">
+    <circle cx="110" cy="800" r="6"/><text x="92" y="842">1981</text>
+    <circle cx="300" cy="800" r="6"/><text x="282" y="842">1987</text>
+    <circle cx="470" cy="800" r="6"/><text x="452" y="842">1991</text>
+    <circle cx="630" cy="800" r="6"/><text x="612" y="842">2000</text>
+    <circle cx="790" cy="800" r="6" fill="#ff5a6e"/><text x="772" y="842">2024</text>
+  </g>
+</g>
+</svg>

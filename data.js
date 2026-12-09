@@ -304,7 +304,7 @@ window.BOARD = {
       photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg", credit: {"auteur": "Benh LIEU SONG (Flickr)", "licence": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/w/index.php?curid=82284289", "titre": "Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21"},
       axes: [
         { titre: "Représentation de soi et rapport à autrui", sequences: [
-          { titre: "#everyBODY", sousTitre: "How are beauty standards in the USA being questioned?", photo: "documents/beauty/good-american.jpg", photoPos: "center 30%", seances: [
+          { titre: "#everyBODY", prof: "prive/everybody.json", sousTitre: "How are beauty standards in the USA being questioned?", photo: "documents/beauty/good-american.jpg", photoPos: "center 30%", seances: [
             { id: "2nde-bs-1", titre: "Séance 1 : What's beautiful about you?", objectif: "Anticipation. Critères de beauté physiques et non physiques : inner beauty / outer beauty.", ressources: [
               { type: "video", titre: "What's Beautiful About You?", youtube: "CTf9x0DB8M4" }
             ]},
@@ -330,7 +330,14 @@ window.BOARD = {
           ]}
         ]},
         { titre: "Vivre entre générations", sequences: [] },
-        { titre: "Le passé dans le présent", sequences: [] },
+        { titre: "Le passé dans le présent", sequences: [
+          { titre: "The Red Ribbon Against Ignorance", sousTitre: "How has the way people see HIV changed since the 1980s?", photo: "documents/red-ribbon/cover.svg", couleur: "#b3182a", prof: "prive/red-ribbon.json", tags: ["United States", "United Kingdom", "South Africa"], seances: [
+            { id: "2nde-rr-1", titre: "Séance 1 : What does the red ribbon mean?", objectif: "Accroche : le ruban rouge, puis la campagne britannique Don't Die of Ignorance (1987). Used to / today.", ressources: [] },
+            { id: "2nde-rr-2", titre: "Séance 2 : Hydeia Broadbent", objectif: "Fil rouge de la séquence, à partir de reportages authentiques.", ressources: [] },
+            { id: "2nde-rr-3", titre: "Séance 3 : Changing the way people see HIV", objectif: "Ryan White, Lady Diana (1987), Nkosi Johnson (Durban, 2000).", ressources: [] },
+            { id: "2nde-rr-4", titre: "Séance 4 : Tâche finale, poster + oral", objectif: "Create a poster to fight prejudice about HIV. Include a slogan, two sentences about the past with used to, two sentences about today.", ressources: [] }
+          ]}
+        ]},
         { titre: "Défis et transitions", sequences: [
           { titre: "Breaking news", seances: [
             { id: "2nde-s1-1", titre: "Séance 1 : Surprising news", objectif: "Rituel de l'événement surprenant dans un pays anglophone.", ressources: [

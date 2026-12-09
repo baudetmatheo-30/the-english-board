@@ -88,6 +88,20 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .seqban .txt{position:relative;z-index:2;padding:clamp(18px,4vw,36px)}
 .seqban h1{font-size:clamp(44px,7vw,80px)}
 .seqban p{margin:.4em 0 0;font-size:18px;max-width:60ch}
+.prof{margin-top:14px}
+.pbtn{min-height:40px;font-size:15px;border-color:var(--line);background:var(--card)}
+#profForm[hidden],.profbox[hidden],.pbtn[hidden]{display:none}
+#profForm{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#profForm input{font:inherit;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.pmsg{color:var(--accent-ink);font-weight:700;font-size:15px}
+.profbox{margin-top:10px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:18px;padding:18px 22px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.phead button,.pfiles button{min-height:38px;font-size:14px;padding:4px 12px;border-color:var(--line)}
+.pfiles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.pdoc{font-size:16px;line-height:1.5;overflow-x:auto}
+.pdoc h2{font-size:24px;margin:18px 0 8px;color:var(--c)}
+.pdoc table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+.pdoc td,.pdoc th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
 .sqtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .sqtags span{font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}
 /* WordReference */
@@ -116,6 +130,16 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .axe .meta{grid-column:2}
 .axe.culture{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card))}
 .axe:hover{box-shadow:0 12px 28px -14px rgba(0,0,0,.35);transform:translateY(-2px)}
+.axe.hasph{grid-template-columns:minmax(0,1fr);padding:0 0 16px;gap:6px}
+.axe.hasph h3,.axe.hasph .meta{grid-column:1;padding:0 18px}
+.axe.hasph h3{margin-top:8px}
+.aph{position:relative;aspect-ratio:16/9;overflow:hidden;background:color-mix(in srgb,var(--c) 20%,#fff)}
+.aph img{width:100%;height:100%;object-fit:cover;display:block}
+@media(prefers-reduced-motion:no-preference){.aph img{transition:transform .8s ease}.axe:hover .aph img{transform:scale(1.05)}}
+.aph .n{position:absolute;left:12px;bottom:10px;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--card);font-size:34px;color:var(--c);box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+.axban{min-height:clamp(220px,32vh,320px);margin-top:10px}
+.axban small{display:block;font:700 17px/1.2 Outfit,sans-serif;opacity:.9;margin-bottom:8px}
+.axban h1{font-size:clamp(34px,5vw,56px);max-width:22ch}
 .soon{display:inline-block;font-size:13px;font-weight:700;color:var(--soft);border:1px dashed var(--line);border-radius:999px;padding:1px 9px}
 .pagehead{margin:8px 0 6px;font-size:clamp(34px,5vw,52px)}
 .pagehead small{display:block;font-size:18px;color:color-mix(in srgb,var(--c) 85%,#000);font-family:Outfit,sans-serif;font-weight:700;margin-bottom:6px}
@@ -306,7 +330,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js?v=9"></script>
+<script src="data.js?v=10"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -495,8 +519,8 @@ function classView(c){
     <div class="axes">${c.axes.map((ax, i) => {
       const nq = (ax.sequences || []).length, ns = countSeances(ax.sequences || []);
       const culture = c.axes.length === 6 && i === 5;
-      return `<a class="axe${culture ? ' culture' : ''}" href="#a-${esc(slug(c.id))}-${i + 1}" style="--c:${esc(c.couleur)}">
-        <span class="n">${i + 1}</span><h3>${esc(ax.titre)}</h3>
+      return `<a class="axe${culture ? ' culture' : ''}${ax.photo ? ' hasph' : ''}" href="#a-${esc(slug(c.id))}-${i + 1}" style="--c:${esc(c.couleur)}">
+        ${ax.photo ? `<div class="aph"><img src="${esc(ax.photo)}" alt="" loading="lazy" style="object-position:${esc(ax.photoPos || 'center')}"><span class="n">${i + 1}</span></div>` : `<span class="n">${i + 1}</span>`}<h3>${esc(ax.titre)}</h3>
         <span class="meta">${culture ? 'Aire culturelle · ' : ''}${nq ? `${plural(nq, 'séquence')} · ${plural(ns, 'séance')}` : '<span class="soon">À venir</span>'}</span></a>`;
     }).join('')}</div>
     ${(c.galerie || []).length ? `<section class="gal"><h2>${esc(c.galerieTitre || 'Photos')}</h2>
@@ -514,7 +538,9 @@ function axeView(c, i){
   const seqs = ax.sequences || [];
   $('#app').innerHTML = `
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › ${esc(motAxe(c))} ${i + 1}</div>
-    <h1 class="pagehead" style="--c:${esc(c.couleur)}"><small>${esc(c.nom)} · ${esc(motAxe(c))} ${i + 1}</small>${esc(ax.titre)}</h1>
+    ${ax.photo ? `<section class="seqban axban" style="--c:${esc(c.couleur)}"><img src="${esc(ax.photo)}" alt="" style="object-position:${esc(ax.photoPos || 'center')}"><div class="scrim"></div>
+      <div class="txt"><small>${esc(c.nom)} · ${esc(motAxe(c))} ${i + 1}</small><h1>${esc(ax.titre)}</h1></div>${ax.credit ? `<span class="credit">© ${esc(ax.credit.auteur)}</span>` : ''}</section>`
+    : `<h1 class="pagehead" style="--c:${esc(c.couleur)}"><small>${esc(c.nom)} · ${esc(motAxe(c))} ${i + 1}</small>${esc(ax.titre)}</h1>`}
     ${seqs.length ? `<div class="seqs">${seqs.map((sq, qi) => `<a class="seqcard" href="#sq-${esc(slug(c.id))}-${i + 1}-${qi + 1}" style="--c:${esc(sq.couleur || c.couleur)}">
       <div class="pic">${sq.photo ? `<img src="${esc(sq.photo)}" alt="" style="object-position:${esc(sq.photoPos || 'center')}">` : ''}<b>${esc(sq.titre)}</b></div>
       <div class="tx">${sq.sousTitre ? `<span>${esc(sq.sousTitre)}</span>` : ''}<span class="meta">${plural((sq.seances || []).length, 'séance')} ›</span></div></a>`).join('')}</div>`
@@ -530,10 +556,40 @@ function seqView(c, ai, qi){
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › ${esc(sq.titre)}</div>
     <section class="seqban" style="--c:${esc(col)}">${sq.photo ? `<img src="${esc(sq.photo)}" alt="" style="object-position:${esc(sq.photoPos || 'center')}">` : ''}<div class="scrim"></div>
       <div class="txt"><h1>${esc(sq.titre)}</h1>${sq.sousTitre ? `<p>${esc(sq.sousTitre)}</p>` : ''}${(sq.tags || []).length ? `<div class="sqtags">${sq.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div></section>
+    ${sq.prof ? `<div class="prof" style="--c:${esc(col)}"><button type="button" class="pbtn" id="profOpen">🔒 Espace prof</button>
+      <form id="profForm" hidden><input type="password" name="code" placeholder="Code" aria-label="Code de l'espace prof" autocomplete="current-password"><button type="submit" class="primary">Ouvrir</button><span class="pmsg" id="profMsg"></span></form>
+      <div class="profbox" id="profBox" hidden></div></div>` : ''}
     <section class="seq" style="--c:${esc(col)}">
       ${(sq.seances || []).map(s => `<a class="seance" href="#s-${esc(slug(s.id))}"><span><b>${esc(s.titre)}</b><small>${esc(s.objectif || '')}</small></span>
         <span class="count">${s.ressources.length ? plural(s.ressources.length, 'ressource') : ''} ›</span></a>`).join('') || '<p class="lead">Aucune séance pour l\'instant.</p>'}
     </section>`;
+  if (sq.prof) wireProf(sq.prof);
+}
+const b64u8 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+async function unlock(url, code){
+  const f = await (await fetch(url, {cache: 'no-cache'})).json();
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64u8(f.salt), iterations: f.it, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64u8(f.iv)}, key, b64u8(f.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function wireProf(url){
+  const btn = $('#profOpen'), form = $('#profForm'), box = $('#profBox'), msg = $('#profMsg');
+  const show = (d, code) => {
+    sessionStorage.setItem('teb-prof', code);
+    box.innerHTML = `<div class="phead"><b>Espace prof</b><button type="button" id="profLock">Verrouiller</button></div>
+      ${(d.files || []).length ? `<div class="pfiles">${d.files.map((f, i) => `<button type="button" data-f="${i}">⬇ ${esc(f.name)}</button>`).join('')}</div>` : ''}
+      <div class="pdoc">${d.html}</div>`;
+    box.hidden = false; form.hidden = true; btn.hidden = true;
+    box.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+      const f = d.files[+b.dataset.f], a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([b64u8(f.b64)])); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }));
+    $('#profLock').addEventListener('click', () => { sessionStorage.removeItem('teb-prof'); box.hidden = true; box.innerHTML = ''; btn.hidden = false; });
+  };
+  const tryCode = async code => { msg.textContent = 'Ouverture…'; try { show(await unlock(url, code), code); msg.textContent = ''; } catch(e) { msg.textContent = 'Code incorrect.'; sessionStorage.removeItem('teb-prof'); form.hidden = false; btn.hidden = true; } };
+  btn.addEventListener('click', () => { const c = sessionStorage.getItem('teb-prof'); if (c) tryCode(c); else { form.hidden = false; btn.hidden = true; form.code.focus(); } });
+  form.addEventListener('submit', e => { e.preventDefault(); if (form.code.value) tryCode(form.code.value); });
 }
 function resList(list){
   return list.length ? list.map((r, i) => {
@@ -818,7 +874,7 @@ function route(){
   if (!ok) home();
   window.scrollTo(0, 0);
 }
-{ const seen = new Set(); const cr = B.classes.map(c => c.credit).concat((B.accueil || []).map(p => p.credit)).filter(c => c && !seen.has(c.source) && seen.add(c.source));
+{ const seen = new Set(); const cr = B.classes.map(c => c.credit).concat(...B.classes.map(c => c.axes.map(a => a.credit))).concat((B.accueil || []).map(p => p.credit)).filter(c => c && !seen.has(c.source) && seen.add(c.source));
   $('#credits').innerHTML = 'Crédits photos : ' + cr.map(c => `<a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.titre)}</a>, ${esc(c.auteur)} (${esc(c.licence)})`).join(' · '); }
 window.addEventListener('hashchange', route);
 route();
