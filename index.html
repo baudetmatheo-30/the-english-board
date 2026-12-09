@@ -1395,6 +1395,8 @@ const NT = (() => {
 
 /* ---------- Hush Hour: animals come when the class is quiet ---------- */
 const HUSH = (() => {
+  // real animal cut-outs: [file, width/height, size factor]
+  const ANIM = Object.fromEntries(Object.entries(B.hushAnimaux || {}).map(([k, v]) => [v.emoji, [k, v.ratio, v.taille || 1]]));
   const img = k => `<image href="documents/hush/${k}.jpg" x="0" y="0" width="400" height="240" preserveAspectRatio="xMidYMid slice"/>`;
   const S = {
     connemara: {nom: 'Connemara (Irlande)', lieu: "Connemara, Ireland · Teacher's Gallery",
@@ -1458,15 +1460,24 @@ const HUSH = (() => {
   }
   function add(){
     const z = S[st.mode].zoo; if (!z || n >= z.length) return;
-    const [e, x, y, f] = z[n++], t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('font-size', f); t.setAttribute('text-anchor', 'middle');
-    t.classList.add('nza'); t.style.animationDelay = '0s,' + (1 + Math.random()).toFixed(2) + 's'; t.textContent = e;
+    const [e, x, y, f] = z[n++], A = ANIM[e.replace('\uFE0F', '')], NS = 'http://www.w3.org/2000/svg';
+    let t;
+    if (A) {
+      const box = f * 1.4 * (A[2] || 1), w = A[1] >= 1 ? box : box * A[1], h = w / A[1];
+      t = document.createElementNS(NS, 'image');
+      t.setAttribute('href', `documents/hush/animals/${A[0]}.webp`);
+      t.setAttribute('x', (x - w / 2).toFixed(1)); t.setAttribute('y', (y - h).toFixed(1)); t.setAttribute('width', w.toFixed(1)); t.setAttribute('height', h.toFixed(1));
+    } else {
+      t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('font-size', f); t.setAttribute('text-anchor', 'middle'); t.textContent = e;
+    }
+    t.dataset.cx = x; t.classList.add('nza'); t.style.animationDelay = '0s,' + (1 + Math.random()).toFixed(2) + 's';
     $('#nzZoo').appendChild(t);
   }
   function flee(){
     const zoo = $('#nzZoo'); if (!zoo) return;
     const a = zoo.querySelectorAll('.nza:not(.out)'), t = a[a.length - 1]; if (!t) return;
-    t.style.setProperty('--fx', (+t.getAttribute('x') < 200 ? -260 : 260) + 'px');
+    t.style.setProperty('--fx', (+t.dataset.cx < 200 ? -260 : 260) + 'px');
     t.classList.add('out'); n--; setTimeout(() => t.remove(), 1000);
   }
   function loop(tm){
@@ -2045,7 +2056,7 @@ function route(){
   if (!ok) home();
   window.scrollTo(0, 0);
 }
-{ const seen = new Set(); const cr = B.classes.map(c => c.credit).concat(...B.classes.map(c => c.axes.map(a => a.credit))).concat((B.accueil || []).map(p => p.credit)).concat(Object.values(B.hush || {})).filter(c => c && !seen.has(c.source) && seen.add(c.source));
+{ const seen = new Set(); const cr = B.classes.map(c => c.credit).concat(...B.classes.map(c => c.axes.map(a => a.credit))).concat((B.accueil || []).map(p => p.credit)).concat(Object.values(B.hush || {})).concat(Object.values(B.hushAnimaux || {}).map(a => a.credit)).filter(c => c && !seen.has(c.source) && seen.add(c.source));
   $('#credits').innerHTML = cr.map(c => `<li><a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.titre)}</a> · ${esc(c.auteur)} (${esc(c.licence)})</li>`).join(''); }
 window.addEventListener('hashchange', route);
 route();
