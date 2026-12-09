@@ -343,21 +343,42 @@ input.blank:focus{outline:2px solid var(--accent);background:#fff}
 .gsec{margin-top:30px}.gsec h2{font-size:28px}
 /* random student + scores */
 #pk{width:720px;height:500px;top:110px;right:300px}
-.pkmap{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#fdf1f5 70%)}
-.pkmap svg{grid-row:2;width:100%;height:100%;padding:4px 12px 6px;box-sizing:border-box}
-.pkmap path{fill:#f4dbe3;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;transition:fill .25s}
-.pkmap path.hop{fill:#f0a9bf;transition:none}
-.pkmap path.on{fill:var(--accent-ink)}
-.pkpin{animation:pkdrop .55s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes pkdrop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
-.pkcard{grid-row:1;display:grid;justify-items:center;gap:0;padding:8px 16px 2px;text-align:center;min-width:0}
-.pkcard b{font:800 28px/1.05 Fraunces,Georgia,serif;color:#c9b6be;word-break:break-word}
-#pk .pkmap{container-type:size;grid-row:2}
+#pk{width:820px;height:560px;top:100px;right:240px}
 .pkedit{grid-row:1}.pkbar{grid-row:3}
-#pk .pkcard b{font-size:clamp(28px,min(14cqh,11cqw),96px)}
-.pkcard.win b{color:var(--accent-ink);animation:pkpop .5s cubic-bezier(.3,1.6,.5,1)}
-.pkcard span{font-weight:700;color:var(--soft);font-size:clamp(14px,4.5cqh,22px)}
-.pkcard span:empty{display:none}
+.pkstage{grid-row:2;position:relative;min-height:0;overflow:hidden;container-type:size;background:radial-gradient(ellipse at 50% 30%,#fff 0%,#f9eef3 75%)}
+.pkstage>svg,.pkw{position:absolute;inset:0;width:100%;height:100%}
+.pkw svg{display:block;width:100%;height:100%;padding:10px;box-sizing:border-box}
+#pk[data-m=wheel] .pkcard{top:50%;transform:translate(-50%,-50%);padding:10px 36px 14px;border-width:4px}
+#pk[data-m=wheel] .pkcard.win{animation:pkpopc .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pkpopc{from{transform:translate(-50%,-50%) scale(.5)}}
+#pk[data-m=map] .pkw,#pk[data-m=wheel] .pkm{display:none}
+.pkm .st{fill:#f1dce4;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.pkm .lb rect{fill:#fff;stroke:#e9c3cf;stroke-width:1.5}
+.pkm .lb text{font:700 var(--fs,20px) Outfit,sans-serif;fill:#3a2430;text-anchor:middle;dominant-baseline:central}
+.pkm .lb.done{opacity:.38}
+.pkm .lb.hot rect{fill:#fde6ec;stroke:#e05578;stroke-width:3}
+.pkm .lb.win rect{fill:#b22234;stroke:#fff;stroke-width:3}
+.pkm .lb.win text{fill:#fff}
+.pkm .lb.win{animation:pkwin .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pkwin{from{transform:scale(.6)}}
+.pkm .lb{transform-box:fill-box;transform-origin:center}
+.pkm .ret{transition:transform .14s ease-out}
+.pkm .ret .spin{animation:pkspin 1.2s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pkspin{to{transform:rotate(360deg)}}
+.pkm .flag{transform-box:fill-box;transform-origin:0 100%;animation:pkflag .45s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pkflag{from{transform:scale(0)}}
+.pkm .flag .cloth{animation:pkwave 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 50%}
+@keyframes pkwave{to{transform:skewY(-6deg) scaleX(.94)}}
+.pkm .mini{opacity:.9}
+.pkcard{position:absolute;z-index:2;left:50%;top:10px;transform:translateX(-50%);display:none;padding:6px 26px 8px;border-radius:999px;background:#fff;box-shadow:0 12px 28px -14px rgba(120,30,60,.55);border:2px solid #f3c9d6;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.pkcard.win{display:block;animation:pkpop .5s cubic-bezier(.3,1.6,.5,1)}
+.pkcard b{font:800 clamp(26px,9cqh,64px)/1.1 Fraunces,Georgia,serif;color:var(--accent-ink)}
+#pk[data-m=map] .pkcard{top:auto;bottom:10px}
+.pkw text{font:700 var(--fs,22px) Outfit,sans-serif;fill:#fff;dominant-baseline:central;paint-order:stroke;stroke:rgba(0,0,0,.12);stroke-width:2px}
+.pkw .rot{transition:transform 5.2s cubic-bezier(.12,.75,.1,1)}
+.pkmode{display:flex;padding:3px;border-radius:999px;background:#f6e3ea}
+.pkmode button{min-height:36px;border:0;border-radius:999px;background:transparent;font-weight:800;font-size:14px;color:var(--soft);padding:0 14px}
+#pk[data-m=map] [data-m=map],#pk[data-m=wheel] [data-m=wheel]{background:#fff;color:var(--accent-ink);box-shadow:0 2px 6px -2px rgba(120,30,60,.35)}
 .pkbody{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;container-type:size}
 .pkedit{display:none;padding:10px 14px 0}
 #pk.edit .pkedit{display:block}
@@ -639,9 +660,13 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   <div class="pkbody">
     <div class="pkedit"><textarea id="pkList" placeholder="Colle ici la liste de la classe, un prénom par ligne" spellcheck="false" aria-label="Liste des élèves"></textarea>
       <p class="pknote">La liste n'est enregistrée nulle part : elle reste seulement dans cet onglet et disparaît quand tu le fermes.</p></div>
-    <div class="pkmap"><svg id="pkSvg" viewBox="0 0 975 610" aria-hidden="true"></svg>
-      <div class="pkcard" id="pkCard"><b id="pkName" aria-live="polite">?</b><span id="pkWhere"></span></div></div>
-    <div class="pkbar"><button type="button" class="go" id="pkGo">🎲 Tirer au sort</button>
+    <div class="pkstage">
+      <div class="pkcard" id="pkCard"><b id="pkName" aria-live="polite"></b></div>
+      <svg id="pkSvg" class="pkm" viewBox="0 0 975 610" aria-hidden="true"></svg>
+      <div class="pkw"><svg id="pkWheel" viewBox="-310 -310 620 620" aria-hidden="true"></svg></div>
+    </div>
+    <div class="pkbar"><div class="pkmode" role="group" aria-label="Mode"><button type="button" data-m="map">🎯 Map</button><button type="button" data-m="wheel">🎡 Wheel</button></div>
+      <button type="button" class="go" id="pkGo">Go!</button>
       <label><input type="checkbox" id="pkNoRep" checked> Sans répéter</label><span id="pkInfo"></span><button type="button" id="pkClear" class="sp">Vider la liste</button></div>
   </div>
 </div>
@@ -707,7 +732,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js?v=22"></script>
+<script src="data.js?v=23"></script>
 <script src="usmap.js?v=1"></script>
 <script>
 {
@@ -1081,7 +1106,7 @@ function toolCards(){
     ${(B.outils || []).map(o => `<a class="tool" href="${esc(o.url)}" target="_blank" rel="noopener"><span class="ti">${TI.link}</span><b>${esc(o.titre)} ↗</b><span>${esc(o.texte || '')}</span></a>`).join('')}
     <button type="button" class="tool" data-nt><span class="ti">${TI.notes}</span><b>Notes</b><span>Un bloc-notes déplaçable et redimensionnable, gardé d'une page à l'autre.</span></button>
     <button type="button" class="tool" data-nz><span class="ti">${TI.mic}</span><b>Hush Hour</b><span>Le micro écoute la classe : dans le calme, les animaux arrivent dans un paysage anglophone ; trop de bruit, ils s'enfuient.</span></button>
-    <button type="button" class="tool" data-pk><span class="ti">${TI.dice}</span><b>Name Picker</b><span>Colle la liste de la classe et tire un prénom. Rien n'est enregistré : la liste disparaît quand tu fermes l'onglet.</span></button>
+    <button type="button" class="tool" data-pk><span class="ti">${TI.dice}</span><b>Name Picker</b><span>Les prénoms sur la carte des USA : une fléchette plante le drapeau sur l'élève choisi. Ou la roue, au choix. Rien n'est enregistré.</span></button>
     <button type="button" class="tool" data-hm><span class="ti">${TI.hang}</span><b>Hangman</b><span>Tape un mot secret (il reste caché), choisis le personnage : Christopher Columbus, un soldat américain, un cowboy…</span></button>
     <button type="button" class="tool" data-sc><span class="ti">${TI.trophy}</span><b>Team Scores</b><span>De 2 à 8 équipes, avec leurs noms et leurs points, pour les quiz et jeux en classe.</span></button>
     <a class="tool" href="#tableau"><span class="ti">${TI.board}</span><b>Whiteboard</b><span>L'heure, la date en anglais et une grande page pour écrire ou dessiner.</span></a>`;
@@ -1542,52 +1567,135 @@ const NZ = HUSH;
 /* ---------- Random student: the list lives only in this tab (sessionStorage) ---------- */
 const ss = {get(k){ try { return sessionStorage.getItem(k); } catch(e) { return null; } }, set(k, v){ try { sessionStorage.setItem(k, v); } catch(e) {} }, del(k){ try { sessionStorage.removeItem(k); } catch(e) {} }};
 const PK = (() => {
-  const {el, st, save, place} = floatWin('pk', 'teb-pk-win', {});
-  const ta = $('#pkList'), out = $('#pkName'), info = $('#pkInfo'), noRep = $('#pkNoRep');
-  const svg = $('#pkSvg'), card = $('#pkCard'), where = $('#pkWhere');
-  const ST = (window.USMAP || []).filter(x => x.n !== 'District of Columbia');
-  svg.innerHTML = (window.USMAP || []).map(x => `<path d="${x.d}"><title>${esc(x.n)}</title></path>`).join('') + '<g id="pkPin"></g>';
-  const P = [...svg.querySelectorAll('path')].filter((p, i) => window.USMAP[i].n !== 'District of Columbia');
-  const clearMap = () => { P.forEach(p => p.classList.remove('hop', 'on')); $('#pkPin').innerHTML = ''; where.textContent = ''; };
-  let left = [];
-  const names = () => ta.value.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
-  const keep = () => ss.set('teb-pk', JSON.stringify({list: ta.value, left, noRep: noRep.checked}));
-  try { const d = JSON.parse(ss.get('teb-pk') || '{}'); ta.value = d.list || ''; left = d.left || []; noRep.checked = d.noRep !== false; } catch(e) {}
+  const {el, st, save, place} = floatWin('pk', 'teb-pk-win', {m: 'map'});
+  const ta = $('#pkList'), out = $('#pkName'), card = $('#pkCard'), info = $('#pkInfo'), noRep = $('#pkNoRep');
+  const svg = $('#pkSvg'), wsv = $('#pkWheel'), NS = 'http://www.w3.org/2000/svg';
+  const US = window.USMAP || [];
+  // spread-out anchor points: state centroids, chosen far from each other
+  const cand = US.filter(x => !/District|Rhode|Delaware|Connecticut|New Jersey|Maryland|Massachusetts|Vermont|New Hampshire/.test(x.n)).map(x => x.c);
+  const spots = [];
+  if (cand.length) {
+    spots.push(cand.reduce((a, b) => a[0] < b[0] ? a : b));
+    const rest = cand.slice();
+    while (rest.length) {
+      let bi = 0, bd = -1;
+      rest.forEach((p, i) => { const d = Math.min(...spots.map(q => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2)); if (d > bd) { bd = d; bi = i; } });
+      const p = rest.splice(bi, 1)[0]; if (!spots.some(q => q === p)) spots.push(p);
+    }
+    for (let y = 120; y < 560 && spots.length < 90; y += 70) for (let x = 120; x < 900; x += 130) spots.push([x + (y / 70 % 2) * 60, y]);
+  }
+  let left = [], busy = false, rot = 0, flagged = [];
+  const names = () => [...new Set(ta.value.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean))];
+  const keep = () => ss.set('teb-pk', JSON.stringify({list: ta.value, left, noRep: noRep.checked, flagged}));
+  try { const d = JSON.parse(ss.get('teb-pk') || '{}'); ta.value = d.list || ''; left = d.left || []; noRep.checked = d.noRep !== false; flagged = d.flagged || []; } catch(e) {}
+  const pool = () => { const all = names(); if (!noRep.checked) return all; left = left.filter(x => all.includes(x)); return left.length ? left : all; };
   const ui = () => {
-    const all = names(), n = all.length, r = left.length ? left.filter(x => all.includes(x)).length : n;
-    el.classList.toggle('has', n > 0);
+    const all = names(), n = all.length, r = left.filter(x => all.includes(x)).length || n;
     info.textContent = !n ? 'Colle ta liste pour commencer' : noRep.checked ? `${r} / ${n} restant${r > 1 ? 's' : ''}` : plural(n, 'nom');
   };
-  let spin = 0;
-  function draw(){
-    const all = names(); if (!all.length) { ta.focus(); return; }
-    if (noRep.checked) { left = left.filter(x => all.includes(x)); if (!left.length) left = all.slice(); }
-    const pool = noRep.checked ? left : all, pick = pool[Math.floor(Math.random() * pool.length)];
-    clearInterval(spin); let k = 0; card.classList.remove('win'); clearMap();
-    const si = Math.floor(Math.random() * ST.length);
-    spin = setInterval(() => {
-      out.textContent = all[Math.floor(Math.random() * all.length)];
-      P.forEach(p => p.classList.remove('hop')); if (P.length) P[Math.floor(Math.random() * P.length)].classList.add('hop');
-      if (++k > 18) {
-        clearInterval(spin); out.textContent = pick; card.classList.add('win');
-        if (P.length) {
-          P.forEach(p => p.classList.remove('hop')); P[si].classList.add('on');
-          const [x, y] = ST[si].c; where.textContent = '📍 ' + ST[si].n;
-          $('#pkPin').innerHTML = `<g transform="translate(${x} ${y})"><g class="pkpin"><path d="M0 0C-6-12-20-20-20-34a20 20 0 0 1 40 0C20-20 6-12 0 0Z" style="fill:#e8456b;stroke:#fff;stroke-width:3"/><circle cy="-34" r="7" fill="#fff"/></g></g>`;
-        }
-        if (noRep.checked) left = left.filter(x => x !== pick); keep(); ui();
-      }
-    }, 80);
+  const FLAG = (x, y, s) => `<g class="flag" transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-62" stroke="#6b4a2a" stroke-width="3.2" stroke-linecap="round"/><circle cy="-63" r="3" fill="#d4a017"/>
+    <g class="cloth" transform="translate(1.5 -60)"><rect width="44" height="26" fill="#fff"/>${[0,2,4,6,8,10,12].map(i => `<rect y="${i * 2}" width="44" height="2" fill="#b22234"/>`).join('')}<rect width="19" height="14" fill="#3c3b6e"/>${[[3,3],[8,3],[13,3],[5.5,7],[10.5,7],[3,11],[8,11],[13,11]].map(([a, b]) => `<circle cx="${a + 1}" cy="${b}" r=".9" fill="#fff"/>`).join('')}</g></g>`;
+  // ----- map mode -----
+  let lab = [];
+  function drawMap(){
+    const all = names(), fs = all.length <= 12 ? 26 : all.length <= 22 ? 22 : all.length <= 32 ? 18 : 15;
+    svg.style.setProperty('--fs', fs + 'px');
+    svg.innerHTML = '<g>' + US.map(x => `<path class="st" d="${x.d}"/>`).join('') + '</g><g id="pkL"></g><g id="pkFx"></g>';
+    const L = $('#pkL');
+    lab = all.map((n, i) => {
+      const [x, y] = spots[i % spots.length] || [480, 300], g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'lb'); g.innerHTML = `<rect rx="12"/><text x="${x}" y="${y}">${esc(n)}</text>`; L.appendChild(g);
+      const t = g.querySelector('text'), bb = t.getBBox(), r = g.querySelector('rect');
+      r.setAttribute('x', bb.x - 9); r.setAttribute('y', bb.y - 4); r.setAttribute('width', bb.width + 18); r.setAttribute('height', bb.height + 8);
+      if (noRep.checked && left.length && !left.includes(n) && flagged.includes(n)) g.classList.add('done');
+      return {n, x, y, g, h: bb.height};
+    });
+    lab.forEach(o => { if (o.g.classList.contains('done')) $('#pkFx').insertAdjacentHTML('beforeend', FLAG(o.x - 8, o.y - o.h / 2 - 2, .42).replace('class="flag"', 'class="flag mini"')); });
   }
-  $('#pkGo').addEventListener('click', draw);
+  function goMap(pick){
+    const fx = $('#pkFx'), T = lab.find(o => o.n === pick); if (!T) { busy = false; return; }
+    lab.forEach(o => o.g.classList.remove('hot', 'win'));
+    fx.insertAdjacentHTML('beforeend', `<g class="ret" id="pkRet"><g class="spin"><circle r="34" fill="rgba(255,255,255,.35)" stroke="#e05578" stroke-width="4"/><circle r="20" fill="none" stroke="#e05578" stroke-width="3"/><circle r="6" fill="#e05578"/><path d="M0-46V-26M0 26V46M-46 0H-26M26 0H46" stroke="#e05578" stroke-width="4" stroke-linecap="round"/></g></g>`);
+    const ret = $('#pkRet'), cands = lab.filter(o => !o.g.classList.contains('done') || o === T);
+    let k = 0; const hops = 16 + Math.floor(Math.random() * 5);
+    const hop = () => {
+      const o = k >= hops ? T : cands[Math.floor(Math.random() * cands.length)];
+      lab.forEach(x => x.g.classList.remove('hot')); o.g.classList.add('hot');
+      ret.style.transform = `translate(${o.x}px,${o.y}px)`;
+      if (k++ < hops) setTimeout(hop, 55 + k * k * .75); else setTimeout(() => dart(T), 450);
+    };
+    ret.style.transform = `translate(${cands[0].x}px,${cands[0].y}px)`; setTimeout(hop, 30);
+  }
+  function dart(T){
+    const fx = $('#pkFx'), sx = 975, sy = 640;
+    fx.insertAdjacentHTML('beforeend', `<g id="pkDart"><g transform="rotate(${Math.atan2(T.y - sy, T.x - sx) * 180 / Math.PI})"><path d="M0 0L-14-5V5Z" fill="#555"/><rect x="-46" y="-2.5" width="34" height="5" rx="2" fill="#2b2b2b"/><path d="M-46-2.5L-60-11V11L-46 2.5Z" fill="#b22234"/></g></g>`);
+    const d = $('#pkDart'), t0 = performance.now(), D = 480;
+    const step = tm => {
+      const u = Math.min(1, (tm - t0) / D), e = u * u;
+      const x = sx + (T.x - sx) * e, y = sy + (T.y - sy) * e - Math.sin(Math.PI * u) * 60;
+      d.setAttribute('transform', `translate(${x} ${y})`);
+      if (u < 1) requestAnimationFrame(step); else land(T);
+    };
+    requestAnimationFrame(step);
+  }
+  function land(T){
+    $('#pkRet') && $('#pkRet').remove(); $('#pkDart') && $('#pkDart').remove();
+    T.g.classList.remove('hot'); T.g.classList.add('win'); T.g.parentNode.appendChild(T.g);
+    $('#pkFx').insertAdjacentHTML('beforeend', FLAG(T.x - 4, T.y - T.h / 2 - 4, 1));
+    done(T.n);
+  }
+  // ----- wheel mode -----
+  const WC = ['#e0607f', '#4a86e0', '#2fa37a', '#ee9a2e', '#8f68dc', '#1fa6b5', '#ef7650', '#5a63c9'];
+  let wnames = [];
+  function drawWheel(){
+    wnames = pool(); const n = wnames.length;
+    if (!n) { wsv.innerHTML = ''; return; }
+    const R = 280, a = 2 * Math.PI / n, fs = n <= 8 ? 30 : n <= 16 ? 22 : n <= 28 ? 16 : 12;
+    wsv.style.setProperty('--fs', fs + 'px');
+    const seg = wnames.map((nm, i) => {
+      const a0 = i * a - Math.PI / 2, a1 = a0 + a, c = WC[i % WC.length], col = n % WC.length === 1 && i === n - 1 ? WC[2] : c;
+      const p = n === 1 ? `<circle r="${R}" fill="${c}"/>` : `<path d="M0 0L${R * Math.cos(a0)} ${R * Math.sin(a0)}A${R} ${R} 0 ${a > Math.PI ? 1 : 0} 1 ${R * Math.cos(a1)} ${R * Math.sin(a1)}Z" fill="${col}"/>`;
+      const m = (a0 + a1) / 2 * 180 / Math.PI, txt = nm.length > 16 ? nm.slice(0, 15) + '…' : nm;
+      return p + `<text transform="rotate(${m}) translate(${R - 18} 0)" text-anchor="end">${esc(txt)}</text>`;
+    }).join('');
+    wsv.innerHTML = `<circle r="298" fill="#fff" stroke="#f0cfd9" stroke-width="6"/><g class="rot" id="pkRot" style="transform:rotate(${rot}deg)">${seg}${n > 1 ? wnames.map((_, i) => { const t = i * a - Math.PI / 2; return `<line x2="${R * Math.cos(t)}" y2="${R * Math.sin(t)}" stroke="#fff" stroke-width="3"/>`; }).join('') : ''}</g>
+      <circle r="38" fill="#fff" stroke="#f0cfd9" stroke-width="5"/><text text-anchor="middle" style="fill:#b83a62;stroke:none;font-size:30px">★</text>
+      <path d="M0-262L-20-306H20Z" fill="#b22234" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`;
+  }
+  function goWheel(pick){
+    const n = wnames.length, i = wnames.indexOf(pick), a = 360 / n;
+    const mid = i * a + a / 2 + (Math.random() - .5) * a * .7;
+    rot = rot - (rot % 360) + 360 * 6 + (360 - mid);
+    const g = $('#pkRot'); g.style.transform = `rotate(${rot}deg)`;
+    let fired = false; const fin = () => { if (fired) return; fired = true; done(pick); };
+    g.addEventListener('transitionend', fin, {once: true}); setTimeout(fin, 5600);
+  }
+  // ----- shared -----
+  function done(pick){
+    out.textContent = pick; card.classList.add('win');
+    if (noRep.checked) { left = left.filter(x => x !== pick); if (!flagged.includes(pick)) flagged.push(pick); }
+    keep(); ui(); busy = false;
+  }
+  function go(){
+    if (busy) return;
+    const all = names(); if (!all.length) { el.classList.add('edit'); ta.focus(); return; }
+    if (noRep.checked && !left.filter(x => all.includes(x)).length) { left = all.slice(); flagged = []; }
+    const P = noRep.checked ? left : all, pick = P[Math.floor(Math.random() * P.length)];
+    busy = true; card.classList.remove('win');
+    if (st.m === 'wheel') { drawWheel(); requestAnimationFrame(() => requestAnimationFrame(() => goWheel(pick))); }
+    else { drawMap(); goMap(pick); }
+  }
+  function mode(m){ if (busy) return; st.m = m; el.dataset.m = m; save(); card.classList.remove('win'); m === 'wheel' ? drawWheel() : drawMap(); }
+  el.querySelectorAll('.pkmode button').forEach(b => b.addEventListener('click', () => mode(b.dataset.m)));
+  $('#pkGo').addEventListener('click', go);
   $('#pkEdit').addEventListener('click', () => el.classList.toggle('edit'));
-  $('#pkClear').addEventListener('click', () => { ta.value = ''; left = []; out.textContent = '?'; card.classList.remove('win'); clearMap(); ss.del('teb-pk'); ui(); el.classList.add('edit'); ta.focus(); });
-  ta.addEventListener('input', () => { left = []; keep(); ui(); });
-  noRep.addEventListener('change', () => { left = []; keep(); ui(); });
+  $('#pkClear').addEventListener('click', () => { ta.value = ''; left = []; flagged = []; card.classList.remove('win'); ss.del('teb-pk'); ui(); mode(st.m); el.classList.add('edit'); ta.focus(); });
+  let rt; ta.addEventListener('input', () => { left = []; flagged = []; keep(); ui(); clearTimeout(rt); rt = setTimeout(() => mode(st.m), 300); });
+  noRep.addEventListener('change', () => { left = []; flagged = []; keep(); ui(); mode(st.m); });
   $('#pkFull').addEventListener('click', () => toggleFull(el));
   $('#pkHide').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); st.on = false; save(); place(); });
-  st.on = false; place(); ui();
-  return { show(){ st.on = true; save(); place(); bringFront(el); if (!names().length) { el.classList.add('edit'); setTimeout(() => ta.focus(), 50); } } };
+  st.on = false; place(); el.dataset.m = st.m || 'map'; ui();
+  return { show(){ st.on = true; save(); place(); bringFront(el); mode(st.m || 'map'); if (!names().length) { el.classList.add('edit'); setTimeout(() => ta.focus(), 50); } } };
 })();
 
 /* ---------- Team scores ---------- */

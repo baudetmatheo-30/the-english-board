@@ -1069,9 +1069,7 @@ window.BOARD = {
     }
   },
 
-  outils: [
-    { titre: "Wheel of Names", texte: "Tirer un élève ou une question au sort.", url: "https://wheelofnames.com/" }
-  ],
+  outils: [],
 
   /* Quiz (rubrique Quiz). "bonne" = numéro de la bonne réponse, en partant de 0. */
   tous: [
