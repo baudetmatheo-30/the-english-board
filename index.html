@@ -138,7 +138,9 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .poster .info{padding:14px 18px 18px;display:grid;gap:6px}
 .poster .info b{font-family:Outfit,sans-serif;font-size:17px}
 .credit{position:absolute;right:8px;top:8px;z-index:3;font-size:11px;color:#fff;background:rgba(0,0,0,.4);padding:1px 7px;border-radius:999px;opacity:.8}
-.credits{margin-top:10px;font-size:13px;line-height:1.6}.credits a{color:var(--soft)}
+.credits{margin:10px 0 0;padding:0;list-style:none;columns:2 320px;column-gap:28px;font-size:12.5px;line-height:1.5}.credits li{break-inside:avoid;margin-bottom:4px}
+.fmain{margin:0}
+.fdet{margin-top:8px}.fdet summary{cursor:pointer;font-weight:700;color:var(--ink);display:inline-block;padding:6px 0}.fdet p{font-size:13px}.credits a{color:var(--soft)}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:color-mix(in srgb,var(--c) 80%,#000);background:color-mix(in srgb,var(--c) 16%,#fff);padding:3px 10px;border-radius:999px;justify-self:start}
 .meta{font-size:14px;color:var(--soft)}
 @media(prefers-reduced-motion:no-preference){.poster,.axe,.seance,.res{transition:transform .25s ease,box-shadow .25s ease}.poster:hover{transform:translateY(-4px)}.poster .scene{transition:transform 1.2s ease}.poster:hover .scene,.poster:hover .ph{transform:scale(1.04)}}
@@ -288,9 +290,11 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 </header>
 <main id="app"><p style="padding:40px 0">Chargement…</p></main>
 <footer>
-  Programmes : collège et lycée (tronc commun) d'après le BO n°22 du 29 mai 2025 (6e et 2nde depuis 2025 ; 5e, 1re et Tle depuis 2026 ; 4e en 2027 ; 3e en 2028) ; spécialités LLCER et AMC d'après leurs programmes en vigueur.
-  Photos d'Irlande : Teacher's Gallery. Autres photos : Wikimedia Commons, sous licences libres.
-  <div class="credits" id="credits"></div>
+  <p class="fmain">The English Board · Photos d'Irlande : Teacher's Gallery · Autres photos : Wikimedia Commons, licences libres.</p>
+  <details class="fdet"><summary>Programmes et crédits photos</summary>
+    <p>Programmes : collège et lycée (tronc commun) d'après le BO n°22 du 29 mai 2025 (6e et 2nde depuis 2025 ; 5e, 1re et Tle depuis 2026 ; 4e en 2027 ; 3e en 2028) ; spécialités LLCER et AMC d'après leurs programmes en vigueur.</p>
+    <ul class="credits" id="credits"></ul>
+  </details>
 </footer>
 
 <div id="timer" role="dialog" aria-label="Minuteur">
@@ -369,7 +373,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js?v=13"></script>
+<script src="data.js?v=14"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -995,7 +999,7 @@ function route(){
   window.scrollTo(0, 0);
 }
 { const seen = new Set(); const cr = B.classes.map(c => c.credit).concat(...B.classes.map(c => c.axes.map(a => a.credit))).concat((B.accueil || []).map(p => p.credit)).filter(c => c && !seen.has(c.source) && seen.add(c.source));
-  $('#credits').innerHTML = 'Crédits photos : ' + cr.map(c => `<a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.titre)}</a>, ${esc(c.auteur)} (${esc(c.licence)})`).join(' · '); }
+  $('#credits').innerHTML = cr.map(c => `<li><a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.titre)}</a> · ${esc(c.auteur)} (${esc(c.licence)})</li>`).join(''); }
 window.addEventListener('hashchange', route);
 route();
 }

@@ -12,201 +12,361 @@
 
 window.BOARD = {
   accueil: [
-      {
-          "url": "photos/accueil.jpg",
-          "legende": "Connemara, Ireland · Teacher's Gallery"
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Tower_Bridge%2CLondon_Getting_Opened_2.jpg/1280px-Tower_Bridge%2CLondon_Getting_Opened_2.jpg",
-          "legende": "Tower Bridge, England",
-          "credit": {
-              "auteur": "Mvkulkarni23",
-              "licence": "CC BY-SA 3.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=16088292",
-              "titre": "Tower Bridge,London Getting Opened 2"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg/1280px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg",
-          "legende": "Manhattan, New York, USA",
-          "credit": {
-              "auteur": "Fred Hsu on en.wikipedia",
-              "licence": "CC BY-SA 4.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=112382958",
-              "titre": "NYC Downtown Manhattan Skyline seen from Paulus Hook 2019-12-20 IMG 7347 FRD (cropped)"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg",
-          "legende": "Sydney, Australia",
-          "credit": {
-              "auteur": "Benh LIEU SONG (Flickr)",
-              "licence": "CC BY-SA 4.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=82284289",
-              "titre": "Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG/1280px-Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG",
-          "legende": "Eilean Donan, Scotland",
-          "credit": {
-              "auteur": "Marshallhenrie",
-              "licence": "CC BY-SA 4.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=44371817",
-              "titre": "Piper at Eilean Donan Castle, Scotland"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg/1280px-Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg",
-          "legende": "Moraine Lake, Canada",
-          "credit": {
-              "auteur": "Redd Angelo reddangelo16",
-              "licence": "CC0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=61849922",
-              "titre": "Moraine Lake, Canada (Unsplash O1lz53oVK2M)"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Big_Ben%2C_Westminster_Abbey%2C_London.jpg/1280px-Big_Ben%2C_Westminster_Abbey%2C_London.jpg",
-          "legende": "Big Ben & Westminster Abbey, England",
-          "credit": {
-              "auteur": "Naturpuur",
-              "licence": "CC BY 4.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=131422485",
-              "titre": "Big Ben, Westminster Abbey, London"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg",
-          "legende": "Taj Mahal, India",
-          "credit": {
-              "auteur": "Yann; edited by Jim Carter",
-              "licence": "CC BY-SA 4.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=36310839",
-              "titre": "Taj Mahal (Edited)"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Milford_Sound_%28New_Zealand%29.JPG/1280px-Milford_Sound_%28New_Zealand%29.JPG",
-          "legende": "Milford Sound, New Zealand",
-          "credit": {
-              "auteur": "Maros M r a z (Maros)",
-              "licence": "CC BY-SA 3.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=996862",
-              "titre": "Milford Sound (New Zealand)"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/ABSA_Centre_and_Table_Mountain%2C_Cape_Town_%282017%29.jpg/1280px-ABSA_Centre_and_Table_Mountain%2C_Cape_Town_%282017%29.jpg",
-          "legende": "Table Mountain, South Africa",
-          "credit": {
-              "auteur": "Olga Ernst",
-              "licence": "CC BY-SA 4.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=71871427",
-              "titre": "ABSA Centre and Table Mountain, Cape Town (2017)"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Giants_Causeway_looking_northwards.jpg/1280px-Giants_Causeway_looking_northwards.jpg",
-          "legende": "Giant's Causeway, Northern Ireland",
-          "credit": {
-              "auteur": "Martinvl",
-              "licence": "CC BY-SA 4.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=64878936",
-              "titre": "Giants Causeway looking northwards"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru_--_2019_--_3688.jpg/1280px-Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru_--_2019_--_3688.jpg",
-          "legende": "Uluru, Australia",
-          "credit": {
-              "auteur": "Dietmar Rabich",
-              "licence": "CC BY-SA 4.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=84651727",
-              "titre": "Petermann Ranges (AU), Uluru-Kata Tjuta National Park, Uluru -- 2019 -- 3688"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Toronto_Skyline_viewed_from_Algonquin_Island_%2816-9_crop%29.jpg/1280px-Toronto_Skyline_viewed_from_Algonquin_Island_%2816-9_crop%29.jpg",
-          "legende": "Toronto, Canada",
-          "credit": {
-              "auteur": "K6ka",
-              "licence": "CC BY-SA 4.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=166883713",
-              "titre": "Toronto Skyline viewed from Algonquin Island (16-9 crop)"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/1280px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
-          "legende": "Golden Gate Bridge, USA",
-          "credit": {
-              "auteur": "Frank Schulenburg",
-              "licence": "CC BY-SA 4.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=60353189",
-              "titre": "Golden Gate Bridge as seen from Battery East"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Mount_Kenya_2010.jpg/1280px-Mount_Kenya_2010.jpg",
-          "legende": "Mount Kenya, Kenya",
-          "credit": {
-              "auteur": "Radu Vatcu, uploaded by Utilizator:Radu.vatcu at ro.wikipedia",
-              "licence": "CC BY-SA 3.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=14933087",
-              "titre": "Mount Kenya 2010"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Sunset_over_Snowdonia%26Padarn_country_park._%2816661612713%29.jpg/1280px-Sunset_over_Snowdonia%26Padarn_country_park._%2816661612713%29.jpg",
-          "legende": "Snowdonia, Wales",
-          "credit": {
-              "auteur": "Hefin Owen from Wales",
-              "licence": "CC BY-SA 2.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=104865982",
-              "titre": "Sunset over Snowdonia&Padarn country park. (16661612713)"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Aerial_of_Marina_Bay_Singapore_%2835925244794%29.jpg/1280px-Aerial_of_Marina_Bay_Singapore_%2835925244794%29.jpg",
-          "legende": "Marina Bay, Singapore",
-          "credit": {
-              "auteur": "dronepicr",
-              "licence": "CC BY 2.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=61959026",
-              "titre": "Aerial of Marina Bay Singapore (35925244794)"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Grand_Canyon_Powell_Point_Evening_Light_02_2013.jpg/1280px-Grand_Canyon_Powell_Point_Evening_Light_02_2013.jpg",
-          "legende": "Grand Canyon, USA",
-          "credit": {
-              "auteur": "Tuxyso",
-              "licence": "CC BY-SA 3.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=28512316",
-              "titre": "Grand Canyon Powell Point Evening Light 02 2013"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Edinburgh_old_town_dsc06355.jpg/1280px-Edinburgh_old_town_dsc06355.jpg",
-          "legende": "Edinburgh, Scotland",
-          "credit": {
-              "auteur": "David Monniaux",
-              "licence": "CC BY-SA 3.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=228032",
-              "titre": "Edinburgh old town dsc06355"
-          }
-      },
-      {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Valletta%2C_Malta_-_2018_%2839570984425%29.jpg/1280px-Valletta%2C_Malta_-_2018_%2839570984425%29.jpg",
-          "legende": "Valletta, Malta",
-          "credit": {
-              "auteur": "Dion Hinchcliffe",
-              "licence": "CC BY-SA 2.0",
-              "source": "https://commons.wikimedia.org/w/index.php?curid=66777466",
-              "titre": "Valletta, Malta - 2018 (39570984425)"
-          }
-      }
-  ],
+    {
+        "url": "photos/accueil.jpg",
+        "legende": "Connemara, Ireland · Teacher's Gallery"
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Tower_Bridge%2CLondon_Getting_Opened_2.jpg/1280px-Tower_Bridge%2CLondon_Getting_Opened_2.jpg",
+        "legende": "Tower Bridge, England",
+        "credit": {
+            "auteur": "Mvkulkarni23",
+            "licence": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=16088292",
+            "titre": "Tower Bridge,London Getting Opened 2"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg/1280px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg",
+        "legende": "Manhattan, New York, USA",
+        "credit": {
+            "auteur": "Fred Hsu on en.wikipedia",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=112382958",
+            "titre": "NYC Downtown Manhattan Skyline seen from Paulus Hook 2019-12-20 IMG 7347 FRD (cropped)"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/1280px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg",
+        "legende": "Sydney, Australia",
+        "credit": {
+            "auteur": "Benh LIEU SONG (Flickr)",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=82284289",
+            "titre": "Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG/1280px-Piper_at_Eilean_Donan_Castle%2C_Scotland.JPG",
+        "legende": "Eilean Donan, Scotland",
+        "credit": {
+            "auteur": "Marshallhenrie",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=44371817",
+            "titre": "Piper at Eilean Donan Castle, Scotland"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg/1280px-Moraine_Lake%2C_Canada_%28Unsplash_O1lz53oVK2M%29.jpg",
+        "legende": "Moraine Lake, Canada",
+        "credit": {
+            "auteur": "Redd Angelo reddangelo16",
+            "licence": "CC0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=61849922",
+            "titre": "Moraine Lake, Canada (Unsplash O1lz53oVK2M)"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Big_Ben%2C_Westminster_Abbey%2C_London.jpg/1280px-Big_Ben%2C_Westminster_Abbey%2C_London.jpg",
+        "legende": "Big Ben & Westminster Abbey, England",
+        "credit": {
+            "auteur": "Naturpuur",
+            "licence": "CC BY 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=131422485",
+            "titre": "Big Ben, Westminster Abbey, London"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg",
+        "legende": "Taj Mahal, India",
+        "credit": {
+            "auteur": "Yann; edited by Jim Carter",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=36310839",
+            "titre": "Taj Mahal (Edited)"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Milford_Sound_%28New_Zealand%29.JPG/1280px-Milford_Sound_%28New_Zealand%29.JPG",
+        "legende": "Milford Sound, New Zealand",
+        "credit": {
+            "auteur": "Maros M r a z (Maros)",
+            "licence": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=996862",
+            "titre": "Milford Sound (New Zealand)"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/ABSA_Centre_and_Table_Mountain%2C_Cape_Town_%282017%29.jpg/1280px-ABSA_Centre_and_Table_Mountain%2C_Cape_Town_%282017%29.jpg",
+        "legende": "Table Mountain, South Africa",
+        "credit": {
+            "auteur": "Olga Ernst",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=71871427",
+            "titre": "ABSA Centre and Table Mountain, Cape Town (2017)"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Giants_Causeway_looking_northwards.jpg/1280px-Giants_Causeway_looking_northwards.jpg",
+        "legende": "Giant's Causeway, Northern Ireland",
+        "credit": {
+            "auteur": "Martinvl",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=64878936",
+            "titre": "Giants Causeway looking northwards"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru_--_2019_--_3688.jpg/1280px-Petermann_Ranges_%28AU%29%2C_Uluru-Kata_Tjuta_National_Park%2C_Uluru_--_2019_--_3688.jpg",
+        "legende": "Uluru, Australia",
+        "credit": {
+            "auteur": "Dietmar Rabich",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=84651727",
+            "titre": "Petermann Ranges (AU), Uluru-Kata Tjuta National Park, Uluru -- 2019 -- 3688"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Toronto_Skyline_viewed_from_Algonquin_Island_%2816-9_crop%29.jpg/1280px-Toronto_Skyline_viewed_from_Algonquin_Island_%2816-9_crop%29.jpg",
+        "legende": "Toronto, Canada",
+        "credit": {
+            "auteur": "K6ka",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=166883713",
+            "titre": "Toronto Skyline viewed from Algonquin Island (16-9 crop)"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/1280px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+        "legende": "Golden Gate Bridge, USA",
+        "credit": {
+            "auteur": "Frank Schulenburg",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=60353189",
+            "titre": "Golden Gate Bridge as seen from Battery East"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Mount_Kenya_2010.jpg/1280px-Mount_Kenya_2010.jpg",
+        "legende": "Mount Kenya, Kenya",
+        "credit": {
+            "auteur": "Radu Vatcu, uploaded by Utilizator:Radu.vatcu at ro.wikipedia",
+            "licence": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=14933087",
+            "titre": "Mount Kenya 2010"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Sunset_over_Snowdonia%26Padarn_country_park._%2816661612713%29.jpg/1280px-Sunset_over_Snowdonia%26Padarn_country_park._%2816661612713%29.jpg",
+        "legende": "Snowdonia, Wales",
+        "credit": {
+            "auteur": "Hefin Owen from Wales",
+            "licence": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=104865982",
+            "titre": "Sunset over Snowdonia&Padarn country park. (16661612713)"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Aerial_of_Marina_Bay_Singapore_%2835925244794%29.jpg/1280px-Aerial_of_Marina_Bay_Singapore_%2835925244794%29.jpg",
+        "legende": "Marina Bay, Singapore",
+        "credit": {
+            "auteur": "dronepicr",
+            "licence": "CC BY 2.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=61959026",
+            "titre": "Aerial of Marina Bay Singapore (35925244794)"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Grand_Canyon_Powell_Point_Evening_Light_02_2013.jpg/1280px-Grand_Canyon_Powell_Point_Evening_Light_02_2013.jpg",
+        "legende": "Grand Canyon, USA",
+        "credit": {
+            "auteur": "Tuxyso",
+            "licence": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=28512316",
+            "titre": "Grand Canyon Powell Point Evening Light 02 2013"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Edinburgh_old_town_dsc06355.jpg/1280px-Edinburgh_old_town_dsc06355.jpg",
+        "legende": "Edinburgh, Scotland",
+        "credit": {
+            "auteur": "David Monniaux",
+            "licence": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=228032",
+            "titre": "Edinburgh old town dsc06355"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Valletta%2C_Malta_-_2018_%2839570984425%29.jpg/1280px-Valletta%2C_Malta_-_2018_%2839570984425%29.jpg",
+        "legende": "Valletta, Malta",
+        "credit": {
+            "auteur": "Dion Hinchcliffe",
+            "licence": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=66777466",
+            "titre": "Valletta, Malta - 2018 (39570984425)"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/The_Cutty_Sark_-_Greenwich_%2826751847811%29.jpg/1280px-The_Cutty_Sark_-_Greenwich_%2826751847811%29.jpg",
+        "legende": "The Cutty Sark, Greenwich, London",
+        "credit": {
+            "auteur": "Mark from Brighton",
+            "licence": "CC BY 2.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=158662206",
+            "titre": "The Cutty Sark - Greenwich (26751847811)"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Stonehenge_cloudy_sunset.jpg/1280px-Stonehenge_cloudy_sunset.jpg",
+        "legende": "Stonehenge, England",
+        "credit": {
+            "auteur": "Jeffrey Pfau",
+            "licence": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=1233708",
+            "titre": "Stonehenge cloudy sunset"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Mount_Rushmore_Closeup_2017.jpg/1280px-Mount_Rushmore_Closeup_2017.jpg",
+        "legende": "Mount Rushmore, USA",
+        "credit": {
+            "auteur": "Winkelvi",
+            "licence": "CC BY 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=68401245",
+            "titre": "Mount Rushmore Closeup 2017"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Tunnel_View%2C_Yosemite_Valley%2C_Yosemite_NP_-_Diliff.jpg/1280px-Tunnel_View%2C_Yosemite_Valley%2C_Yosemite_NP_-_Diliff.jpg",
+        "legende": "Yosemite Valley, USA",
+        "credit": {
+            "auteur": "Diliff",
+            "licence": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=26413820",
+            "titre": "Tunnel View, Yosemite Valley, Yosemite NP - Diliff"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Niagara_Falls-_Horseshoe_Falls_%281%29.jpg/1280px-Niagara_Falls-_Horseshoe_Falls_%281%29.jpg",
+        "legende": "Niagara Falls, Canada",
+        "credit": {
+            "auteur": "Mhsheikholeslami",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=92139659",
+            "titre": "Niagara Falls- Horseshoe Falls (1)"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Hadrian%27s_Wall_and_path%2C_section_near_Crag_Lough.jpg/1280px-Hadrian%27s_Wall_and_path%2C_section_near_Crag_Lough.jpg",
+        "legende": "Hadrian's Wall, England",
+        "credit": {
+            "auteur": "Johnnie Shannon",
+            "licence": "CC BY 2.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=14988093",
+            "titre": "Hadrian's Wall and path, section near Crag Lough"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Patchy_Sunshine_in_Glen_Coe_Valley.jpg/1280px-Patchy_Sunshine_in_Glen_Coe_Valley.jpg",
+        "legende": "Glen Coe, Scotland",
+        "credit": {
+            "auteur": "Charlie From Bristol",
+            "licence": "CC BY 2.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=130438737",
+            "titre": "Patchy Sunshine in Glen Coe Valley"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Dublin_-_The_Temple_Bar%2C_Dublin_-_20191126161201.jpg/1280px-Dublin_-_The_Temple_Bar%2C_Dublin_-_20191126161201.jpg",
+        "legende": "Temple Bar, Dublin, Ireland",
+        "credit": {
+            "auteur": "Olliebailie",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=110085658",
+            "titre": "Dublin - The Temple Bar, Dublin - 20191126161201"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Colourful_houses_in_Lancaster_Road%2C_Notting_Hill_2020-07-05.jpg/1280px-Colourful_houses_in_Lancaster_Road%2C_Notting_Hill_2020-07-05.jpg",
+        "legende": "Notting Hill, London",
+        "credit": {
+            "auteur": "Bex Walton",
+            "licence": "CC BY 2.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=145078262",
+            "titre": "Colourful houses in Lancaster Road, Notting Hill 2020-07-05"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/The_Iron_Bridge%2C_Shropshire_08.jpg/1280px-The_Iron_Bridge%2C_Shropshire_08.jpg",
+        "legende": "The Iron Bridge, England",
+        "credit": {
+            "auteur": "Harry Mitchell",
+            "licence": "CC BY 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=119568205",
+            "titre": "The Iron Bridge, Shropshire 08"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/1_chinatown_san_francisco_arch_gateway.JPG/1280px-1_chinatown_san_francisco_arch_gateway.JPG",
+        "legende": "Chinatown, San Francisco, USA",
+        "credit": {
+            "auteur": "chensiyuan",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=14918451",
+            "titre": "1 chinatown san francisco arch gateway"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Duke_Humfrey%27s_Library_Interior_6%2C_Bodleian_Library%2C_Oxford%2C_UK_-_Diliff.jpg/1280px-Duke_Humfrey%27s_Library_Interior_6%2C_Bodleian_Library%2C_Oxford%2C_UK_-_Diliff.jpg",
+        "legende": "Bodleian Library, Oxford",
+        "credit": {
+            "auteur": "Diliff",
+            "licence": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=39687711",
+            "titre": "Duke Humfrey's Library Interior 6, Bodleian Library, Oxford, UK - Diliff"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Hollywood_sign_hill_view.jpg/1280px-Hollywood_sign_hill_view.jpg",
+        "legende": "Hollywood, Los Angeles, USA",
+        "credit": {
+            "auteur": "Caleb George (https://unsplash.com/seemoris)",
+            "licence": "CC0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=47441819",
+            "titre": "Hollywood sign hill view"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Hubbard_Glacier_Alaska.jpg/1280px-Hubbard_Glacier_Alaska.jpg",
+        "legende": "Hubbard Glacier, Alaska, USA",
+        "credit": {
+            "auteur": "Bernard Spragg. NZ",
+            "licence": "CC0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=77671889",
+            "titre": "Hubbard Glacier Alaska"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Loch_Ness-_Urquhart_Castle.jpg/1280px-Loch_Ness-_Urquhart_Castle.jpg",
+        "legende": "Loch Ness, Scotland",
+        "credit": {
+            "auteur": "Yair Haklai",
+            "licence": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=122310009",
+            "titre": "Loch Ness- Urquhart Castle"
+        }
+    },
+    {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Notting_Hill_Carnival_2015_%2820408408623%29.jpg/1280px-Notting_Hill_Carnival_2015_%2820408408623%29.jpg",
+        "legende": "Notting Hill Carnival, London",
+        "credit": {
+            "auteur": "Adrian Scottow from London, England",
+            "licence": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/w/index.php?curid=77807377",
+            "titre": "Notting Hill Carnival 2015 (20408408623)"
+        }
+    }
+],
   groupes: [
     { id: "college", titre: "Collège", texte: "De la 6e à la 3e." },
     { id: "lycee", titre: "Lycée", texte: "Seconde, Première, Terminale." },
