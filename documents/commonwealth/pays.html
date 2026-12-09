@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <title>Your Commonwealth country</title>
 <style>
-body{margin:0;padding:3.5vw 4vw;font:clamp(17px,1.8vw,26px)/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:#30232a;background:#fdf1f4}
+body{margin:0;padding:3.5vw 5vw;font:clamp(17px,1.8vw,26px)/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:#30232a;background:#fdf1f4}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:2.2vw}
 h1{font:800 clamp(30px,4vw,56px)/1.05 Fraunces,Georgia,serif;margin:0}
 h2{font:800 1.05em/1.15 Fraunces,Georgia,serif;margin:0 0 .5em;color:var(--c)}
@@ -15,9 +15,12 @@ li.out{color:#b9a7ae;text-decoration:line-through}
 li.pick{background:var(--c);color:#fff;font-weight:700;transform:scale(1.06)}
 button{font:700 .7em "Atkinson Hyperlegible",sans-serif;min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid #30232a;background:#fff;cursor:pointer}
 button.main{background:#f0a3b6;border-color:#f0a3b6}
-#left{font-size:.7em;color:#7f6872;margin-right:8px}
+#left{font-size:.7em;color:#fff;opacity:.85;margin-right:8px}
+.band{margin:-3.5vw -5vw 2.4vw;padding:3vw 5vw 2.6vw;color:#fff;background:linear-gradient(90deg,rgba(20,24,60,.75),rgba(20,24,60,.15)),url(cover.svg) center/cover}
+.band .k{font:700 .55em/1 "Atkinson Hyperlegible",sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-bottom:.6em}
+.band h1{color:#fff}
 </style></head><body>
-<header><h1>Your Commonwealth country</h1>
+<header class="band" style="margin-bottom:2.2vw"><div><div class="k">The Commonwealth: Repairing the Past</div><h1>Your Commonwealth country</h1></div>
 <div><span id="left"></span><button class="main" id="draw">Draw a country</button> <button id="reset">Reset</button></div></header>
 <div class="grid">
 <section class="reg" style="--c:#c0567a"><h2>The Caribbean</h2><ul><li>Jamaica</li><li>Barbados</li><li>The Bahamas</li><li>Trinidad and Tobago</li><li>Guyana</li></ul></section>

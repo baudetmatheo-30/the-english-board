@@ -88,6 +88,8 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .seqban .txt{position:relative;z-index:2;padding:clamp(18px,4vw,36px)}
 .seqban h1{font-size:clamp(44px,7vw,80px)}
 .seqban p{margin:.4em 0 0;font-size:18px;max-width:60ch}
+.sqtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sqtags span{font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}
 /* WordReference */
 .wrf{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .wrf input{flex:1 1 140px;font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
@@ -304,7 +306,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js?v=8"></script>
+<script src="data.js?v=9"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -513,7 +515,7 @@ function axeView(c, i){
   $('#app').innerHTML = `
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › ${esc(motAxe(c))} ${i + 1}</div>
     <h1 class="pagehead" style="--c:${esc(c.couleur)}"><small>${esc(c.nom)} · ${esc(motAxe(c))} ${i + 1}</small>${esc(ax.titre)}</h1>
-    ${seqs.length ? `<div class="seqs">${seqs.map((sq, qi) => `<a class="seqcard" href="#sq-${esc(slug(c.id))}-${i + 1}-${qi + 1}" style="--c:${esc(c.couleur)}">
+    ${seqs.length ? `<div class="seqs">${seqs.map((sq, qi) => `<a class="seqcard" href="#sq-${esc(slug(c.id))}-${i + 1}-${qi + 1}" style="--c:${esc(sq.couleur || c.couleur)}">
       <div class="pic">${sq.photo ? `<img src="${esc(sq.photo)}" alt="" style="object-position:${esc(sq.photoPos || 'center')}">` : ''}<b>${esc(sq.titre)}</b></div>
       <div class="tx">${sq.sousTitre ? `<span>${esc(sq.sousTitre)}</span>` : ''}<span class="meta">${plural((sq.seances || []).length, 'séance')} ›</span></div></a>`).join('')}</div>`
     : `<div class="empty"><div class="mini">${art(c)}</div><div><h3>Pas encore de séquence ici</h3>
@@ -523,12 +525,12 @@ function axeView(c, i){
 
 function seqView(c, ai, qi){
   renderNav(c.groupe);
-  const sq = c.axes[ai].sequences[qi];
+  const sq = c.axes[ai].sequences[qi], col = sq.couleur || c.couleur;
   $('#app').innerHTML = `
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › ${esc(sq.titre)}</div>
-    <section class="seqban" style="--c:${esc(c.couleur)}">${sq.photo ? `<img src="${esc(sq.photo)}" alt="" style="object-position:${esc(sq.photoPos || 'center')}">` : ''}<div class="scrim"></div>
-      <div class="txt"><h1>${esc(sq.titre)}</h1>${sq.sousTitre ? `<p>${esc(sq.sousTitre)}</p>` : ''}</div></section>
-    <section class="seq" style="--c:${esc(c.couleur)}">
+    <section class="seqban" style="--c:${esc(col)}">${sq.photo ? `<img src="${esc(sq.photo)}" alt="" style="object-position:${esc(sq.photoPos || 'center')}">` : ''}<div class="scrim"></div>
+      <div class="txt"><h1>${esc(sq.titre)}</h1>${sq.sousTitre ? `<p>${esc(sq.sousTitre)}</p>` : ''}${(sq.tags || []).length ? `<div class="sqtags">${sq.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div></section>
+    <section class="seq" style="--c:${esc(col)}">
       ${(sq.seances || []).map(s => `<a class="seance" href="#s-${esc(slug(s.id))}"><span><b>${esc(s.titre)}</b><small>${esc(s.objectif || '')}</small></span>
         <span class="count">${s.ressources.length ? plural(s.ressources.length, 'ressource') : ''} ›</span></a>`).join('') || '<p class="lead">Aucune séance pour l\'instant.</p>'}
     </section>`;
@@ -554,14 +556,14 @@ function tousView(){
   $('#app').querySelectorAll('[data-g]').forEach(box => box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openProj(T0[+box.dataset.g], +b.dataset.i, {couleur: col}))));
 }
 function seanceView(x){
-  const {c, ai, sq, s} = x;
+  const {c, ai, sq, s} = x, col = sq.couleur || c.couleur;
   renderNav(c.groupe);
   $('#app').innerHTML = `
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › <a href="#sq-${esc(slug(c.id))}-${ai + 1}-${x.qi + 1}">${esc(sq.titre)}</a></div>
-    <h1 class="pagehead" style="--c:${esc(c.couleur)}"><small>${esc(sq.titre)}</small>${esc(s.titre)}</h1>
+    <h1 class="pagehead" style="--c:${esc(col)}"><small>${esc(sq.titre)}</small>${esc(s.titre)}</h1>
     <p class="lead">${esc(s.objectif || '')}</p>
-    <div style="--c:${esc(c.couleur)}">${resList(s.ressources)}</div>`;
-  $('#app').querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openProj(s, +b.dataset.i, c)));
+    <div style="--c:${esc(col)}">${resList(s.ressources)}</div>`;
+  $('#app').querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openProj(s, +b.dataset.i, {couleur: col})));
 }
 
 /* ---------- Tools page ---------- */
