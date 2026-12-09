@@ -413,18 +413,27 @@ input.blank:focus{outline:2px solid var(--accent);background:#fff}
 .hmkeys button.ko{background:#f6f0f2;color:#c3b1b8;text-decoration:line-through}
 .hmkeys button:disabled{cursor:default}
 .hmlife{margin:0;font-size:14px;font-weight:700;color:var(--soft)}
-#sc{width:640px;height:340px;top:160px;right:100px}
+#sc{width:680px;height:380px;top:160px;right:100px}
 .fw .th span.scn{margin:0;min-width:16px;text-align:center;color:var(--ink);font-size:15px}
-.scteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));grid-auto-rows:minmax(150px,1fr);gap:10px;padding:12px;overflow:auto;min-height:0}
-.team{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;border-radius:18px;padding:10px;background:color-mix(in srgb,var(--k) 9%,#fff);border:2px solid color-mix(in srgb,var(--k) 30%,#fff);text-align:center;container-type:size;min-height:0}
-.team.top{border-color:var(--k);box-shadow:0 12px 26px -16px var(--k)}
-.team.top::before{content:"👑";position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:20px}
-.team input{font:800 18px/1.2 Fraunces,serif;color:var(--k);border:0;border-bottom:2px dashed transparent;background:transparent;text-align:center;width:100%;min-width:0}
-.team input:focus{outline:none;border-bottom-color:var(--k)}
-.team b{display:grid;place-items:center;font:800 min(48cqh,40cqw)/1 Fraunces,serif;color:var(--k);font-variant-numeric:tabular-nums}
-.pts{display:flex;gap:4px}
-.pts button{min-height:38px;min-width:0;flex:1;padding:2px 4px;font-size:15px;border:0;background:var(--k);color:#fff;border-radius:10px;justify-content:center}
-.pts button:first-child{background:#fff;color:var(--k);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 40%,#fff)}
+.scteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-auto-rows:minmax(170px,1fr);gap:14px;padding:16px;overflow:auto;min-height:0;background:radial-gradient(ellipse at 50% 0%,#fff 0%,#fbeef3 80%)}
+.team{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;border-radius:22px;background:#fff;box-shadow:0 10px 24px -16px rgba(90,40,60,.45),0 0 0 1px rgba(0,0,0,.04);text-align:center;container-type:size;min-height:0;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.team .tb{display:flex;align-items:center;gap:6px;padding:10px 12px 9px;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 70%,#fff))}
+.team .rk{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.28);color:#fff;font:800 13px/1 Outfit,sans-serif}
+.team input{flex:1;font:800 18px/1.2 Fraunces,serif;color:#fff;border:0;border-bottom:2px dashed transparent;background:transparent;text-align:center;min-width:0;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.team input:focus{outline:none;border-bottom-color:rgba(255,255,255,.8)}
+.team b{display:grid;place-items:center;font:800 min(44cqh,44cqw)/1 Fraunces,serif;color:color-mix(in srgb,var(--k) 75%,#1c1016);font-variant-numeric:tabular-nums}
+.team b.bump{animation:scbump .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes scbump{from{transform:scale(1.35)}}
+.team .bar{height:6px;margin:0 16px 10px;border-radius:9px;background:color-mix(in srgb,var(--k) 14%,#fff);overflow:hidden}
+.team .bar i{display:block;height:100%;width:var(--w);border-radius:inherit;background:var(--k);transition:width .4s}
+.team.top{transform:translateY(-3px);box-shadow:0 18px 34px -16px color-mix(in srgb,var(--k) 70%,transparent),0 0 0 3px var(--k)}
+.team.top .rk{background:#ffd54a;color:#7a5200}
+.team.top .rk::before{content:"";position:absolute}
+.team .crown{position:absolute;top:44px;right:10px;width:30px;height:22px;color:#f2b51b;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.pts{display:flex;gap:6px;padding:0 12px 12px}
+.pts button{min-height:clamp(34px,16cqh,54px);min-width:0;flex:1;padding:2px 4px;font:800 clamp(14px,8cqh,20px)/1 Outfit,sans-serif;border:0;background:color-mix(in srgb,var(--k) 16%,#fff);color:color-mix(in srgb,var(--k) 80%,#000);border-radius:999px;justify-content:center;transition:transform .12s,background .15s}
+.pts button:hover{background:var(--k);color:#fff}.pts button:active{transform:scale(.92)}
+.pts button:first-child{flex:.7;background:#fff;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 25%,#fff)}
 /* tool dock */
 #dock{position:fixed;left:12px;bottom:12px;z-index:9000}
 #dBtn{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:999px;background:var(--accent-ink);border-color:var(--accent-ink);color:#fff;box-shadow:0 10px 22px -10px rgba(120,30,60,.6);opacity:.88}
@@ -465,6 +474,9 @@ input.blank:focus{outline:2px solid var(--accent);background:#fff}
 #timer{position:fixed;z-index:50;left:24px;top:90px;width:320px;background:#fffafb;color:var(--ink);border:1px solid #f1d3dc;border-radius:24px;box-shadow:0 24px 50px -18px rgba(140,50,85,.4);display:none;user-select:none;touch-action:none;overflow:hidden}
 #timer.on{display:block}
 #timer.big{width:560px}
+#timer{container-type:inline-size}
+#timer .tt{font-size:clamp(40px,16.5cqw,240px)!important}
+#timer .tt small{font-size:clamp(16px,6cqw,60px)}
 #timer .th{display:flex;align-items:center;gap:6px;padding:8px 8px 6px 16px;cursor:grab;font-size:13px;color:var(--soft);font-weight:700}
 #timer .th:active{cursor:grabbing}
 #timer .th span{margin-right:auto}
@@ -1581,18 +1593,24 @@ const PK = (() => {
 /* ---------- Team scores ---------- */
 const SC = (() => {
   const {el, st, save, place} = floatWin('sc', 'teb-sc-win', {});
-  const box = $('#scTeams'), COL = ['#c2571a', '#1d4fa8', '#2f7d4f', '#a52f52', '#6d2a8a', '#0f6e7a', '#b8860b', '#30232a'];
+  const box = $('#scTeams'), COL = ['#e0607f', '#4a86e0', '#2fa37a', '#ee9a2e', '#8f68dc', '#1fa6b5', '#ef7650', '#5a63c9'];
   let T = [];
   try { T = JSON.parse(ss.get('teb-sc') || '[]'); } catch(e) {}
   if (!T.length) T = [{n: 'Team 1', p: 0}, {n: 'Team 2', p: 0}];
   const keep = () => ss.set('teb-sc', JSON.stringify(T));
+  let prev = [];
+  const ORD = ['1st', '2nd', '3rd'];
   function draw(){
-    const max = Math.max(...T.map(t => t.p));
-    box.style.setProperty('--n', T.length);
-    box.innerHTML = T.map((t, i) => `<div class="team${t.p === max && max > 0 ? ' top' : ''}" style="--k:${COL[i % COL.length]}">
-      <input value="${esc(t.n)}" data-i="${i}" aria-label="Nom de l'équipe" spellcheck="false">
-      <b>${t.p}</b>
-      <div class="pts"><button type="button" data-i="${i}" data-d="-1">−1</button><button type="button" data-i="${i}" data-d="1">+1</button><button type="button" data-i="${i}" data-d="2">+2</button></div></div>`).join('');
+    const max = Math.max(...T.map(t => t.p)), lo = Math.min(0, ...T.map(t => t.p));
+    const sorted = [...new Set(T.map(t => t.p))].sort((a, b) => b - a);
+    box.innerHTML = T.map((t, i) => { const r = sorted.indexOf(t.p);
+      return `<div class="team${t.p === max && max > 0 ? ' top' : ''}" style="--k:${COL[i % COL.length]}">
+      <div class="tb"><span class="rk" title="Classement">${max > 0 ? (ORD[r] || (r + 1) + 'th') : i + 1}</span><input value="${esc(t.n)}" data-i="${i}" aria-label="Nom de l'équipe" spellcheck="false"></div>
+      ${t.p === max && max > 0 ? '<svg class="crown" viewBox="0 0 30 22"><path d="M2 20h26L26 6l-6 6-5-10-5 10-6-6z" fill="currentColor"/></svg>' : ''}
+      <b${prev[i] !== undefined && prev[i] !== t.p ? ' class="bump"' : ''}>${t.p}</b>
+      <div class="bar"><i style="--w:${max > lo ? Math.round((t.p - lo) * 100 / (max - lo)) : 0}%"></i></div>
+      <div class="pts"><button type="button" data-i="${i}" data-d="-1" aria-label="Retirer 1 point">−1</button><button type="button" data-i="${i}" data-d="1">+1</button><button type="button" data-i="${i}" data-d="2">+2</button><button type="button" data-i="${i}" data-d="5">+5</button></div></div>`; }).join('');
+    prev = T.map(t => t.p);
     $('#scN').textContent = T.length;
     box.querySelectorAll('input').forEach(x => x.addEventListener('input', () => { T[+x.dataset.i].n = x.value; keep(); }));
     box.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { T[+b.dataset.i].p += +b.dataset.d; keep(); draw(); }));
@@ -1825,7 +1843,8 @@ const T = (() => {
     go.textContent = st.run ? 'Pause' : (left() > 0 && left() < st.total ? 'Reprendre' : 'Start');
   }
   function place(){
-    el.classList.toggle('on', st.on); el.classList.toggle('big', st.big);
+    el.classList.toggle('on', st.on); el.classList.toggle('big', st.big && !st.ww);
+    if (st.ww) el.style.width = Math.min(st.ww, innerWidth - 8) + 'px'; el.style.height = '';
     if (st.x !== null) { el.style.left = Math.min(Math.max(0, st.x), innerWidth - 120) + 'px'; el.style.top = Math.min(Math.max(0, st.y), innerHeight - 80) + 'px'; }
   }
   function set(sec){ st.total = st.left = Math.max(5, Math.round(sec)); st.run = false; el.classList.remove('done'); save(); paint(); }
@@ -1846,7 +1865,8 @@ const T = (() => {
   $('#tMinus').addEventListener('click', () => bump(-30));
   $('#tReset').addEventListener('click', () => set(st.total));
   $('#tHide').addEventListener('click', () => { st.on = false; save(); place(); });
-  $('#tSize').addEventListener('click', () => { st.big = !st.big; save(); place(); });
+  $('#tSize').addEventListener('click', () => { const w = el.getBoundingClientRect().width; st.ww = w > 420 ? 320 : 560; st.big = false; save(); place(); });
+  addGrip(el, st, save, () => { el.style.height = ''; });
   txt.addEventListener('click', () => {
     if (st.run) return;
     const inp = document.createElement('input'); inp.value = fmt(st.left); inp.setAttribute('aria-label', 'Durée (minutes:secondes)');
