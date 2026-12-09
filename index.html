@@ -342,20 +342,77 @@ input.blank:focus{outline:2px solid var(--accent);background:#fff}
 .vwin p{color:var(--soft);font-size:18px}
 .gsec{margin-top:30px}.gsec h2{font-size:28px}
 /* random student + scores */
-#pk{width:460px;height:340px;top:140px;right:540px}
+#pk{width:720px;height:500px;top:110px;right:300px}
+.pkmap{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff 0%,#fdf1f5 70%)}
+.pkmap svg{grid-row:2;width:100%;height:100%;padding:4px 12px 6px;box-sizing:border-box}
+.pkmap path{fill:#f4dbe3;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;transition:fill .25s}
+.pkmap path.hop{fill:#f0a9bf;transition:none}
+.pkmap path.on{fill:var(--accent-ink)}
+.pkpin{animation:pkdrop .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pkdrop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+.pkcard{grid-row:1;display:grid;justify-items:center;gap:0;padding:8px 16px 2px;text-align:center;min-width:0}
+.pkcard b{font:800 28px/1.05 Fraunces,Georgia,serif;color:#c9b6be;word-break:break-word}
+#pk .pkmap{container-type:size;grid-row:2}
+.pkedit{grid-row:1}.pkbar{grid-row:3}
+#pk .pkcard b{font-size:clamp(28px,min(14cqh,11cqw),96px)}
+.pkcard.win b{color:var(--accent-ink);animation:pkpop .5s cubic-bezier(.3,1.6,.5,1)}
+.pkcard span{font-weight:700;color:var(--soft);font-size:clamp(14px,4.5cqh,22px)}
+.pkcard span:empty{display:none}
 .pkbody{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;container-type:size}
 .pkedit{display:none;padding:10px 14px 0}
 #pk.edit .pkedit{display:block}
 #pkList{width:100%;height:110px;font:inherit;font-size:15px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;resize:vertical;background:#fff;color:var(--ink)}
 #pkList:focus{outline:none;border-color:var(--accent)}
 .pknote{font-size:12px;color:var(--soft);margin:4px 2px 0}
-.pkname{display:grid;place-items:center;text-align:center;padding:6px 12px;font:800 min(13cqw,26cqh)/1.05 Fraunces,Georgia,serif;color:#c9b6be;overflow:hidden;word-break:break-word}
-.pkname.win{color:var(--accent-ink);animation:pkpop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pkpop{from{transform:scale(.6)}}
 .pkbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 14px 14px;font-size:14px;color:var(--soft);font-weight:700}
 .pkbar label{display:flex;align-items:center;gap:6px}
 .pkbar .go{background:var(--accent);border-color:var(--accent);color:#3a1420;min-height:46px}
 .pkbar .sp{margin-left:auto;min-height:36px;font-size:13px;border-color:var(--line)}
+#hm{width:780px;height:540px;top:120px;right:200px}
+.hmbody{min-height:0;overflow:auto;container-type:size}
+.hmset{display:none;gap:10px;padding:12px 20px;max-width:620px;margin:0 auto}
+#hm.setup .hmset{display:grid}#hm.setup .hmplay{display:none}
+.hmf{display:grid;gap:5px;font-weight:700;font-size:14px;color:var(--soft)}
+.hmf i{font-weight:400}
+.hmf input,.hmrow select{font:inherit;font-size:17px;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;min-width:0}
+.hmf input:focus{outline:none;border-color:var(--accent)}
+.hmpw{display:flex;gap:6px}.hmpw input{flex:1;letter-spacing:.15em}
+.hmpw button{border:2px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;font-size:17px}
+.hmchars{display:flex;flex-wrap:wrap;gap:8px}
+.hmchars label{display:grid;justify-items:center;gap:2px;width:80px;padding:4px 3px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-size:11.5px;font-weight:700;color:var(--ink);text-align:center;line-height:1.15}
+.hmchars label:has(input:checked){border-color:var(--accent-ink);background:#fdeef2}
+.hmchars input{position:absolute;opacity:0;pointer-events:none}
+.hmchars svg{width:48px;height:42px}
+.hmrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:14px;color:var(--soft)}
+.hmrow label{display:flex;align-items:center;gap:8px}.hmrow select{font-size:15px;padding:6px 10px}
+.hmset .go{background:var(--accent);border-color:var(--accent);color:#3a1420;min-height:48px;padding:0 28px;font-size:17px}
+.hmplay{display:grid;grid-template-columns:minmax(150px,38%) 1fr;gap:10px;height:100%;padding:10px 16px 12px;min-height:0}
+.hmfig{width:100%;height:100%;min-height:0}
+.hmfig .gal{stroke:#8b6b4a;stroke-width:6;stroke-linecap:round;fill:none}
+.hmfig .rope{stroke:#b5894a;stroke-width:3;fill:none}
+.hmfig .man{stroke:var(--ink);stroke-width:5;stroke-linecap:round;fill:none}
+.hmfig .new{animation:hmin .35s ease-out}
+@keyframes hmin{from{opacity:0}}
+.hmfig.won .man-all{animation:hmjump .6s ease-in-out infinite alternate}
+@keyframes hmjump{to{transform:translateY(-8px)}}
+.hmright{display:grid;align-content:center;gap:10px;min-width:0}
+.hmhint{margin:0;color:var(--soft);font-weight:700;font-size:clamp(14px,3.6cqh,20px)}
+.hmhint:empty{display:none}
+.hmword{display:flex;flex-wrap:wrap;gap:6px 18px;font:800 clamp(24px,9cqh,60px)/1 Fraunces,Georgia,serif;color:var(--ink)}
+.hmword .w{display:flex;gap:.12em}
+.hmword .l{display:inline-grid;place-items:end center;min-width:.72em;border-bottom:.08em solid var(--ink);padding-bottom:.04em}
+.hmword .l.sym{border-color:transparent;min-width:.3em}
+.hmword .l.miss{color:#d33b5c}
+.hmmsg{margin:0;font:800 clamp(18px,6cqh,34px)/1.1 Fraunces,Georgia,serif;color:var(--accent-ink)}
+.hmmsg:empty{display:none}
+.hmkeys{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(34px,7cqh,52px),1fr));gap:6px}
+.hmkeys button{min-height:clamp(34px,7cqh,52px);padding:0;justify-content:center;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:800;font-size:clamp(15px,3.6cqh,22px);color:var(--ink)}
+.hmkeys button:hover:not(:disabled){border-color:var(--accent-ink)}
+.hmkeys button.ok{background:#dff3e6;border-color:#7cc596;color:#1f6b3a}
+.hmkeys button.ko{background:#f6f0f2;color:#c3b1b8;text-decoration:line-through}
+.hmkeys button:disabled{cursor:default}
+.hmlife{margin:0;font-size:14px;font-weight:700;color:var(--soft)}
 #sc{width:640px;height:340px;top:160px;right:100px}
 .fw .th span.scn{margin:0;min-width:16px;text-align:center;color:var(--ink);font-size:15px}
 .scteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));grid-auto-rows:minmax(150px,1fr);gap:10px;padding:12px;overflow:auto;min-height:0}
@@ -570,9 +627,34 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   <div class="pkbody">
     <div class="pkedit"><textarea id="pkList" placeholder="Colle ici la liste de la classe, un prénom par ligne" spellcheck="false" aria-label="Liste des élèves"></textarea>
       <p class="pknote">La liste n'est enregistrée nulle part : elle reste seulement dans cet onglet et disparaît quand tu le fermes.</p></div>
-    <div class="pkname" id="pkName" aria-live="polite">?</div>
+    <div class="pkmap"><svg id="pkSvg" viewBox="0 0 975 610" aria-hidden="true"></svg>
+      <div class="pkcard" id="pkCard"><b id="pkName" aria-live="polite">?</b><span id="pkWhere"></span></div></div>
     <div class="pkbar"><button type="button" class="go" id="pkGo">🎲 Tirer au sort</button>
       <label><input type="checkbox" id="pkNoRep" checked> Sans répéter</label><span id="pkInfo"></span><button type="button" id="pkClear" class="sp">Vider la liste</button></div>
+  </div>
+</div>
+
+<div id="hm" class="fw" role="dialog" aria-label="Hangman">
+  <div class="th"><span>Hangman · déplace-moi</span>
+    <button type="button" id="hmNew" title="Nouveau mot">✎</button><button type="button" id="hmFull" aria-label="Plein écran">⛶</button><button type="button" id="hmHide" aria-label="Fermer">✕</button></div>
+  <div class="hmbody">
+    <form class="hmset" id="hmSet" autocomplete="off">
+      <label class="hmf"><span>Mot secret</span><span class="hmpw"><input type="password" id="hmWord" placeholder="ex. Statue of Liberty" spellcheck="false" autocomplete="new-password" aria-label="Mot secret"><button type="button" id="hmPeek" title="Montrer / cacher le mot">👁</button></span></label>
+      <label class="hmf"><span>Indice <i>(facultatif, visible)</i></span><input id="hmHint" placeholder="ex. A famous monument in New York" spellcheck="false"></label>
+      <div class="hmf"><span>Personnage</span><div class="hmchars" id="hmChars"></div></div>
+      <div class="hmrow"><label>Erreurs permises <select id="hmLives"><option value="6">6</option><option value="8" selected>8</option><option value="10">10</option></select></label>
+        <button type="submit" class="go">Play ▶</button></div>
+    </form>
+    <div class="hmplay">
+      <svg class="hmfig" id="hmFig" viewBox="0 0 200 240" aria-hidden="true"></svg>
+      <div class="hmright">
+        <p class="hmhint" id="hmHintOut"></p>
+        <div class="hmword" id="hmOut" aria-live="polite"></div>
+        <p class="hmmsg" id="hmMsg"></p>
+        <div class="hmkeys" id="hmKeys"></div>
+        <p class="hmlife" id="hmLife"></p>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -613,7 +695,8 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js?v=20"></script>
+<script src="data.js?v=21"></script>
+<script src="usmap.js?v=1"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -970,6 +1053,7 @@ const TI = {
   dico: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M8 7h8M8 11h6"/></svg>',
   list: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',
   dice: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  hang: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h9M6 21V3h10v3"/><circle cx="16" cy="8.5" r="2.5"/><path d="M16 11v5M16 13l-2.5 2M16 13l2.5 2M16 16l-2 3.5M16 16l2 3.5"/></svg>',
   trophy: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6"/></svg>',
   board: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21l4-5 4 5M7 8h6M7 11h9"/></svg>',
   notes: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16"/><path d="M14.5 4.5l5 5L9 20H4v-5z"/></svg>',
@@ -986,16 +1070,16 @@ function toolCards(){
     <button type="button" class="tool" data-nt><span class="ti">${TI.notes}</span><b>Notes</b><span>Un bloc-notes déplaçable et redimensionnable, gardé d'une page à l'autre.</span></button>
     <button type="button" class="tool" data-nz><span class="ti">${TI.mic}</span><b>Hush Hour</b><span>Le micro écoute la classe : dans le calme, les animaux arrivent dans un paysage anglophone ; trop de bruit, ils s'enfuient.</span></button>
     <button type="button" class="tool" data-pk><span class="ti">${TI.dice}</span><b>Élève au hasard</b><span>Colle la liste de la classe et tire un prénom. Rien n'est enregistré : la liste disparaît quand tu fermes l'onglet.</span></button>
+    <button type="button" class="tool" data-hm><span class="ti">${TI.hang}</span><b>Hangman</b><span>Tape un mot secret (il reste caché), choisis le personnage : Christopher Columbus, un soldat américain, un cowboy…</span></button>
     <button type="button" class="tool" data-sc><span class="ti">${TI.trophy}</span><b>Scores des équipes</b><span>De 2 à 8 équipes, avec leurs noms et leurs points, pour les quiz et jeux en classe.</span></button>
-    <a class="tool" href="#tableau"><span class="ti">${TI.board}</span><b>Tableau libre</b><span>L'heure, la date en anglais et une grande page pour écrire ou dessiner.</span></a>
-    <a class="tool" href="#games"><span class="ti">${TI.games}</span><b>Games</b><span>Quiz et jeux de vocabulaire, à faire ensemble ou en autonomie.</span></a>
-    <a class="tool" href="#vocab"><span class="ti">${TI.vocab}</span><b>Vocabulary Lab</b><span>Tous les lexiques, avec flashcards et jeux pour les apprendre.</span></a>`;
+    <a class="tool" href="#tableau"><span class="ti">${TI.board}</span><b>Tableau libre</b><span>L'heure, la date en anglais et une grande page pour écrire ou dessiner.</span></a>`;
 }
 function wireWR(){
   $('#app').querySelectorAll('[data-wc]').forEach(b => b.addEventListener('click', () => WC.show()));
   $('#app').querySelectorAll('[data-nt]').forEach(b => b.addEventListener('click', () => NT.show()));
   $('#app').querySelectorAll('[data-nz]').forEach(b => b.addEventListener('click', () => NZ.show()));
   $('#app').querySelectorAll('[data-pk]').forEach(b => b.addEventListener('click', () => PK.show()));
+  $('#app').querySelectorAll('[data-hm]').forEach(b => b.addEventListener('click', () => HM.show()));
   $('#app').querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => SC.show()));
   $('#app').querySelectorAll('form.wr').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault();
@@ -1437,6 +1521,11 @@ const ss = {get(k){ try { return sessionStorage.getItem(k); } catch(e) { return 
 const PK = (() => {
   const {el, st, save, place} = floatWin('pk', 'teb-pk-win', {});
   const ta = $('#pkList'), out = $('#pkName'), info = $('#pkInfo'), noRep = $('#pkNoRep');
+  const svg = $('#pkSvg'), card = $('#pkCard'), where = $('#pkWhere');
+  const ST = (window.USMAP || []).filter(x => x.n !== 'District of Columbia');
+  svg.innerHTML = (window.USMAP || []).map(x => `<path d="${x.d}"><title>${esc(x.n)}</title></path>`).join('') + '<g id="pkPin"></g>';
+  const P = [...svg.querySelectorAll('path')].filter((p, i) => window.USMAP[i].n !== 'District of Columbia');
+  const clearMap = () => { P.forEach(p => p.classList.remove('hop', 'on')); $('#pkPin').innerHTML = ''; where.textContent = ''; };
   let left = [];
   const names = () => ta.value.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
   const keep = () => ss.set('teb-pk', JSON.stringify({list: ta.value, left, noRep: noRep.checked}));
@@ -1451,15 +1540,25 @@ const PK = (() => {
     const all = names(); if (!all.length) { ta.focus(); return; }
     if (noRep.checked) { left = left.filter(x => all.includes(x)); if (!left.length) left = all.slice(); }
     const pool = noRep.checked ? left : all, pick = pool[Math.floor(Math.random() * pool.length)];
-    clearInterval(spin); let k = 0; out.classList.remove('win');
+    clearInterval(spin); let k = 0; card.classList.remove('win'); clearMap();
+    const si = Math.floor(Math.random() * ST.length);
     spin = setInterval(() => {
       out.textContent = all[Math.floor(Math.random() * all.length)];
-      if (++k > 14) { clearInterval(spin); out.textContent = pick; out.classList.add('win'); if (noRep.checked) left = left.filter(x => x !== pick); keep(); ui(); }
-    }, 70);
+      P.forEach(p => p.classList.remove('hop')); if (P.length) P[Math.floor(Math.random() * P.length)].classList.add('hop');
+      if (++k > 18) {
+        clearInterval(spin); out.textContent = pick; card.classList.add('win');
+        if (P.length) {
+          P.forEach(p => p.classList.remove('hop')); P[si].classList.add('on');
+          const [x, y] = ST[si].c; where.textContent = '📍 ' + ST[si].n;
+          $('#pkPin').innerHTML = `<g transform="translate(${x} ${y})"><g class="pkpin"><path d="M0 0C-6-12-20-20-20-34a20 20 0 0 1 40 0C20-20 6-12 0 0Z" style="fill:#e8456b;stroke:#fff;stroke-width:3"/><circle cy="-34" r="7" fill="#fff"/></g></g>`;
+        }
+        if (noRep.checked) left = left.filter(x => x !== pick); keep(); ui();
+      }
+    }, 80);
   }
   $('#pkGo').addEventListener('click', draw);
   $('#pkEdit').addEventListener('click', () => el.classList.toggle('edit'));
-  $('#pkClear').addEventListener('click', () => { ta.value = ''; left = []; out.textContent = '?'; out.classList.remove('win'); ss.del('teb-pk'); ui(); el.classList.add('edit'); ta.focus(); });
+  $('#pkClear').addEventListener('click', () => { ta.value = ''; left = []; out.textContent = '?'; card.classList.remove('win'); clearMap(); ss.del('teb-pk'); ui(); el.classList.add('edit'); ta.focus(); });
   ta.addEventListener('input', () => { left = []; keep(); ui(); });
   noRep.addEventListener('change', () => { left = []; keep(); ui(); });
   $('#pkFull').addEventListener('click', () => toggleFull(el));
@@ -1495,6 +1594,110 @@ const SC = (() => {
   st.on = false; place(); draw();
   return { show(){ st.on = true; save(); place(); bringFront(el); } };
 })();
+/* ---------- Hangman ---------- */
+const HM = (() => {
+  const {el, st, save, place} = floatWin('hm', 'teb-hm-win', {});
+  const fig = $('#hmFig'), out = $('#hmOut'), keys = $('#hmKeys'), msg = $('#hmMsg'), life = $('#hmLife'), hintOut = $('#hmHintOut');
+  const wIn = $('#hmWord'), hIn = $('#hmHint'), lives = $('#hmLives');
+  // head centre (140,70), r 22
+  const C = {
+    columbus: {nom: 'Christopher Columbus',
+      hat: '<path d="M106 53Q140 36 174 53Q140 61 106 53Z" fill="#2b2b2b"/><path d="M121 51Q123 29 140 29Q157 29 159 51Z" fill="#2b2b2b"/><path d="M151 33Q171 15 182 27Q168 28 155 40Z" fill="#c0392b"/>',
+      neck: '<ellipse cx="140" cy="95" rx="17" ry="5" fill="#fff" stroke="#999" stroke-width="1.5"/>',
+      item: '<rect x="160" y="128" width="30" height="7" rx="2" fill="#b8860b" stroke="#7a5a10" transform="rotate(-35 168 140)"/>'},
+    soldier: {nom: 'American soldier',
+      hat: '<path d="M115 63Q115 37 140 37Q165 37 165 63Z" fill="#5b6b35"/><rect x="111" y="60" width="58" height="6" rx="3" fill="#4a5a28"/>',
+      neck: '<path d="M136 96l4 14 4-14" fill="none" stroke="#999" stroke-width="1.5"/><rect x="137" y="109" width="6" height="8" rx="1" fill="#bbb"/>',
+      item: '<path d="M168 140V96" stroke="#7a5a3a" stroke-width="3"/><rect x="168" y="96" width="28" height="18" fill="#fff" stroke="#bbb"/><path d="M168 99.5h28M168 106.5h28M168 113h28" stroke="#c8102e" stroke-width="2.6"/><rect x="168" y="96" width="12" height="9" fill="#1d3a8a"/>'},
+    cowboy: {nom: 'Cowboy',
+      hat: '<path d="M102 54Q106 60 140 60Q174 60 178 54Q172 51 140 54Q108 51 102 54Z" fill="#8b5a2b"/><path d="M120 55Q117 30 132 33Q140 37 148 33Q163 30 160 55Z" fill="#9c6a35"/><path d="M121 50h38" stroke="#5a3a1a" stroke-width="3"/>',
+      neck: '<path d="M126 92h28l-14 15Z" fill="#c0392b"/>',
+      item: '<ellipse cx="182" cy="152" rx="13" ry="9" fill="none" stroke="#b5894a" stroke-width="3"/><path d="M168 140l6 6" stroke="#b5894a" stroke-width="3"/>'},
+    sherlock: {nom: 'Sherlock Holmes',
+      hat: '<path d="M117 61Q117 39 140 39Q163 39 163 61Z" fill="#9a7b48"/><path d="M128 42V61M140 39V61M152 42V61M118 52H162" stroke="#6e5530" stroke-width="1.5"/><path d="M112 61l14-3-4 8ZM168 61l-14-3 4 8Z" fill="#6e5530"/>',
+      neck: '',
+      item: '<path d="M168 140l7-9" stroke="#5a3a1a" stroke-width="4" stroke-linecap="round"/><circle cx="181" cy="123" r="9" fill="rgba(180,220,255,.5)" stroke="#555" stroke-width="3"/>'},
+    astronaut: {nom: 'Astronaut',
+      back: '<rect x="122" y="96" width="36" height="44" rx="6" fill="#e5e5e5" stroke="#999" stroke-width="2"/>',
+      over: '<circle cx="140" cy="70" r="31" fill="rgba(150,200,255,.25)" stroke="#8a9aa8" stroke-width="3.5"/><path d="M122 56q6-10 16-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+      hat: '', neck: '',
+      item: '<path d="M168 140V102" stroke="#999" stroke-width="2.5"/><rect x="168" y="102" width="24" height="15" fill="#fff" stroke="#bbb"/><path d="M168 105h24M168 111h24" stroke="#c8102e" stroke-width="2.2"/><rect x="168" y="102" width="10" height="7.5" fill="#1d3a8a"/>'},
+    pirate: {nom: 'Pirate',
+      hat: '<path d="M108 55Q140 26 172 55Q140 45 108 55Z" fill="#222"/><circle cx="140" cy="45" r="4" fill="#fff"/>',
+      face: '<path d="M119 62L161 67" stroke="#222" stroke-width="2"/><circle cx="132" cy="68" r="6" fill="#222"/>',
+      neck: '',
+      item: '<path d="M168 140v7a6 6 0 1 1-8 5" fill="none" stroke="#888" stroke-width="3.5" stroke-linecap="round"/>'},
+    king: {nom: 'The King',
+      hat: '<path d="M121 53V33l10 10 9-15 9 15 10-10v20Z" fill="#e8b923" stroke="#b8860b" stroke-width="2"/><circle cx="140" cy="45" r="3" fill="#c0392b"/>',
+      neck: '<path d="M122 94q18 10 36 0" fill="none" stroke="#7a1f3d" stroke-width="5"/>',
+      item: '<path d="M168 140l10-28" stroke="#b8860b" stroke-width="4" stroke-linecap="round"/><circle cx="179" cy="109" r="5" fill="#e8b923" stroke="#b8860b" stroke-width="1.5"/>'}
+  };
+  let ch = 'columbus', word = '', found = new Set(), tried = new Set(), err = 0, max = 8, over = false;
+  $('#hmChars').innerHTML = Object.entries(C).map(([k, c]) => `<label><input type="radio" name="hmc" value="${k}"${k === ch ? ' checked' : ''}><svg viewBox="100 20 82 80">${c.back || ''}<circle cx="140" cy="70" r="22" fill="#fff" stroke="#2a1f24" stroke-width="4"/>${c.face || ''}${c.hat}${c.over || ''}</svg>${esc(c.nom)}</label>`).join('');
+  const base = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+  const isL = x => /[A-Z]/.test(base(x));
+  const need = () => new Set([...word].filter(isL).map(base));
+  function figure(){
+    const n = over && err >= max ? 10 : Math.min(10, Math.ceil(err * 10 / max)), c = C[ch], won = over && err < max;
+    const P = [
+      '<path class="gal" d="M20 228H120"/>', '<path class="gal" d="M50 228V18"/>', '<path class="gal" d="M47 18H142M50 52L84 18"/>', won ? '' : '<path class="rope" d="M140 18V48"/>',
+      `${c.back || ''}<circle class="man" cx="140" cy="70" r="22" fill="#fff"/>` +
+        (n >= 10 && !won ? '<path d="M129 63l7 7M136 63l-7 7M145 63l7 7M152 63l-7 7" stroke="#2a1f24" stroke-width="2.5" stroke-linecap="round"/><path d="M132 82q8-5 16 0" fill="none" stroke="#2a1f24" stroke-width="2.5" stroke-linecap="round"/>'
+         : `<circle cx="132" cy="68" r="2.8" fill="#2a1f24"/><circle cx="148" cy="68" r="2.8" fill="#2a1f24"/><path d="${won ? 'M130 77q10 9 20 0' : 'M133 80h14'}" fill="none" stroke="#2a1f24" stroke-width="2.5" stroke-linecap="round"/>`) + (c.face || '') + c.hat + (c.over || ''),
+      '<path class="man" d="M140 92V160"/>' + (c.neck || ''),
+      `<path class="man" d="${won ? 'M140 110L114 84' : 'M140 110L112 140'}"/>`,
+      `<path class="man" d="${won ? 'M140 110L166 84' : 'M140 110L168 140'}"/>` + (won ? '' : c.item),
+      '<path class="man" d="M140 160L118 206"/>', '<path class="man" d="M140 160L162 206"/>'
+    ];
+    const order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], show = won ? 10 : n;
+    const prev = +fig.dataset.n || 0;
+    fig.innerHTML = '<g class="man-all">' + order.slice(0, show).map((i, k) => `<g${k >= prev && !won ? ' class="new"' : ''}>${P[i]}</g>`).join('') + '</g>';
+    fig.dataset.n = show; fig.classList.toggle('won', won);
+  }
+  function render(){
+    const lose = over && err >= max;
+    out.innerHTML = word.split(/(\s+)/).filter(w => w.trim()).map(w => `<span class="w">${[...w].map(x => {
+      if (!isL(x)) return `<span class="l sym">${esc(x)}</span>`;
+      const k = found.has(base(x));
+      return `<span class="l${!k && lose ? ' miss' : ''}">${k || lose ? esc(x.toUpperCase()) : '&nbsp;'}</span>`;
+    }).join('')}</span>`).join('');
+    keys.querySelectorAll('button').forEach(b => { const L = b.dataset.k; b.className = tried.has(L) ? (need().has(L) ? 'ok' : 'ko') : ''; b.disabled = tried.has(L) || over; });
+    life.textContent = over ? '' : `Mistakes: ${err} / ${max}`;
+    msg.textContent = !over ? '' : lose ? 'Game over! The word was…' : 'Well done! 🎉 You saved him!';
+    figure();
+  }
+  function guess(L){
+    if (over || tried.has(L) || !word) return;
+    tried.add(L);
+    if (need().has(L)) found.add(L); else err++;
+    if ([...need()].every(x => found.has(x)) || err >= max) over = true;
+    render();
+  }
+  keys.innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(L => `<button type="button" data-k="${L}">${L}</button>`).join('');
+  keys.addEventListener('click', e => { const b = e.target.closest('button'); if (b) guess(b.dataset.k); });
+  document.addEventListener('keydown', e => {
+    if (!st.on || el.classList.contains('setup') || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
+    const L = base(e.key); if (/^[A-Z]$/.test(L)) { e.preventDefault(); guess(L); }
+  });
+  function setup(){ el.classList.add('setup'); wIn.value = ''; wIn.type = 'password'; setTimeout(() => wIn.focus(), 50); }
+  $('#hmSet').addEventListener('submit', e => {
+    e.preventDefault();
+    const w = wIn.value.trim().replace(/\s+/g, ' ');
+    if (!w || ![...w].some(isL)) { wIn.focus(); return; }
+    word = w; found = new Set(); tried = new Set(); err = 0; over = false; max = +lives.value;
+    ch = (el.querySelector('[name=hmc]:checked') || {}).value || 'columbus';
+    hintOut.textContent = hIn.value.trim() ? '💡 ' + hIn.value.trim() : '';
+    wIn.value = ''; wIn.type = 'password'; fig.dataset.n = 0;
+    el.classList.remove('setup'); render();
+  });
+  $('#hmPeek').addEventListener('click', () => { wIn.type = wIn.type === 'password' ? 'text' : 'password'; wIn.focus(); });
+  $('#hmNew').addEventListener('click', setup);
+  $('#hmFull').addEventListener('click', () => toggleFull(el));
+  $('#hmHide').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); st.on = false; save(); place(); });
+  st.on = false; place(); el.classList.add('setup');
+  return { show(){ st.on = true; save(); place(); bringFront(el); if (!word || over) setup(); } };
+})();
+
 const WC = (() => {
   const K = 'teb-nuage', el = $('#wc'), area = $('#wcArea'), inp = $('#wcIn'), q = $('#wcQ');
   let st = {q: '', w: [], on: false, x: null, y: null, big: false, mode: 'ok'};
@@ -1736,18 +1939,17 @@ $('#bClear').addEventListener('click', e => {
     <button type="button" data-d="nt"><span class="ti">${TI.notes}</span>Notes</button>
     <button type="button" data-d="nz"><span class="ti">${TI.mic}</span>Hush Hour</button>
     <button type="button" data-d="pk"><span class="ti">${TI.dice}</span>Élève au hasard</button>
+    <button type="button" data-d="hm"><span class="ti">${TI.hang}</span>Hangman</button>
     <button type="button" data-d="sc"><span class="ti">${TI.trophy}</span>Scores des équipes</button>
     ${W ? `<a href="${esc(W.url)}" target="_blank" rel="noopener"><span class="ti">${TI.link}</span>${esc(W.titre)} ↗</a>` : ''}
     <a href="#tableau"><span class="ti">${TI.board}</span>Tableau libre</a>
-    <a href="#vocab"><span class="ti">${TI.vocab}</span>Vocabulary Lab</a>
-    <a href="#games"><span class="ti">${TI.games}</span>Games</a>
     <form class="dwr"><input name="w" placeholder="WordReference : un mot" aria-label="Mot à chercher dans WordReference" autocomplete="off">
       <span><button type="submit" value="enfr">EN → FR</button><button type="submit" value="fren">FR → EN</button></span></form>`;
   const open = o => { pan.hidden = !o; btn.setAttribute('aria-expanded', o); btn.classList.toggle('on', o); };
   btn.addEventListener('click', e => { e.stopPropagation(); open(pan.hidden); });
   document.addEventListener('pointerdown', e => { if (!pan.hidden && !e.target.closest('#dock')) open(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) open(false); });
-  const act = {timer: () => T.show(), wc: () => WC.show(), nt: () => NT.show(), nz: () => NZ.show(), pk: () => PK.show(), sc: () => SC.show()};
+  const act = {timer: () => T.show(), wc: () => WC.show(), nt: () => NT.show(), nz: () => NZ.show(), pk: () => PK.show(), sc: () => SC.show(), hm: () => HM.show()};
   pan.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { act[b.dataset.d](); open(false); }));
   pan.querySelectorAll('a').forEach(a => a.addEventListener('click', () => open(false)));
   pan.querySelector('form').addEventListener('submit', e => {
