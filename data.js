@@ -340,7 +340,13 @@ window.BOARD = {
           ]}
         ]},
         { titre: "Créer et recréer", sequences: [] },
-        { titre: "Les pays du Commonwealth : héritages, unité, diversité", sequences: [] }
+        { titre: "Les pays du Commonwealth : héritages, unité, diversité", sequences: [
+          { titre: "The Commonwealth", sousTitre: "Héritages, unité, diversité", seances: [
+            { id: "2nde-cw-0", titre: "Séance 0 : Your Commonwealth country", objectif: "Chaque élève reçoit un pays du Commonwealth.", ressources: [
+              { type: "document", titre: "Les pays par région (avec tirage au sort)", fichier: "documents/commonwealth/pays.html" }
+            ]}
+          ]}
+        ]}
       ]
     },
     {

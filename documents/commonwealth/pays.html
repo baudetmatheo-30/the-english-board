@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<title>Your Commonwealth country</title>
+<style>
+body{margin:0;padding:3.5vw 4vw;font:clamp(17px,1.8vw,26px)/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;color:#30232a;background:#fdf1f4}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:2.2vw}
+h1{font:800 clamp(30px,4vw,56px)/1.05 Fraunces,Georgia,serif;margin:0}
+h2{font:800 1.05em/1.15 Fraunces,Georgia,serif;margin:0 0 .5em;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+.reg{background:#fff;border-radius:18px;padding:1.1em 1.2em;border-top:7px solid var(--c);box-shadow:0 8px 22px -16px rgba(140,50,85,.5)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:.25em}
+li{padding:.12em .5em;border-radius:10px;transition:background .3s,color .3s}
+li.out{color:#b9a7ae;text-decoration:line-through}
+li.pick{background:var(--c);color:#fff;font-weight:700;transform:scale(1.06)}
+button{font:700 .7em "Atkinson Hyperlegible",sans-serif;min-height:46px;padding:8px 18px;border-radius:12px;border:2px solid #30232a;background:#fff;cursor:pointer}
+button.main{background:#f0a3b6;border-color:#f0a3b6}
+#left{font-size:.7em;color:#7f6872;margin-right:8px}
+</style></head><body>
+<header><h1>Your Commonwealth country</h1>
+<div><span id="left"></span><button class="main" id="draw">Draw a country</button> <button id="reset">Reset</button></div></header>
+<div class="grid">
+<section class="reg" style="--c:#c0567a"><h2>The Caribbean</h2><ul><li>Jamaica</li><li>Barbados</li><li>The Bahamas</li><li>Trinidad and Tobago</li><li>Guyana</li></ul></section>
+<section class="reg" style="--c:#c27a2c"><h2>West and Central Africa</h2><ul><li>Nigeria</li><li>Ghana</li><li>Cameroon</li><li>Togo</li><li>Gabon</li></ul></section>
+<section class="reg" style="--c:#8a6a2a"><h2>East and Southern Africa</h2><ul><li>Kenya</li><li>South Africa</li><li>Uganda</li><li>Tanzania</li><li>Mozambique</li></ul></section>
+<section class="reg" style="--c:#7a4fa0"><h2>South Asia</h2><ul><li>India</li><li>Pakistan</li><li>Bangladesh</li><li>Sri Lanka</li><li>Malaysia</li></ul></section>
+<section class="reg" style="--c:#2f7d6b"><h2>Indigenous voices and the Pacific</h2><ul><li>Canada</li><li>Australia</li><li>New Zealand</li><li>Fiji</li><li>Samoa</li></ul></section>
+<section class="reg" style="--c:#3b5f9a"><h2>The mediators</h2><ul><li>Singapore</li><li>Cyprus</li><li>Malta</li><li>Belize</li><li>Rwanda</li></ul></section>
+</div>
+<script>
+const K='teb-commonwealth-drawn', li=[...document.querySelectorAll('li')];
+let out=new Set(JSON.parse(localStorage.getItem(K)||'[]'));
+const paint=()=>{li.forEach(l=>l.classList.toggle('out',out.has(l.textContent)));document.getElementById('left').textContent=(li.length-out.size)+' / '+li.length+' left';};
+document.getElementById('draw').onclick=()=>{
+  const free=li.filter(l=>!out.has(l.textContent)); if(!free.length) return;
+  li.forEach(l=>l.classList.remove('pick'));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; let n=reduce?0:14;
+  const step=()=>{const l=free[Math.floor(Math.random()*free.length)];li.forEach(x=>x.classList.remove('pick'));l.classList.add('pick');
+    if(n-->0) setTimeout(step,70+(14-n)*12); else {out.add(l.textContent);localStorage.setItem(K,JSON.stringify([...out]));document.getElementById('left').textContent=(li.length-out.size)+' / '+li.length+' left';}};
+  step();
+};
+document.getElementById('reset').onclick=()=>{out.clear();localStorage.removeItem(K);li.forEach(l=>l.classList.remove('pick'));paint();};
+paint();
+</script>
+</body></html>
