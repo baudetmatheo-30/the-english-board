@@ -341,14 +341,41 @@ input.blank:focus{outline:2px solid var(--accent);background:#fff}
 .vwin{text-align:center;padding:16px}.vwin b{font:800 clamp(40px,7vw,80px)/1 Fraunces,serif;color:var(--c);display:block;margin-bottom:8px}
 .vwin p{color:var(--soft);font-size:18px}
 .gsec{margin-top:30px}.gsec h2{font-size:28px}
+/* random student + scores */
+#pk{width:460px;height:340px;top:140px;right:540px}
+.pkbody{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;container-type:size}
+.pkedit{display:none;padding:10px 14px 0}
+#pk.edit .pkedit{display:block}
+#pkList{width:100%;height:110px;font:inherit;font-size:15px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;resize:vertical;background:#fff;color:var(--ink)}
+#pkList:focus{outline:none;border-color:var(--accent)}
+.pknote{font-size:12px;color:var(--soft);margin:4px 2px 0}
+.pkname{display:grid;place-items:center;text-align:center;padding:6px 12px;font:800 min(13cqw,26cqh)/1.05 Fraunces,Georgia,serif;color:#c9b6be;overflow:hidden;word-break:break-word}
+.pkname.win{color:var(--accent-ink);animation:pkpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pkpop{from{transform:scale(.6)}}
+.pkbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 14px 14px;font-size:14px;color:var(--soft);font-weight:700}
+.pkbar label{display:flex;align-items:center;gap:6px}
+.pkbar .go{background:var(--accent);border-color:var(--accent);color:#3a1420;min-height:46px}
+.pkbar .sp{margin-left:auto;min-height:36px;font-size:13px;border-color:var(--line)}
+#sc{width:640px;height:340px;top:160px;right:100px}
+.fw .th span.scn{margin:0;min-width:16px;text-align:center;color:var(--ink);font-size:15px}
+.scteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));grid-auto-rows:minmax(150px,1fr);gap:10px;padding:12px;overflow:auto;min-height:0}
+.team{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;border-radius:18px;padding:10px;background:color-mix(in srgb,var(--k) 9%,#fff);border:2px solid color-mix(in srgb,var(--k) 30%,#fff);text-align:center;container-type:size;min-height:0}
+.team.top{border-color:var(--k);box-shadow:0 12px 26px -16px var(--k)}
+.team.top::before{content:"👑";position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:20px}
+.team input{font:800 18px/1.2 Fraunces,serif;color:var(--k);border:0;border-bottom:2px dashed transparent;background:transparent;text-align:center;width:100%;min-width:0}
+.team input:focus{outline:none;border-bottom-color:var(--k)}
+.team b{display:grid;place-items:center;font:800 min(48cqh,40cqw)/1 Fraunces,serif;color:var(--k);font-variant-numeric:tabular-nums}
+.pts{display:flex;gap:4px}
+.pts button{min-height:38px;min-width:0;flex:1;padding:2px 4px;font-size:15px;border:0;background:var(--k);color:#fff;border-radius:10px;justify-content:center}
+.pts button:first-child{background:#fff;color:var(--k);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 40%,#fff)}
 /* tool dock */
-#dock{position:fixed;left:16px;bottom:16px;z-index:9000}
-#dBtn{min-height:52px;border-radius:999px;padding:6px 18px 6px 7px;background:var(--accent-ink);border-color:var(--accent-ink);color:#fff;box-shadow:0 14px 30px -12px rgba(120,30,60,.6)}
-#dBtn:hover{filter:brightness(1.1);background:var(--accent-ink)}
-#dBtn .ti{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+#dock{position:fixed;left:12px;bottom:12px;z-index:9000}
+#dBtn{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:999px;background:var(--accent-ink);border-color:var(--accent-ink);color:#fff;box-shadow:0 10px 22px -10px rgba(120,30,60,.6);opacity:.88}
+#dBtn:hover,#dBtn.on{opacity:1;filter:brightness(1.1);background:var(--accent-ink)}
+#dBtn .ti{display:grid;place-items:center}
 #dBtn .ti svg{width:22px;height:22px}
-#dBtn.on{background:var(--ink);border-color:var(--ink)}
-.dpanel{position:absolute;left:0;bottom:64px;width:300px;max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 26px 50px -20px rgba(120,40,70,.5);padding:8px;display:grid;gap:2px}
+#dBtn .lab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dpanel{position:absolute;left:0;bottom:56px;width:300px;max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 26px 50px -20px rgba(120,40,70,.5);padding:8px;display:grid;gap:2px}
 .dpanel>button,.dpanel>a{display:flex;align-items:center;gap:12px;border:0;background:transparent;min-height:48px;padding:4px 10px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;width:100%;justify-content:flex-start}
 .dpanel>button:hover,.dpanel>a:hover{background:#fbe8ee}
 .dpanel .ti{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 22%,#fff);color:var(--accent-ink);flex:none}
@@ -357,21 +384,21 @@ input.blank:focus{outline:2px solid var(--accent);background:#fff}
 .dwr input{font:inherit;min-height:42px;border:2px solid var(--line);border-radius:12px;padding:4px 12px;background:#fff;color:var(--ink)}
 .dwr span{display:flex;gap:6px}.dwr button{flex:1;min-height:38px;font-size:14px;justify-content:center}
 /* free board */
-.board{position:fixed;inset:0;z-index:15;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--bg)}
-.bhead{position:relative;min-height:160px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 24px;color:#fff;overflow:hidden;background:linear-gradient(135deg,#8c3c5a,#c2571a)}
-.bhead .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bclock{position:relative;z-index:2;display:grid;line-height:1}
-.bclock b{font:800 clamp(56px,8vw,108px)/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;text-shadow:0 2px 18px rgba(0,0,0,.4)}
-.bclock span{font-size:clamp(18px,2vw,26px);font-weight:700;margin-top:8px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.bclock i{font:italic 700 clamp(16px,1.6vw,20px)/1.2 Fraunces,serif;margin-top:6px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.bbar{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(255,250,251,.93);backdrop-filter:blur(8px);padding:6px;border-radius:18px;color:var(--ink)}
-.bbar button,.bbar .btn{min-height:42px;font-size:15px;padding:4px 12px;border:1px solid var(--line);background:#fff}
+.board{position:fixed;inset:0;z-index:15;display:grid;grid-template-rows:auto minmax(0,1fr);background:#fdf6f8}
+.bhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;padding:14px 24px 6px}
+
+.bclock{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bclock b{font:800 clamp(40px,5vw,60px)/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bclock span{font-size:clamp(16px,1.6vw,20px);font-weight:600;color:var(--soft)}
+
+.bbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.bbar button,.bbar .btn{min-height:38px;min-width:38px;font-size:14px;padding:2px 10px;border:0;background:transparent;color:var(--soft);border-radius:10px;justify-content:center}.bbar button:hover,.bbar .btn:hover{background:#fbe8ee;color:var(--ink)}.bsep{width:1px;height:22px;background:var(--line);margin:0 4px}
 .bseg{display:flex;gap:4px;align-items:center}
-.bbar [data-m].on{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
-.bcol button[data-c]:not([data-c=erase]){width:32px;min-height:32px;padding:0;border-radius:999px;background:var(--k);border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
-.bcol button.on{box-shadow:0 0 0 3px var(--accent-ink)!important}
-.bpage{position:relative;margin:16px 16px 82px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 40px -26px rgba(140,50,85,.5);overflow:hidden}
-#bTxt{position:absolute;inset:0;width:100%;height:100%;border:0;resize:none;outline:none;padding:0 1em;font:500 var(--bfs,34px)/1.5 Outfit,sans-serif;color:var(--ink);background:transparent;background-image:repeating-linear-gradient(transparent 0 calc(1.5em - 1px),#f3e1e7 calc(1.5em - 1px) 1.5em);background-attachment:local}
+.bbar [data-m].on{background:#fbe3ea;color:var(--accent-ink)}
+.bcol button[data-c]:not([data-c=erase]){width:22px;min-width:22px;min-height:22px;height:22px;padding:0;border-radius:999px;background:var(--k);margin:0 3px}.bcol button[data-c]:not([data-c=erase]):hover{background:var(--k)}
+.bcol button.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--k)}.bcol button[data-c=erase].on{background:#fbe3ea;color:var(--ink)}
+.bpage{position:relative;margin:4px 16px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);overflow:hidden}
+#bTxt{position:absolute;inset:0;width:100%;height:100%;border:0;resize:none;outline:none;padding:.5em 1em;font:500 var(--bfs,34px)/1.5 Outfit,sans-serif;color:var(--ink);background:transparent}
 #bCan{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}
 .bpage.pen #bCan{pointer-events:auto;cursor:crosshair}
 .hero{cursor:pointer}
@@ -532,13 +559,32 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
   <div class="nzmeter" title="Niveau sonore (le trait noir = le seuil)"><i id="nzLvl"></i><b id="nzThr"></b></div>
   <div class="nzctl"><button type="button" class="go" id="nzGo">🎤 Démarrer</button>
-    <select id="nzMode" aria-label="Paysage"></select><select id="nzRate" aria-label="Rythme d'arrivée des animaux"></select>
+    <select id="nzMode" aria-label="Paysage"></select><select id="nzRate" aria-label="Rythme d'arrivée des animaux"></select><select id="nzSnd" aria-label="Son quand c'est trop bruyant"></select>
     <label>Seuil <input type="range" id="nzSens" min="10" max="95" aria-label="Seuil de bruit"></label>
     <button type="button" id="nzReset" title="Recommencer (les animaux repartent)">↺</button></div>
 </div>
 
+<div id="pk" class="fw" role="dialog" aria-label="Élève au hasard">
+  <div class="th"><span>Élève au hasard · déplace-moi</span>
+    <button type="button" id="pkEdit" title="Modifier la liste">✎</button><button type="button" id="pkFull" aria-label="Plein écran">⛶</button><button type="button" id="pkHide" aria-label="Fermer">✕</button></div>
+  <div class="pkbody">
+    <div class="pkedit"><textarea id="pkList" placeholder="Colle ici la liste de la classe, un prénom par ligne" spellcheck="false" aria-label="Liste des élèves"></textarea>
+      <p class="pknote">La liste n'est enregistrée nulle part : elle reste seulement dans cet onglet et disparaît quand tu le fermes.</p></div>
+    <div class="pkname" id="pkName" aria-live="polite">?</div>
+    <div class="pkbar"><button type="button" class="go" id="pkGo">🎲 Tirer au sort</button>
+      <label><input type="checkbox" id="pkNoRep" checked> Sans répéter</label><span id="pkInfo"></span><button type="button" id="pkClear" class="sp">Vider la liste</button></div>
+  </div>
+</div>
+
+<div id="sc" class="fw" role="dialog" aria-label="Score des équipes">
+  <div class="th"><span>Scores · déplace-moi</span>
+    <button type="button" id="scMinus" title="Une équipe de moins">−</button><span class="scn" id="scN"></span><button type="button" id="scPlus" title="Une équipe de plus">+</button>
+    <button type="button" id="scZero" title="Remettre à zéro">↺</button><button type="button" id="scFull" aria-label="Plein écran">⛶</button><button type="button" id="scHide" aria-label="Fermer">✕</button></div>
+  <div class="scteams" id="scTeams"></div>
+</div>
+
 <div id="dock"><div class="dpanel" id="dPanel" hidden></div>
-  <button type="button" id="dBtn" aria-expanded="false" aria-controls="dPanel"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18M11 13v2h2v-2"/></svg></span>Outils</button></div>
+  <button type="button" id="dBtn" aria-expanded="false" aria-controls="dPanel" title="Outils"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18M11 13v2h2v-2"/></svg></span><span class="lab">Outils</span></button></div>
 
 <section id="proj" aria-label="Mode projection">
   <div class="pbar">
@@ -567,7 +613,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js?v=19"></script>
+<script src="data.js?v=20"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -923,6 +969,8 @@ const TI = {
   link: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   dico: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M8 7h8M8 11h6"/></svg>',
   list: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',
+  dice: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6"/></svg>',
   board: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21l4-5 4 5M7 8h6M7 11h9"/></svg>',
   notes: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16"/><path d="M14.5 4.5l5 5L9 20H4v-5z"/></svg>',
   mic: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',
@@ -937,6 +985,8 @@ function toolCards(){
     ${(B.outils || []).map(o => `<a class="tool" href="${esc(o.url)}" target="_blank" rel="noopener"><span class="ti">${TI.link}</span><b>${esc(o.titre)} ↗</b><span>${esc(o.texte || '')}</span></a>`).join('')}
     <button type="button" class="tool" data-nt><span class="ti">${TI.notes}</span><b>Notes</b><span>Un bloc-notes déplaçable et redimensionnable, gardé d'une page à l'autre.</span></button>
     <button type="button" class="tool" data-nz><span class="ti">${TI.mic}</span><b>Hush Hour</b><span>Le micro écoute la classe : dans le calme, les animaux arrivent dans un paysage anglophone ; trop de bruit, ils s'enfuient.</span></button>
+    <button type="button" class="tool" data-pk><span class="ti">${TI.dice}</span><b>Élève au hasard</b><span>Colle la liste de la classe et tire un prénom. Rien n'est enregistré : la liste disparaît quand tu fermes l'onglet.</span></button>
+    <button type="button" class="tool" data-sc><span class="ti">${TI.trophy}</span><b>Scores des équipes</b><span>De 2 à 8 équipes, avec leurs noms et leurs points, pour les quiz et jeux en classe.</span></button>
     <a class="tool" href="#tableau"><span class="ti">${TI.board}</span><b>Tableau libre</b><span>L'heure, la date en anglais et une grande page pour écrire ou dessiner.</span></a>
     <a class="tool" href="#games"><span class="ti">${TI.games}</span><b>Games</b><span>Quiz et jeux de vocabulaire, à faire ensemble ou en autonomie.</span></a>
     <a class="tool" href="#vocab"><span class="ti">${TI.vocab}</span><b>Vocabulary Lab</b><span>Tous les lexiques, avec flashcards et jeux pour les apprendre.</span></a>`;
@@ -945,6 +995,8 @@ function wireWR(){
   $('#app').querySelectorAll('[data-wc]').forEach(b => b.addEventListener('click', () => WC.show()));
   $('#app').querySelectorAll('[data-nt]').forEach(b => b.addEventListener('click', () => NT.show()));
   $('#app').querySelectorAll('[data-nz]').forEach(b => b.addEventListener('click', () => NZ.show()));
+  $('#app').querySelectorAll('[data-pk]').forEach(b => b.addEventListener('click', () => PK.show()));
+  $('#app').querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => SC.show()));
   $('#app').querySelectorAll('form.wr').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault();
     const w = f.w.value.trim(), d = (e.submitter && e.submitter.value) || 'enfr';
@@ -1259,76 +1311,55 @@ const NT = (() => {
 
 /* ---------- Hush Hour: animals come when the class is quiet ---------- */
 const HUSH = (() => {
-  const sky = (a, b) => `<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".8" stop-color="${b}"/></linearGradient></defs><rect width="400" height="240" fill="url(#hsky)"/>`;
-  const cloud = (x, y, s = 1) => `<g fill="#fff" opacity=".92" transform="translate(${x} ${y}) scale(${s})"><ellipse rx="30" ry="9"/><ellipse cx="14" cy="-7" rx="16" ry="10"/><ellipse cx="-10" cy="-5" rx="12" ry="7"/></g>`;
-  const sun = (x, y, r, c = '#ffd47e') => `<circle cx="${x}" cy="${y}" r="${r * 1.6}" fill="${c}" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
-  const dots = (list, r = 2.4) => list.map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
-  const pine = (x, y, h, c = '#5e8f6c') => `<g fill="${c}"><rect x="${x - 1.5}" y="${y - h * .2}" width="3" height="${h * .2}" fill="#7a5a44"/><polygon points="${x - h * .28},${y - h * .2} ${x},${y - h} ${x + h * .28},${y - h * .2}"/><polygon points="${x - h * .22},${y - h * .45} ${x},${y - h * 1.08} ${x + h * .22},${y - h * .45}"/></g>`;
-  const tufts = (list, c) => list.map(([x, y]) => `<path d="M${x - 6} ${y} q3 -9 6 -1 q2 -10 5 0 q3 -8 5 1z" fill="${c}"/>`).join('');
-  const wall = (y) => { let s = ''; for (let x = -6; x < 410; x += 11) s += `<rect x="${x}" y="${y + (x % 3)}" width="12" height="7" rx="3" fill="${x % 2 ? '#cfc6bb' : '#bfb5a9'}"/><rect x="${x + 5}" y="${y - 6 + (x % 2)}" width="11" height="7" rx="3" fill="#d8d0c6"/>`; return s; };
+  const img = k => `<image href="documents/hush/${k}.jpg" x="0" y="0" width="400" height="240" preserveAspectRatio="xMidYMid slice"/>`;
   const S = {
+    connemara: {nom: 'Connemara (Irlande)', lieu: "Connemara, Ireland · Teacher's Gallery",
+      zoo: [['🐑', 170, 166, 12], ['🐎', 210, 172, 14], ['🦊', 80, 236, 28], ['🐰', 300, 236, 22], ['🐑', 130, 160, 10], ['🦔', 200, 238, 20], ['🐄', 250, 176, 13], ['🐦', 360, 204, 14], ['🦅', 300, 60, 14], ['🦋', 140, 212, 14]]},
     countryside: {nom: 'Campagne anglaise', lieu: 'The Cotswolds, England',
-      svg: sky('#fbd6e1', '#fff4ea') + sun(330, 48, 20) + cloud(80, 48) + cloud(220, 30, .8) +
-        '<path d="M0 128 Q60 100 130 118 T260 108 T400 120 V240 H0Z" fill="#d3e6c6"/>' +
-        '<g transform="translate(96 116)"><rect x="-14" y="-12" width="18" height="12" fill="#ddd5cc"/><polygon points="-16,-12 -5,-20 6,-12" fill="#b9aea4"/><rect x="4" y="-22" width="8" height="22" fill="#d4cbc1"/><polygon points="4,-22 8,-40 12,-22" fill="#b9aea4"/></g>' +
-        '<path d="M0 152 Q100 124 210 146 T400 138 V240 H0Z" fill="#bddca8"/>' +
-        '<path d="M0 172 Q120 150 240 168 T400 160" stroke="#93bd7f" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-        '<g transform="translate(290 176)"><rect x="-22" y="-24" width="44" height="24" fill="#fff3dc"/><path d="M-28 -22 Q0 -50 28 -22Z" fill="#d6ad62"/><rect x="10" y="-44" width="6" height="12" fill="#b9876a"/><rect x="-4" y="-13" width="8" height="13" fill="#c0392b"/><rect x="-17" y="-18" width="8" height="7" fill="#9cc6dd"/><rect x="9" y="-18" width="8" height="7" fill="#9cc6dd"/><circle cx="-26" cy="-4" r="6" fill="#f3a6bd"/><circle cx="26" cy="-4" r="6" fill="#f7c6d4"/></g>' +
-        '<g transform="translate(336 182)"><rect x="-5" y="-22" width="10" height="22" rx="1.5" fill="#cf2b2b"/><rect x="-6" y="-25" width="12" height="4" rx="2" fill="#b72222"/><rect x="-3" y="-17" width="6" height="9" fill="#ffe9a8"/></g>' +
-        '<path d="M0 192 Q140 168 260 186 T400 180 V240 H0Z" fill="#a7d293"/>' + wall(200) +
-        dots([[40, 224, '#fff'], [110, 232, '#f48fb1'], [180, 222, '#ffd47e'], [250, 230, '#fff'], [320, 226, '#f48fb1'], [372, 234, '#ffd47e']]),
-      zoo: [['🐑', 60, 228, 30], ['🐄', 160, 186, 28], ['🐰', 230, 232, 22], ['🦊', 360, 218, 26], ['🦔', 300, 236, 20], ['🐑', 110, 166, 20], ['🦆', 205, 172, 17], ['🐎', 40, 160, 22], ['🐦', 296, 132, 14], ['🦋', 180, 110, 15]]},
+      zoo: [['🐑', 80, 182, 20], ['🐄', 150, 170, 20], ['🦊', 330, 236, 28], ['🐑', 190, 186, 18], ['🦔', 60, 236, 22], ['🐰', 110, 196, 14], ['🦆', 200, 150, 12], ['🐑', 140, 122, 10], ['🐦', 305, 70, 12], ['🦋', 250, 110, 14]]},
     coast: {nom: 'Côte de Cornouailles', lieu: 'Cornwall, England',
-      svg: sky('#fbd6e1', '#eef6fb') + sun(300, 46, 18) + cloud(200, 40) + cloud(360, 70, .7) +
-        '<path d="M290 118 Q340 102 400 110 V124 H290Z" fill="#b9cca2"/>' +
-        '<defs><linearGradient id="hsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8e2"/><stop offset="1" stop-color="#5eb2c8"/></linearGradient></defs><rect y="120" width="400" height="120" fill="url(#hsea)"/>' +
-        '<g stroke="#fff" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"><path d="M170 140 q8 -4 16 0 t16 0"/><path d="M250 160 q8 -4 16 0 t16 0"/><path d="M190 190 q8 -4 16 0 t16 0"/><path d="M320 140 q8 -4 16 0"/></g>' +
-        '<g transform="translate(262 142)"><path d="M-16 0 H16 L10 7 H-10Z" fill="#8a5a3c"/><path d="M0 -2 V-30 L16 -4Z" fill="#fff"/><path d="M-2 -2 V-24 L-14 -4Z" fill="#f7c6d4"/></g>' +
-        '<path d="M0 98 L58 94 Q104 100 124 132 L150 240 H0Z" fill="#c7a47a"/><path d="M0 98 L58 94 Q100 99 118 120 Q90 108 60 106 L0 110Z" fill="#a9cf8f"/>' +
-                '<g transform="translate(48 98)"><polygon points="-7,0 7,0 5,-36 -5,-36" fill="#fff"/><polygon points="-6.2,-10 6.2,-10 5.8,-17 -5.8,-17" fill="#d23a3a"/><polygon points="-5.4,-24 5.4,-24 5.1,-30 -5.1,-30" fill="#d23a3a"/><rect x="-5" y="-44" width="10" height="8" fill="#ffe08a"/><polygon points="-6,-44 0,-51 6,-44" fill="#c0392b"/></g>' +
-        '<path d="M210 240 Q300 198 400 192 V240Z" fill="#f5e1b3"/>' + dots([[300, 226, '#fff'], [350, 214, '#f7c6d4'], [380, 232, '#fff']], 2),
-      zoo: [['🐬', 210, 176, 26], ['🦭', 330, 214, 28], ['🦀', 378, 234, 20], ['🐳', 330, 150, 22], ['🐟', 170, 214, 18], ['🐢', 270, 230, 20], ['🐙', 205, 230, 20], ['🐦', 130, 66, 15], ['🐠', 140, 188, 16], ['🐦', 240, 82, 12]]},
-    highlands: {nom: 'Highlands écossais', lieu: 'Scottish Highlands',
-      svg: sky('#f8d5e2', '#f2f0fb') + cloud(70, 40) + cloud(300, 30, .9) +
-        '<path d="M0 122 L60 72 L110 108 L170 58 L240 112 L300 76 L400 116 V240 H0Z" fill="#b5b8d8"/>' +
-        '<path d="M170 58 L158 72 L170 68 L182 74Z M60 72 L52 80 L62 78 L70 82Z M300 76 L292 86 L302 82 L312 88Z" fill="#fff"/>' +
-        '<path d="M0 150 Q80 120 170 142 T400 136 V240 H0Z" fill="#c69ac3"/>' +
-        '<path d="M100 170 Q220 150 340 168 Q240 190 100 180Z" fill="#a3cde0"/>' +
-        '<g transform="translate(258 166)"><ellipse rx="20" ry="4" fill="#8fb57a"/><rect x="-12" y="-16" width="24" height="14" fill="#a89f97"/><rect x="6" y="-26" width="9" height="24" fill="#b5aca4"/><rect x="-12" y="-19" width="4" height="3" fill="#a89f97"/><rect x="-4" y="-19" width="4" height="3" fill="#a89f97"/><rect x="6" y="-29" width="3" height="3" fill="#b5aca4"/><rect x="12" y="-29" width="3" height="3" fill="#b5aca4"/><rect x="-6" y="-10" width="4" height="6" fill="#6d6259"/></g>' +
-        '<path d="M0 198 Q150 176 400 194 V240 H0Z" fill="#a8cf8f"/>' + dots([[30, 214, '#b07ac0'], [70, 226, '#c08fd0'], [140, 210, '#b07ac0'], [220, 230, '#c08fd0'], [330, 214, '#b07ac0'], [380, 228, '#c08fd0'], [260, 212, '#b07ac0']], 3),
-      zoo: [['🦌', 60, 166, 26], ['🐄', 100, 226, 30], ['🐑', 300, 222, 24], ['🦅', 140, 64, 18], ['🦦', 190, 176, 18], ['🐿️', 360, 226, 20], ['🐟', 300, 176, 13], ['🐐', 350, 138, 18], ['🐰', 220, 232, 18], ['🦉', 20, 150, 16]]},
-    outback: {nom: 'Outback australien', lieu: 'Outback, Australia',
-      svg: sky('#fbcdb6', '#fff0e0') + sun(330, 60, 26, '#ffc46b') + cloud(90, 36, .8) +
-        '<path d="M0 168 Q200 156 400 170 V240 H0Z" fill="#e8a374"/>' +
-        '<path d="M88 168 Q98 120 150 112 L248 110 Q298 116 318 168Z" fill="#c8643c"/><path d="M130 120 q4 20 0 46 M170 114 q6 24 2 52 M220 112 q4 26 0 54 M270 118 q6 20 4 48" stroke="#b0532f" stroke-width="3" fill="none"/>' +
-        '<g transform="translate(352 186)"><path d="M0 0 q-4 -30 2 -56 M2 -40 q10 -8 16 -18 M1 -30 q-10 -8 -18 -14" stroke="#efe6da" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="2" cy="-62" rx="22" ry="12" fill="#a9c28f"/><ellipse cx="18" cy="-58" rx="14" ry="9" fill="#9bb882"/><ellipse cx="-16" cy="-50" rx="13" ry="8" fill="#b4ca9b"/></g>' +
-        '<path d="M0 196 Q200 184 400 198 V240 H0Z" fill="#dd8f5f"/><ellipse cx="70" cy="216" rx="40" ry="8" fill="#9cc9d4"/>' +
-        tufts([[30, 200], [140, 214], [200, 196], [250, 230], [300, 206], [390, 220], [120, 180]], '#c9b56a'),
-      zoo: [['🦘', 160, 214, 30], ['🐨', 362, 136, 18], ['🦎', 210, 232, 18], ['🦜', 330, 124, 16], ['🐪', 270, 192, 26], ['🦘', 40, 194, 22], ['🐊', 80, 222, 20], ['🦅', 200, 70, 16], ['🐢', 380, 232, 18], ['🦋', 120, 150, 14]]},
-    rockies: {nom: 'Rocheuses canadiennes', lieu: 'Rocky Mountains, Canada',
-      svg: sky('#fbd6e1', '#eaf4fb') + cloud(80, 34, .8) + cloud(300, 26) +
-        '<path d="M0 142 L50 82 L90 122 L140 50 L190 112 L240 70 L290 118 L340 60 L400 122 V240 H0Z" fill="#a9b6cc"/>' +
-        '<path d="M140 50 L128 68 L140 63 L152 70Z M240 70 L230 84 L241 80 L252 86Z M340 60 L330 76 L341 71 L352 78Z M50 82 L42 92 L51 89 L60 94Z" fill="#fff"/>' +
-        [20, 46, 72, 98, 300, 326, 352, 378].map((x, i) => pine(x, 170, 40 + (i % 3) * 8, i % 2 ? '#5e8f6c' : '#6d9e78')).join('') +
-        '<path d="M0 168 Q200 154 400 168 V198 Q200 188 0 198Z" fill="#7fd0d0"/>' +
-        '<g transform="translate(236 180)"><path d="M-16 0 Q0 7 16 0 Q0 3 -16 0Z" fill="#d23a3a"/><line x1="-4" y1="-1" x2="6" y2="-10" stroke="#7a5a44" stroke-width="1.5"/></g>' +
-        '<path d="M0 196 Q200 186 400 196 V240 H0Z" fill="#b2d49c"/>' + [160, 200].map(x => pine(x, 214, 30)).join(''),
-      zoo: [['🐻', 70, 230, 30], ['🦌', 320, 228, 26], ['🦫', 250, 214, 20], ['🦝', 120, 234, 20], ['🐺', 384, 214, 20], ['🦆', 140, 186, 16], ['🐟', 300, 188, 13], ['🦅', 200, 58, 16], ['🐿️', 220, 234, 18], ['🦉', 46, 140, 14]]},
-    savanna: {nom: 'Savane sud-africaine', lieu: 'Savanna, South Africa',
-      svg: sky('#fbc4ad', '#ffe9d3') + sun(300, 108, 26, '#ffb36b') +
-        '<path d="M10 132 L54 94 L196 92 L226 132Z" fill="#c294ac"/>' +
-        '<path d="M0 140 Q200 128 400 142 V240 H0Z" fill="#e9c77d"/>' +
-        '<g transform="translate(330 150)"><path d="M0 0 q-2 -20 0 -34 M0 -28 l-12 -10 M0 -26 l12 -8" stroke="#7a5a44" stroke-width="3" fill="none"/><ellipse cy="-40" rx="32" ry="7" fill="#7f9a5c"/><ellipse cx="-14" cy="-36" rx="14" ry="5" fill="#8fa96b"/></g>' +
-        '<g transform="translate(110 146) scale(.6)"><path d="M0 0 q-2 -20 0 -34" stroke="#7a5a44" stroke-width="4" fill="none"/><ellipse cy="-40" rx="32" ry="7" fill="#7f9a5c"/></g>' +
-        '<path d="M0 190 Q200 176 400 192 V240 H0Z" fill="#dcb064"/>' + tufts([[20, 200], [90, 226], [170, 196], [240, 232], [300, 204], [370, 230]], '#c79b4e'),
-      zoo: [['🦁', 80, 222, 30], ['🐘', 230, 196, 34], ['🦒', 340, 178, 36], ['🦓', 150, 206, 26], ['🦏', 370, 232, 26], ['🐆', 290, 234, 24], ['🐒', 322, 110, 14], ['🦩', 30, 200, 18], ['🐃', 110, 160, 18], ['🦛', 190, 236, 22]]},
+      zoo: [['🐬', 90, 170, 24], ['🦊', 360, 234, 26], ['🐳', 170, 140, 18], ['🐰', 300, 190, 16], ['🦭', 230, 184, 18], ['🐟', 40, 190, 14], ['🐢', 140, 188, 16], ['🐐', 330, 132, 14], ['🐦', 120, 60, 14], ['🦋', 60, 226, 16]]},
+    highlands: {nom: 'Highlands écossais', lieu: 'Glen Coe, Scotland',
+      zoo: [['🦌', 150, 168, 22], ['🐄', 300, 234, 30], ['🐑', 60, 236, 22], ['🦊', 370, 206, 20], ['🐑', 230, 200, 16], ['🐰', 190, 236, 16], ['🐐', 330, 150, 14], ['🦉', 95, 186, 14], ['🐿️', 20, 228, 18], ['🦅', 260, 40, 16]]},
+    outback: {nom: 'Outback australien', lieu: 'Uluru, Australia',
+      zoo: [['🦘', 90, 236, 30], ['🦘', 180, 212, 22], ['🐨', 285, 150, 16], ['🦎', 340, 236, 18], ['🐪', 380, 210, 24], ['🐢', 40, 214, 16], ['🦜', 300, 60, 14], ['🐞', 230, 236, 12], ['🦋', 140, 180, 12], ['🦅', 350, 30, 14]]},
+    rockies: {nom: 'Rocheuses canadiennes', lieu: 'Moraine Lake, Canada',
+      zoo: [['🦆', 200, 180, 16], ['🐻', 380, 212, 22], ['🦝', 180, 238, 18], ['🦫', 335, 178, 16], ['🐟', 110, 200, 14], ['🦦', 150, 222, 16], ['🐿️', 40, 232, 16], ['🦌', 360, 168, 12], ['🦆', 260, 150, 12], ['🦅', 300, 30, 16]]},
+    savanna: {nom: 'Savane sud-africaine', lieu: 'Kruger National Park, South Africa',
+      zoo: [['🦁', 80, 236, 30], ['🐘', 230, 202, 34], ['🦒', 330, 172, 34], ['🦓', 150, 214, 24], ['🦏', 370, 236, 26], ['🐆', 290, 238, 24], ['🦓', 60, 200, 18], ['🐃', 40, 186, 16], ['🐒', 120, 180, 14], ['🦅', 200, 40, 16]]},
     none: {nom: 'Sans animaux (juste le son)', lieu: ''}
   };
+  Object.keys(S).forEach(k => { if (k !== 'none') S[k].svg = img(k); });
   const RATES = [[20, 'Lent'], [10, 'Normal'], [5, 'Rapide']];
-  const {el, st, save, place} = floatWin('nz', 'teb-bruit', {thr: 50, mode: 'countryside', rate: 10});
-  if (!S[st.mode]) st.mode = 'countryside';
+  const {el, st, save, place} = floatWin('nz', 'teb-bruit', {thr: 50, mode: 'connemara', rate: 10});
+  if (!S[st.mode]) st.mode = 'connemara';
   const svg = $('#nzSvg'), msg = $('#nzMsg'), lvlEl = $('#nzLvl'), thrEl = $('#nzThr'), go = $('#nzGo'), sens = $('#nzSens'), lieu = $('#nzLieu'), bars = $('#nzBars');
   $('#nzMode').innerHTML = Object.entries(S).map(([k, v]) => `<option value="${k}">${esc(v.nom)}</option>`).join('');
+  const SNDS = [['shh', '🔊 Son : « Shhh »'], ['gong', '🔔 Son : gong'], ['bip', '📢 Son : bip'], ['off', '🔇 Sans son']];
+  if (!SNDS.some(x => x[0] === st.snd)) st.snd = 'shh';
+  $('#nzSnd').innerHTML = SNDS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+  let lastAlarm = 0, muteUntil = 0, wasOver = false;
+  function alarm(ctx){
+    if (st.snd === 'off' || !ctx) return;
+    const t = ctx.currentTime + .02, out = ctx.destination;
+    if (st.snd === 'shh') {
+      const len = 1.2, b = ctx.createBuffer(1, Math.round(ctx.sampleRate * len), ctx.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = b; f.type = 'bandpass'; f.frequency.value = 3000; f.Q.value = .9;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1.6, t + .18); g.gain.setValueAtTime(1.6, t + .75); g.gain.exponentialRampToValueAtTime(.001, t + len);
+      src.connect(f); f.connect(g); g.connect(out); src.start(t); src.stop(t + len);
+    } else {
+      const notes = st.snd === 'gong' ? [[659, 0, 1.8], [494, .5, 2.4]] : [[880, 0, .18], [880, .25, .18], [880, .5, .18]];
+      notes.forEach(([fq, dt, dur]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = st.snd === 'gong' ? 'sine' : 'square'; o.frequency.value = fq;
+        const v = st.snd === 'gong' ? .5 : .12;
+        g.gain.setValueAtTime(0, t + dt); g.gain.linearRampToValueAtTime(v, t + dt + .01); g.gain.exponentialRampToValueAtTime(.001, t + dt + dur);
+        o.connect(g); g.connect(out); o.start(t + dt); o.stop(t + dt + dur + .05);
+      });
+    }
+  }
   $('#nzRate').innerHTML = RATES.map(([s, l]) => `<option value="${s}">${l} (1 animal / ${s} s)</option>`).join('');
   bars.innerHTML = Array.from({length: 16}, (_, i) => `<i style="--h:${30 + i * 4.4}%;--k:${i}"></i>`).join('');
   let ac = null, an = null, stream = null, raf = 0, buf = null, lvl = 0, quiet = 0, loud = 0, prev = 0, n = 0, running = false, last = '';
@@ -1338,8 +1369,8 @@ const HUSH = (() => {
     const s = S[st.mode]; n = 0; quiet = 0;
     el.classList.toggle('bare', st.mode === 'none');
     svg.innerHTML = s.svg ? s.svg + '<g id="nzZoo"></g>' : '';
-    lieu.textContent = s.lieu; lieu.hidden = !s.lieu;
-    $('#nzMode').value = st.mode; $('#nzRate').value = st.rate;
+    const cr = (B.hush || {})[st.mode]; lieu.textContent = s.lieu + (cr ? ' · Photo : ' + cr.auteur + ' (' + cr.licence + ')' : ''); lieu.hidden = !s.lieu;
+    $('#nzMode').value = st.mode; $('#nzRate').value = st.rate; $('#nzSnd').value = st.snd;
   }
   function add(){
     const z = S[st.mode].zoo; if (!z || n >= z.length) return;
@@ -1361,7 +1392,10 @@ const HUSH = (() => {
     lvl += (x - lvl) * (x > lvl ? .45 : .1);
     const dt = prev ? Math.min(250, tm - prev) : 16; prev = tm;
     lvlEl.style.width = lvl + '%'; el.style.setProperty('--lv', (lvl / 100).toFixed(3));
+    if (tm < muteUntil) { raf = requestAnimationFrame(loop); return; }
     const over = lvl > st.thr, z = S[st.mode].zoo; el.classList.toggle('loud', over);
+    if (over && loud > 700 && !wasOver && tm - lastAlarm > 6000) { wasOver = true; lastAlarm = tm; muteUntil = tm + 1800; alarm(ac); }
+    if (!over && loud === 0) wasOver = false;
     if (over) { quiet = 0; loud += dt; if (loud > 1000) { flee(); loud = 200; } }
     else { loud = Math.max(0, loud - dt); quiet += dt; if (z && quiet > st.rate * 1000 && n < z.length) { add(); quiet = 0; } }
     if (!z) say(over ? 'Too loud!' : lvl > st.thr * .7 ? 'Careful…' : 'Nice and quiet', over ? 'loud' : '');
@@ -1390,6 +1424,7 @@ const HUSH = (() => {
   sens.addEventListener('input', () => { st.thr = +sens.value; thrUI(); save(); });
   $('#nzMode').addEventListener('change', e => { st.mode = e.target.value; save(); scene(); last = ''; say(running ? '' : 'Clique sur Démarrer'); });
   $('#nzRate').addEventListener('change', e => { st.rate = +e.target.value; save(); });
+  $('#nzSnd').addEventListener('change', e => { st.snd = e.target.value; save(); const c = ac || new (window.AudioContext || window.webkitAudioContext)(); alarm(c); if (!ac) setTimeout(() => c.close(), 2500); });
   $('#nzReset').addEventListener('click', () => scene());
   $('#nzFull').addEventListener('click', () => toggleFull(el));
   $('#nzHide').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (running) stop(); st.on = false; save(); place(); });
@@ -1397,6 +1432,69 @@ const HUSH = (() => {
   return { show(){ st.on = true; save(); place(); bringFront(el); } };
 })();
 const NZ = HUSH;
+/* ---------- Random student: the list lives only in this tab (sessionStorage) ---------- */
+const ss = {get(k){ try { return sessionStorage.getItem(k); } catch(e) { return null; } }, set(k, v){ try { sessionStorage.setItem(k, v); } catch(e) {} }, del(k){ try { sessionStorage.removeItem(k); } catch(e) {} }};
+const PK = (() => {
+  const {el, st, save, place} = floatWin('pk', 'teb-pk-win', {});
+  const ta = $('#pkList'), out = $('#pkName'), info = $('#pkInfo'), noRep = $('#pkNoRep');
+  let left = [];
+  const names = () => ta.value.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
+  const keep = () => ss.set('teb-pk', JSON.stringify({list: ta.value, left, noRep: noRep.checked}));
+  try { const d = JSON.parse(ss.get('teb-pk') || '{}'); ta.value = d.list || ''; left = d.left || []; noRep.checked = d.noRep !== false; } catch(e) {}
+  const ui = () => {
+    const all = names(), n = all.length, r = left.length ? left.filter(x => all.includes(x)).length : n;
+    el.classList.toggle('has', n > 0);
+    info.textContent = !n ? 'Colle ta liste pour commencer' : noRep.checked ? `${r} / ${n} restant${r > 1 ? 's' : ''}` : plural(n, 'nom');
+  };
+  let spin = 0;
+  function draw(){
+    const all = names(); if (!all.length) { ta.focus(); return; }
+    if (noRep.checked) { left = left.filter(x => all.includes(x)); if (!left.length) left = all.slice(); }
+    const pool = noRep.checked ? left : all, pick = pool[Math.floor(Math.random() * pool.length)];
+    clearInterval(spin); let k = 0; out.classList.remove('win');
+    spin = setInterval(() => {
+      out.textContent = all[Math.floor(Math.random() * all.length)];
+      if (++k > 14) { clearInterval(spin); out.textContent = pick; out.classList.add('win'); if (noRep.checked) left = left.filter(x => x !== pick); keep(); ui(); }
+    }, 70);
+  }
+  $('#pkGo').addEventListener('click', draw);
+  $('#pkEdit').addEventListener('click', () => el.classList.toggle('edit'));
+  $('#pkClear').addEventListener('click', () => { ta.value = ''; left = []; out.textContent = '?'; out.classList.remove('win'); ss.del('teb-pk'); ui(); el.classList.add('edit'); ta.focus(); });
+  ta.addEventListener('input', () => { left = []; keep(); ui(); });
+  noRep.addEventListener('change', () => { left = []; keep(); ui(); });
+  $('#pkFull').addEventListener('click', () => toggleFull(el));
+  $('#pkHide').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); st.on = false; save(); place(); });
+  st.on = false; place(); ui();
+  return { show(){ st.on = true; save(); place(); bringFront(el); if (!names().length) { el.classList.add('edit'); setTimeout(() => ta.focus(), 50); } } };
+})();
+
+/* ---------- Team scores ---------- */
+const SC = (() => {
+  const {el, st, save, place} = floatWin('sc', 'teb-sc-win', {});
+  const box = $('#scTeams'), COL = ['#c2571a', '#1d4fa8', '#2f7d4f', '#a52f52', '#6d2a8a', '#0f6e7a', '#b8860b', '#30232a'];
+  let T = [];
+  try { T = JSON.parse(ss.get('teb-sc') || '[]'); } catch(e) {}
+  if (!T.length) T = [{n: 'Team 1', p: 0}, {n: 'Team 2', p: 0}];
+  const keep = () => ss.set('teb-sc', JSON.stringify(T));
+  function draw(){
+    const max = Math.max(...T.map(t => t.p));
+    box.style.setProperty('--n', T.length);
+    box.innerHTML = T.map((t, i) => `<div class="team${t.p === max && max > 0 ? ' top' : ''}" style="--k:${COL[i % COL.length]}">
+      <input value="${esc(t.n)}" data-i="${i}" aria-label="Nom de l'équipe" spellcheck="false">
+      <b>${t.p}</b>
+      <div class="pts"><button type="button" data-i="${i}" data-d="-1">−1</button><button type="button" data-i="${i}" data-d="1">+1</button><button type="button" data-i="${i}" data-d="2">+2</button></div></div>`).join('');
+    $('#scN').textContent = T.length;
+    box.querySelectorAll('input').forEach(x => x.addEventListener('input', () => { T[+x.dataset.i].n = x.value; keep(); }));
+    box.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { T[+b.dataset.i].p += +b.dataset.d; keep(); draw(); }));
+  }
+  $('#scMinus').addEventListener('click', () => { if (T.length > 2) { T.pop(); keep(); draw(); } });
+  $('#scPlus').addEventListener('click', () => { if (T.length < 8) { T.push({n: 'Team ' + (T.length + 1), p: 0}); keep(); draw(); } });
+  $('#scZero').addEventListener('click', () => { if (!confirm('Remettre tous les scores à 0 ?')) return; T.forEach(t => t.p = 0); keep(); draw(); });
+  $('#scFull').addEventListener('click', () => toggleFull(el));
+  $('#scHide').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); st.on = false; save(); place(); });
+  st.on = false; place(); draw();
+  return { show(){ st.on = true; save(); place(); bringFront(el); } };
+})();
 const WC = (() => {
   const K = 'teb-nuage', el = $('#wc'), area = $('#wcArea'), inp = $('#wcIn'), q = $('#wcQ');
   let st = {q: '', w: [], on: false, x: null, y: null, big: false, mode: 'ok'};
@@ -1637,6 +1735,8 @@ $('#bClear').addEventListener('click', e => {
     <button type="button" data-d="wc"><span class="ti">${TI.cloud}</span>Nuage de mots</button>
     <button type="button" data-d="nt"><span class="ti">${TI.notes}</span>Notes</button>
     <button type="button" data-d="nz"><span class="ti">${TI.mic}</span>Hush Hour</button>
+    <button type="button" data-d="pk"><span class="ti">${TI.dice}</span>Élève au hasard</button>
+    <button type="button" data-d="sc"><span class="ti">${TI.trophy}</span>Scores des équipes</button>
     ${W ? `<a href="${esc(W.url)}" target="_blank" rel="noopener"><span class="ti">${TI.link}</span>${esc(W.titre)} ↗</a>` : ''}
     <a href="#tableau"><span class="ti">${TI.board}</span>Tableau libre</a>
     <a href="#vocab"><span class="ti">${TI.vocab}</span>Vocabulary Lab</a>
@@ -1647,7 +1747,7 @@ $('#bClear').addEventListener('click', e => {
   btn.addEventListener('click', e => { e.stopPropagation(); open(pan.hidden); });
   document.addEventListener('pointerdown', e => { if (!pan.hidden && !e.target.closest('#dock')) open(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) open(false); });
-  const act = {timer: () => T.show(), wc: () => WC.show(), nt: () => NT.show(), nz: () => NZ.show()};
+  const act = {timer: () => T.show(), wc: () => WC.show(), nt: () => NT.show(), nz: () => NZ.show(), pk: () => PK.show(), sc: () => SC.show()};
   pan.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { act[b.dataset.d](); open(false); }));
   pan.querySelectorAll('a').forEach(a => a.addEventListener('click', () => open(false)));
   pan.querySelector('form').addEventListener('submit', e => {
@@ -1663,19 +1763,16 @@ function boardView(){
   const K = 'teb-board', st = {txt: '', fs: 34, ink: ''};
   try { Object.assign(st, JSON.parse(store.get(K) || '{}')); } catch(e) {}
   const save = () => store.set(K, JSON.stringify(st));
-  const ph = (B.accueil || []).filter(p => p.url); const p = ph[Math.floor(Math.random() * ph.length)];
   $('#app').innerHTML = `<section class="board">
-    <div class="bhead">${p ? `<img class="ph" src="${esc(p.url)}" alt="">` : ''}<div class="scrim side"></div>
-      <div class="bclock"><b id="bTime"></b><span id="bDate"></span><i id="bHello"></i></div>
+    <div class="bhead"><div class="bclock"><b id="bTime"></b><span id="bDate"></span></div>
       <div class="bbar">
-        <div class="bseg"><button type="button" data-m="txt" class="on">⌨ Clavier</button><button type="button" data-m="pen">✎ Crayon</button></div>
-        <div class="bseg bcol">${['#30232a', '#d23a3a', '#1d4fa8', '#2f7d4f', '#c2571a'].map((c, i) => `<button type="button" data-c="${c}" style="--k:${c}" class="${i ? '' : 'on'}" aria-label="Couleur"></button>`).join('')}<button type="button" data-c="erase" title="Gomme">⌫</button></div>
-        <div class="bseg"><button type="button" id="bMinus" aria-label="Texte plus petit">A−</button><button type="button" id="bPlus" aria-label="Texte plus grand">A+</button></div>
-        <button type="button" id="bClear">Tout effacer</button><button type="button" id="bFull">⛶</button><a class="btn" href="#accueil" id="bClose">✕ Fermer</a>
+        <button type="button" data-m="txt" class="on" title="Écrire au clavier">⌨</button><button type="button" data-m="pen" title="Crayon">✎</button><span class="bsep"></span>
+        <span class="bseg bcol">${['#30232a', '#d23a3a', '#1d4fa8', '#2f7d4f'].map((c, i) => `<button type="button" data-c="${c}" style="--k:${c}" class="${i ? '' : 'on'}" aria-label="Couleur"></button>`).join('')}<button type="button" data-c="erase" title="Gomme">⌫</button></span><span class="bsep"></span>
+        <button type="button" id="bMinus" title="Texte plus petit">A−</button><button type="button" id="bPlus" title="Texte plus grand">A+</button><span class="bsep"></span>
+        <button type="button" id="bClear" title="Tout effacer">🗑</button><button type="button" id="bFull" title="Plein écran">⛶</button><a class="btn" href="#accueil" id="bClose" title="Fermer">✕</a>
       </div></div>
     <div class="bpage"><textarea id="bTxt" placeholder="Écris ici…" spellcheck="false" aria-label="Tableau libre"></textarea><canvas id="bCan"></canvas></div>
   </section>`;
-  if (p) dropMissingPhotos($('#app'));
   const ta = $('#bTxt'), can = $('#bCan'), page = $('.bpage'), ctx = can.getContext('2d');
   const D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const tick = () => {
@@ -1683,7 +1780,6 @@ function boardView(){
     const d = new Date(), h = d.getHours();
     $('#bTime').textContent = String(h).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     $('#bDate').textContent = `${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`;
-    $('#bHello').textContent = h < 12 ? 'Good morning!' : h < 18 ? 'Good afternoon!' : 'Good evening!';
   };
   const tk = setInterval(tick, 1000); tick();
   ta.value = st.txt; const fsUI = () => page.style.setProperty('--bfs', st.fs + 'px'); fsUI();
@@ -1747,7 +1843,7 @@ function route(){
   if (!ok) home();
   window.scrollTo(0, 0);
 }
-{ const seen = new Set(); const cr = B.classes.map(c => c.credit).concat(...B.classes.map(c => c.axes.map(a => a.credit))).concat((B.accueil || []).map(p => p.credit)).filter(c => c && !seen.has(c.source) && seen.add(c.source));
+{ const seen = new Set(); const cr = B.classes.map(c => c.credit).concat(...B.classes.map(c => c.axes.map(a => a.credit))).concat((B.accueil || []).map(p => p.credit)).concat(Object.values(B.hush || {})).filter(c => c && !seen.has(c.source) && seen.add(c.source));
   $('#credits').innerHTML = cr.map(c => `<li><a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.titre)}</a> · ${esc(c.auteur)} (${esc(c.licence)})</li>`).join(''); }
 window.addEventListener('hashchange', route);
 route();
