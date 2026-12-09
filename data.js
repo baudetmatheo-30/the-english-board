@@ -426,6 +426,469 @@ window.BOARD = {
   ],
 
   /* Liens vers des outils externes (rubrique Outils) */
+  /* Photos des axes (classe-numéro de l'axe) : Wikimedia Commons, licences libres. */
+  photosAxes: {
+    "6e-1": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Punch_and_Judy_show_on_Swanage_beach%2C_Dorset%2C_England.jpg/960px-Punch_and_Judy_show_on_Swanage_beach%2C_Dorset%2C_England.jpg",
+      "credit": {
+        "auteur": "ITookSomePhotos",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=176905917",
+        "titre": "Punch and Judy show on Swanage beach, Dorset, England"
+      }
+    },
+    "6e-4": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Loch_ness_%2C_Urquhart_castle_exit_.jpg/960px-Loch_ness_%2C_Urquhart_castle_exit_.jpg",
+      "credit": {
+        "auteur": "Donpeeter",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=51285096",
+        "titre": "Loch ness , Urquhart castle exit"
+      }
+    },
+    "5e-1": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/National_Portrait_Gallery%2C_London%2C_June_2023_34.jpg/960px-National_Portrait_Gallery%2C_London%2C_June_2023_34.jpg",
+      "credit": {
+        "auteur": "No Swan So Fine",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=133783649",
+        "titre": "National Portrait Gallery, London, June 2023 34"
+      }
+    },
+    "5e-2": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Autumn_leaves_in_St._James%27s_Park.jpg/960px-Autumn_leaves_in_St._James%27s_Park.jpg",
+      "credit": {
+        "auteur": "Keven Law",
+        "licence": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=22480076",
+        "titre": "Autumn leaves in St. James's Park"
+      }
+    },
+    "5e-3": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Cmglee_London_Kings_Cross_Platform_9_3_4.jpg/960px-Cmglee_London_Kings_Cross_Platform_9_3_4.jpg",
+      "credit": {
+        "auteur": "Cmglee",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=52776192",
+        "titre": "Cmglee London Kings Cross Platform 9 3 4"
+      }
+    },
+    "5e-4": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/2016-11_Yellow_School_bus_Quebec.jpg/960px-2016-11_Yellow_School_bus_Quebec.jpg",
+      "credit": {
+        "auteur": "0x010C",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=56914102",
+        "titre": "2016-11 Yellow School bus Quebec"
+      }
+    },
+    "5e-5": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/A487_directional_signs_by_Machynlleth_clock_tower%2C_September_2024.jpg/960px-A487_directional_signs_by_Machynlleth_clock_tower%2C_September_2024.jpg",
+      "credit": {
+        "auteur": "Tk420",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=153376838",
+        "titre": "A487 directional signs by Machynlleth clock tower, September 2024"
+      }
+    },
+    "5e-6": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/London_Regent_Street_22_May_2022_01.jpg/960px-London_Regent_Street_22_May_2022_01.jpg",
+      "credit": {
+        "auteur": "Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens. Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as 'From Wikimedia Commons' or similar is not by itself sufficient. If you do not provide clear attribution to the author you didn't comply with the terms of the file's license and may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license.",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=118533650",
+        "titre": "London Regent Street 22 May 2022 01"
+      }
+    },
+    "4e-1": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Wimbledon_Centre_Court_2017_cropped.jpg/960px-Wimbledon_Centre_Court_2017_cropped.jpg",
+      "credit": {
+        "auteur": "Gabinho",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=119659033",
+        "titre": "Wimbledon Centre Court 2017 cropped"
+      }
+    },
+    "4e-2": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/The_Cutty_Sark_-_Greenwich_%2826751847811%29.jpg/960px-The_Cutty_Sark_-_Greenwich_%2826751847811%29.jpg",
+      "credit": {
+        "auteur": "Mark from Brighton",
+        "licence": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=158662206",
+        "titre": "The Cutty Sark - Greenwich (26751847811)"
+      }
+    },
+    "4e-3": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Colourful_houses_in_Lancaster_Road%2C_Notting_Hill_2020-07-05.jpg/960px-Colourful_houses_in_Lancaster_Road%2C_Notting_Hill_2020-07-05.jpg",
+      "credit": {
+        "auteur": "Bex Walton",
+        "licence": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=145078262",
+        "titre": "Colourful houses in Lancaster Road, Notting Hill 2020-07-05"
+      }
+    },
+    "4e-4": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/The_Iron_Bridge%2C_Shropshire_08.jpg/960px-The_Iron_Bridge%2C_Shropshire_08.jpg",
+      "credit": {
+        "auteur": "Harry Mitchell",
+        "licence": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=119568205",
+        "titre": "The Iron Bridge, Shropshire 08"
+      }
+    },
+    "4e-5": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Banksy_mural_%27Girl_on_a_Swing%27.jpg/960px-Banksy_mural_%27Girl_on_a_Swing%27.jpg",
+      "credit": {
+        "auteur": "Gb321",
+        "licence": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=178458642",
+        "titre": "Banksy mural 'Girl on a Swing'"
+      }
+    },
+    "4e-6": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Dublin_-_The_Temple_Bar%2C_Dublin_-_20191126161201.jpg/960px-Dublin_-_The_Temple_Bar%2C_Dublin_-_20191126161201.jpg",
+      "credit": {
+        "auteur": "Olliebailie",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=110085658",
+        "titre": "Dublin - The Temple Bar, Dublin - 20191126161201"
+      }
+    },
+    "3e-1": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Notting_Hill_Carnival_2015_%2820408408623%29.jpg/960px-Notting_Hill_Carnival_2015_%2820408408623%29.jpg",
+      "credit": {
+        "auteur": "Adrian Scottow from London, England",
+        "licence": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=77807377",
+        "titre": "Notting Hill Carnival 2015 (20408408623)"
+      }
+    },
+    "3e-2": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Big_Pit_National_Coal_Museum._Wales_%287879351588%29.jpg/960px-Big_Pit_National_Coal_Museum._Wales_%287879351588%29.jpg",
+      "credit": {
+        "auteur": "Loco Steve from Bromley , UK",
+        "licence": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=85352615",
+        "titre": "Big Pit National Coal Museum. Wales (7879351588)"
+      }
+    },
+    "3e-3": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Ellis_Island_-_Great_Hall.JPG/960px-Ellis_Island_-_Great_Hall.JPG",
+      "credit": {
+        "auteur": "Jean-Christophe BENOIST",
+        "licence": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=19420026",
+        "titre": "Ellis Island - Great Hall"
+      }
+    },
+    "3e-4": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Times_Square_Billboards.jpg/960px-Times_Square_Billboards.jpg",
+      "credit": {
+        "auteur": "Eden, Janine and Jim",
+        "licence": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=107666238",
+        "titre": "Times Square Billboards"
+      }
+    },
+    "3e-5": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/16a.Rally.RealizeTheDream.MOW50.WDC.23August2013_%289629821157%29.jpg/960px-16a.Rally.RealizeTheDream.MOW50.WDC.23August2013_%289629821157%29.jpg",
+      "credit": {
+        "auteur": "Elvert Barnes",
+        "licence": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=55792717",
+        "titre": "16a.Rally.RealizeTheDream.MOW50.WDC.23August2013 (9629821157)"
+      }
+    },
+    "3e-6": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Statue_of_Liberty%2C_NY.jpg/960px-Statue_of_Liberty%2C_NY.jpg",
+      "credit": {
+        "auteur": "William Warby",
+        "licence": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=4800579",
+        "titre": "Statue of Liberty, NY"
+      }
+    },
+    "2nde-1": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Portrait%2C_woman%2C_mirror%2C_reflection%2C_smile%2C_headscarf_Fortepan_29523.jpg/960px-Portrait%2C_woman%2C_mirror%2C_reflection%2C_smile%2C_headscarf_Fortepan_29523.jpg",
+      "credit": {
+        "auteur": "FOTO:Fortepan — ID 29523: Adományozó/Donor: Korenchy László. archive copy at the Wayback Machine",
+        "licence": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=49871303",
+        "titre": "Portrait, woman, mirror, reflection, smile, headscarf Fortepan 29523"
+      }
+    },
+    "2nde-2": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Grandmother_and_grandchild%2C_Kabala%2C_Sierra_Leone_%28West_Africa%29_%28429386055%29.jpg/960px-Grandmother_and_grandchild%2C_Kabala%2C_Sierra_Leone_%28West_Africa%29_%28429386055%29.jpg",
+      "credit": {
+        "auteur": "John Atherton",
+        "licence": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=29751154",
+        "titre": "Grandmother and grandchild, Kabala, Sierra Leone (West Africa) (429386055)"
+      }
+    },
+    "2nde-3": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Stonehenge_cloudy_sunset.jpg/960px-Stonehenge_cloudy_sunset.jpg",
+      "credit": {
+        "auteur": "Jeffrey Pfau",
+        "licence": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=1233708",
+        "titre": "Stonehenge cloudy sunset"
+      }
+    },
+    "2nde-4": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Gunfleet_Sands_Offshore_Wind_Farm_UK_2013.jpg/960px-Gunfleet_Sands_Offshore_Wind_Farm_UK_2013.jpg",
+      "credit": {
+        "auteur": "Tim Sheerman-Chase",
+        "licence": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=75559206",
+        "titre": "Gunfleet Sands Offshore Wind Farm UK 2013"
+      }
+    },
+    "2nde-5": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Shakespeare%27s_Globe_Theatre%2C_London_-_2024-08-13.jpg/960px-Shakespeare%27s_Globe_Theatre%2C_London_-_2024-08-13.jpg",
+      "credit": {
+        "auteur": "Till Westermayer",
+        "licence": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=152047966",
+        "titre": "Shakespeare's Globe Theatre, London - 2024-08-13"
+      }
+    },
+    "2nde-6": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Gold_Coast_2018_Commonwealth_Games.jpg/960px-Gold_Coast_2018_Commonwealth_Games.jpg",
+      "credit": {
+        "auteur": "stephenk1977",
+        "licence": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=73525320",
+        "titre": "Gold Coast 2018 Commonwealth Games"
+      }
+    },
+    "1re-1": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/1_chinatown_san_francisco_arch_gateway.JPG/960px-1_chinatown_san_francisco_arch_gateway.JPG",
+      "credit": {
+        "auteur": "chensiyuan",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=14918451",
+        "titre": "1 chinatown san francisco arch gateway"
+      }
+    },
+    "1re-2": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Pridelondonparadeandflag.jpg/960px-Pridelondonparadeandflag.jpg",
+      "credit": {
+        "auteur": "Truthmonkey (talk)",
+        "licence": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=9571261",
+        "titre": "Pridelondonparadeandflag"
+      }
+    },
+    "1re-3": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Mount_Rushmore_Closeup_2017.jpg/960px-Mount_Rushmore_Closeup_2017.jpg",
+      "credit": {
+        "auteur": "Winkelvi",
+        "licence": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=68401245",
+        "titre": "Mount Rushmore Closeup 2017"
+      }
+    },
+    "1re-4": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/SES-10_Launch_-_world%27s_first_reflight_of_an_orbital_class_rocket_%2833361035200%29.jpg/960px-SES-10_Launch_-_world%27s_first_reflight_of_an_orbital_class_rocket_%2833361035200%29.jpg",
+      "credit": {
+        "auteur": "SpaceX",
+        "licence": "CC0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=57565631",
+        "titre": "SES-10 Launch - world's first reflight of an orbital class rocket (33361035200)"
+      }
+    },
+    "1re-5": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Tunnel_View%2C_Yosemite_Valley%2C_Yosemite_NP_-_Diliff.jpg/960px-Tunnel_View%2C_Yosemite_Valley%2C_Yosemite_NP_-_Diliff.jpg",
+      "credit": {
+        "auteur": "Diliff",
+        "licence": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=26413820",
+        "titre": "Tunnel View, Yosemite Valley, Yosemite NP - Diliff"
+      }
+    },
+    "1re-6": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Niagara_Falls-_Horseshoe_Falls_%281%29.jpg/960px-Niagara_Falls-_Horseshoe_Falls_%281%29.jpg",
+      "credit": {
+        "auteur": "Mhsheikholeslami",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=92139659",
+        "titre": "Niagara Falls- Horseshoe Falls (1)"
+      }
+    },
+    "tle-1": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Speakers%27_Corner%2C_Hyde_Park_-_geograph.org.uk_-_7615441.jpg/960px-Speakers%27_Corner%2C_Hyde_Park_-_geograph.org.uk_-_7615441.jpg",
+      "credit": {
+        "auteur": "Anthony O'Neil",
+        "licence": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=164436397",
+        "titre": "Speakers' Corner, Hyde Park - geograph.org.uk - 7615441"
+      }
+    },
+    "tle-2": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Hadrian%27s_Wall_and_path%2C_section_near_Crag_Lough.jpg/960px-Hadrian%27s_Wall_and_path%2C_section_near_Crag_Lough.jpg",
+      "credit": {
+        "auteur": "Johnnie Shannon",
+        "licence": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=14988093",
+        "titre": "Hadrian's Wall and path, section near Crag Lough"
+      }
+    },
+    "tle-3": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sherlock_Holmes_Museum_2.jpg/960px-Sherlock_Holmes_Museum_2.jpg",
+      "credit": {
+        "auteur": "Cezary p at Polish Wikipedia",
+        "licence": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=8303377",
+        "titre": "Sherlock Holmes Museum 2"
+      }
+    },
+    "tle-4": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/2016-02_Red_telephone_box_london.jpg/960px-2016-02_Red_telephone_box_london.jpg",
+      "credit": {
+        "auteur": "0x010C",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=48512601",
+        "titre": "2016-02 Red telephone box london"
+      }
+    },
+    "tle-5": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Social_Media_App_Icons_On_The_Screen_of_A_Smartphone.jpg/960px-Social_Media_App_Icons_On_The_Screen_of_A_Smartphone.jpg",
+      "credit": {
+        "auteur": "mikemacmarketing",
+        "licence": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=95608122",
+        "titre": "Social Media App Icons On The Screen of A Smartphone"
+      }
+    },
+    "tle-6": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Edinburgh_%2C_Scottish_Parliament_Building_-_geograph.org.uk_-_4960201.jpg/960px-Edinburgh_%2C_Scottish_Parliament_Building_-_geograph.org.uk_-_4960201.jpg",
+      "credit": {
+        "auteur": "Lewis Clarke",
+        "licence": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=133284083",
+        "titre": "Edinburgh , Scottish Parliament Building - geograph.org.uk - 4960201"
+      }
+    },
+    "llcer-1re-1": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Duke_Humfrey%27s_Library_Interior_6%2C_Bodleian_Library%2C_Oxford%2C_UK_-_Diliff.jpg/960px-Duke_Humfrey%27s_Library_Interior_6%2C_Bodleian_Library%2C_Oxford%2C_UK_-_Diliff.jpg",
+      "credit": {
+        "auteur": "Diliff",
+        "licence": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=39687711",
+        "titre": "Duke Humfrey's Library Interior 6, Bodleian Library, Oxford, UK - Diliff"
+      }
+    },
+    "llcer-1re-2": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Mayflower_II_ship_1956.jpg/960px-Mayflower_II_ship_1956.jpg",
+      "credit": {
+        "auteur": "EgorovaSvetlana",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=136028051",
+        "titre": "Mayflower II ship 1956"
+      }
+    },
+    "llcer-tle-1": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/The_Tate_Modern_Turbine_Hall_-_2012-12-28.jpg/960px-The_Tate_Modern_Turbine_Hall_-_2012-12-28.jpg",
+      "credit": {
+        "auteur": "Daniel X. O'Neil",
+        "licence": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=157278457",
+        "titre": "The Tate Modern Turbine Hall - 2012-12-28"
+      }
+    },
+    "llcer-tle-2": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Bronte_Parsonage%2C_Haworth_-_geograph.org.uk_-_6303337.jpg/960px-Bronte_Parsonage%2C_Haworth_-_geograph.org.uk_-_6303337.jpg",
+      "credit": {
+        "auteur": "Bill Harrison",
+        "licence": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=148133964",
+        "titre": "Bronte Parsonage, Haworth - geograph.org.uk - 6303337"
+      }
+    },
+    "llcer-tle-3": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Route_66_sign_at_Santa_Monica_Pier.jpg/960px-Route_66_sign_at_Santa_Monica_Pier.jpg",
+      "credit": {
+        "auteur": "APK",
+        "licence": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=115691687",
+        "titre": "Route 66 sign at Santa Monica Pier"
+      }
+    },
+    "amc-1re-1": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Great_Dome%2C_Massachusetts_Institute_of_Technology%2C_Aug_2019_%283_by_2%29.jpg/960px-Great_Dome%2C_Massachusetts_Institute_of_Technology%2C_Aug_2019_%283_by_2%29.jpg",
+      "credit": {
+        "auteur": "Mys 721tx",
+        "licence": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=101237507",
+        "titre": "Great Dome, Massachusetts Institute of Technology, Aug 2019 (3 by 2)"
+      }
+    },
+    "amc-1re-2": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Hollywood_sign_hill_view.jpg/960px-Hollywood_sign_hill_view.jpg",
+      "credit": {
+        "auteur": "Caleb George (https://unsplash.com/seemoris)",
+        "licence": "CC0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=47441819",
+        "titre": "Hollywood sign hill view"
+      }
+    },
+    "amc-tle-1": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/United_States_Capitol%2C_Washington_DC.jpg/960px-United_States_Capitol%2C_Washington_DC.jpg",
+      "credit": {
+        "auteur": "John Phelan",
+        "licence": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=20033451",
+        "titre": "United States Capitol, Washington DC"
+      }
+    },
+    "amc-tle-2": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Hubbard_Glacier_Alaska.jpg/960px-Hubbard_Glacier_Alaska.jpg",
+      "credit": {
+        "auteur": "Bernard Spragg. NZ",
+        "licence": "CC0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=77671889",
+        "titre": "Hubbard Glacier Alaska"
+      }
+    },
+    "amc-tle-3": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/United_Nations_Headquarters_in_New_York_City%2C_view_from_Roosevelt_Island.jpg/960px-United_Nations_Headquarters_in_New_York_City%2C_view_from_Roosevelt_Island.jpg",
+      "credit": {
+        "auteur": "Neptuul",
+        "licence": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=31552107",
+        "titre": "United Nations Headquarters in New York City, view from Roosevelt Island"
+      }
+    },
+    "6e-2": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Prairie_Village%2C_Kansas_-_Franklin_Park_playground.JPG/960px-Prairie_Village%2C_Kansas_-_Franklin_Park_playground.JPG",
+      "credit": {
+        "auteur": "Paulmcdonald",
+        "licence": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=26463259",
+        "titre": "Prairie Village, Kansas - Franklin Park playground"
+      }
+    },
+    "6e-3": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Patchy_Sunshine_in_Glen_Coe_Valley.jpg/960px-Patchy_Sunshine_in_Glen_Coe_Valley.jpg",
+      "credit": {
+        "auteur": "Charlie From Bristol",
+        "licence": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=130438737",
+        "titre": "Patchy Sunshine in Glen Coe Valley"
+      }
+    },
+    "6e-5": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Shoreditch_street_art_2014.jpg/960px-Shoreditch_street_art_2014.jpg",
+      "credit": {
+        "auteur": "Berit Watkin",
+        "licence": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/w/index.php?curid=171486066",
+        "titre": "Shoreditch street art 2014"
+      }
+    }
+  },
+
   outils: [
     { titre: "Wheel of Names", texte: "Tirer un élève ou une question au sort.", url: "https://wheelofnames.com/" }
   ],

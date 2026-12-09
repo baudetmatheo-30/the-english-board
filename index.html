@@ -369,7 +369,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js?v=11"></script>
+<script src="data.js?v=12"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -477,6 +477,7 @@ const bigName = n => {
   return m ? `${m[1] ? `<span class="pre">${esc(m[1])}</span>` : ''}<span class="num">${esc(m[2])}<sup>${esc(m[3])}</sup></span>` : `<span class="num">${esc(n)}</span>`;
 };
 /* ---------- Data helpers ---------- */
+B.classes.forEach(c => c.axes.forEach((ax, i) => { const p = (B.photosAxes || {})[c.id + '-' + (i + 1)]; if (p && !ax.photo) { ax.photo = p.photo; ax.credit = p.credit; } }));
 const all = [];
 B.classes.forEach(c => c.axes.forEach((ax, ai) => (ax.sequences || []).forEach((sq, qi) => (sq.seances || []).forEach(s => all.push({c, ax, ai, sq, qi, s})))));
 const countSeances = arr => arr.reduce((n, sq) => n + (sq.seances || []).length, 0);
