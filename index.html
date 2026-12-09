@@ -234,15 +234,21 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 :fullscreen>.grip{display:none}
 #ntTxt{width:100%;height:100%;border:0;resize:none;font:500 var(--nfs,24px)/1.5 Outfit,sans-serif;color:var(--ink);padding:0 24px 24px 58px;background-color:#fffdfa;background-image:linear-gradient(90deg,transparent 42px,#f3b3c5 42px 44px,transparent 44px),repeating-linear-gradient(transparent 0 calc(1.5em - 1px),#eed6de calc(1.5em - 1px) 1.5em);background-attachment:local;outline:none}
 #nt{right:500px;top:150px}
-#nz{width:440px;height:420px;top:130px;grid-template-rows:auto minmax(0,1fr) auto auto}
-.nzscene{position:relative;overflow:hidden;container-type:size}
+#nz{width:500px;height:460px;top:120px;grid-template-rows:auto minmax(0,1fr) auto auto}
+.nzscene{position:relative;overflow:hidden;container-type:size;background:#fde7ee}
 .nzscene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.nzani{position:absolute;inset:0}
-.nza{position:absolute;font-size:min(16cqh,11cqw);line-height:1;transform:translateX(-50%);filter:drop-shadow(0 3px 2px rgba(60,40,20,.22));animation:nzin .8s cubic-bezier(.3,1.6,.5,1) both,nzbob 2.8s ease-in-out .8s infinite}
-.nza.out{animation:nzout .9s ease-in both}
-@keyframes nzin{from{transform:translate(-50%,130%) scale(.3);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}
-@keyframes nzbob{50%{transform:translate(-50%,-7%)}}
-@keyframes nzout{0%{transform:translate(-50%,0)}20%{transform:translate(-50%,-25%)}100%{transform:translate(var(--fx,300%),-10%);opacity:0}}
+.nza{transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 2px 1.5px rgba(60,40,20,.28));animation:nzin .9s cubic-bezier(.3,1.6,.5,1) both,nzbob 3s ease-in-out 1s infinite}
+.nza.out{animation:nzout 1s ease-in both}
+@keyframes nzin{from{transform:translateY(40px) scale(.2);opacity:0}to{transform:none;opacity:1}}
+@keyframes nzbob{50%{transform:translateY(-3px)}}
+@keyframes nzout{0%{transform:none}20%{transform:translateY(-10px)}100%{transform:translate(var(--fx,260px),-6px);opacity:0}}
+.nzlieu{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:700;color:#fff;background:rgba(40,20,30,.45);backdrop-filter:blur(4px);padding:3px 10px;border-radius:999px}
+.nzbars{display:none;position:absolute;inset:26% 8% 10%;align-items:flex-end;gap:2%}
+#nz.bare .nzbars{display:flex}
+#nz.bare .nzscene{background:radial-gradient(circle at 50% 30%,#fff,#fde3ea)}
+.nzbars i{flex:1;height:var(--h);border-radius:8px;background:hsl(calc(140 - var(--k) * 9) 58% 60%);opacity:calc(.15 + .85 * clamp(0, var(--lv,0) * 16 - var(--k), 1));transition:opacity .1s}
+.nzctl select{min-height:42px;border:1px solid #f3d2dc;border-radius:12px;background:#fff;font:inherit;font-size:14px;padding:4px 8px;color:var(--ink);max-width:100%}
+@media(prefers-reduced-motion:reduce){.nza{animation:none}.nza.out{opacity:0}}
 .nzmsg{position:absolute;left:50%;top:7%;transform:translateX(-50%);max-width:92%;background:#fff;border-radius:999px;padding:.35em 1em;font:800 min(7.5cqh,5.2cqw)/1.15 Fraunces,Georgia,serif;color:var(--accent-ink);box-shadow:0 8px 18px -10px rgba(120,40,70,.55);text-align:center}
 .nzmsg.loud{background:#d64545;color:#fff;animation:vshake .4s}
 .nzmsg.win{background:#fff4c9;color:#8a5a00}
@@ -255,7 +261,6 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .nzctl input[type=range]{flex:1;accent-color:var(--accent-ink)}
 .nzctl button{min-height:42px;font-size:15px;padding:6px 12px;background:#fdeef2;border:1px solid #f3d2dc;color:#4a2d38}
 .nzctl .go{background:var(--accent);border-color:var(--accent);color:#3a1420}
-@media(prefers-reduced-motion:reduce){.nza{animation:none}.nza.out{opacity:0}}
 /* fillable trace */
 input.blank{font:inherit;font-weight:700;color:var(--accent-ink);border:0;border-bottom:2px dotted color-mix(in srgb,var(--c,#a52f52) 75%,#fff);background:#fff2f6;border-radius:6px 6px 0 0;padding:0 .2em;margin:0 .1em;text-align:center;line-height:1.25;max-width:100%}
 input.blank:focus{outline:2px solid var(--accent);background:#fff}
@@ -336,6 +341,42 @@ input.blank:focus{outline:2px solid var(--accent);background:#fff}
 .vwin{text-align:center;padding:16px}.vwin b{font:800 clamp(40px,7vw,80px)/1 Fraunces,serif;color:var(--c);display:block;margin-bottom:8px}
 .vwin p{color:var(--soft);font-size:18px}
 .gsec{margin-top:30px}.gsec h2{font-size:28px}
+/* tool dock */
+#dock{position:fixed;left:16px;bottom:16px;z-index:9000}
+#dBtn{min-height:52px;border-radius:999px;padding:6px 18px 6px 7px;background:var(--accent-ink);border-color:var(--accent-ink);color:#fff;box-shadow:0 14px 30px -12px rgba(120,30,60,.6)}
+#dBtn:hover{filter:brightness(1.1);background:var(--accent-ink)}
+#dBtn .ti{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+#dBtn .ti svg{width:22px;height:22px}
+#dBtn.on{background:var(--ink);border-color:var(--ink)}
+.dpanel{position:absolute;left:0;bottom:64px;width:300px;max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 26px 50px -20px rgba(120,40,70,.5);padding:8px;display:grid;gap:2px}
+.dpanel>button,.dpanel>a{display:flex;align-items:center;gap:12px;border:0;background:transparent;min-height:48px;padding:4px 10px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;width:100%;justify-content:flex-start}
+.dpanel>button:hover,.dpanel>a:hover{background:#fbe8ee}
+.dpanel .ti{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 22%,#fff);color:var(--accent-ink);flex:none}
+.dpanel .ti svg{width:20px;height:20px}
+.dwr{display:grid;gap:6px;padding:8px 10px 6px;border-top:1px solid var(--line);margin-top:4px}
+.dwr input{font:inherit;min-height:42px;border:2px solid var(--line);border-radius:12px;padding:4px 12px;background:#fff;color:var(--ink)}
+.dwr span{display:flex;gap:6px}.dwr button{flex:1;min-height:38px;font-size:14px;justify-content:center}
+/* free board */
+.board{position:fixed;inset:0;z-index:15;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--bg)}
+.bhead{position:relative;min-height:160px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 24px;color:#fff;overflow:hidden;background:linear-gradient(135deg,#8c3c5a,#c2571a)}
+.bhead .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bclock{position:relative;z-index:2;display:grid;line-height:1}
+.bclock b{font:800 clamp(56px,8vw,108px)/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.bclock span{font-size:clamp(18px,2vw,26px);font-weight:700;margin-top:8px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.bclock i{font:italic 700 clamp(16px,1.6vw,20px)/1.2 Fraunces,serif;margin-top:6px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.bbar{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(255,250,251,.93);backdrop-filter:blur(8px);padding:6px;border-radius:18px;color:var(--ink)}
+.bbar button,.bbar .btn{min-height:42px;font-size:15px;padding:4px 12px;border:1px solid var(--line);background:#fff}
+.bseg{display:flex;gap:4px;align-items:center}
+.bbar [data-m].on{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.bcol button[data-c]:not([data-c=erase]){width:32px;min-height:32px;padding:0;border-radius:999px;background:var(--k);border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.bcol button.on{box-shadow:0 0 0 3px var(--accent-ink)!important}
+.bpage{position:relative;margin:16px 16px 82px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 40px -26px rgba(140,50,85,.5);overflow:hidden}
+#bTxt{position:absolute;inset:0;width:100%;height:100%;border:0;resize:none;outline:none;padding:0 1em;font:500 var(--bfs,34px)/1.5 Outfit,sans-serif;color:var(--ink);background:transparent;background-image:repeating-linear-gradient(transparent 0 calc(1.5em - 1px),#f3e1e7 calc(1.5em - 1px) 1.5em);background-attachment:local}
+#bCan{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}
+.bpage.pen #bCan{pointer-events:auto;cursor:crosshair}
+.hero{cursor:pointer}
+.bopen{position:absolute;z-index:3;top:16px;right:16px;display:inline-flex;align-items:center;gap:8px;color:#1b1f2a;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.bopen:hover{background:#fff}
 /* floating timer */
 #timer{position:fixed;z-index:50;left:24px;top:90px;width:320px;background:#fffafb;color:var(--ink);border:1px solid #f1d3dc;border-radius:24px;box-shadow:0 24px 50px -18px rgba(140,50,85,.4);display:none;user-select:none;touch-action:none;overflow:hidden}
 #timer.on{display:block}
@@ -480,29 +521,24 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   <textarea id="ntTxt" placeholder="Écris ici : consignes, devoirs, mots au tableau…" aria-label="Notes" spellcheck="false"></textarea>
 </div>
 
-<div id="nz" class="fw" role="dialog" aria-label="Volume de la classe">
-  <div class="th"><span>Volume de la classe · déplace-moi</span>
+<div id="nz" class="fw" role="dialog" aria-label="Hush Hour">
+  <div class="th"><span>Hush Hour · déplace-moi</span>
     <button type="button" id="nzFull" aria-label="Plein écran">⛶</button><button type="button" id="nzHide" aria-label="Fermer">✕</button></div>
   <div class="nzscene">
-    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><linearGradient id="nzSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd3df"/><stop offset=".75" stop-color="#fff1e8"/></linearGradient></defs>
-      <rect width="400" height="240" fill="url(#nzSky)"/>
-      <circle cx="318" cy="56" r="36" fill="#ffe3a8" opacity=".45"/><circle cx="318" cy="56" r="23" fill="#ffd47e"/>
-      <g fill="#fff" opacity=".92"><ellipse cx="78" cy="52" rx="34" ry="10"/><ellipse cx="96" cy="44" rx="19" ry="11"/><ellipse cx="206" cy="30" rx="26" ry="7"/><ellipse cx="220" cy="25" rx="13" ry="7"/></g>
-      <path d="M0 140 Q90 98 190 132 T400 112 V240 H0Z" fill="#d6eacb"/>
-      <g transform="translate(350 132)"><rect x="-4" y="-2" width="8" height="40" rx="3" fill="#b0836a"/><circle r="25" cy="-10" fill="#a3d08f"/><circle r="17" cx="-15" cy="2" fill="#93c780"/><circle r="16" cx="15" cy="0" fill="#b0d89f"/><circle cx="-6" cy="-14" r="2.4" fill="#f59ab5"/><circle cx="9" cy="-4" r="2.4" fill="#f59ab5"/><circle cx="-14" cy="4" r="2.4" fill="#f59ab5"/></g>
-      <path d="M0 178 Q110 138 232 170 T400 158 V240 H0Z" fill="#bfe0ad"/>
-      <path d="M0 212 Q160 186 400 206 V240 H0Z" fill="#a8d497"/>
-      <g><circle cx="40" cy="196" r="3" fill="#fff"/><circle cx="120" cy="214" r="3" fill="#f48fb1"/><circle cx="170" cy="190" r="2.6" fill="#ffd47e"/><circle cx="250" cy="216" r="3" fill="#fff"/><circle cx="300" cy="190" r="2.6" fill="#f48fb1"/><circle cx="372" cy="220" r="3" fill="#ffd47e"/><circle cx="92" cy="172" r="2.4" fill="#f48fb1"/><circle cx="210" cy="226" r="2.6" fill="#f48fb1"/><circle cx="330" cy="228" r="2.4" fill="#fff"/></g>
-    </svg>
-    <div class="nzani" id="nzAni"></div>
+    <svg id="nzSvg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div class="nzbars" id="nzBars" aria-hidden="true"></div>
     <div class="nzmsg" id="nzMsg">Clique sur Démarrer</div>
+    <span class="nzlieu" id="nzLieu"></span>
   </div>
   <div class="nzmeter" title="Niveau sonore (le trait noir = le seuil)"><i id="nzLvl"></i><b id="nzThr"></b></div>
   <div class="nzctl"><button type="button" class="go" id="nzGo">🎤 Démarrer</button>
+    <select id="nzMode" aria-label="Paysage"></select><select id="nzRate" aria-label="Rythme d'arrivée des animaux"></select>
     <label>Seuil <input type="range" id="nzSens" min="10" max="95" aria-label="Seuil de bruit"></label>
-    <button type="button" id="nzReset" title="Faire partir tous les animaux">↺</button></div>
+    <button type="button" id="nzReset" title="Recommencer (les animaux repartent)">↺</button></div>
 </div>
+
+<div id="dock"><div class="dpanel" id="dPanel" hidden></div>
+  <button type="button" id="dBtn" aria-expanded="false" aria-controls="dPanel"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18M11 13v2h2v-2"/></svg></span>Outils</button></div>
 
 <section id="proj" aria-label="Mode projection">
   <div class="pbar">
@@ -531,7 +567,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js?v=18"></script>
+<script src="data.js?v=19"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -673,6 +709,7 @@ function home(focus){
         <p>Mes cours d'anglais, du collège au lycée : documents, vidéos et séances, prêts à projeter.</p>
         <div class="jump">${B.groupes.map(g => `<a href="#g-${esc(g.id)}">${esc(g.titre)}</a>`).join('')}</div>
       </div>
+      <a class="bopen" href="#tableau">⤢ Tableau libre</a>
       <div class="hnav"><button type="button" id="hPrev" aria-label="Photo précédente">‹</button><span id="place">${esc(photos[0] ? photos[0].legende : PLACE[decors[0]])}</span><button type="button" id="hNext" aria-label="Photo suivante">›</button></div>
     </section>
     ${B.groupes.map(g => {
@@ -695,6 +732,7 @@ function home(focus){
         ${toolCards()}
       </div></section>`;
   $('#hTimer').addEventListener('click', () => T.show());
+  $('.hero').addEventListener('click', e => { if (!e.target.closest('a,button')) location.hash = '#tableau'; });
   wireWR();
   dropMissingPhotos($('#app'));
   const slides = () => [...document.querySelectorAll('.hero .slide')];
@@ -885,6 +923,7 @@ const TI = {
   link: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   dico: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M8 7h8M8 11h6"/></svg>',
   list: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',
+  board: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21l4-5 4 5M7 8h6M7 11h9"/></svg>',
   notes: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16"/><path d="M14.5 4.5l5 5L9 20H4v-5z"/></svg>',
   mic: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',
   games: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="14" r="1" fill="currentColor"/></svg>',
@@ -897,7 +936,8 @@ function toolCards(){
       <div class="wrf"><input name="w" placeholder="a word / un mot" aria-label="Mot à chercher" autocomplete="off"><button type="submit" value="enfr">EN → FR</button><button type="submit" value="fren">FR → EN</button></div></form>
     ${(B.outils || []).map(o => `<a class="tool" href="${esc(o.url)}" target="_blank" rel="noopener"><span class="ti">${TI.link}</span><b>${esc(o.titre)} ↗</b><span>${esc(o.texte || '')}</span></a>`).join('')}
     <button type="button" class="tool" data-nt><span class="ti">${TI.notes}</span><b>Notes</b><span>Un bloc-notes déplaçable et redimensionnable, gardé d'une page à l'autre.</span></button>
-    <button type="button" class="tool" data-nz><span class="ti">${TI.mic}</span><b>Volume de la classe</b><span>Le micro écoute la classe : dans le calme, les animaux arrivent ; trop de bruit, ils s'enfuient.</span></button>
+    <button type="button" class="tool" data-nz><span class="ti">${TI.mic}</span><b>Hush Hour</b><span>Le micro écoute la classe : dans le calme, les animaux arrivent dans un paysage anglophone ; trop de bruit, ils s'enfuient.</span></button>
+    <a class="tool" href="#tableau"><span class="ti">${TI.board}</span><b>Tableau libre</b><span>L'heure, la date en anglais et une grande page pour écrire ou dessiner.</span></a>
     <a class="tool" href="#games"><span class="ti">${TI.games}</span><b>Games</b><span>Quiz et jeux de vocabulaire, à faire ensemble ou en autonomie.</span></a>
     <a class="tool" href="#vocab"><span class="ti">${TI.vocab}</span><b>Vocabulary Lab</b><span>Tous les lexiques, avec flashcards et jeux pour les apprendre.</span></a>`;
 }
@@ -1217,37 +1257,116 @@ const NT = (() => {
   return { show(){ st.on = true; save(); place(); bringFront(el); setTimeout(() => ta.focus(), 50); } };
 })();
 
-/* ---------- Classroom volume: animals come when it is quiet ---------- */
-const NZ = (() => {
-  const {el, st, save, place} = floatWin('nz', 'teb-bruit', {thr: 50});
-  const zoo = $('#nzAni'), lvlEl = $('#nzLvl'), thrEl = $('#nzThr'), msg = $('#nzMsg'), go = $('#nzGo'), sens = $('#nzSens');
-  const SLOTS = [['🐰', 16, 10], ['🦔', 33, 4], ['🦊', 50, 12], ['🐢', 70, 4], ['🐿️', 86, 14], ['🐑', 24, 26], ['🐥', 60, 2], ['🦉', 88, 44], ['🐌', 42, 24], ['🦋', 34, 52]];
+/* ---------- Hush Hour: animals come when the class is quiet ---------- */
+const HUSH = (() => {
+  const sky = (a, b) => `<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".8" stop-color="${b}"/></linearGradient></defs><rect width="400" height="240" fill="url(#hsky)"/>`;
+  const cloud = (x, y, s = 1) => `<g fill="#fff" opacity=".92" transform="translate(${x} ${y}) scale(${s})"><ellipse rx="30" ry="9"/><ellipse cx="14" cy="-7" rx="16" ry="10"/><ellipse cx="-10" cy="-5" rx="12" ry="7"/></g>`;
+  const sun = (x, y, r, c = '#ffd47e') => `<circle cx="${x}" cy="${y}" r="${r * 1.6}" fill="${c}" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  const dots = (list, r = 2.4) => list.map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+  const pine = (x, y, h, c = '#5e8f6c') => `<g fill="${c}"><rect x="${x - 1.5}" y="${y - h * .2}" width="3" height="${h * .2}" fill="#7a5a44"/><polygon points="${x - h * .28},${y - h * .2} ${x},${y - h} ${x + h * .28},${y - h * .2}"/><polygon points="${x - h * .22},${y - h * .45} ${x},${y - h * 1.08} ${x + h * .22},${y - h * .45}"/></g>`;
+  const tufts = (list, c) => list.map(([x, y]) => `<path d="M${x - 6} ${y} q3 -9 6 -1 q2 -10 5 0 q3 -8 5 1z" fill="${c}"/>`).join('');
+  const wall = (y) => { let s = ''; for (let x = -6; x < 410; x += 11) s += `<rect x="${x}" y="${y + (x % 3)}" width="12" height="7" rx="3" fill="${x % 2 ? '#cfc6bb' : '#bfb5a9'}"/><rect x="${x + 5}" y="${y - 6 + (x % 2)}" width="11" height="7" rx="3" fill="#d8d0c6"/>`; return s; };
+  const S = {
+    countryside: {nom: 'Campagne anglaise', lieu: 'The Cotswolds, England',
+      svg: sky('#fbd6e1', '#fff4ea') + sun(330, 48, 20) + cloud(80, 48) + cloud(220, 30, .8) +
+        '<path d="M0 128 Q60 100 130 118 T260 108 T400 120 V240 H0Z" fill="#d3e6c6"/>' +
+        '<g transform="translate(96 116)"><rect x="-14" y="-12" width="18" height="12" fill="#ddd5cc"/><polygon points="-16,-12 -5,-20 6,-12" fill="#b9aea4"/><rect x="4" y="-22" width="8" height="22" fill="#d4cbc1"/><polygon points="4,-22 8,-40 12,-22" fill="#b9aea4"/></g>' +
+        '<path d="M0 152 Q100 124 210 146 T400 138 V240 H0Z" fill="#bddca8"/>' +
+        '<path d="M0 172 Q120 150 240 168 T400 160" stroke="#93bd7f" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+        '<g transform="translate(290 176)"><rect x="-22" y="-24" width="44" height="24" fill="#fff3dc"/><path d="M-28 -22 Q0 -50 28 -22Z" fill="#d6ad62"/><rect x="10" y="-44" width="6" height="12" fill="#b9876a"/><rect x="-4" y="-13" width="8" height="13" fill="#c0392b"/><rect x="-17" y="-18" width="8" height="7" fill="#9cc6dd"/><rect x="9" y="-18" width="8" height="7" fill="#9cc6dd"/><circle cx="-26" cy="-4" r="6" fill="#f3a6bd"/><circle cx="26" cy="-4" r="6" fill="#f7c6d4"/></g>' +
+        '<g transform="translate(336 182)"><rect x="-5" y="-22" width="10" height="22" rx="1.5" fill="#cf2b2b"/><rect x="-6" y="-25" width="12" height="4" rx="2" fill="#b72222"/><rect x="-3" y="-17" width="6" height="9" fill="#ffe9a8"/></g>' +
+        '<path d="M0 192 Q140 168 260 186 T400 180 V240 H0Z" fill="#a7d293"/>' + wall(200) +
+        dots([[40, 224, '#fff'], [110, 232, '#f48fb1'], [180, 222, '#ffd47e'], [250, 230, '#fff'], [320, 226, '#f48fb1'], [372, 234, '#ffd47e']]),
+      zoo: [['🐑', 60, 228, 30], ['🐄', 160, 186, 28], ['🐰', 230, 232, 22], ['🦊', 360, 218, 26], ['🦔', 300, 236, 20], ['🐑', 110, 166, 20], ['🦆', 205, 172, 17], ['🐎', 40, 160, 22], ['🐦', 296, 132, 14], ['🦋', 180, 110, 15]]},
+    coast: {nom: 'Côte de Cornouailles', lieu: 'Cornwall, England',
+      svg: sky('#fbd6e1', '#eef6fb') + sun(300, 46, 18) + cloud(200, 40) + cloud(360, 70, .7) +
+        '<path d="M290 118 Q340 102 400 110 V124 H290Z" fill="#b9cca2"/>' +
+        '<defs><linearGradient id="hsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8e2"/><stop offset="1" stop-color="#5eb2c8"/></linearGradient></defs><rect y="120" width="400" height="120" fill="url(#hsea)"/>' +
+        '<g stroke="#fff" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"><path d="M170 140 q8 -4 16 0 t16 0"/><path d="M250 160 q8 -4 16 0 t16 0"/><path d="M190 190 q8 -4 16 0 t16 0"/><path d="M320 140 q8 -4 16 0"/></g>' +
+        '<g transform="translate(262 142)"><path d="M-16 0 H16 L10 7 H-10Z" fill="#8a5a3c"/><path d="M0 -2 V-30 L16 -4Z" fill="#fff"/><path d="M-2 -2 V-24 L-14 -4Z" fill="#f7c6d4"/></g>' +
+        '<path d="M0 98 L58 94 Q104 100 124 132 L150 240 H0Z" fill="#c7a47a"/><path d="M0 98 L58 94 Q100 99 118 120 Q90 108 60 106 L0 110Z" fill="#a9cf8f"/>' +
+                '<g transform="translate(48 98)"><polygon points="-7,0 7,0 5,-36 -5,-36" fill="#fff"/><polygon points="-6.2,-10 6.2,-10 5.8,-17 -5.8,-17" fill="#d23a3a"/><polygon points="-5.4,-24 5.4,-24 5.1,-30 -5.1,-30" fill="#d23a3a"/><rect x="-5" y="-44" width="10" height="8" fill="#ffe08a"/><polygon points="-6,-44 0,-51 6,-44" fill="#c0392b"/></g>' +
+        '<path d="M210 240 Q300 198 400 192 V240Z" fill="#f5e1b3"/>' + dots([[300, 226, '#fff'], [350, 214, '#f7c6d4'], [380, 232, '#fff']], 2),
+      zoo: [['🐬', 210, 176, 26], ['🦭', 330, 214, 28], ['🦀', 378, 234, 20], ['🐳', 330, 150, 22], ['🐟', 170, 214, 18], ['🐢', 270, 230, 20], ['🐙', 205, 230, 20], ['🐦', 130, 66, 15], ['🐠', 140, 188, 16], ['🐦', 240, 82, 12]]},
+    highlands: {nom: 'Highlands écossais', lieu: 'Scottish Highlands',
+      svg: sky('#f8d5e2', '#f2f0fb') + cloud(70, 40) + cloud(300, 30, .9) +
+        '<path d="M0 122 L60 72 L110 108 L170 58 L240 112 L300 76 L400 116 V240 H0Z" fill="#b5b8d8"/>' +
+        '<path d="M170 58 L158 72 L170 68 L182 74Z M60 72 L52 80 L62 78 L70 82Z M300 76 L292 86 L302 82 L312 88Z" fill="#fff"/>' +
+        '<path d="M0 150 Q80 120 170 142 T400 136 V240 H0Z" fill="#c69ac3"/>' +
+        '<path d="M100 170 Q220 150 340 168 Q240 190 100 180Z" fill="#a3cde0"/>' +
+        '<g transform="translate(258 166)"><ellipse rx="20" ry="4" fill="#8fb57a"/><rect x="-12" y="-16" width="24" height="14" fill="#a89f97"/><rect x="6" y="-26" width="9" height="24" fill="#b5aca4"/><rect x="-12" y="-19" width="4" height="3" fill="#a89f97"/><rect x="-4" y="-19" width="4" height="3" fill="#a89f97"/><rect x="6" y="-29" width="3" height="3" fill="#b5aca4"/><rect x="12" y="-29" width="3" height="3" fill="#b5aca4"/><rect x="-6" y="-10" width="4" height="6" fill="#6d6259"/></g>' +
+        '<path d="M0 198 Q150 176 400 194 V240 H0Z" fill="#a8cf8f"/>' + dots([[30, 214, '#b07ac0'], [70, 226, '#c08fd0'], [140, 210, '#b07ac0'], [220, 230, '#c08fd0'], [330, 214, '#b07ac0'], [380, 228, '#c08fd0'], [260, 212, '#b07ac0']], 3),
+      zoo: [['🦌', 60, 166, 26], ['🐄', 100, 226, 30], ['🐑', 300, 222, 24], ['🦅', 140, 64, 18], ['🦦', 190, 176, 18], ['🐿️', 360, 226, 20], ['🐟', 300, 176, 13], ['🐐', 350, 138, 18], ['🐰', 220, 232, 18], ['🦉', 20, 150, 16]]},
+    outback: {nom: 'Outback australien', lieu: 'Outback, Australia',
+      svg: sky('#fbcdb6', '#fff0e0') + sun(330, 60, 26, '#ffc46b') + cloud(90, 36, .8) +
+        '<path d="M0 168 Q200 156 400 170 V240 H0Z" fill="#e8a374"/>' +
+        '<path d="M88 168 Q98 120 150 112 L248 110 Q298 116 318 168Z" fill="#c8643c"/><path d="M130 120 q4 20 0 46 M170 114 q6 24 2 52 M220 112 q4 26 0 54 M270 118 q6 20 4 48" stroke="#b0532f" stroke-width="3" fill="none"/>' +
+        '<g transform="translate(352 186)"><path d="M0 0 q-4 -30 2 -56 M2 -40 q10 -8 16 -18 M1 -30 q-10 -8 -18 -14" stroke="#efe6da" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="2" cy="-62" rx="22" ry="12" fill="#a9c28f"/><ellipse cx="18" cy="-58" rx="14" ry="9" fill="#9bb882"/><ellipse cx="-16" cy="-50" rx="13" ry="8" fill="#b4ca9b"/></g>' +
+        '<path d="M0 196 Q200 184 400 198 V240 H0Z" fill="#dd8f5f"/><ellipse cx="70" cy="216" rx="40" ry="8" fill="#9cc9d4"/>' +
+        tufts([[30, 200], [140, 214], [200, 196], [250, 230], [300, 206], [390, 220], [120, 180]], '#c9b56a'),
+      zoo: [['🦘', 160, 214, 30], ['🐨', 362, 136, 18], ['🦎', 210, 232, 18], ['🦜', 330, 124, 16], ['🐪', 270, 192, 26], ['🦘', 40, 194, 22], ['🐊', 80, 222, 20], ['🦅', 200, 70, 16], ['🐢', 380, 232, 18], ['🦋', 120, 150, 14]]},
+    rockies: {nom: 'Rocheuses canadiennes', lieu: 'Rocky Mountains, Canada',
+      svg: sky('#fbd6e1', '#eaf4fb') + cloud(80, 34, .8) + cloud(300, 26) +
+        '<path d="M0 142 L50 82 L90 122 L140 50 L190 112 L240 70 L290 118 L340 60 L400 122 V240 H0Z" fill="#a9b6cc"/>' +
+        '<path d="M140 50 L128 68 L140 63 L152 70Z M240 70 L230 84 L241 80 L252 86Z M340 60 L330 76 L341 71 L352 78Z M50 82 L42 92 L51 89 L60 94Z" fill="#fff"/>' +
+        [20, 46, 72, 98, 300, 326, 352, 378].map((x, i) => pine(x, 170, 40 + (i % 3) * 8, i % 2 ? '#5e8f6c' : '#6d9e78')).join('') +
+        '<path d="M0 168 Q200 154 400 168 V198 Q200 188 0 198Z" fill="#7fd0d0"/>' +
+        '<g transform="translate(236 180)"><path d="M-16 0 Q0 7 16 0 Q0 3 -16 0Z" fill="#d23a3a"/><line x1="-4" y1="-1" x2="6" y2="-10" stroke="#7a5a44" stroke-width="1.5"/></g>' +
+        '<path d="M0 196 Q200 186 400 196 V240 H0Z" fill="#b2d49c"/>' + [160, 200].map(x => pine(x, 214, 30)).join(''),
+      zoo: [['🐻', 70, 230, 30], ['🦌', 320, 228, 26], ['🦫', 250, 214, 20], ['🦝', 120, 234, 20], ['🐺', 384, 214, 20], ['🦆', 140, 186, 16], ['🐟', 300, 188, 13], ['🦅', 200, 58, 16], ['🐿️', 220, 234, 18], ['🦉', 46, 140, 14]]},
+    savanna: {nom: 'Savane sud-africaine', lieu: 'Savanna, South Africa',
+      svg: sky('#fbc4ad', '#ffe9d3') + sun(300, 108, 26, '#ffb36b') +
+        '<path d="M10 132 L54 94 L196 92 L226 132Z" fill="#c294ac"/>' +
+        '<path d="M0 140 Q200 128 400 142 V240 H0Z" fill="#e9c77d"/>' +
+        '<g transform="translate(330 150)"><path d="M0 0 q-2 -20 0 -34 M0 -28 l-12 -10 M0 -26 l12 -8" stroke="#7a5a44" stroke-width="3" fill="none"/><ellipse cy="-40" rx="32" ry="7" fill="#7f9a5c"/><ellipse cx="-14" cy="-36" rx="14" ry="5" fill="#8fa96b"/></g>' +
+        '<g transform="translate(110 146) scale(.6)"><path d="M0 0 q-2 -20 0 -34" stroke="#7a5a44" stroke-width="4" fill="none"/><ellipse cy="-40" rx="32" ry="7" fill="#7f9a5c"/></g>' +
+        '<path d="M0 190 Q200 176 400 192 V240 H0Z" fill="#dcb064"/>' + tufts([[20, 200], [90, 226], [170, 196], [240, 232], [300, 204], [370, 230]], '#c79b4e'),
+      zoo: [['🦁', 80, 222, 30], ['🐘', 230, 196, 34], ['🦒', 340, 178, 36], ['🦓', 150, 206, 26], ['🦏', 370, 232, 26], ['🐆', 290, 234, 24], ['🐒', 322, 110, 14], ['🦩', 30, 200, 18], ['🐃', 110, 160, 18], ['🦛', 190, 236, 22]]},
+    none: {nom: 'Sans animaux (juste le son)', lieu: ''}
+  };
+  const RATES = [[20, 'Lent'], [10, 'Normal'], [5, 'Rapide']];
+  const {el, st, save, place} = floatWin('nz', 'teb-bruit', {thr: 50, mode: 'countryside', rate: 10});
+  if (!S[st.mode]) st.mode = 'countryside';
+  const svg = $('#nzSvg'), msg = $('#nzMsg'), lvlEl = $('#nzLvl'), thrEl = $('#nzThr'), go = $('#nzGo'), sens = $('#nzSens'), lieu = $('#nzLieu'), bars = $('#nzBars');
+  $('#nzMode').innerHTML = Object.entries(S).map(([k, v]) => `<option value="${k}">${esc(v.nom)}</option>`).join('');
+  $('#nzRate').innerHTML = RATES.map(([s, l]) => `<option value="${s}">${l} (1 animal / ${s} s)</option>`).join('');
+  bars.innerHTML = Array.from({length: 16}, (_, i) => `<i style="--h:${30 + i * 4.4}%;--k:${i}"></i>`).join('');
   let ac = null, an = null, stream = null, raf = 0, buf = null, lvl = 0, quiet = 0, loud = 0, prev = 0, n = 0, running = false, last = '';
   const say = (t, cls = '') => { if (t + cls === last) return; last = t + cls; msg.textContent = t; msg.className = 'nzmsg' + (cls ? ' ' + cls : ''); };
   const thrUI = () => { sens.value = st.thr; thrEl.style.left = st.thr + '%'; };
+  function scene(){
+    const s = S[st.mode]; n = 0; quiet = 0;
+    el.classList.toggle('bare', st.mode === 'none');
+    svg.innerHTML = s.svg ? s.svg + '<g id="nzZoo"></g>' : '';
+    lieu.textContent = s.lieu; lieu.hidden = !s.lieu;
+    $('#nzMode').value = st.mode; $('#nzRate').value = st.rate;
+  }
   function add(){
-    const [e, l, b] = SLOTS[n++], s = document.createElement('span');
-    s.className = 'nza'; s.textContent = e; s.style.left = l + '%'; s.style.bottom = b + '%';
-    s.style.animationDelay = '0s,' + (.8 + Math.random()).toFixed(2) + 's';
-    zoo.appendChild(s);
+    const z = S[st.mode].zoo; if (!z || n >= z.length) return;
+    const [e, x, y, f] = z[n++], t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('font-size', f); t.setAttribute('text-anchor', 'middle');
+    t.classList.add('nza'); t.style.animationDelay = '0s,' + (1 + Math.random()).toFixed(2) + 's'; t.textContent = e;
+    $('#nzZoo').appendChild(t);
   }
   function flee(){
-    const a = zoo.querySelectorAll('.nza:not(.out)'), s = a[a.length - 1]; if (!s) return;
-    s.style.setProperty('--fx', parseFloat(s.style.left) < 50 ? '-400%' : '400%');
-    s.classList.add('out'); n--; setTimeout(() => s.remove(), 900);
+    const zoo = $('#nzZoo'); if (!zoo) return;
+    const a = zoo.querySelectorAll('.nza:not(.out)'), t = a[a.length - 1]; if (!t) return;
+    t.style.setProperty('--fx', (+t.getAttribute('x') < 200 ? -260 : 260) + 'px');
+    t.classList.add('out'); n--; setTimeout(() => t.remove(), 1000);
   }
-  function loop(t){
+  function loop(tm){
     an.getFloatTimeDomainData(buf);
     let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
     const db = 20 * Math.log10(Math.sqrt(sum / buf.length) + 1e-9), x = Math.max(0, Math.min(100, (db + 66) * 100 / 56));
     lvl += (x - lvl) * (x > lvl ? .45 : .1);
-    const dt = prev ? Math.min(250, t - prev) : 16; prev = t;
-    lvlEl.style.width = lvl + '%';
-    const over = lvl > st.thr; el.classList.toggle('loud', over);
-    if (over) { quiet = 0; loud += dt; if (loud > 600) { flee(); loud = 150; } }
-    else { loud = Math.max(0, loud - dt); quiet += dt; if (quiet > 3500 && n < SLOTS.length) { add(); quiet = 0; } }
-    if (over) say('Shhh… too loud!', 'loud');
-    else if (n >= SLOTS.length) say("Everyone's here! Well done! ⭐", 'win');
+    const dt = prev ? Math.min(250, tm - prev) : 16; prev = tm;
+    lvlEl.style.width = lvl + '%'; el.style.setProperty('--lv', (lvl / 100).toFixed(3));
+    const over = lvl > st.thr, z = S[st.mode].zoo; el.classList.toggle('loud', over);
+    if (over) { quiet = 0; loud += dt; if (loud > 1000) { flee(); loud = 200; } }
+    else { loud = Math.max(0, loud - dt); quiet += dt; if (z && quiet > st.rate * 1000 && n < z.length) { add(); quiet = 0; } }
+    if (!z) say(over ? 'Too loud!' : lvl > st.thr * .7 ? 'Careful…' : 'Nice and quiet', over ? 'loud' : '');
+    else if (over) say('Shhh… too loud!', 'loud');
+    else if (n >= z.length) say("Everyone's here! Well done! ⭐", 'win');
     else say(n ? 'Stay quiet… more friends are coming' : 'Quiet please… the animals are coming');
     raf = requestAnimationFrame(loop);
   }
@@ -1264,17 +1383,20 @@ const NZ = (() => {
     running = false; cancelAnimationFrame(raf);
     if (stream) stream.getTracks().forEach(t => t.stop());
     if (ac) ac.close().catch(() => {});
-    stream = ac = null; go.textContent = '🎤 Démarrer'; lvl = 0; lvlEl.style.width = '0'; el.classList.remove('loud');
+    stream = ac = null; go.textContent = '🎤 Démarrer'; lvl = 0; lvlEl.style.width = '0'; el.style.setProperty('--lv', 0); el.classList.remove('loud');
     say('Pause');
   }
   go.addEventListener('click', () => running ? stop() : start());
   sens.addEventListener('input', () => { st.thr = +sens.value; thrUI(); save(); });
-  $('#nzReset').addEventListener('click', () => { zoo.innerHTML = ''; n = 0; quiet = 0; });
+  $('#nzMode').addEventListener('change', e => { st.mode = e.target.value; save(); scene(); last = ''; say(running ? '' : 'Clique sur Démarrer'); });
+  $('#nzRate').addEventListener('change', e => { st.rate = +e.target.value; save(); });
+  $('#nzReset').addEventListener('click', () => scene());
   $('#nzFull').addEventListener('click', () => toggleFull(el));
   $('#nzHide').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (running) stop(); st.on = false; save(); place(); });
-  thrUI(); place();
+  scene(); thrUI(); place();
   return { show(){ st.on = true; save(); place(); bringFront(el); } };
 })();
+const NZ = HUSH;
 const WC = (() => {
   const K = 'teb-nuage', el = $('#wc'), area = $('#wcArea'), inp = $('#wcIn'), q = $('#wcQ');
   let st = {q: '', w: [], on: false, x: null, y: null, big: false, mode: 'ok'};
@@ -1506,6 +1628,98 @@ $('#bClear').addEventListener('click', e => {
   else { b.dataset.sure = '1'; b.textContent = 'Sûr ? Re-clique'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Effacer'; }, 3000); }
 });
 
+/* ---------- Tool dock: every tool from any page ---------- */
+(() => {
+  const btn = $('#dBtn'), pan = $('#dPanel');
+  const W = (B.outils || [])[0];
+  pan.innerHTML = `
+    <button type="button" data-d="timer"><span class="ti">${TI.timer}</span>Minuteur</button>
+    <button type="button" data-d="wc"><span class="ti">${TI.cloud}</span>Nuage de mots</button>
+    <button type="button" data-d="nt"><span class="ti">${TI.notes}</span>Notes</button>
+    <button type="button" data-d="nz"><span class="ti">${TI.mic}</span>Hush Hour</button>
+    ${W ? `<a href="${esc(W.url)}" target="_blank" rel="noopener"><span class="ti">${TI.link}</span>${esc(W.titre)} ↗</a>` : ''}
+    <a href="#tableau"><span class="ti">${TI.board}</span>Tableau libre</a>
+    <a href="#vocab"><span class="ti">${TI.vocab}</span>Vocabulary Lab</a>
+    <a href="#games"><span class="ti">${TI.games}</span>Games</a>
+    <form class="dwr"><input name="w" placeholder="WordReference : un mot" aria-label="Mot à chercher dans WordReference" autocomplete="off">
+      <span><button type="submit" value="enfr">EN → FR</button><button type="submit" value="fren">FR → EN</button></span></form>`;
+  const open = o => { pan.hidden = !o; btn.setAttribute('aria-expanded', o); btn.classList.toggle('on', o); };
+  btn.addEventListener('click', e => { e.stopPropagation(); open(pan.hidden); });
+  document.addEventListener('pointerdown', e => { if (!pan.hidden && !e.target.closest('#dock')) open(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) open(false); });
+  const act = {timer: () => T.show(), wc: () => WC.show(), nt: () => NT.show(), nz: () => NZ.show()};
+  pan.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { act[b.dataset.d](); open(false); }));
+  pan.querySelectorAll('a').forEach(a => a.addEventListener('click', () => open(false)));
+  pan.querySelector('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, w = f.w.value.trim(), d = (e.submitter && e.submitter.value) || 'enfr';
+    window.open(`https://www.wordreference.com/${d}/${encodeURIComponent(w)}`, '_blank', 'noopener'); open(false);
+  });
+})();
+
+/* ---------- Free board: clock, notes, pen ---------- */
+function boardView(){
+  renderNav('');
+  const K = 'teb-board', st = {txt: '', fs: 34, ink: ''};
+  try { Object.assign(st, JSON.parse(store.get(K) || '{}')); } catch(e) {}
+  const save = () => store.set(K, JSON.stringify(st));
+  const ph = (B.accueil || []).filter(p => p.url); const p = ph[Math.floor(Math.random() * ph.length)];
+  $('#app').innerHTML = `<section class="board">
+    <div class="bhead">${p ? `<img class="ph" src="${esc(p.url)}" alt="">` : ''}<div class="scrim side"></div>
+      <div class="bclock"><b id="bTime"></b><span id="bDate"></span><i id="bHello"></i></div>
+      <div class="bbar">
+        <div class="bseg"><button type="button" data-m="txt" class="on">⌨ Clavier</button><button type="button" data-m="pen">✎ Crayon</button></div>
+        <div class="bseg bcol">${['#30232a', '#d23a3a', '#1d4fa8', '#2f7d4f', '#c2571a'].map((c, i) => `<button type="button" data-c="${c}" style="--k:${c}" class="${i ? '' : 'on'}" aria-label="Couleur"></button>`).join('')}<button type="button" data-c="erase" title="Gomme">⌫</button></div>
+        <div class="bseg"><button type="button" id="bMinus" aria-label="Texte plus petit">A−</button><button type="button" id="bPlus" aria-label="Texte plus grand">A+</button></div>
+        <button type="button" id="bClear">Tout effacer</button><button type="button" id="bFull">⛶</button><a class="btn" href="#accueil" id="bClose">✕ Fermer</a>
+      </div></div>
+    <div class="bpage"><textarea id="bTxt" placeholder="Écris ici…" spellcheck="false" aria-label="Tableau libre"></textarea><canvas id="bCan"></canvas></div>
+  </section>`;
+  if (p) dropMissingPhotos($('#app'));
+  const ta = $('#bTxt'), can = $('#bCan'), page = $('.bpage'), ctx = can.getContext('2d');
+  const D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const tick = () => {
+    if (!$('#bTime')) return clearInterval(tk);
+    const d = new Date(), h = d.getHours();
+    $('#bTime').textContent = String(h).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    $('#bDate').textContent = `${D[d.getDay()]}, ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`;
+    $('#bHello').textContent = h < 12 ? 'Good morning!' : h < 18 ? 'Good afternoon!' : 'Good evening!';
+  };
+  const tk = setInterval(tick, 1000); tick();
+  ta.value = st.txt; const fsUI = () => page.style.setProperty('--bfs', st.fs + 'px'); fsUI();
+  ta.addEventListener('input', () => { st.txt = ta.value; save(); });
+  $('#bMinus').addEventListener('click', () => { st.fs = Math.max(16, st.fs - 4); fsUI(); save(); });
+  $('#bPlus').addEventListener('click', () => { st.fs = Math.min(120, st.fs + 4); fsUI(); save(); });
+  let color = '#30232a', mode = 'txt', drawing = null;
+  function size(){
+    const r = page.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    can.width = Math.round(r.width * dpr); can.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineCap = ctx.lineJoin = 'round';
+    if (st.ink) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, r.width, r.height); im.src = st.ink; }
+  }
+  size();
+  const ro = new ResizeObserver(() => { if (!can.isConnected) return ro.disconnect(); size(); }); ro.observe(page);
+  const setMode = m => { mode = m; page.classList.toggle('pen', m === 'pen'); $('#app').querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === m)); };
+  $('#app').querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+  $('#app').querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => {
+    color = b.dataset.c; $('#app').querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b));
+    setMode('pen');
+  }));
+  const pos = e => { const r = can.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  can.addEventListener('pointerdown', e => {
+    if (mode !== 'pen') return; can.setPointerCapture(e.pointerId); drawing = pos(e);
+    ctx.globalCompositeOperation = color === 'erase' ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = color === 'erase' ? '#000' : color; ctx.lineWidth = color === 'erase' ? 34 : 4;
+    ctx.beginPath(); ctx.moveTo(...drawing); ctx.lineTo(drawing[0] + .1, drawing[1]); ctx.stroke();
+  });
+  can.addEventListener('pointermove', e => { if (!drawing) return; const q = pos(e); ctx.beginPath(); ctx.moveTo(...drawing); ctx.lineTo(...q); ctx.stroke(); drawing = q; });
+  const end = () => { if (!drawing) return; drawing = null; st.ink = can.toDataURL('image/png'); if (!save()) st.ink = ''; };
+  can.addEventListener('pointerup', end); can.addEventListener('pointercancel', end);
+  $('#bClear').addEventListener('click', () => { if (!confirm('Effacer tout le tableau (texte et dessins) ?')) return; st.txt = ''; st.ink = ''; ta.value = ''; ctx.clearRect(0, 0, can.width, can.height); save(); });
+  $('#bFull').addEventListener('click', () => toggleFull(document.documentElement));
+  setTimeout(() => ta.focus(), 50);
+}
+
 /* ---------- Routing: #accueil #g-college #c-4e #a-4e-6 #s-6e-s1-1 ---------- */
 function route(){
   if (cur) closeProj();
@@ -1516,6 +1730,7 @@ function route(){
   if (h === 'nuage') { toolsView(); WC.show(); window.scrollTo(0, 0); return; }
   if (h === 'quiz' || h === 'games') { gamesView(); window.scrollTo(0, 0); return; }
   if (h === 'vocab') { vocabHome(); window.scrollTo(0, 0); return; }
+  if (h === 'tableau') { boardView(); return; }
   if (h === 'notes') { toolsView(); NT.show(); window.scrollTo(0, 0); return; }
   if (h === 'volume') { toolsView(); NZ.show(); window.scrollTo(0, 0); return; }
   if (h.startsWith('v-')) { const r = h.slice(2), v = (B.vocab || []).find(v => r === v.id || r.startsWith(v.id + '-')); if (v) { vocabView(v, r.slice(v.id.length + 1)); window.scrollTo(0, 0); return; } }
