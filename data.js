@@ -1079,7 +1079,7 @@ window.BOARD = {
       ]
     },
     {
-      id: "beauty-2nde", titre: "Beauty standards in the USA", classe: "2nde",
+      id: "beauty-2nde", titre: "Beauty standards in the USA", classe: "2nde", sq: "sq-2nde-1-1",
       texte: "Vocabulary and tenses of the unit.",
       questions: [
         { q: "A model who wears bigger sizes is a…", choix: ["plus-size model", "slender model", "fair model", "homely model"], bonne: 0 },

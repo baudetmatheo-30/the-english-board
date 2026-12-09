@@ -255,6 +255,15 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 input.blank{font:inherit;font-weight:700;color:var(--accent-ink);border:0;border-bottom:2px dotted color-mix(in srgb,var(--c,#a52f52) 75%,#fff);background:#fff2f6;border-radius:6px 6px 0 0;padding:0 .2em;margin:0 .1em;text-align:center;line-height:1.25;max-width:100%}
 input.blank:focus{outline:2px solid var(--accent);background:#fff}
 .trh .sp{margin-left:auto}
+/* sequence tabs */
+.sqtabs{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 18px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;width:fit-content;max-width:100%}
+.sqtabs button{border:0;background:transparent;border-radius:14px;min-height:50px;padding:6px 18px 6px 8px;color:var(--soft);font-size:17px}
+.sqtabs button .ti{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+.sqtabs button .ti svg{width:20px;height:20px}
+.sqtabs button:hover{background:color-mix(in srgb,var(--c) 7%,#fff)}
+.sqtabs button.on{background:var(--c);color:#fff}
+.sqtabs button.on .ti{background:rgba(255,255,255,.2);color:#fff}
+#sqpane .tools{margin-top:0}
 /* Vocabulary Lab */
 .vlhero{position:relative;margin-top:24px;border-radius:28px;overflow:hidden;padding:clamp(26px,5vw,56px);background:radial-gradient(circle at 85% 20%,#fff 0,transparent 40%),linear-gradient(135deg,#fff8fa,#fde2ea 60%,#f9cfdc);border:1px solid var(--line);min-height:240px}
 .vlhero .kick{font-weight:800;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;font-size:13px}
@@ -517,7 +526,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js?v=17"></script>
+<script src="data.js?v=18"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -641,7 +650,7 @@ const motAxe = c => c.motAxe || 'Axe';
 
 function renderNav(groupe){
   $('#nav').innerHTML = B.groupes.map(g => `<a href="#g-${esc(g.id)}" class="${groupe === g.id ? 'on' : ''}">${esc(g.titre)}</a>`).join('') +
-    `<a href="#tous" class="${groupe === 'tous' ? 'on' : ''}">Tous niveaux</a><a href="#games" class="${groupe === 'games' ? 'on' : ''}">Games</a><a href="#vocab" class="${groupe === 'vocab' ? 'on' : ''}">Vocabulary Lab</a><a href="#outils" class="${groupe === 'outils' ? 'on' : ''}">Outils</a>`;
+    `<a href="#tous" class="${groupe === 'tous' ? 'on' : ''}">Tous niveaux</a><a href="#outils" class="${groupe === 'outils' ? 'on' : ''}">Outils</a>`;
 }
 
 /* ---------- Views ---------- */
@@ -738,9 +747,11 @@ function axeView(c, i){
   dropMissingPhotos($('#app'));
 }
 
-function seqView(c, ai, qi){
+function seqView(c, ai, qi, tab){
   renderNav(c.groupe);
-  const sq = c.axes[ai].sequences[qi], col = sq.couleur || c.couleur;
+  const sq = c.axes[ai].sequences[qi], col = sq.couleur || c.couleur, base = `sq-${slug(c.id)}-${ai + 1}-${qi + 1}`;
+  const voc = (B.vocab || []).find(v => v.sq === base), quizzes = (B.quiz || []).filter(q => q.sq === base);
+  const kahoots = (sq.seances || []).flatMap(s => s.ressources.filter(r => r.type === 'lien' && /kahoot/i.test(r.url)).map(r => ({...r, seance: s.titre.split(':')[0].trim()})));
   $('#app').innerHTML = `
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › ${esc(sq.titre)}</div>
     <section class="seqban" style="--c:${esc(col)}">${sq.photo ? `<img src="${esc(sq.photo)}" alt="" style="object-position:${esc(sq.photoPos || 'center')}">` : ''}<div class="scrim"></div>
@@ -748,12 +759,32 @@ function seqView(c, ai, qi){
     ${sq.prof ? `<div class="prof" style="--c:${esc(col)}"><button type="button" class="pbtn" id="profOpen">🔒 Espace prof</button>
       <form id="profForm" hidden><input type="password" name="code" placeholder="Code" aria-label="Code de l'espace prof" autocomplete="current-password"><button type="submit" class="primary">Ouvrir</button><span class="pmsg" id="profMsg"></span></form>
       <div class="profbox" id="profBox" hidden></div></div>` : ''}
-    ${(B.vocab || []).filter(v => v.sq === `sq-${slug(c.id)}-${ai + 1}-${qi + 1}`).map(v => `<a class="vlink" href="#v-${esc(v.id)}" style="--c:${esc(col)}"><span class="ti">${TI.vocab}</span><span><b>Vocabulary Lab</b><small>Le lexique de la séquence, avec flashcards et jeux</small></span></a>`).join('')}
-    <section class="seq" style="--c:${esc(col)}">
+    <nav class="sqtabs" style="--c:${esc(col)}" aria-label="Onglets de la séquence">
+      <button type="button" data-st="seances"><span class="ti">${TI.list}</span>Séances</button>
+      ${voc ? `<button type="button" data-st="vocab"><span class="ti">${TI.vocab}</span>Vocabulary Lab</button>` : ''}
+      ${quizzes.length || kahoots.length ? `<button type="button" data-st="quiz"><span class="ti">${TI.quiz}</span>Quiz</button>` : ''}</nav>
+    <div id="sqpane" style="--c:${esc(col)}"></div>`;
+  if (sq.prof) wireProf(sq.prof);
+  const pane = $('#sqpane');
+  function showTab(t){
+    t = t || 'seances';
+    if (t === 'vocab' && !voc || t === 'quiz' && !(quizzes.length || kahoots.length)) t = 'seances';
+    $('#app').querySelectorAll('[data-st]').forEach(b => b.classList.toggle('on', b.dataset.st === t));
+    history.replaceState(null, '', '#' + base + (t === 'seances' ? '' : '-' + t));
+    if (t === 'vocab') { pane.innerHTML = '<div id="vpanel"></div>'; vocabPanel($('#vpanel'), voc, 'liste'); return; }
+    if (t === 'quiz') {
+      pane.innerHTML = `<div class="tools">${quizzes.map(q => `<a class="tool qcard" href="#q-${esc(slug(q.id))}"><span class="ti">${TI.quiz}</span>
+        <b>${esc(q.titre)}</b><span>${plural(q.questions.length, 'question')}${q.texte ? ' · ' + esc(q.texte) : ''}</span></a>`).join('')}
+        ${kahoots.map(k => `<a class="tool" href="${esc(k.url)}" target="_blank" rel="noopener"><span class="ti">${TI.games}</span><b>${esc(k.titre.replace(/^Kahoot\s*:\s*/i, ''))} ↗</b><span>Kahoot · ${esc(k.seance)}</span></a>`).join('')}</div>`;
+      return;
+    }
+    pane.innerHTML = `<section class="seq">
       ${(sq.seances || []).map(s => `<a class="seance" href="#s-${esc(slug(s.id))}"><span><b>${esc(s.titre)}</b><small>${esc(s.objectif || '')}</small></span>
         <span class="count">${s.ressources.length ? plural(s.ressources.length, 'ressource') : ''} ›</span></a>`).join('') || '<p class="lead">Aucune séance pour l\'instant.</p>'}
     </section>`;
-  if (sq.prof) wireProf(sq.prof);
+  }
+  $('#app').querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.st)));
+  showTab(tab);
 }
 const b64u8 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
 async function unlock(url, code){
@@ -839,6 +870,7 @@ const TI = {
   timer: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
   link: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   dico: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M8 7h8M8 11h6"/></svg>',
+  list: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',
   notes: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16"/><path d="M14.5 4.5l5 5L9 20H4v-5z"/></svg>',
   mic: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',
   games: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="14" r="1" fill="currentColor"/></svg>',
@@ -917,30 +949,35 @@ function vocabHome(){
       <div class="pic">${v.photo ? `<img src="${esc(v.photo)}" alt="" style="object-position:${esc(v.photoPos || 'center')}">` : ''}<b>${esc(v.titre)}</b></div>
       <div class="tx"><span>${esc(v.sousTitre || '')}</span><span class="meta">${esc(v.classe)} · ${plural(vWords(v).length, 'mot')} · ${plural(v.themes.length, 'thème')} ›</span></div></a>`).join('') || '<p class="lead">Bientôt des lexiques ici !</p>'}</div>`;
 }
-function vocabView(v, tab){
-  renderNav('vocab');
+function vocabPanel(root, v, tab, onTab){
   if (!VTABS.some(t => t[0] === tab)) tab = 'liste';
-  const all = vWords(v), col = v.couleur;
+  const all = vWords(v);
   let th = -1;
-  $('#app').innerHTML = `<div class="crumbs"><a href="#vocab">Vocabulary Lab</a> › ${esc(v.titre)}</div>
-    <section class="seqban vban" style="--c:${esc(col)}">${v.photo ? `<img src="${esc(v.photo)}" alt="" style="object-position:${esc(v.photoPos || 'center')}">` : ''}<div class="scrim"></div>
-      <div class="txt"><h1>${esc(v.titre)}</h1><p>${esc(v.sousTitre || '')} · ${esc(v.classe)} · ${plural(all.length, 'mot')}</p>${v.sq ? `<a class="btn vback" href="#${esc(v.sq)}">Voir la séquence ›</a>` : ''}</div></section>
-    <div style="--c:${esc(col)}"><nav class="vtabs" aria-label="Activités">${VTABS.map(([k, l]) => `<button type="button" data-t="${k}">${esc(l)}</button>`).join('')}</nav>
-      <div class="vthemes" id="vth"><button type="button" data-th="-1">Tous les thèmes</button>${v.themes.map((t, i) => `<button type="button" data-th="${i}">${esc(t.nom)}</button>`).join('')}</div>
-      <div class="vbox" id="vbox"></div></div>`;
-  const box = $('#vbox');
+  root.innerHTML = `<nav class="vtabs" aria-label="Activités">${VTABS.map(([k, l]) => `<button type="button" data-t="${k}">${esc(l)}</button>`).join('')}</nav>
+    <div class="vthemes"><button type="button" data-th="-1">Tous les thèmes</button>${v.themes.map((t, i) => `<button type="button" data-th="${i}">${esc(t.nom)}</button>`).join('')}</div>
+    <div class="vbox"></div>`;
+  const box = root.querySelector('.vbox'), vth = root.querySelector('.vthemes');
   function show(){
-    $('#app').querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
-    $('#app').querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', +b.dataset.th === th));
-    $('#vth').hidden = tab === 'sort';
-    history.replaceState(null, '', '#v-' + v.id + (tab === 'liste' ? '' : '-' + tab));
+    root.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    root.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', +b.dataset.th === th));
+    vth.hidden = tab === 'sort';
+    if (onTab) onTab(tab);
     const W = th < 0 || tab === 'sort' ? all : all.filter(w => w.ti === th);
     ({liste: vList, flash: vFlash, match: vMatch, sort: vSort, gap: vGap})[tab](box, W, v);
   }
-  $('#app').querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.t; show(); }));
-  $('#app').querySelectorAll('[data-th]').forEach(b => b.addEventListener('click', () => { th = +b.dataset.th; show(); }));
-  dropMissingPhotos($('#app'));
+  root.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.t; show(); }));
+  root.querySelectorAll('[data-th]').forEach(b => b.addEventListener('click', () => { th = +b.dataset.th; show(); }));
   show();
+}
+function vocabView(v, tab){
+  renderNav('vocab');
+  const col = v.couleur;
+  $('#app').innerHTML = `<div class="crumbs"><a href="#vocab">Vocabulary Lab</a> › ${esc(v.titre)}</div>
+    <section class="seqban vban" style="--c:${esc(col)}">${v.photo ? `<img src="${esc(v.photo)}" alt="" style="object-position:${esc(v.photoPos || 'center')}">` : ''}<div class="scrim"></div>
+      <div class="txt"><h1>${esc(v.titre)}</h1><p>${esc(v.sousTitre || '')} · ${esc(v.classe)} · ${plural(vWords(v).length, 'mot')}</p>${v.sq ? `<a class="btn vback" href="#${esc(v.sq)}-vocab">Voir la séquence ›</a>` : ''}</div></section>
+    <div style="--c:${esc(col)}" id="vpanel"></div>`;
+  dropMissingPhotos($('#app'));
+  vocabPanel($('#vpanel'), v, tab, t => history.replaceState(null, '', '#v-' + v.id + (t === 'liste' ? '' : '-' + t)));
 }
 function vList(box, W, v){
   box.className = 'vbox';
@@ -1076,16 +1113,16 @@ function quizPlay(q){
   const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
   function step(){
     if (i >= q.questions.length) {
-      $('#app').innerHTML = `<div class="crumbs"><a href="#games">Games</a> › ${esc(q.titre)}</div>
+      $('#app').innerHTML = `<div class="crumbs">${q.sq ? `<a href="#${esc(q.sq)}-quiz">Séquence</a>` : '<a href="#games">Games</a>'} › ${esc(q.titre)}</div>
         <div class="qz" style="text-align:center"><div class="qn">${esc(q.titre)}</div><div class="score">${score} / ${q.questions.length}</div>
         <h2>${score === q.questions.length ? 'Perfect!' : score >= q.questions.length / 2 ? 'Well done!' : 'Keep practising!'}</h2>
-        <div class="foot" style="justify-content:center"><button type="button" class="go-accent" id="again">Recommencer</button><a class="btn" href="#games">Autres jeux</a></div></div>`;
+        <div class="foot" style="justify-content:center"><button type="button" class="go-accent" id="again">Recommencer</button><a class="btn" href="${q.sq ? '#' + esc(q.sq) + '-quiz' : '#games'}">Retour</a></div></div>`;
       $('#again').addEventListener('click', () => { i = 0; score = 0; step(); });
       return;
     }
     const it = q.questions[i];
     const opts = shuffle(it.choix.map((c, k) => ({c, ok: k === it.bonne})));
-    $('#app').innerHTML = `<div class="crumbs"><a href="#games">Games</a> › ${esc(q.titre)}</div>
+    $('#app').innerHTML = `<div class="crumbs">${q.sq ? `<a href="#${esc(q.sq)}-quiz">Séquence</a>` : '<a href="#games">Games</a>'} › ${esc(q.titre)}</div>
       <div class="qz"><div class="bar"><i style="width:${i / q.questions.length * 100}%"></i></div>
       <div class="qn">Question ${i + 1} / ${q.questions.length}</div><h2>${esc(it.q)}</h2>
       <div class="ch">${opts.map((o, k) => `<button type="button" data-k="${k}"><b>${'ABCD'[k] || k + 1}</b>${esc(o.c)}</button>`).join('')}</div>
@@ -1469,8 +1506,8 @@ function route(){
   if (h === 'volume') { toolsView(); NZ.show(); window.scrollTo(0, 0); return; }
   if (h.startsWith('v-')) { const r = h.slice(2), v = (B.vocab || []).find(v => r === v.id || r.startsWith(v.id + '-')); if (v) { vocabView(v, r.slice(v.id.length + 1)); window.scrollTo(0, 0); return; } }
   if (h === 'tous') { tousView(); window.scrollTo(0, 0); return; }
-  if (h.startsWith('sq-')) { const m = h.slice(3).match(/^(.*)-(\d+)-(\d+)$/); const c = m && B.classes.find(c => slug(c.id) === m[1]);
-    if (c && c.axes[m[2] - 1] && (c.axes[m[2] - 1].sequences || [])[m[3] - 1]) { seqView(c, m[2] - 1, m[3] - 1); window.scrollTo(0, 0); return; } }
+  if (h.startsWith('sq-')) { const m = h.slice(3).match(/^(.*)-(\d+)-(\d+)(?:-(vocab|quiz))?$/); const c = m && B.classes.find(c => slug(c.id) === m[1]);
+    if (c && c.axes[m[2] - 1] && (c.axes[m[2] - 1].sequences || [])[m[3] - 1]) { seqView(c, m[2] - 1, m[3] - 1, m[4]); window.scrollTo(0, 0); return; } }
   if (h.startsWith('q-')) { const q = (B.quiz || []).find(q => slug(q.id) === h.slice(2)); if (q) { quizPlay(q); window.scrollTo(0, 0); return; } }
   if (h.startsWith('c-')) { const c = B.classes.find(c => slug(c.id) === h.slice(2)); if (c) { classView(c); ok = true; } }
   else if (h.startsWith('a-')) {
