@@ -312,10 +312,13 @@ window.BOARD = {
               { type: "image", titre: "Campagne Good American", fichier: "documents/beauty/good-american.jpg" },
               { type: "lien", titre: "Kahoot : Everybody, Good American!", url: "https://create.kahoot.it/share/everybody-good-american/6211258e-22f8-4b25-aacc-4ac336e8dd65" }
             ]},
-            { id: "2nde-bs-3", titre: "Séance 3 : Iconic beauties", objectif: "Marilyn Monroe, icône des années 1950. Installer le vocabulaire, relever le prétérit.", ressources: []},
+            { id: "2nde-bs-3", titre: "Séance 3 : Iconic beauties", objectif: "Marilyn Monroe, icône des années 1950. Installer le vocabulaire, relever le prétérit.", ressources: [
+              { type: "lien", titre: "Kahoot : Iconic beauties", url: "https://create.kahoot.it/share/everybody-iconic-beauties/9ae93cbb-0f61-4e6c-bd4e-06b2a93b47f5" }
+            ]},
             { id: "2nde-bs-4", titre: "Séance 4 : Timothée Chalamet", objectif: "Compréhension de l'oral (entraînement) : raconter une évolution. Prétérit, present perfect, présent.", ressources: [
               { type: "video", titre: "Interview de Timothée Chalamet", youtube: "qNypmouyqe0" },
-              { type: "document", titre: "Fiche d'écoute", fichier: "documents/beauty/fiche-co-chalamet.pdf" }
+              { type: "document", titre: "Fiche d'écoute", fichier: "documents/beauty/fiche-co-chalamet.pdf" },
+              { type: "lien", titre: "Kahoot : Timothée Chalamet", url: "https://create.kahoot.it/share/everybody-timothee-chalamet/d858a19c-e3f3-478c-bc7f-f92c7a875097" }
             ]},
             { id: "2nde-bs-5", titre: "Séance 5 : Ashley Graham (évaluation de CO)", objectif: "Test de compréhension de l'oral, puis reconstitution du sens du document en anglais.", ressources: [
               { type: "video", titre: "Ashley Graham", youtube: "Gw4Gk9GEEGM" }
@@ -431,6 +434,9 @@ window.BOARD = {
   tous: [
     { id: "tous-eval", titre: "Évaluation", texte: "Pour toutes les classes.", ressources: [
       { type: "document", titre: "Grille d'auto-évaluation de l'oral (note de participation)", fichier: "documents/tous/grille-auto-evaluation-oral.pdf" }
+    ]},
+    { id: "tous-gram", titre: "Grammaire", texte: "Révisions pour toutes les classes.", ressources: [
+      { type: "lien", titre: "Kahoot : Verbes irréguliers", url: "https://create.kahoot.it/share/verbes-irreguliers-1/9616fd75-91b0-44b7-a8da-885eb9bf8dea" }
     ]}
   ],
   quiz: [
