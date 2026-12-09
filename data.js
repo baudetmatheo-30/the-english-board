@@ -438,12 +438,12 @@ window.BOARD = {
       }
     },
     "6e-4": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Loch_ness_%2C_Urquhart_castle_exit_.jpg/960px-Loch_ness_%2C_Urquhart_castle_exit_.jpg",
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Loch_Ness-_Urquhart_Castle.jpg/960px-Loch_Ness-_Urquhart_Castle.jpg",
       "credit": {
-        "auteur": "Donpeeter",
+        "auteur": "Yair Haklai",
         "licence": "CC BY-SA 4.0",
-        "source": "https://commons.wikimedia.org/w/index.php?curid=51285096",
-        "titre": "Loch ness , Urquhart castle exit"
+        "source": "https://commons.wikimedia.org/w/index.php?curid=122310009",
+        "titre": "Loch Ness- Urquhart Castle"
       }
     },
     "5e-1": {
@@ -645,12 +645,12 @@ window.BOARD = {
       }
     },
     "2nde-5": {
-      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Shakespeare%27s_Globe_Theatre%2C_London_-_2024-08-13.jpg/960px-Shakespeare%27s_Globe_Theatre%2C_London_-_2024-08-13.jpg",
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/View_of_Shakespeare%27s_Globe_Theatre_from_the_top_deck_of_a_City_Cruises_vessel_%22Millennium_Time%22_-_geograph.org.uk_-_5415877.jpg/960px-View_of_Shakespeare%27s_Globe_Theatre_from_the_top_deck_of_a_City_Cruises_vessel_%22Millennium_Time%22_-_geograph.org.uk_-_5415877.jpg",
       "credit": {
-        "auteur": "Till Westermayer",
+        "auteur": "Robert Lamb",
         "licence": "CC BY-SA 2.0",
-        "source": "https://commons.wikimedia.org/w/index.php?curid=152047966",
-        "titre": "Shakespeare's Globe Theatre, London - 2024-08-13"
+        "source": "https://commons.wikimedia.org/w/index.php?curid=137228759",
+        "titre": "View of Shakespeare's Globe Theatre from the top deck of a City Cruises vessel 'Millennium Time' - geograph.org.uk - 5415877"
       }
     },
     "2nde-6": {

@@ -369,7 +369,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js?v=12"></script>
+<script src="data.js?v=13"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -466,7 +466,7 @@ const sceneSVG = name => `<svg class="scene" viewBox="0 0 800 450" preserveAspec
 const PLACE = {london: 'Londres', ireland: 'Irlande', usa: 'New York', sydney: 'Sydney', canada: 'Rocheuses canadiennes', scotland: 'Highlands écossais', village: 'Campagne anglaise', library: 'Oxford'};
 const art = c => sceneSVG(c.decor) + (c.credit ? `<span class="credit">© ${esc(c.credit.auteur.split(' (')[0])}</span>` : '') + (c.photo ? `<img class="ph" src="${esc(c.photo)}" alt="" loading="lazy"${c.photoPos ? ` style="object-position:${esc(c.photoPos)}"` : ''}>` : '');
 function dropMissingPhotos(root){
-  root.querySelectorAll('img.ph').forEach(i => {
+  root.querySelectorAll('img.ph, .aph img, .seqban img, .seqcard img').forEach(i => {
     if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove());
   });
 }
