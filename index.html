@@ -338,6 +338,13 @@ input.blank:focus{outline:2px solid var(--accent);background:#fff}
 .gf .gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--c);color:var(--c);text-align:center}
 .gf .hint{color:var(--soft);margin:0 0 18px;min-height:1.6em}
 .gf .ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.why{margin:10px 0;border-radius:16px;padding:12px 16px;font-size:clamp(15px,1.6vw,18px);line-height:1.5;text-align:left;animation:whyIn .25s ease-out}
+.why.ok{background:#e9f8ef;border:1.5px solid #9fdcb8;color:#195f36}.why.ko{background:#fff3f0;border:1.5px solid #f3b9ab;color:#7a2a1a}
+.why p{margin:3px 0}.why b{font-weight:800}.why .r{color:#1d7a43}.why .x{color:#c0392b}.why .tip{margin-top:6px;padding-top:6px;border-top:1px dashed currentColor;opacity:.85;font-size:.92em}
+@keyframes whyIn{from{opacity:0;transform:translateY(-6px)}}
+.recap{max-width:720px;margin:18px auto 0;text-align:left}.recap h3{font:800 18px/1.2 Fraunces,serif;margin:0 0 8px;color:var(--ink)}
+.recap li{list-style:none;background:#fff;border:1px solid var(--line);border-left:5px solid #e05555;border-radius:12px;padding:9px 13px;margin:0 0 8px;font-size:15px;line-height:1.45}
+.recap ul{padding:0;margin:0}.recap li em{font-style:normal;color:var(--soft)}
 .vwin{text-align:center;padding:16px}.vwin b{font:800 clamp(40px,7vw,80px)/1 Fraunces,serif;color:var(--c);display:block;margin-bottom:8px}
 .vwin p{color:var(--soft);font-size:18px}
 .gsec{margin-top:30px}.gsec h2{font-size:28px}
@@ -732,7 +739,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </section>
 
-<script src="data.js?v=23"></script>
+<script src="data.js?v=24"></script>
 <script src="usmap.js?v=1"></script>
 <script>
 {
@@ -1244,19 +1251,30 @@ function vFlash(box, W){
   addEventListener('keydown', kh);
   draw();
 }
-function vWin(box, title, sub, again){
-  box.innerHTML = `<div class="vwin"><b>${esc(title)}</b><p>${esc(sub)}</p><button type="button" class="primary" id="vAgain">Rejouer</button></div>`;
+const lev = (a, b) => { a = a.toLowerCase(); b = b.toLowerCase(); const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
+const looksLike = (a, b) => a.toLowerCase() !== b.toLowerCase() && (lev(a, b) <= Math.max(1, Math.floor(Math.min(a.length, b.length) / 4)) || (a.length > 3 && b.length > 3 && a.slice(0, 4).toLowerCase() === b.slice(0, 4).toLowerCase()));
+/* explanation of a vocabulary mistake: what the chosen word means vs the right one */
+function vWhy(right, wrong, v){
+  const th = i => v && v.themes && v.themes[i] ? v.themes[i].nom : '';
+  let tip = '';
+  if (looksLike(right.en, wrong.en)) tip = `Attention, « ${esc(wrong.en)} » et « ${esc(right.en)} » se ressemblent à l'écrit : regarde bien les lettres !`;
+  else if (right.ti === wrong.ti && th(right.ti)) tip = `Les deux mots sont dans le thème « ${esc(th(right.ti))} » : c'est le sens précis qui fait la différence.`;
+  else if (th(right.ti) && th(wrong.ti)) tip = `« ${esc(wrong.en)} » appartient au thème « ${esc(th(wrong.ti))} », alors que la phrase parle de « ${esc(th(right.ti))} ».`;
+  return `<p><span class="x">✗</span> <b>${esc(wrong.en)}</b> = ${esc(wrong.fr)}</p><p><span class="r">✓</span> <b>${esc(right.en)}</b> = ${esc(right.fr)}</p>${tip ? `<p class="tip">💡 ${tip}</p>` : ''}`;
+}
+function vWin(box, title, sub, again, recap){
+  box.innerHTML = `<div class="vwin"><b>${esc(title)}</b><p>${esc(sub)}</p><button type="button" class="primary" id="vAgain">Rejouer</button>${recap && recap.length ? `<div class="recap"><h3>À retenir</h3><ul>${recap.map(r => `<li>${r}</li>`).join('')}</ul></div>` : ''}</div>`;
   $('#vAgain').addEventListener('click', again);
 }
-function vMatch(box, W){
+function vMatch(box, W, v){
   box.className = 'vbox';
-  let pool = mix(W), errs = 0, done = 0;
+  let pool = mix(W), errs = 0, done = 0; const rec = new Map();
   const total = W.length;
   function round(){
-    if (!pool.length) return vWin(box, errs ? 'Well done!' : 'Perfect!', `${total} paires trouvées · ${plural(errs, 'erreur')}`, () => vMatch(box, W));
+    if (!pool.length) return vWin(box, errs ? 'Well done!' : 'Perfect!', `${total} paires trouvées · ${plural(errs, 'erreur')}`, () => vMatch(box, W, v), [...rec.values()]);
     const R = pool.splice(0, 6);
     const L = R.map((w, k) => ({k, t: w.en})), F = mix(R.map((w, k) => ({k, t: w.fr})));
-    box.innerHTML = `<div class="vstat"><span>Clique sur un mot anglais, puis sur sa traduction</span><span id="mS"></span></div>
+    box.innerHTML = `<div class="vstat"><span>Clique sur un mot anglais, puis sur sa traduction</span><span id="mS"></span></div><div id="mW"></div>
       <div class="mt"><div class="col">${L.map(x => `<button type="button" data-s="en" data-k="${x.k}">${esc(x.t)}</button>`).join('')}</div>
       <div class="col">${F.map(x => `<button type="button" data-s="fr" data-k="${x.k}">${esc(x.t)}</button>`).join('')}</div></div>`;
     const stat = () => { $('#mS').textContent = `${done} / ${total} · ${plural(errs, 'erreur')}`; };
@@ -1265,8 +1283,11 @@ function vMatch(box, W){
       if (sel && sel.dataset.s === b.dataset.s) { sel.classList.remove('sel'); sel = null; }
       if (!sel) { sel = b; b.classList.add('sel'); return; }
       const a = sel; sel = null; a.classList.remove('sel');
-      if (a.dataset.k === b.dataset.k) { a.classList.add('ok'); b.classList.add('ok'); done++; left--; stat(); if (!left) setTimeout(round, 600); }
-      else { errs++; stat(); [a, b].forEach(x => { x.classList.remove('ko'); void x.offsetWidth; x.classList.add('ko'); setTimeout(() => x.classList.remove('ko'), 500); }); }
+      if (a.dataset.k === b.dataset.k) { a.classList.add('ok'); b.classList.add('ok'); done++; left--; stat(); $('#mW').innerHTML = ''; if (!left) setTimeout(round, 900); }
+      else { errs++; stat();
+        const e = a.dataset.s === 'en' ? a : b, f = a.dataset.s === 'en' ? b : a, we = R[+e.dataset.k], wf = R[+f.dataset.k];
+        $('#mW').innerHTML = `<div class="why ko"><p><b>${esc(we.en)}</b> ne veut pas dire « ${esc(wf.fr)} ».</p><p>« ${esc(wf.fr)} » se dit <b>${esc(wf.en)}</b> en anglais.</p>${looksLike(we.en, wf.en) ? `<p class="tip">💡 « ${esc(we.en)} » et « ${esc(wf.en)} » se ressemblent : regarde bien les lettres !</p>` : ''}</div>`;
+        rec.set(we.en, `<b>${esc(we.en)}</b> ≠ ${esc(wf.fr)} <em>→ c'est <b>${esc(wf.en)}</b>. ${esc(we.en)} = ${esc(we.fr)}</em>`); [a, b].forEach(x => { x.classList.remove('ko'); void x.offsetWidth; x.classList.add('ko'); setTimeout(() => x.classList.remove('ko'), 500); }); }
     }));
     stat();
   }
@@ -1274,20 +1295,23 @@ function vMatch(box, W){
 }
 function vSort(box, W, v){
   box.className = 'vbox';
-  let pool = mix(W), errs = 0, done = 0;
+  let pool = mix(W), errs = 0, done = 0; const rec = new Map();
   const total = W.length;
   function round(){
-    if (!pool.length) return vWin(box, errs ? 'Well done!' : 'Perfect!', `${total} mots rangés · ${plural(errs, 'erreur')}`, () => vSort(box, W, v));
+    if (!pool.length) return vWin(box, errs ? 'Well done!' : 'Perfect!', `${total} mots rangés · ${plural(errs, 'erreur')}`, () => vSort(box, W, v), [...rec.values()]);
     const R = pool.splice(0, 8);
     box.innerHTML = `<div class="vstat"><span>Clique sur un mot (ou fais-le glisser), puis sur le bon thème</span><span id="sS"></span></div>
-      <div class="so-pool" id="soP">${R.map((w, k) => `<button type="button" draggable="true" data-k="${k}">${esc(w.en)}</button>`).join('')}</div>
+      <div class="so-pool" id="soP">${R.map((w, k) => `<button type="button" draggable="true" data-k="${k}">${esc(w.en)}</button>`).join('')}</div><div id="sW"></div>
       <div class="so-bins">${v.themes.map((t, i) => `<button type="button" class="so-bin" data-b="${i}"><h4>${esc(t.nom)}</h4></button>`).join('')}</div>`;
     const stat = () => { $('#sS').textContent = `${done} / ${total} · ${plural(errs, 'erreur')}`; };
     let sel = null, left = R.length;
     const drop = (k, bin) => {
       const w = R[k], wb = box.querySelector(`#soP [data-k="${k}"]`); if (!wb) return;
-      if (w.ti === +bin.dataset.b) { const s = document.createElement('span'); s.textContent = w.en; bin.appendChild(s); wb.remove(); done++; left--; stat(); if (!left) setTimeout(round, 700); }
-      else { errs++; stat(); bin.classList.remove('ko'); void bin.offsetWidth; bin.classList.add('ko'); setTimeout(() => bin.classList.remove('ko'), 500); }
+      if (w.ti === +bin.dataset.b) { const s = document.createElement('span'); s.textContent = w.en; bin.appendChild(s); wb.remove(); done++; left--; stat(); $('#sW').innerHTML = ''; if (!left) setTimeout(round, 900); }
+      else { errs++; stat();
+        const tn = v.themes[+bin.dataset.b].nom, good = v.themes[w.ti].nom;
+        $('#sW').innerHTML = `<div class="why ko"><p><b>${esc(w.en)}</b> = ${esc(w.fr)}.</p><p>Ce mot ne va pas dans « ${esc(tn)} » : il appartient au thème <b>« ${esc(good)} »</b>.</p></div>`;
+        rec.set(w.en, `<b>${esc(w.en)}</b> (${esc(w.fr)}) <em>→ thème « ${esc(good)} », pas « ${esc(tn)} »</em>`); bin.classList.remove('ko'); void bin.offsetWidth; bin.classList.add('ko'); setTimeout(() => bin.classList.remove('ko'), 500); }
     };
     box.querySelectorAll('#soP button').forEach(b => {
       b.addEventListener('click', () => { box.querySelectorAll('#soP .sel').forEach(x => x !== b && x.classList.remove('sel')); b.classList.toggle('sel'); sel = b.classList.contains('sel') ? b.dataset.k : null; });
@@ -1303,13 +1327,13 @@ function vSort(box, W, v){
   }
   round();
 }
-function vGap(box, W){
+function vGap(box, W, v){
   box.className = 'vbox gf';
   const items = mix(W.filter(w => w.ex && findWord(w)));
   if (!items.length) { box.innerHTML = '<p class="lead">Pas de phrase pour ce thème.</p>'; return; }
-  let i = 0, score = 0;
+  let i = 0, score = 0; const rec = [];
   function step(){
-    if (i >= items.length) return vWin(box, `${score} / ${items.length}`, score === items.length ? 'Perfect!' : score >= items.length / 2 ? 'Well done!' : 'Keep practising!', () => vGap(box, W));
+    if (i >= items.length) return vWin(box, `${score} / ${items.length}`, score === items.length ? 'Perfect!' : score >= items.length / 2 ? 'Well done!' : 'Keep practising!', () => vGap(box, W, v), rec);
     const w = items[i];
     const others = mix(W.filter(x => x !== w && x.ti === w.ti)).concat(mix(W.filter(x => x.ti !== w.ti)));
     const opts = mix([w, ...others.slice(0, 3)]);
@@ -1317,6 +1341,7 @@ function vGap(box, W){
       <p class="q" id="gQ">${exHTML(w, () => '<span class="gap">?</span>')}</p>
       <p class="hint" id="gH"><button type="button" id="gHint">Indice</button></p>
       <div class="ch">${opts.map((o, k) => `<button type="button" data-k="${k}">${esc(o.en)}</button>`).join('')}</div>
+      <div id="gW"></div>
       <div class="vnav"><button type="button" class="primary" id="gNext" hidden>${i + 1 < items.length ? 'Next ›' : 'Score'}</button></div>`;
     $('#gHint').addEventListener('click', () => { $('#gH').textContent = 'En français : ' + w.fr; });
     const btns = [...box.querySelectorAll('.ch button')];
@@ -1324,7 +1349,8 @@ function vGap(box, W){
       if (btns.some(x => x.disabled)) return;
       const o = opts[+b.dataset.k];
       btns.forEach((x, k) => { x.disabled = true; if (opts[k] === w) x.classList.add('ok'); });
-      if (o === w) score++; else b.classList.add('ko');
+      if (o === w) { score++; $('#gW').innerHTML = `<div class="why ok"><p><span class="r">✓</span> <b>${esc(w.en)}</b> = ${esc(w.fr)}. Bravo !</p></div>`; }
+      else { b.classList.add('ko'); $('#gW').innerHTML = `<div class="why ko">${vWhy(w, o, v)}</div>`; rec.push(`<b>${esc(w.en)}</b> (${esc(w.fr)}) <em>et non ${esc(o.en)} (${esc(o.fr)}) — ${exHTML(w)}</em>`); }
       $('#gQ').innerHTML = exHTML(w);
       $('#gNext').hidden = false; $('#gNext').focus();
     }));
@@ -1336,15 +1362,16 @@ function vGap(box, W){
 /* ---------- Quiz ---------- */
 function quizPlay(q){
   renderNav('games');
-  let i = 0, score = 0;
+  let i = 0, score = 0, rec = [];
   const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
   function step(){
     if (i >= q.questions.length) {
       $('#app').innerHTML = `<div class="crumbs">${q.sq ? `<a href="#${esc(q.sq)}-quiz">Séquence</a>` : '<a href="#games">Games</a>'} › ${esc(q.titre)}</div>
         <div class="qz" style="text-align:center"><div class="qn">${esc(q.titre)}</div><div class="score">${score} / ${q.questions.length}</div>
         <h2>${score === q.questions.length ? 'Perfect!' : score >= q.questions.length / 2 ? 'Well done!' : 'Keep practising!'}</h2>
+        ${rec.length ? `<div class="recap"><h3>Tes erreurs à revoir</h3><ul>${rec.map(r => `<li>${r}</li>`).join('')}</ul></div>` : ''}
         <div class="foot" style="justify-content:center"><button type="button" class="go-accent" id="again">Recommencer</button><a class="btn" href="${q.sq ? '#' + esc(q.sq) + '-quiz' : '#games'}">Retour</a></div></div>`;
-      $('#again').addEventListener('click', () => { i = 0; score = 0; step(); });
+      $('#again').addEventListener('click', () => { i = 0; score = 0; rec = []; step(); });
       return;
     }
     const it = q.questions[i];
@@ -1353,13 +1380,19 @@ function quizPlay(q){
       <div class="qz"><div class="bar"><i style="width:${i / q.questions.length * 100}%"></i></div>
       <div class="qn">Question ${i + 1} / ${q.questions.length}</div><h2>${esc(it.q)}</h2>
       <div class="ch">${opts.map((o, k) => `<button type="button" data-k="${k}"><b>${'ABCD'[k] || k + 1}</b>${esc(o.c)}</button>`).join('')}</div>
-      <div class="foot"><span class="fb" id="fb" role="status"></span><button type="button" class="go-accent" id="next" hidden>${i + 1 < q.questions.length ? 'Next ›' : 'Score'}</button></div></div>`;
+      <div id="qW" aria-live="polite"></div><div class="foot"><span class="fb" id="fb" role="status"></span><button type="button" class="go-accent" id="next" hidden>${i + 1 < q.questions.length ? 'Next ›' : 'Score'}</button></div></div>`;
     const btns = [...document.querySelectorAll('.ch button')];
     btns.forEach(b => b.addEventListener('click', () => {
       if (btns.some(x => x.disabled)) return;
       const o = opts[+b.dataset.k];
       btns.forEach((x, k) => { x.disabled = true; if (opts[k].ok) x.classList.add('ok'); });
-      if (o.ok) { score++; $('#fb').textContent = 'Correct!'; } else { b.classList.add('ko'); $('#fb').textContent = 'Oops!'; }
+      const good = it.choix[it.bonne], fx = (it.faux || {})[o.c];
+      if (o.ok) { score++; $('#fb').textContent = 'Correct!'; if (it.pourquoi) $('#qW').innerHTML = `<div class="why ok"><p><span class="r">✓</span> ${esc(it.pourquoi)}</p></div>`; }
+      else {
+        b.classList.add('ko'); $('#fb').textContent = 'Not quite…';
+        $('#qW').innerHTML = `<div class="why ko"><p><span class="x">✗</span> <b>${esc(o.c)}</b> : ${esc(fx || "ce n'est pas la bonne réponse.")}</p><p><span class="r">✓</span> <b>${esc(good)}</b>${it.pourquoi ? ' : ' + esc(it.pourquoi) : ''}</p></div>`;
+        rec.push(`${esc(it.q)} <em>→ <b>${esc(good)}</b>, pas « ${esc(o.c)} »${fx ? '. ' + esc(fx) : ''}</em>`);
+      }
       $('#next').hidden = false; $('#next').focus();
     }));
     $('#next').addEventListener('click', () => { i++; step(); });
