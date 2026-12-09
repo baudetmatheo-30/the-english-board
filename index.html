@@ -550,8 +550,8 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </details>
 </footer>
 
-<div id="timer" role="dialog" aria-label="Minuteur">
-  <div class="th" id="tDrag"><span>Minuteur · déplace-moi</span>
+<div id="timer" role="dialog" aria-label="Timer">
+  <div class="th" id="tDrag"><span>Timer · déplace-moi</span>
     <button type="button" id="tSnd" aria-label="Son de fin">🔔</button><button type="button" id="tSize" aria-label="Agrandir">⤢</button><button type="button" id="tHide" aria-label="Fermer">✕</button></div>
   <svg class="scene-bb" viewBox="0 -22 320 212" aria-hidden="true">
     <defs><linearGradient id="bbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd6e0"/><stop offset="1" stop-color="#fff5f7"/></linearGradient>
@@ -587,8 +587,8 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   <div class="ctl"><button type="button" id="tMinus">−30 s</button><button type="button" class="go" id="tGo">Start</button><button type="button" id="tPlus">+30 s</button><button type="button" id="tReset" aria-label="Remettre à zéro">↺</button></div>
 </div>
 
-<div id="wc" role="dialog" aria-label="Nuage de mots">
-  <div class="th" id="wcDrag"><span>Nuage de mots · déplace-moi</span>
+<div id="wc" role="dialog" aria-label="Word Cloud">
+  <div class="th" id="wcDrag"><span>Word Cloud · déplace-moi</span>
     <button type="button" id="wcFull" aria-label="Plein écran">⛶</button><button type="button" id="wcHide" aria-label="Fermer">✕</button></div>
   <input id="wcQ" class="wcq" placeholder="La question (ex. What does the red ribbon mean?)" aria-label="Question">
   <div class="wcarea" id="wcArea" aria-live="polite"></div>
@@ -621,8 +621,8 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
     <button type="button" id="nzReset" title="Recommencer (les animaux repartent)">↺</button></div>
 </div>
 
-<div id="pk" class="fw" role="dialog" aria-label="Élève au hasard">
-  <div class="th"><span>Élève au hasard · déplace-moi</span>
+<div id="pk" class="fw" role="dialog" aria-label="Name Picker">
+  <div class="th"><span>Name Picker · déplace-moi</span>
     <button type="button" id="pkEdit" title="Modifier la liste">✎</button><button type="button" id="pkFull" aria-label="Plein écran">⛶</button><button type="button" id="pkHide" aria-label="Fermer">✕</button></div>
   <div class="pkbody">
     <div class="pkedit"><textarea id="pkList" placeholder="Colle ici la liste de la classe, un prénom par ligne" spellcheck="false" aria-label="Liste des élèves"></textarea>
@@ -658,8 +658,8 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
   </div>
 </div>
 
-<div id="sc" class="fw" role="dialog" aria-label="Score des équipes">
-  <div class="th"><span>Scores · déplace-moi</span>
+<div id="sc" class="fw" role="dialog" aria-label="Team Scores">
+  <div class="th"><span>Team Scores · déplace-moi</span>
     <button type="button" id="scMinus" title="Une équipe de moins">−</button><span class="scn" id="scN"></span><button type="button" id="scPlus" title="Une équipe de plus">+</button>
     <button type="button" id="scZero" title="Remettre à zéro">↺</button><button type="button" id="scFull" aria-label="Plein écran">⛶</button><button type="button" id="scHide" aria-label="Fermer">✕</button></div>
   <div class="scteams" id="scTeams"></div>
@@ -838,7 +838,7 @@ function home(focus){
         <p>Mes cours d'anglais, du collège au lycée : documents, vidéos et séances, prêts à projeter.</p>
         <div class="jump">${B.groupes.map(g => `<a href="#g-${esc(g.id)}">${esc(g.titre)}</a>`).join('')}</div>
       </div>
-      <a class="bopen" href="#tableau">⤢ Tableau libre</a>
+      <a class="bopen" href="#tableau">⤢ Whiteboard</a>
       <div class="hnav"><button type="button" id="hPrev" aria-label="Photo précédente">‹</button><span id="place">${esc(photos[0] ? photos[0].legende : PLACE[decors[0]])}</span><button type="button" id="hNext" aria-label="Photo suivante">›</button></div>
     </section>
     ${B.groupes.map(g => {
@@ -857,7 +857,7 @@ function home(focus){
     }).join('')}
     <section class="group" id="g-outils"><div class="ghead"><h2>Outils & jeux</h2><p>Pour gérer la classe en un clic.</p></div>
       <div class="tools">
-        <button type="button" class="tool" id="hTimer"><span class="ti">${TI.timer}</span><b>Minuteur</b><span>Déplaçable, il reste affiché sur toutes les pages.</span></button>
+        <button type="button" class="tool" id="hTimer"><span class="ti">${TI.timer}</span><b>Timer</b><span>Déplaçable, il reste affiché sur toutes les pages.</span></button>
         ${toolCards()}
       </div></section>`;
   $('#hTimer').addEventListener('click', () => T.show());
@@ -1063,16 +1063,16 @@ const TI = {
   quiz: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg>'
 };
 function toolCards(){
-  return `<button type="button" class="tool" data-wc><span class="ti">${TI.cloud}</span><b>Nuage de mots</b><span>Noter les hypothèses des élèves, puis les valider ✓ ou non ✗. Déplaçable, il reste affiché sur toutes les pages.</span></button>
+  return `<button type="button" class="tool" data-wc><span class="ti">${TI.cloud}</span><b>Word Cloud</b><span>Noter les hypothèses des élèves, puis les valider ✓ ou non ✗. Déplaçable, il reste affiché sur toutes les pages.</span></button>
     <form class="tool wr" target="_blank"><span class="ti">${TI.dico}</span><b>WordReference</b><span>Dictionnaire anglais ↔ français.</span>
       <div class="wrf"><input name="w" placeholder="a word / un mot" aria-label="Mot à chercher" autocomplete="off"><button type="submit" value="enfr">EN → FR</button><button type="submit" value="fren">FR → EN</button></div></form>
     ${(B.outils || []).map(o => `<a class="tool" href="${esc(o.url)}" target="_blank" rel="noopener"><span class="ti">${TI.link}</span><b>${esc(o.titre)} ↗</b><span>${esc(o.texte || '')}</span></a>`).join('')}
     <button type="button" class="tool" data-nt><span class="ti">${TI.notes}</span><b>Notes</b><span>Un bloc-notes déplaçable et redimensionnable, gardé d'une page à l'autre.</span></button>
     <button type="button" class="tool" data-nz><span class="ti">${TI.mic}</span><b>Hush Hour</b><span>Le micro écoute la classe : dans le calme, les animaux arrivent dans un paysage anglophone ; trop de bruit, ils s'enfuient.</span></button>
-    <button type="button" class="tool" data-pk><span class="ti">${TI.dice}</span><b>Élève au hasard</b><span>Colle la liste de la classe et tire un prénom. Rien n'est enregistré : la liste disparaît quand tu fermes l'onglet.</span></button>
+    <button type="button" class="tool" data-pk><span class="ti">${TI.dice}</span><b>Name Picker</b><span>Colle la liste de la classe et tire un prénom. Rien n'est enregistré : la liste disparaît quand tu fermes l'onglet.</span></button>
     <button type="button" class="tool" data-hm><span class="ti">${TI.hang}</span><b>Hangman</b><span>Tape un mot secret (il reste caché), choisis le personnage : Christopher Columbus, un soldat américain, un cowboy…</span></button>
-    <button type="button" class="tool" data-sc><span class="ti">${TI.trophy}</span><b>Scores des équipes</b><span>De 2 à 8 équipes, avec leurs noms et leurs points, pour les quiz et jeux en classe.</span></button>
-    <a class="tool" href="#tableau"><span class="ti">${TI.board}</span><b>Tableau libre</b><span>L'heure, la date en anglais et une grande page pour écrire ou dessiner.</span></a>`;
+    <button type="button" class="tool" data-sc><span class="ti">${TI.trophy}</span><b>Team Scores</b><span>De 2 à 8 équipes, avec leurs noms et leurs points, pour les quiz et jeux en classe.</span></button>
+    <a class="tool" href="#tableau"><span class="ti">${TI.board}</span><b>Whiteboard</b><span>L'heure, la date en anglais et une grande page pour écrire ou dessiner.</span></a>`;
 }
 function wireWR(){
   $('#app').querySelectorAll('[data-wc]').forEach(b => b.addEventListener('click', () => WC.show()));
@@ -1093,7 +1093,7 @@ function toolsView(){
     <h1 class="pagehead" style="margin-top:32px">Outils</h1>
     <p class="lead">Pour gérer la classe, sur n'importe quelle page.</p>
     <div class="tools">
-      <button type="button" class="tool" id="openTimer"><span class="ti">${TI.timer}</span><b>Minuteur</b><span>Un minuteur que tu peux déplacer, qui reste affiché d'une page à l'autre et même en projection.</span></button>
+      <button type="button" class="tool" id="openTimer"><span class="ti">${TI.timer}</span><b>Timer</b><span>Un minuteur que tu peux déplacer, qui reste affiché d'une page à l'autre et même en projection.</span></button>
       ${toolCards()}
     </div>`;
   $('#openTimer').addEventListener('click', () => T.show());
@@ -1934,15 +1934,15 @@ $('#bClear').addEventListener('click', e => {
   const btn = $('#dBtn'), pan = $('#dPanel');
   const W = (B.outils || [])[0];
   pan.innerHTML = `
-    <button type="button" data-d="timer"><span class="ti">${TI.timer}</span>Minuteur</button>
-    <button type="button" data-d="wc"><span class="ti">${TI.cloud}</span>Nuage de mots</button>
+    <button type="button" data-d="timer"><span class="ti">${TI.timer}</span>Timer</button>
+    <button type="button" data-d="wc"><span class="ti">${TI.cloud}</span>Word Cloud</button>
     <button type="button" data-d="nt"><span class="ti">${TI.notes}</span>Notes</button>
     <button type="button" data-d="nz"><span class="ti">${TI.mic}</span>Hush Hour</button>
-    <button type="button" data-d="pk"><span class="ti">${TI.dice}</span>Élève au hasard</button>
+    <button type="button" data-d="pk"><span class="ti">${TI.dice}</span>Name Picker</button>
     <button type="button" data-d="hm"><span class="ti">${TI.hang}</span>Hangman</button>
-    <button type="button" data-d="sc"><span class="ti">${TI.trophy}</span>Scores des équipes</button>
+    <button type="button" data-d="sc"><span class="ti">${TI.trophy}</span>Team Scores</button>
     ${W ? `<a href="${esc(W.url)}" target="_blank" rel="noopener"><span class="ti">${TI.link}</span>${esc(W.titre)} ↗</a>` : ''}
-    <a href="#tableau"><span class="ti">${TI.board}</span>Tableau libre</a>
+    <a href="#tableau"><span class="ti">${TI.board}</span>Whiteboard</a>
     <form class="dwr"><input name="w" placeholder="WordReference : un mot" aria-label="Mot à chercher dans WordReference" autocomplete="off">
       <span><button type="submit" value="enfr">EN → FR</button><button type="submit" value="fren">FR → EN</button></span></form>`;
   const open = o => { pan.hidden = !o; btn.setAttribute('aria-expanded', o); btn.classList.toggle('on', o); };
@@ -1973,7 +1973,7 @@ function boardView(){
         <button type="button" id="bMinus" title="Texte plus petit">A−</button><button type="button" id="bPlus" title="Texte plus grand">A+</button><span class="bsep"></span>
         <button type="button" id="bClear" title="Tout effacer">🗑</button><button type="button" id="bFull" title="Plein écran">⛶</button><a class="btn" href="#accueil" id="bClose" title="Fermer">✕</a>
       </div></div>
-    <div class="bpage"><textarea id="bTxt" placeholder="Écris ici…" spellcheck="false" aria-label="Tableau libre"></textarea><canvas id="bCan"></canvas></div>
+    <div class="bpage"><textarea id="bTxt" placeholder="Écris ici…" spellcheck="false" aria-label="Whiteboard"></textarea><canvas id="bCan"></canvas></div>
   </section>`;
   const ta = $('#bTxt'), can = $('#bCan'), page = $('.bpage'), ctx = can.getContext('2d');
   const D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
