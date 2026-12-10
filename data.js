@@ -370,7 +370,7 @@ window.BOARD = {
   groupes: [
     { id: "college", titre: "Collège", texte: "De la 6e à la 3e." },
     { id: "lycee", titre: "Lycée", texte: "Seconde, Première, Terminale." },
-    { id: "specialites", titre: "Spécialités", texte: "LLCER anglais et Anglais, monde contemporain." }
+    { id: "specialites", titre: "Spécialités", texte: "LLCER anglais et Anglais, monde contemporain.", dans: "lycee" }
   ],
   classes: [
     /* ---------------- COLLÈGE ---------------- */

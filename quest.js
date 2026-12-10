@@ -438,3 +438,6 @@ window.QUEST_SOUNDS = {
   dict: ['Beauty is subjective.','Good American is an inclusive brand.','Marilyn Monroe was a beauty icon.','He was rejected by agents.','Most people talk about inner beauty.','The campaign shows different body shapes.','She is proud of her body.','Today, he stars in blockbusters.','Beauty standards have changed.','Being iconic means lasting through generations.','The brand wants people to feel confident.','Filters can damage self-esteem.'],
   say: ['beautiful','personality','inclusive','curvy','height','iconic','generation','career','rejected','stardom','confident','subjective','three','think','the brand','weight','Beauty is subjective','I am confident','She is a model','Thank you very much','What\'s beautiful about you?','He has managed to star in blockbusters']
 };
+
+/* Rythme du jeu : nombre d'activités par jour, et jours d'attente avant de pouvoir réviser une activité (1re, 2e, 3e révision…) */
+window.QUEST_RULES = { energie: 5, attente: [1, 3, 7] };
