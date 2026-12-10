@@ -654,6 +654,98 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 .wmside .wmintro{padding:28px 22px;color:#556677;font-size:15px;line-height:1.6}
 .wmside .wmintro h3{font-size:24px;margin-bottom:10px}
 @media(max-width:860px){#wm{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) minmax(0,45%)}.wmside{border-left:0;border-top:1px solid #dfe7ef}.wmleg{display:none}}
+/* ---------- English Quest ---------- */
+nav a.gql{background:linear-gradient(135deg,#ffe3ec,#ffeccc);color:var(--accent-ink)}nav a.gql.on{background:linear-gradient(135deg,#f9c3d3,#ffd99a);color:var(--ink)}
+#gqHud{margin-left:auto;display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);position:relative;overflow:hidden;box-shadow:0 4px 12px -6px rgba(120,40,70,.35);font-size:14px}
+#gqHud[hidden]{display:none}#gqHud .av{font-size:22px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--bg)}
+#gqHud i{position:absolute;left:0;bottom:0;height:3px;width:var(--w);background:linear-gradient(90deg,var(--accent),#ffcf3f)}
+#gqHud:not([hidden])+.globe{margin-left:0}
+.gq{padding-bottom:40px}
+.gqhero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:26px 0 18px;padding:clamp(22px,4vw,40px);border-radius:28px;background:radial-gradient(circle at 85% 30%,#ffd99a 0,transparent 40%),linear-gradient(135deg,#3b1530,#a52f52 60%,#e0607f);color:#fff}
+.gqhero small{text-transform:uppercase;letter-spacing:.15em;font-weight:800;font-size:12px;opacity:.8}.gqhero h1{font-size:clamp(40px,7vw,76px);margin:.1em 0 .15em;color:#fff}.gqhero p{max-width:560px;font-size:18px;line-height:1.5;margin:0}
+.gqlogo{font-size:clamp(60px,10vw,120px);animation:gqfloat 3s ease-in-out infinite}
+@keyframes gqfloat{50%{transform:translateY(-10px) rotate(-6deg)}}
+.gqmsg{background:#fdeaea;border:1px solid #f3b5b5;color:#9b2c2c;border-radius:14px;padding:10px 16px;font-weight:700}
+.gqcols{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+.gqcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 24px}.gqcard h2{font-size:26px;margin:0 0 14px}
+.gqcard form{display:grid;gap:10px}.gqcard label{display:grid;gap:5px;font-weight:700;color:var(--soft);font-size:15px}.gqcard label i{font-weight:400}
+.gqcard input,.gqcard textarea{font:inherit;font-size:17px;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff}.gqcard input:focus,.gqcard textarea:focus{outline:none;border-color:var(--accent)}
+.gqwarn{margin:0;font-size:14px;background:#fff6dc;border-radius:12px;padding:8px 12px;color:#7a5a00}
+.soft{color:var(--soft)}
+.gqplist{display:grid;gap:8px}.gqplist button{justify-content:flex-start;border:2px solid var(--line);background:#fff;padding:8px 14px;border-radius:16px;text-align:left}.gqplist button:hover{border-color:var(--accent)}
+.gqplist .av{font-size:30px}.gqplist b{display:block;font-size:18px}.gqplist small{color:var(--soft);font-weight:600}.gqplist em{margin-left:auto;font-style:normal}
+.gqimp{margin-top:16px}.gqimp summary{cursor:pointer;font-weight:700;color:var(--accent-ink)}.gqimp form{margin-top:10px}
+.gqavs{display:flex;flex-wrap:wrap;gap:6px}.gqavs button{width:52px;height:52px;padding:0;justify-content:center;font-size:28px;border:2px solid var(--line);background:#fff;border-radius:14px}
+.gqavs button.on{border-color:var(--accent-ink);background:#ffe3ec;transform:scale(1.08)}.gqavs.big button{width:64px;height:64px;font-size:34px}
+.gqavs button[disabled]{opacity:.55;cursor:not-allowed;background:var(--bg)}.gqavs .lk{display:grid;font-size:18px;line-height:1}.gqavs .lk small{font-size:11px;color:var(--soft)}
+.gqme{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin:26px 0 14px;padding:22px 26px;border-radius:28px;background:linear-gradient(135deg,#3b1530,#a52f52 65%,#e0607f);color:#fff}
+.gqav{font-size:64px;width:104px;height:104px;display:grid;place-items:center;border-radius:28px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.gqid small{font-weight:800;letter-spacing:.06em;opacity:.85}.gqid h1{color:#fff;font-size:clamp(30px,5vw,48px);margin:2px 0 8px}
+.gqxp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gqxp b{font-size:18px}.gqxp small{opacity:.85;font-weight:700}
+.gqbar{flex:1;min-width:140px;height:14px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}.gqbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffcf3f,#ffe9a8);transition:width .6s}
+.gqstats{display:grid;grid-template-columns:repeat(2,auto);gap:8px}.gqstats span{background:rgba(255,255,255,.14);border-radius:14px;padding:6px 12px;font-size:12px;font-weight:700;display:grid;text-align:center}.gqstats b{font-size:20px}
+@media(max-width:760px){.gqme{grid-template-columns:auto 1fr}.gqstats{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}.gqav{width:76px;height:76px;font-size:46px}}
+.gqtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.gqtabs a{padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--soft);font-weight:800}.gqtabs a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gqworld{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;margin-bottom:18px}
+.gqworld>.gqwh{position:relative;padding:26px 26px 22px;background-size:cover;background-position:center 30%;color:#fff;border:0}
+.gqworld>.gqwh small{text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:12px;opacity:.85}.gqworld>.gqwh h2{color:#fff;font-size:clamp(30px,5vw,46px);margin:2px 0}.gqworld>.gqwh p{margin:0;opacity:.9}
+.gqprog{position:absolute;right:20px;top:20px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px}
+.gqpath{list-style:none;margin:0;padding:22px clamp(14px,3vw,30px);display:grid;gap:12px;position:relative}
+.gqpath:before{content:'';position:absolute;left:calc(clamp(14px,3vw,30px) + 31px);top:40px;bottom:40px;width:4px;border-radius:4px;background:repeating-linear-gradient(var(--line) 0 10px,transparent 10px 16px)}
+.gqpath li>a,.gqpath li>div{position:relative;display:flex;align-items:center;gap:16px;padding:10px 16px 10px 10px;border-radius:20px;text-decoration:none;color:var(--ink);border:2px solid transparent}
+.gqpath li.open>a{background:#fff;border-color:var(--k);box-shadow:0 10px 24px -14px var(--k)}.gqpath li.done>a{background:#fff;border-color:var(--line)}.gqpath li>a:hover{transform:translateX(4px)}
+.gqpath .node{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#fff;border:4px solid var(--line);z-index:1}
+.gqpath li.open .node{border-color:var(--k);animation:gqpulse 1.8s infinite}.gqpath li.done .node{border-color:#3fbf7f;background:#e6f7ec}.gqpath li.lock{opacity:.55}.gqpath li.lock .node{background:var(--bg)}
+@keyframes gqpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--k) 50%,transparent)}70%{box-shadow:0 0 0 14px transparent}}
+.gqpath li.boss .node{width:78px;height:78px;font-size:38px;margin-left:-6px;border-color:#ffcf3f;background:linear-gradient(#fff3c4,#ffd76a)}
+.gqpath .tx{display:grid;gap:2px;min-width:0}.gqpath .tx small{color:var(--soft);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.08em}.gqpath .tx b{font:700 21px/1.2 Fraunces,serif}.gqpath .tx em{font-style:normal;color:var(--soft);font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gqpath .go{margin-left:auto;font-weight:800;color:var(--accent-ink);white-space:nowrap}
+.gqst i{font-style:normal;color:#e5d4da;font-size:1.15em}.gqst i.on{color:#f5b700;text-shadow:0 1px 0 #c98f00}
+.gqmore{margin:0;padding:0 26px 22px;color:var(--soft);font-size:15px}.gqmore a{color:var(--accent-ink);font-weight:700}
+.gqsoon{display:flex;gap:16px;align-items:center;border:2px dashed var(--line);border-radius:24px;padding:18px 24px;color:var(--soft)}.gqsoon>span{font-size:34px}.gqsoon p{margin:2px 0 0}
+.gqlead{font-size:17px;color:var(--soft);max-width:760px}
+.gqranks{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.gqranks li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;opacity:.7}
+.gqranks li.past{opacity:1}.gqranks li.here{opacity:1;border:2px solid var(--accent-ink);background:#fff;box-shadow:0 12px 26px -16px var(--accent-ink)}
+.gqranks .ri{font-size:34px}.gqranks b{font:700 20px Fraunces,serif}.gqranks small{font-weight:800;color:var(--accent-ink);background:#ffe3ec;border-radius:8px;padding:1px 7px}.gqranks p{margin:2px 0 8px;font-size:13px;color:var(--soft)}
+.gqranks .lv{display:flex;gap:5px}.gqranks .lv i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--bg);color:var(--soft)}.gqranks .lv i.ok{background:#3fbf7f;color:#fff}.gqranks .lv i.me{background:#ffcf3f;font-size:17px;transform:scale(1.15)}
+.gqh{font-size:22px;margin:26px 0 10px}
+.gqrules{line-height:1.8;font-size:16px}
+.gqbad{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.gqbad .bd{display:grid;justify-items:center;text-align:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 12px;opacity:.6}
+.gqbad .bd span{font-size:38px;width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:var(--bg)}.gqbad .bd.on{opacity:1;background:#fff}.gqbad .bd.on span{background:radial-gradient(#fff3c4,#ffd76a)}
+.gqbad .bd b{font-size:16px}.gqbad .bd small{font-size:13px;color:var(--soft);line-height:1.35}
+.gqcode{width:100%;height:120px;min-height:0!important;font:13px/1.4 ui-monospace,monospace!important;word-break:break-all;margin-bottom:10px;resize:vertical}
+.gqbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.danger{border-color:#e05555;color:#c0392b}
+.gqtop{display:flex;align-items:center;gap:12px;margin-bottom:18px}.gqtop .bar{flex:1;margin:0!important}.gqqi{font-size:30px}
+.gqsc{font-weight:800;color:var(--accent-ink);background:#ffe3ec;border-radius:999px;padding:4px 12px;white-space:nowrap}.gqsc.pop{animation:gqpop .45s}
+@keyframes gqpop{40%{transform:scale(1.35);background:#ffcf3f}}
+.gqplay.boss,.gqend.boss{background:linear-gradient(#fffaf0,#fff3d6);border-color:#f3d48a}
+.gqplay .gap{color:var(--accent-ink)}.gqplay h2.sm{font-size:clamp(22px,3vw,30px)}
+.qz .ch.tf{grid-template-columns:1fr 1fr}.qz .ch.tf button{justify-content:center;font-size:clamp(22px,3vw,30px)}
+.fb.ok{color:#1d7a43}.fb.ko{color:#c0392b}
+.gqtype{display:flex;gap:10px;flex-wrap:wrap}.gqtype input{flex:1;min-width:200px;font:inherit;font-size:clamp(20px,2.4vw,26px);border:2px solid var(--line);border-radius:16px;padding:12px 16px;background:#fff;color:var(--ink)}
+.gqtype input:focus{outline:none;border-color:var(--accent)}.gqtype input.ok{border-color:#3fbf7f;background:#e6f7ec}.gqtype input.ko{border-color:#e05555;background:#fdeaea}
+.gqhint{color:var(--soft);margin:8px 0 0}
+.gqline{min-height:70px;border:2px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff}.gqline .gqph{color:var(--soft)}
+.gqline.ok{border-style:solid;border-color:#3fbf7f;background:#e6f7ec}.gqline.ko{border-style:solid;border-color:#e05555;background:#fdeaea}
+.gqpool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gqline button,.gqpool button{font-size:clamp(17px,2vw,22px);border:2px solid var(--line);background:var(--bg);border-radius:12px;color:var(--ink)}.gqpool button.used{visibility:hidden}.gqline button{background:#fff3c4;border-color:#f3d48a}
+.gqend{text-align:center;position:relative;overflow:hidden}.gqbig .gqst{font-size:56px;letter-spacing:6px}.gqbig .gqst i{display:inline-block;animation:gqstar .5s backwards}.gqbig .gqst i:nth-child(2){animation-delay:.25s}.gqbig .gqst i:nth-child(3){animation-delay:.5s}
+@keyframes gqstar{from{transform:scale(0) rotate(-90deg)}}
+.gqgain{max-width:440px;margin:6px auto 0;background:#fff;border:2px solid #ffe08a;border-radius:20px;padding:14px 18px}.gqgain>b{font:800 34px Fraunces,serif;color:#c98f00}
+.gqgain ul{list-style:none;margin:8px 0 0;padding:0;text-align:left}.gqgain li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid #fbefc8;font-size:15px}.gqgain li b{color:#c98f00}.gqgain p{margin:6px 0 0;color:var(--soft)}
+.gqtoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:200;background:linear-gradient(135deg,#ffcf3f,#ffb03f);color:#3b1530;font-weight:800;font-size:20px;padding:10px 22px;border-radius:999px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);animation:gqtin .35s;transition:opacity .4s,transform .4s}
+.gqtoast.mute{background:#fff;color:var(--soft);font-size:15px}.gqtoast.out{opacity:0;transform:translate(-50%,20px)}
+@keyframes gqtin{from{opacity:0;transform:translate(-50%,30px) scale(.8)}}
+.gqlvl{position:fixed;inset:0;z-index:150;background:rgba(40,12,24,.6);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow:hidden;animation:gqtin2 .3s}
+@keyframes gqtin2{from{opacity:0}}
+.gqlvl .box{position:relative;z-index:1;max-width:560px;width:100%;max-height:90vh;overflow:auto;text-align:center;background:var(--card);border-radius:28px;padding:28px;animation:gqzoom .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gqzoom{from{transform:scale(.6)}}
+.gqlvl .burst{font-size:72px;animation:gqfloat 2s infinite}.gqlvl .box>small{font-weight:900;letter-spacing:.25em;color:var(--accent-ink)}.gqlvl .gqbad{justify-content:center;grid-template-columns:repeat(auto-fit,minmax(150px,190px))}.gqlvl h2{font-size:52px;margin:0}.gqlvl h3{margin:16px 0 10px}.gqlvl .big{font-size:30px}.gqlvl .gqbad{margin-bottom:16px}.gqlvl button{margin-top:6px}
+.cf{position:absolute;top:-12px;width:10px;height:14px;border-radius:2px;animation:gqcf linear forwards;pointer-events:none;z-index:0}
+@keyframes gqcf{to{transform:translateY(105vh) rotate(var(--r));opacity:.9}}
+@media(prefers-reduced-motion:reduce){.gqlogo,.gqpath li.open .node,.gqlvl .burst{animation:none}.cf{display:none}}
 </style>
 </head>
 <body>
@@ -852,6 +944,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 
 <script src="data.js?v=27"></script>
 <script src="usmap.js?v=1"></script>
+<script src="quest.js?v=1"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -975,7 +1068,7 @@ const motAxe = c => c.motAxe || 'Axe';
 
 function renderNav(groupe){
   $('#nav').innerHTML = B.groupes.map(g => `<a href="#g-${esc(g.id)}" class="${groupe === g.id ? 'on' : ''}">${esc(g.titre)}</a>`).join('') +
-    `<a href="#tous" class="${groupe === 'tous' ? 'on' : ''}">Tous niveaux</a><a href="#outils" class="${groupe === 'outils' ? 'on' : ''}">Outils</a>`;
+    `<a href="#tous" class="${groupe === 'tous' ? 'on' : ''}">Tous niveaux</a><a href="#outils" class="${groupe === 'outils' ? 'on' : ''}">Outils</a><a href="#game" class="gql${groupe === 'game' ? ' on' : ''}">🎮 English Quest</a>`;
 }
 
 /* ---------- Views ---------- */
@@ -1376,6 +1469,7 @@ function vWhy(right, wrong, v){
 function vWin(box, title, sub, again, recap){
   box.innerHTML = `<div class="vwin"><b>${esc(title)}</b><p>${esc(sub)}</p><button type="button" class="primary" id="vAgain">Rejouer</button>${recap && recap.length ? `<div class="recap"><h3>À retenir</h3><ul>${recap.map(r => `<li>${r}</li>`).join('')}</ul></div>` : ''}</div>`;
   $('#vAgain').addEventListener('click', again);
+  const pf = title === 'Perfect!' || sub === 'Perfect!'; GQ.award('vocab', location.hash.slice(1), pf ? 1 : 0, 1);
 }
 function vMatch(box, W, v){
   box.className = 'vbox';
@@ -1483,6 +1577,7 @@ function quizPlay(q){
         ${rec.length ? `<div class="recap"><h3>Tes erreurs à revoir</h3><ul>${rec.map(r => `<li>${r}</li>`).join('')}</ul></div>` : ''}
         <div class="foot" style="justify-content:center"><button type="button" class="go-accent" id="again">Recommencer</button><a class="btn" href="${q.sq ? '#' + esc(q.sq) + '-quiz' : '#games'}">Retour</a></div></div>`;
       $('#again').addEventListener('click', () => { i = 0; score = 0; rec = []; step(); });
+      GQ.award('quiz', q.id, score, q.questions.length);
       return;
     }
     const it = q.questions[i];
@@ -2332,11 +2427,345 @@ function boardView(){
 }
 
 /* ---------- Routing: #accueil #g-college #c-4e #a-4e-6 #s-6e-s1-1 ---------- */
+/* ---------- English Quest (jeu : pseudo, XP, niveaux, quêtes) ---------- */
+const GQ = (() => {
+  const K = 'teb-quest', KC = 'teb-quest-cur';
+  const AV = ['🦊','🐼','🐯','🐸','🦁','🐨','🐙','🦄','🐧','🐻','🐰','🐶','🐱','🦉','🐢','🐬','🦖','🐲','🦅','🐝','🚀','👽','🤖','🧙','🦸','🥷','👑','💎'];
+  const AVL = a => { const i = AV.indexOf(a); return i < 10 ? 1 : 2 + (i - 10) * 2; }; // niveau requis pour débloquer
+  const RANKS = [['Rookie','A1','🌱'],['Explorer','A1+','🧭'],['Traveller','A2','🎒'],['Adventurer','A2+','🗺️'],['Speaker','B1','🎤'],['Storyteller','B1+','📖'],['Debater','B2','⚖️'],['Ambassador','B2+','🌍'],['Master','C1','🎓'],['Legend','C2','🏆']];
+  const need = L => 80 + 10 * (L - 1);
+  const lvl = xp => { let L = 1; while (xp >= need(L)) { xp -= need(L); L++; } return {L, cur: xp, max: need(L)}; };
+  const rank = L => RANKS[Math.min(RANKS.length - 1, Math.floor((L - 1) / 5))];
+  const BADGES = [
+    ['first', '🎯', 'First steps', 'Termine ta première quête.'],
+    ['perfect', '💯', 'Flawless', 'Fais un sans-faute dans une quête.'],
+    ['boss', '👑', 'Boss slayer', 'Bats un boss final.'],
+    ['world', '🌟', 'World champion', 'Termine toutes les quêtes d\'un monde.'],
+    ['stars', '⭐', 'Star collector', 'Obtiens 3 étoiles partout dans un monde.'],
+    ['streak3', '🔥', 'On fire', 'Joue 3 jours de suite.'],
+    ['streak7', '☄️', 'Unstoppable', 'Joue 7 jours de suite.'],
+    ['words', '📚', 'Word collector', 'Termine 5 jeux du Vocab Lab en étant connecté.'],
+    ['quiz', '🧠', 'Quiz fan', 'Termine 3 quiz de séquence en étant connecté.'],
+    ['lvl5', '🚀', 'Level 5', 'Atteins le niveau 5.'],
+    ['lvl10', '🛸', 'Level 10', 'Atteins le niveau 10.'],
+    ['comeback', '💪', 'Never give up', 'Rejoue une quête et améliore ton score.']
+  ];
+  const W = () => ((window.QUEST || {}).worlds || []);
+  const allQ = w => w.quests.concat(w.boss ? [Object.assign({boss: true}, w.boss)] : []);
+  const findQ = id => { for (const w of W()) for (const q of allQ(w)) if (q.id === id) return {w, q}; return null; };
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  const hash = s => { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (const c of s) { const k = c.charCodeAt(0); h1 = Math.imul(h1 ^ k, 2654435761); h2 = Math.imul(h2 ^ k, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); };
+
+  let DB; try { DB = JSON.parse(store.get(K) || '{}'); } catch(e) { DB = {}; }
+  DB.p = DB.p || {};
+  const save = () => store.set(K, JSON.stringify(DB));
+  const curId = () => { const c = ss.get(KC); return c && DB.p[c] ? c : null; };
+  const me = () => { const c = curId(); return c ? DB.p[c] : null; };
+  const keyOf = p => p.trim().toLowerCase();
+
+  /* ---- XP ---- */
+  function gain(P, n, why, out){ if (n > 0) { P.xp += n; out.push([why, n]); } }
+  function dayStart(P, out){
+    const t = today();
+    if (P.day === t) return;
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    const ys = `${y.getFullYear()}-${y.getMonth() + 1}-${y.getDate()}`;
+    P.streak = P.day === ys ? (P.streak || 0) + 1 : 1; P.day = t; P.daily = {};
+    gain(P, 10 + 5 * Math.min(P.streak - 1, 6), `Bonus du jour (série de ${P.streak} jour${P.streak > 1 ? 's' : ''})`, out);
+  }
+  function checkBadges(P){
+    const got = new Set(P.badges), add = id => { if (!got.has(id)) { got.add(id); P.badges.push(id); fresh.push(id); } }, fresh = [];
+    const D = P.done || {};
+    if (Object.keys(D).length) add('first');
+    if (Object.values(D).some(d => d.best === d.total)) add('perfect');
+    for (const w of W()) {
+      if (w.boss && D[w.boss.id]) add('boss');
+      if (allQ(w).every(q => D[q.id])) add('world');
+      if (allQ(w).every(q => D[q.id] && D[q.id].stars === 3)) add('stars');
+    }
+    if (P.streak >= 3) add('streak3'); if (P.streak >= 7) add('streak7');
+    if ((P.vocab || 0) >= 5) add('words'); if ((P.quiz || 0) >= 3) add('quiz');
+    const L = lvl(P.xp).L; if (L >= 5) add('lvl5'); if (L >= 10) add('lvl10');
+    if (P.comeback) add('comeback');
+    return fresh;
+  }
+  function commit(P, before, out){
+    const fresh = checkBadges(P); save(); hud();
+    const L0 = lvl(before).L, L1 = lvl(P.xp).L;
+    return {lines: out, total: P.xp - before, up: L1 > L0 ? L1 : 0, fresh};
+  }
+  /* activité hors quête (quiz de séquence, Vocab Lab) : petites récompenses, 3 fois par jour et par activité */
+  function award(kind, key, score, total){
+    const P = me(); if (!P) return;
+    const before = P.xp, out = []; dayStart(P, out);
+    P.daily = P.daily || {}; const dk = kind + ':' + key; P.daily[dk] = (P.daily[dk] || 0) + 1;
+    if (P.daily[dk] <= 3) {
+      if (kind === 'quiz') { P.quiz = (P.quiz || 0) + 1; gain(P, score * 5 + (score === total ? 10 : 0), `Quiz : ${score} / ${total}`, out); }
+      else { P.vocab = (P.vocab || 0) + 1; gain(P, 15 + (score === total ? 10 : 0), 'Jeu du Vocab Lab terminé', out); }
+    }
+    const r = commit(P, before, out);
+    toast(r.total ? `+${r.total} XP` : 'Déjà joué 3 fois aujourd\'hui : 0 XP', r.total ? '' : 'mute');
+    if (r.up || r.fresh.length) setTimeout(() => celebrate(r), 700);
+  }
+
+  /* ---- UI de base ---- */
+  function toast(t, cls = ''){
+    document.querySelectorAll('.gqtoast').forEach(x => x.remove());
+    const d = document.createElement('div'); d.className = 'gqtoast ' + cls; d.textContent = t; document.body.appendChild(d);
+    setTimeout(() => d.classList.add('out'), 2200); setTimeout(() => d.remove(), 2700);
+  }
+  function hud(){
+    let h = $('#gqHud');
+    if (!h) { h = document.createElement('a'); h.id = 'gqHud'; h.href = '#game'; $('#wmBtn').before(h); }
+    const P = me();
+    h.hidden = !P;
+    if (P) { const l = lvl(P.xp); h.title = `${P.pseudo} · niveau ${l.L}`; h.innerHTML = `<span class="av">${P.av}</span><b>Lv ${l.L}</b><i style="--w:${l.cur / l.max * 100}%"></i>`; }
+  }
+  function celebrate(r){
+    const P = me(); if (!P) return;
+    const d = document.createElement('div'); d.className = 'gqlvl';
+    const rk = r.up ? rank(r.up) : null, newRank = r.up && rank(r.up - 1) !== rk;
+    const avs = r.up ? AV.filter(a => AVL(a) > lvl(P.xp - r.total).L && AVL(a) <= r.up) : [];
+    d.innerHTML = `<div class="box">${r.up ? `<div class="burst">${rk[2]}</div><small>LEVEL UP!</small><h2>Level ${r.up}</h2>${newRank ? `<p>Nouveau rang : <b>${rk[0]}</b> (${rk[1]})</p>` : `<p>${esc(P.pseudo)}, rang ${rk[0]}</p>`}${avs.length ? `<p>Nouveaux avatars débloqués : <span class="big">${avs.join(' ')}</span></p>` : ''}` : ''}
+      ${r.fresh.length ? `<h3>${r.fresh.length > 1 ? 'Nouveaux badges' : 'Nouveau badge'}</h3><div class="gqbad">${r.fresh.map(id => { const b = BADGES.find(b => b[0] === id); return `<div class="bd on"><span>${b[1]}</span><b>${b[2]}</b><small>${esc(b[3])}</small></div>`; }).join('')}</div>` : ''}
+      <button type="button" class="go-accent">Super !</button></div>`;
+    document.body.appendChild(d); confetti(d);
+    const close = () => d.remove(); d.querySelector('button').addEventListener('click', close); d.addEventListener('click', e => { if (e.target === d) close(); });
+    d.querySelector('button').focus();
+  }
+  function confetti(host){
+    const cols = ['#f0a3b6','#ffcf3f','#5bb4e8','#7cc576','#a52f52','#b68cf0'];
+    for (let i = 0; i < 60; i++) { const c = document.createElement('i'); c.className = 'cf'; c.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};animation-delay:${Math.random() * .6}s;animation-duration:${1.8 + Math.random() * 1.4}s;--r:${Math.random() * 720 - 360}deg`; host.appendChild(c); }
+  }
+  const starsH = (n, of = 3) => `<span class="gqst">${[0,1,2].slice(0, of).map(k => `<i class="${k < n ? 'on' : ''}">★</i>`).join('')}</span>`;
+
+  const home = () => { if (location.hash === '#game') route(); else location.hash = '#game'; };
+  /* ---- Connexion ---- */
+  function login(msg){
+    renderNav('game');
+    const list = Object.values(DB.p).sort((a, b) => (b.last || 0) - (a.last || 0));
+    $('#app').innerHTML = `<div class="gq"><section class="gqhero"><div><small>Le jeu de The English Board</small><h1>English Quest</h1><p>Gagne de l'XP à chaque activité, monte de niveau, débloque des avatars et des badges… et améliore ton anglais !</p></div><div class="gqlogo">🎮</div></section>
+      ${msg ? `<p class="gqmsg">${esc(msg)}</p>` : ''}
+      <div class="gqcols">
+      <section class="gqcard"><h2>Je joue déjà</h2>${list.length ? `<div class="gqplist">${list.map(p => { const l = lvl(p.xp); return `<button type="button" data-p="${esc(keyOf(p.pseudo))}"><span class="av">${p.av}</span><span><b>${esc(p.pseudo)}</b><small>Level ${l.L} · ${rank(l.L)[0]}</small></span>${p.pin ? '<em title="Protégé par un code">🔒</em>' : ''}</button>`; }).join('')}</div>` : '<p class="soft">Aucun joueur enregistré sur cet ordinateur pour l\'instant.</p>'}
+        <details class="gqimp"><summary>J'ai un code de sauvegarde (autre ordinateur)</summary><form id="gqImp"><textarea placeholder="Colle ici ton code de sauvegarde" rows="3" spellcheck="false"></textarea><button type="submit" class="primary">Récupérer ma partie</button></form></details></section>
+      <section class="gqcard"><h2>Nouveau joueur</h2><form id="gqNew">
+        <label>Ton pseudo<input name="ps" maxlength="16" minlength="3" required autocomplete="off" spellcheck="false" placeholder="ex. SkyRunner27"></label>
+        <p class="gqwarn">⚠️ Choisis un pseudo, <b>pas ton vrai nom</b>, et retiens-le bien : c'est lui qui garde ta progression.</p>
+        <label>Ton avatar</label><div class="gqavs">${AV.filter(a => AVL(a) === 1).map((a, i) => `<button type="button" data-a="${a}" class="${i ? '' : 'on'}">${a}</button>`).join('')}</div>
+        <label>Code secret à 4 chiffres <i>(facultatif, pour que personne ne joue à ta place)</i><input name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="ex. 4821"></label>
+        <button type="submit" class="primary">Commencer l'aventure</button></form></section></div></div>`;
+    let av = AV[0];
+    document.querySelectorAll('.gqavs button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.gqavs button').forEach(x => x.classList.toggle('on', x === b)); av = b.dataset.a; }));
+    $('#gqNew').addEventListener('submit', e => {
+      e.preventDefault(); const f = e.target, ps = f.ps.value.trim().replace(/\s+/g, ' '), pin = f.pin.value.trim();
+      if (ps.length < 3) return login('Ton pseudo doit faire au moins 3 caractères.');
+      if (DB.p[keyOf(ps)]) return login(`Le pseudo « ${ps} » est déjà pris sur cet ordinateur : choisis-en un autre, ou clique dessus dans « Je joue déjà ».`);
+      if (pin && !/^\d{4}$/.test(pin)) return login('Le code secret doit faire exactement 4 chiffres.');
+      DB.p[keyOf(ps)] = {pseudo: ps, av, pin: pin ? hash(ps.toLowerCase() + ':' + pin) : '', xp: 0, done: {}, badges: [], streak: 0, day: '', created: Date.now(), last: Date.now()};
+      save(); ss.set(KC, keyOf(ps)); hud(); home();
+    });
+    document.querySelectorAll('.gqplist button').forEach(b => b.addEventListener('click', () => {
+      const P = DB.p[b.dataset.p];
+      if (P.pin) {
+        const c = prompt(`Code secret de ${P.pseudo} (4 chiffres) :`); if (c === null) return;
+        if (hash(P.pseudo.toLowerCase() + ':' + c.trim()) !== P.pin) return login('Code secret incorrect.');
+      }
+      P.last = Date.now(); save(); ss.set(KC, b.dataset.p); hud(); route();
+    }));
+    $('#gqImp').addEventListener('submit', e => {
+      e.preventDefault(); const P = decode(e.target.querySelector('textarea').value);
+      if (!P) return login('Ce code de sauvegarde ne fonctionne pas : vérifie que tu l\'as copié en entier.');
+      const k = keyOf(P.pseudo), old = DB.p[k];
+      if (old && old.xp > P.xp && !confirm(`${P.pseudo} existe déjà ici avec plus d'XP (${old.xp} XP contre ${P.xp}). Remplacer quand même ?`)) return;
+      P.last = Date.now(); DB.p[k] = P; save(); ss.set(KC, k); hud(); toast('Partie récupérée !'); route();
+    });
+  }
+  /* code de sauvegarde : base64(JSON) + somme de contrôle */
+  function encode(P){
+    const o = {p: P.pseudo, a: P.av, n: P.pin, x: P.xp, d: P.done, b: P.badges, s: P.streak, y: P.day, v: P.vocab || 0, q: P.quiz || 0, c: P.created};
+    const s = btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+    return 'EQ1-' + s + '-' + hash(s).slice(0, 5);
+  }
+  function decode(code){
+    try {
+      const m = code.replace(/\s+/g, '').match(/^EQ1-(.+)-([0-9a-z]{1,5})$/); if (!m || hash(m[1]).slice(0, 5) !== m[2]) return null;
+      const o = JSON.parse(decodeURIComponent(escape(atob(m[1])))); if (!o.p || typeof o.x !== 'number') return null;
+      return {pseudo: String(o.p).slice(0, 16), av: AV.includes(o.a) ? o.a : AV[0], pin: o.n || '', xp: o.x, done: o.d || {}, badges: o.b || [], streak: o.s || 0, day: o.y || '', vocab: o.v || 0, quiz: o.q || 0, created: o.c || Date.now()};
+    } catch(e) { return null; }
+  }
+
+  /* ---- Hub ---- */
+  const TABS = [['quests', '🗺️ Quests'], ['levels', '📈 Levels'], ['badges', '🏅 Badges'], ['profile', '👤 Profil']];
+  function hub(tab){
+    const P = me(); if (!P) return login();
+    renderNav('game');
+    const out = []; const before = P.xp; dayStart(P, out);
+    const r = out.length ? commit(P, before, out) : null;
+    const l = lvl(P.xp), rk = rank(l.L), nStars = Object.values(P.done).reduce((s, d) => s + (d.stars || 0), 0);
+    $('#app').innerHTML = `<div class="gq"><section class="gqme">
+        <div class="gqav">${P.av}</div>
+        <div class="gqid"><small>${rk[2]} ${rk[0]} · ${rk[1]}</small><h1>${esc(P.pseudo)}</h1>
+          <div class="gqxp"><b>Level ${l.L}</b><span class="gqbar"><i style="width:${l.cur / l.max * 100}%"></i></span><small>${l.cur} / ${l.max} XP</small></div></div>
+        <div class="gqstats"><span><b>${P.xp}</b>XP</span><span><b>${P.streak || 0} 🔥</b>jours de suite</span><span><b>${nStars} ★</b>étoiles</span><span><b>${P.badges.length}</b>badges</span></div>
+      </section>
+      <nav class="gqtabs">${TABS.map(t => `<a href="#game-${t[0]}" class="${t[0] === tab ? 'on' : ''}">${t[1]}</a>`).join('')}</nav>
+      <div id="gqBody"></div></div>`;
+    ({quests, levels, badges, profile})[tab](P, $('#gqBody'));
+    if (r) { toast(`+${r.total} XP · bonus du jour`); if (r.up || r.fresh.length) setTimeout(() => celebrate(r), 700); }
+  }
+  function quests(P, el){
+    el.innerHTML = W().map(w => {
+      const Q = allQ(w), done = Q.filter(q => P.done[q.id]).length;
+      return `<section class="gqworld" style="--k:${w.couleur}"><div class="gqwh" style="background-image:linear-gradient(90deg,rgba(40,12,24,.82),rgba(40,12,24,.2)),url('${esc(w.photo)}')"><small>Monde · ${esc(w.classe)}</small><h2>${esc(w.titre)}</h2><p>${esc(w.sousTitre)}</p><span class="gqprog">${done} / ${Q.length} quêtes</span></div>
+        <ol class="gqpath">${Q.map((q, i) => {
+          const d = P.done[q.id], open = q.boss ? w.quests.every(x => P.done[x.id]) : (i === 0 || P.done[Q[i - 1].id]);
+          return `<li class="${d ? 'done' : open ? 'open' : 'lock'}${q.boss ? ' boss' : ''}">${open ? `<a href="#game-play-${esc(q.id)}">` : '<div>'}
+            <span class="node">${open ? q.icon : '🔒'}</span><span class="tx"><small>${q.boss ? 'Boss final' : 'Séance ' + (i + 1)}</small><b>${esc(q.titre)}</b>
+            <em>${d ? `${starsH(d.stars)} meilleur score ${d.best} / ${d.total}` : open ? `${q.questions.length} questions · jusqu'à ${q.questions.length * 10 + 50} XP` : q.boss ? 'Termine toutes les quêtes pour l\'affronter' : 'Termine la quête précédente'}</em></span>
+            ${open ? `<span class="go">${d ? 'Rejouer' : 'Jouer'} ›</span></a>` : '</div>'}</li>`;
+        }).join('')}</ol>
+        <p class="gqmore">Pour gagner encore plus d'XP : les <a href="#q-${esc(w.quiz)}">quiz de la séquence</a> et les jeux du <a href="#v-${esc(w.vocab)}">Vocab Lab</a> rapportent aussi des points quand tu es connecté.</p></section>`;
+    }).join('') + '<section class="gqsoon"><span>🔒</span><div><b>De nouveaux mondes arrivent bientôt…</b><p>Chaque nouvelle séquence pourra devenir un monde avec ses quêtes.</p></div></section>';
+  }
+  function levels(P, el){
+    const L = lvl(P.xp).L;
+    el.innerHTML = `<p class="gqlead">Tous les 5 niveaux, tu gagnes un nouveau rang. Les rangs suivent les niveaux du cadre européen (A1 → C2) : à toi de grimper jusqu'à <b>Legend</b> !</p>
+      <ol class="gqranks">${RANKS.map((r, i) => { const a = i * 5 + 1, b = a + 4, here = L >= a && L <= b, past = L > b, tot = [...Array(a - 1).keys()].reduce((s, k) => s + need(k + 1), 0);
+        return `<li class="${here ? 'here' : past ? 'past' : ''}"><span class="ri">${r[2]}</span><div><b>${r[0]}</b> <small>${r[1]}</small><p>Niveaux ${a} à ${i === RANKS.length - 1 ? '∞' : b} · dès ${tot} XP</p>
+          <div class="lv">${[...Array(5).keys()].map(k => `<i class="${a + k < L ? 'ok' : a + k === L ? 'me' : ''}">${a + k === L ? P.av : a + k}</i>`).join('')}</div></div></li>`; }).join('')}</ol>
+      <h3 class="gqh">Avatars à débloquer</h3><div class="gqavs big">${AV.map(a => `<button type="button" data-a="${a}" class="${a === P.av ? 'on' : ''}" ${AVL(a) > L ? 'disabled' : ''} title="${AVL(a) > L ? 'Débloqué au niveau ' + AVL(a) : 'Choisir cet avatar'}">${AVL(a) > L ? `<span class="lk">🔒<small>Lv ${AVL(a)}</small></span>` : a}</button>`).join('')}</div>
+      <h3 class="gqh">Comment gagner de l'XP ?</h3><ul class="gqrules"><li><b>+10 XP</b> par bonne réponse dans une quête</li><li><b>+20 XP</b> pour un sans-faute, <b>+30 XP</b> la première fois que tu termines une quête</li><li><b>Rejouer</b> une quête rapporte moitié moins d'XP (3 fois par jour maximum)</li><li><b>+10 XP</b> et plus chaque jour où tu joues : plus ta série 🔥 est longue, plus le bonus est gros</li><li>Les <b>quiz</b> et le <b>Vocab Lab</b> rapportent aussi de l'XP quand tu es connecté</li></ul>`;
+    el.querySelectorAll('.gqavs button:not([disabled])').forEach(b => b.addEventListener('click', () => { P.av = b.dataset.a; save(); hud(); hub('levels'); toast('Avatar changé !'); }));
+  }
+  function badges(P, el){
+    el.innerHTML = `<div class="gqbad">${BADGES.map(b => `<div class="bd ${P.badges.includes(b[0]) ? 'on' : ''}"><span>${P.badges.includes(b[0]) ? b[1] : '🔒'}</span><b>${b[2]}</b><small>${esc(b[3])}</small></div>`).join('')}</div>`;
+  }
+  function profile(P, el){
+    el.innerHTML = `<div class="gqcols"><section class="gqcard"><h2>Code de sauvegarde</h2><p>Ta progression est enregistrée <b>sur cet ordinateur</b>. Pour continuer sur un autre ordinateur, copie ce code (dans ton cahier, par mail à toi-même…) puis colle-le dans « J'ai un code de sauvegarde ».</p>
+        <textarea class="gqcode" readonly rows="4">${encode(P)}</textarea><button type="button" class="primary" id="gqCopy">Copier le code</button></section>
+      <section class="gqcard"><h2>Mon compte</h2><p>Pseudo : <b>${esc(P.pseudo)}</b><br>Code secret : ${P.pin ? 'oui 🔒' : 'non'}<br>Joueur depuis le ${new Date(P.created).toLocaleDateString('fr-FR')}</p>
+        <div class="gqbtns"><button type="button" id="gqOut">Se déconnecter</button><button type="button" id="gqPin">${P.pin ? 'Changer / enlever le code secret' : 'Ajouter un code secret'}</button><button type="button" id="gqDel" class="danger">Supprimer ma partie</button></div>
+        <p class="soft">Pense à te déconnecter à la fin du cours si l'ordinateur est partagé.</p></section></div>`;
+    $('#gqCopy').addEventListener('click', () => { const t = el.querySelector('.gqcode'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => toast('Code copié !'), () => { document.execCommand('copy'); toast('Code copié !'); }); });
+    $('#gqOut').addEventListener('click', () => { ss.del(KC); hud(); home(); });
+    $('#gqPin').addEventListener('click', () => { const c = prompt('Nouveau code secret à 4 chiffres (laisse vide pour l\'enlever) :'); if (c === null) return; if (c.trim() && !/^\d{4}$/.test(c.trim())) return alert('Il faut exactement 4 chiffres.'); P.pin = c.trim() ? hash(P.pseudo.toLowerCase() + ':' + c.trim()) : ''; save(); hub('profile'); toast(P.pin ? 'Code secret enregistré' : 'Code secret enlevé'); });
+    $('#gqDel').addEventListener('click', () => { if (prompt(`Pour supprimer définitivement la partie, tape ton pseudo (${P.pseudo}) :`) !== P.pseudo) return; delete DB.p[curId()]; ss.del(KC); save(); hud(); home(); });
+  }
+
+  /* ---- Partie ---- */
+  const norm = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[.!?,;:"]/g, '').replace(/\s+/g, ' ').trim();
+  function play(id){
+    const P = me(); if (!P) return login('Connecte-toi pour jouer à cette quête.');
+    const f = findQ(id); if (!f) return hub('quests');
+    const {w, q} = f, Q = allQ(w), idx = Q.indexOf(q);
+    const open = q.boss ? w.quests.every(x => P.done[x.id]) : (idx === 0 || P.done[Q[idx - 1].id]);
+    if (!open) return hub('quests');
+    renderNav('game');
+    let i = 0, score = 0, rec = [];
+    const N = q.questions.length;
+    const frame = inner => `<div class="gq"><div class="crumbs"><a href="#game">English Quest</a> › ${esc(w.titre)} › ${esc(q.titre)}</div>
+      <div class="qz gqplay${q.boss ? ' boss' : ''}"><div class="gqtop"><span class="gqqi">${q.icon}</span><div class="bar"><i style="width:${i / N * 100}%"></i></div><span class="gqsc">${score * 10} XP</span></div>${inner}</div></div>`;
+    function feedback(ok, it, wrong, good){
+      const fx = wrong != null && it.f ? it.f[wrong] : '';
+      $('#qW').innerHTML = ok ? `<div class="why ok"><p><span class="r">✓</span> ${esc(it.w)}</p></div>`
+        : `<div class="why ko">${wrong != null && wrong !== '' ? `<p><span class="x">✗</span> <b>${esc(wrong)}</b>${fx ? ' : ' + esc(fx) : ''}</p>` : ''}<p><span class="r">✓</span> <b>${esc(good)}</b> : ${esc(it.w)}</p></div>`;
+      $('#fb').textContent = ok ? ['Correct!', 'Great!', 'Well done!', 'Brilliant!'][Math.floor(Math.random() * 4)] : 'Not quite…';
+      $('#fb').className = 'fb ' + (ok ? 'ok' : 'ko');
+      if (ok) { score++; const s = $('.gqsc'); s.textContent = score * 10 + ' XP'; s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop'); }
+      else rec.push(`${esc(it.q.replace('___', '…'))} <em>→ <b>${esc(good)}</b>${wrong ? `, pas « ${esc(wrong)} »` : ''}</em>`);
+      $('#next').hidden = false; $('#next').focus();
+    }
+    function step(){
+      if (i >= N) return end();
+      const it = q.questions[i];
+      const foot = `<div id="qW" aria-live="polite"></div><div class="foot"><span class="fb" id="fb" role="status"></span><button type="button" class="go-accent" id="next" hidden>${i + 1 < N ? 'Next ›' : 'Résultats'}</button></div>`;
+      const head = `<div class="qn">Question ${i + 1} / ${N}</div><h2>${esc(it.q).replace('___', '<span class="gap">___</span>')}</h2>`;
+      if (it.t === 'mcq' || it.t === 'tf') {
+        const opts = it.t === 'tf' ? [{c: 'True', ok: it.a === true}, {c: 'False', ok: it.a === false}] : mix(it.c.map((c, k) => ({c, ok: k === it.a})));
+        $('#app').innerHTML = frame(head + `<div class="ch${it.t === 'tf' ? ' tf' : ''}">${opts.map((o, k) => `<button type="button" data-k="${k}"><b>${it.t === 'tf' ? (k ? '✗' : '✓') : 'ABCD'[k]}</b>${esc(o.c)}</button>`).join('')}</div>` + foot);
+        const btns = [...document.querySelectorAll('.ch button')];
+        btns.forEach(b => b.addEventListener('click', () => {
+          if (btns.some(x => x.disabled)) return;
+          const o = opts[+b.dataset.k]; btns.forEach((x, k) => { x.disabled = true; if (opts[k].ok) x.classList.add('ok'); });
+          if (!o.ok) b.classList.add('ko');
+          feedback(o.ok, it, o.ok ? null : o.c, opts.find(x => x.ok).c);
+        }));
+      } else if (it.t === 'type') {
+        $('#app').innerHTML = frame(head + `<form class="gqtype" autocomplete="off"><input spellcheck="false" autocapitalize="off" placeholder="Écris ta réponse" aria-label="Ta réponse"><button type="submit" class="primary">Valider</button></form>${it.h ? `<p class="gqhint">💡 ${esc(it.h)}</p>` : ''}` + foot);
+        const fm = $('.gqtype'), inp = fm.querySelector('input'); inp.focus();
+        fm.addEventListener('submit', e => {
+          e.preventDefault(); if (inp.disabled) return; const v = norm(inp.value); if (!v) return inp.focus();
+          const exact = it.a.some(a => norm(a) === v), close = !exact && it.a.some(a => norm(a).length >= 5 && lev(norm(a), v) === 1);
+          inp.disabled = true; fm.querySelector('button').disabled = true; inp.classList.add(exact || close ? 'ok' : 'ko');
+          feedback(exact || close, close ? Object.assign({}, it, {w: `Presque parfait ! On écrit « ${it.a[0]} ». ` + it.w}) : it, inp.value.trim(), it.a[0]);
+        });
+      } else if (it.t === 'order') {
+        const words = it.a.split(' '); let pool = mix(words.map((t, k) => ({t, k}))); if (words.length > 1 && pool.every((x, k) => x.k === k)) pool.reverse();
+        const pick = [];
+        $('#app').innerHTML = frame(head.replace(`<h2>${esc(it.q)}</h2>`, `<h2 class="sm">${esc(it.q)}</h2>`) + `<div class="gqline" aria-label="Ta phrase"></div><div class="gqpool"></div><div class="gqbtns"><button type="button" id="gqClr">Effacer</button><button type="button" class="primary" id="gqChk" disabled>Valider</button></div>` + foot);
+        const line = $('.gqline'), pl = $('.gqpool');
+        const draw = () => {
+          line.innerHTML = pick.length ? pick.map((x, n) => `<button type="button" data-n="${n}">${esc(x.t)}</button>`).join('') : '<span class="gqph">Clique sur les mots dans le bon ordre</span>';
+          pl.innerHTML = pool.map((x, n) => `<button type="button" data-n="${n}" ${pick.includes(x) ? 'class="used" disabled' : ''}>${esc(x.t)}</button>`).join('');
+          $('#gqChk').disabled = pick.length !== words.length;
+          pl.querySelectorAll('button:not([disabled])').forEach(b => b.addEventListener('click', () => { pick.push(pool[+b.dataset.n]); draw(); }));
+          line.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { pick.splice(+b.dataset.n, 1); draw(); }));
+        };
+        draw();
+        $('#gqClr').addEventListener('click', () => { pick.length = 0; draw(); });
+        $('#gqChk').addEventListener('click', () => {
+          const s = pick.map(x => x.t).join(' '), ok = norm(s) === norm(it.a);
+          line.classList.add(ok ? 'ok' : 'ko'); document.querySelectorAll('.gqline button,.gqpool button,#gqClr,#gqChk').forEach(b => b.disabled = true);
+          feedback(ok, it, ok ? null : s, it.a);
+        });
+      }
+      $('#next').addEventListener('click', () => { i++; step(); });
+    }
+    function end(){
+      const before = P.xp, out = [], prev = P.done[q.id];
+      dayStart(P, out);
+      P.daily = P.daily || {}; const dk = 'quest:' + q.id; P.daily[dk] = (P.daily[dk] || 0) + 1;
+      const stars = score === N ? 3 : score >= N * .8 ? 2 : score >= N / 2 ? 1 : 0;
+      const half = prev ? .5 : 1, paid = !prev || P.daily[dk] <= 3;
+      if (paid) {
+        gain(P, Math.round(score * 10 * half), `${score} bonne${score > 1 ? 's' : ''} réponse${score > 1 ? 's' : ''}${prev ? ' (quête rejouée : XP ÷ 2)' : ''}`, out);
+        if (score === N) gain(P, Math.round(20 * half), 'Sans-faute !', out);
+        if (!prev) gain(P, q.boss ? 100 : 30, q.boss ? 'Boss vaincu !' : 'Première fois que tu termines cette quête', out);
+      }
+      if (prev && score > prev.best) { P.comeback = true; if (paid) gain(P, 15, 'Nouveau record personnel', out); }
+      P.done[q.id] = {best: Math.max(score, prev ? prev.best : 0), total: N, stars: Math.max(stars, prev ? prev.stars : 0), plays: (prev ? prev.plays : 0) + 1, last: Date.now()};
+      P.last = Date.now();
+      const r = commit(P, before, out);
+      const next = Q[idx + 1], nextOpen = next && (next.boss ? w.quests.every(x => P.done[x.id]) : true);
+      $('#app').innerHTML = `<div class="gq"><div class="crumbs"><a href="#game">English Quest</a> › ${esc(w.titre)} › ${esc(q.titre)}</div>
+        <div class="qz gqend${q.boss ? ' boss' : ''}"><div class="gqbig">${starsH(stars)}</div><div class="score">${score} / ${N}</div>
+        <h2>${score === N ? 'Perfect!' : stars >= 2 ? 'Great job!' : stars ? 'Well done!' : 'Keep practising!'}</h2>
+        <div class="gqgain"><b>+${r.total} XP</b>${r.lines.length ? `<ul>${r.lines.map(x => `<li><span>${esc(x[0])}</span><b>+${x[1]}</b></li>`).join('')}</ul>` : '<p>Tu as déjà rejoué cette quête 3 fois aujourd\'hui : pas d\'XP cette fois, mais l\'entraînement compte !</p>'}</div>
+        ${rec.length ? `<div class="recap"><h3>Tes erreurs à revoir</h3><ul>${rec.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+        <div class="foot" style="justify-content:center"><button type="button" id="again">Rejouer</button>${nextOpen ? `<a class="btn go-accent" href="#game-play-${esc(next.id)}">${next.boss ? 'Affronter le boss' : 'Quête suivante'} ›</a>` : ''}<a class="btn" href="#game">Carte des quêtes</a></div></div></div>`;
+      $('#again').addEventListener('click', () => play(q.id));
+      if (stars === 3 || q.boss) confetti($('.gqend'));
+      if (r.up || r.fresh.length) setTimeout(() => celebrate(r), 900);
+    }
+    step();
+  }
+
+  function show(h){
+    if (h === 'game' || h === 'game-quests') return hub('quests');
+    if (h.startsWith('game-play-')) return play(h.slice(10));
+    const t = h.slice(5); if (TABS.some(x => x[0] === t)) return hub(t);
+    hub('quests');
+  }
+  hud();
+  return {show, award, me};
+})();
 function route(){
   if (cur) closeProj();
   const h = location.hash.slice(1);
   let ok = false;
   if (h.startsWith('g-')) { home(h.slice(2)); return; }
+  if (h === 'game' || h.startsWith('game-')) { GQ.show(h); window.scrollTo(0, 0); return; }
   if (h === 'outils') { toolsView(); window.scrollTo(0, 0); return; }
   if (h === 'nuage') { toolsView(); WC.show(); window.scrollTo(0, 0); return; }
   if (h === 'quiz' || h === 'games') { gamesView(); window.scrollTo(0, 0); return; }
