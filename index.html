@@ -625,9 +625,9 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 .wmmap .city{cursor:pointer}.wmmap .city circle{fill:#1d3a8a;stroke:#fff;vector-effect:non-scaling-stroke;stroke-width:1.5}
 .wmmap .city:hover circle,.wmmap .city.sel circle{fill:#f2b705}
 .wmmap .city text{font:800 10px Nunito,system-ui,sans-serif;fill:#14213d;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
-.wmmap .cap{cursor:pointer}.wmmap .cap rect{fill:#fff;stroke:#7a1f3d;vector-effect:non-scaling-stroke;stroke-width:1.6}
-.wmmap .cap text{font:800 10px Nunito,system-ui,sans-serif;fill:#3a1020;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
-.wmmap .cap:hover rect,.wmmap .cap.sel rect{fill:#f2b705}.wmmap .cap.off{display:none}
+.wmmap .cap{cursor:pointer}.wmmap .cap rect{fill:#5a4660;fill-opacity:.55;stroke:#fff;stroke-opacity:.8;vector-effect:non-scaling-stroke;stroke-width:.6}
+.wmmap .cap text{font:700 10px Nunito,system-ui,sans-serif;fill:#4a3a4f;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.wmmap .cap:hover rect,.wmmap .cap.sel rect{fill:#f2b705;fill-opacity:1;stroke:#7a1f3d}.wmmap .cap.off{display:none}
 #wmGlobe .sph{fill:#bfe0f5;stroke:#9cc8e6;stroke-width:1.5}#wmGlobe .glow{fill:url(#wmShade);pointer-events:none}
 .wmmode{display:flex;background:#eef3f8;border-radius:999px;padding:3px}.wmmode button{min-height:0;border:0;background:none;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:800;color:#556677}
 .wmmode button.on{background:var(--paper);color:#1d2b3a;box-shadow:0 2px 8px -3px rgba(20,40,70,.35)}
@@ -647,6 +647,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 .wmside .back{border:0;background:none;padding:0;min-height:0;font-size:13px;font-weight:800;color:#4a86e0;margin-bottom:8px}
 .wmside h3{margin:0;display:flex;align-items:center;gap:12px;font:800 28px/1.1 Fraunces,Georgia,serif;color:#1d2b3a}
 .wmside h3 img{width:54px;height:auto;max-height:40px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 4px 10px -4px rgba(0,0,0,.4);flex:none}
+.wmside .wmexp{margin:0 0 12px;font-size:13px;font-weight:700;color:#2f6b5f;background:#e3f4ef;border-radius:10px;padding:6px 10px}
 .wmside .kind{margin:6px 0 12px;font-size:13px;font-weight:700;color:#7a8b9c}
 .wmside .badge{display:inline-flex;align-items:center;gap:5px;background:var(--t1);color:var(--accent-ink);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;margin:0 0 12px}
 .wmfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:0 0 14px}
@@ -803,6 +804,39 @@ html[data-theme=geek] img{filter:saturate(.75) brightness(.85)}
 html[data-theme=geek] .bub .ball{box-shadow:0 0 0 4px var(--bg),0 0 0 6px #39ff88,0 0 28px rgba(57,255,136,.35)}
 html[data-theme=nuit]{color-scheme:dark;--bg:#16131b;--card:#211c28;--paper:#2a2432;--ink:#f3ebf2;--soft:#b9abba;--line:#3b3244;--accent:#e98aa6;--accent-ink:#ff9fbb;--accent2:#e0607f;--deep:#0b0910;--t0:#241e2b;--t1:#2d2535;--t2:#372d40;--t3:#5b4867}
 html[data-theme=nuit] img{filter:brightness(.92)}
+html[data-theme=peche]{--bg:#fff3ec;--card:#fffaf6;--ink:#3a2418;--soft:#87695a;--line:#f6dccd;--accent:#f7b39a;--accent-ink:#b44a24;--accent2:#ee7f55;--deep:#3d1a0c;--t0:#fff1e8;--t1:#fde6d9;--t2:#fbd9c6;--t3:#f2b597}
+html[data-theme=citron]{--bg:#fffbe6;--card:#fffef6;--ink:#33301a;--soft:#7a7350;--line:#f1e8b8;--accent:#f5d96b;--accent-ink:#8a6400;--accent2:#e0a800;--deep:#2e2700;--t0:#fffae0;--t1:#fdf3c4;--t2:#fbecaa;--t3:#efd775}
+html[data-theme=ocean]{--bg:#e6f5f7;--card:#f7fdfd;--ink:#10313a;--soft:#4f7680;--line:#c8e7ea;--accent:#7fcfd6;--accent-ink:#0d6f7c;--accent2:#1aa3b3;--deep:#062b33;--t0:#e6f6f8;--t1:#d3eef1;--t2:#bfe6ea;--t3:#8ccfd7}
+html[data-theme=ocean] body{background:radial-gradient(1200px 500px at 50% 115%,rgba(26,163,179,.28),transparent 70%) fixed,repeating-radial-gradient(circle at 50% 140%,transparent 0 38px,rgba(26,163,179,.06) 38px 40px) fixed,var(--bg)}
+html[data-theme=foret]{--bg:#edf3e8;--card:#f9fbf7;--ink:#1e2a1c;--soft:#5f6f5a;--line:#d4e0cd;--accent:#9cc28a;--accent-ink:#2f6b2a;--accent2:#4f9a44;--deep:#142812;--t0:#eef5ea;--t1:#e2eedb;--t2:#d4e6cb;--t3:#a8cb98}
+html[data-theme=foret] body{background:radial-gradient(900px 500px at 0 0,rgba(79,154,68,.16),transparent 70%) fixed,radial-gradient(900px 600px at 100% 100%,rgba(37,71,42,.14),transparent 70%) fixed,var(--bg)}
+html[data-theme=candy]{--bg:#fff0f8;--card:#fffafd;--ink:#3a1f3a;--soft:#86688a;--line:#f8d6ec;--accent:#ffa6da;--accent-ink:#c0257f;--accent2:#4fb3ff;--deep:#2a1640;--t0:#fff0f8;--t1:#fde3f2;--t2:#e6f2ff;--t3:#bfe0ff}
+html[data-theme=candy] body{background:radial-gradient(circle,rgba(255,159,214,.22) 0 6px,transparent 7px) 0 0/46px 46px fixed,radial-gradient(circle,rgba(124,200,255,.22) 0 5px,transparent 6px) 23px 23px/46px 46px fixed,var(--bg)}
+html[data-theme=sunset]{--bg:#fff1ea;--card:#fffaf6;--ink:#3b1830;--soft:#8a6372;--line:#f6d4cc;--accent:#ffb08a;--accent-ink:#c2410c;--accent2:#f2621f;--deep:#3b1450;--t0:#fff0e6;--t1:#ffe0d2;--t2:#f7d2e6;--t3:#e7a6c8}
+html[data-theme=sunset] body{background:linear-gradient(170deg,#ffe0a6 0,#ffc0a8 35%,#f6b3d2 70%,#d3b6f2 100%) fixed}
+html[data-theme=galaxy]{color-scheme:dark;--bg:#0d0b1f;--card:#17142e;--paper:#1d1938;--ink:#ece8ff;--soft:#a9a2cf;--line:#2e2856;--accent:#8b7cf6;--accent-ink:#c3b8ff;--accent2:#e879f9;--deep:#05040f;--t0:#16132c;--t1:#1c1838;--t2:#241f46;--t3:#463c7c}
+html[data-theme=galaxy] body{background:radial-gradient(1px 1px at 20px 30px,#fff,transparent) 0 0/160px 160px fixed,radial-gradient(1.5px 1.5px at 90px 110px,#cfc6ff,transparent) 0 0/160px 160px fixed,radial-gradient(1px 1px at 130px 60px,#fff,transparent) 0 0/200px 200px fixed,radial-gradient(900px 500px at 80% 10%,rgba(232,121,249,.18),transparent 70%) fixed,radial-gradient(900px 600px at 10% 90%,rgba(139,124,246,.2),transparent 70%) fixed,var(--bg)}
+html[data-theme=gold]{color-scheme:dark;--bg:#0f1526;--card:#161e33;--paper:#1b243d;--ink:#f3ecd8;--soft:#b8ae92;--line:#2c3654;--accent:#a8873a;--accent-ink:#e8c766;--accent2:#d4af37;--deep:#070a14;--t0:#151c31;--t1:#1a2239;--t2:#212a45;--t3:#5a4d22}
+html[data-theme=gold] :is(h1,h2){color:#e8c766}html[data-theme=gold] header{border-bottom:2px solid #d4af37}
+html[data-theme=galaxy] img,html[data-theme=gold] img{filter:brightness(.92)}
+html[data-theme=rainbow]{--bg:#fdfaff;--card:#fffdff;--ink:#2a2438;--soft:#6f6782;--line:#e8e0f2;--accent:#c5b3f5;--accent-ink:#7c3aed;--accent2:#ec4899;--deep:#2a1a4a;--t0:#fff5f5;--t1:#fff8e8;--t2:#eef8ff;--t3:#e5dbfb;--flagband:linear-gradient(90deg,#ff6b6b,#ffb347,#ffe66d,#7cd67c,#5bc0eb,#9b7cf0)}
+html[data-theme=rainbow] body{background:linear-gradient(120deg,rgba(255,107,107,.10),rgba(255,230,109,.12),rgba(124,214,124,.10),rgba(91,192,235,.12),rgba(155,124,240,.12)) fixed,var(--bg)}
+html[data-theme=rainbow] header{border-bottom:0}html[data-theme=rainbow] header:after{content:'';position:absolute;left:0;right:0;top:100%;height:5px;background:var(--flagband)}
+html[data-theme=explorer]{--bg:#eef6fb;--card:#fbfdff;--ink:#1d2b3a;--soft:#5b6f82;--line:#d7e5ef;--accent:#e9c46a;--accent-ink:#1f6fa8;--accent2:#e76f51;--deep:#12324d;--t0:#eef6fb;--t1:#e3eff8;--t2:#d6e8f4;--t3:#a9cbe3}
+html[data-theme=explorer] body{background:linear-gradient(rgba(238,246,251,.55),rgba(238,246,251,.75)) fixed,url(img/explorer.svg) center/cover fixed,#cfe8f6}
+.themes button.lk{opacity:.55;border-style:dashed}.themes .thhint{flex-basis:100%;font-weight:600;font-size:12.5px}
+.gqths{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gqth{display:grid;justify-items:center;gap:6px;padding:14px 10px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:0}
+.gqth i{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:26px;box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--line)}
+.gqth b{font-size:15px}.gqth small{font-size:12px;color:var(--soft);line-height:1.3}
+.gqth.on{border-color:var(--accent-ink);box-shadow:0 10px 24px -16px var(--accent-ink)}.gqth.on small{color:var(--accent-ink);font-weight:800}
+.gqth[disabled]{opacity:.75}.gqth[disabled] i{filter:grayscale(.85) brightness(1.05)}
+.gqthchip{display:inline-flex;align-items:center;gap:6px;font-weight:800;padding:3px 10px 3px 3px;border-radius:999px;background:var(--t1)}.gqthchip i{width:22px;height:22px;border-radius:50%}
+.gqbubs{padding-top:6px}.gqbub .ball .em{position:relative;z-index:1;font-size:clamp(54px,6vw,76px);margin-top:-8%}
+.gqbub .ring{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);z-index:2;pointer-events:none}
+.gqbub .nm{font-size:clamp(24px,2.6vw,32px)!important}
+.gqbubs.sm .gqbub .ball .em{font-size:clamp(40px,4.4vw,54px);margin:0}
+.gqbubhow{text-align:center}
 .themes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 12px;font-size:14px;color:var(--soft);font-weight:700}
 .themes button{min-height:34px;padding:3px 12px 3px 4px;font-size:13px;border:2px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);gap:6px}
 .themes button i{width:24px;height:24px;border-radius:50%;flex:none;display:block;border:1px solid rgba(0,0,0,.12)}
@@ -847,6 +881,7 @@ html[data-theme=nuit] img{filter:brightness(.92)}
 .gqbad .bd em{font-style:normal;font-size:12px;color:var(--soft)}
 .gqavs button.bav:not([disabled]){border-color:#f3d48a}
 .gqen{letter-spacing:-2px}.gqen i{font-style:normal;filter:grayscale(1);opacity:.35}.gqen i.on{filter:none;opacity:1}
+.gqskip{min-height:0;margin-right:auto;padding:6px 12px;border-radius:999px;border:1px dashed var(--line);background:none;font-size:13px;font-weight:700;color:var(--soft)}.gqskip:hover{color:var(--ink);border-color:var(--soft)}
 .gqnextrev{margin:14px auto 0;max-width:640px;color:var(--soft);font-weight:600}
 .gqact.wait{opacity:.85;cursor:default}.gqact.due{border-color:#f3d48a!important;background:#fffaf0}
 /* ---------- Accueil en bulles ---------- */
@@ -859,7 +894,7 @@ html[data-theme=nuit] img{filter:brightness(.92)}
 .bub b{margin-top:12px;font-family:Outfit,sans-serif;font-size:16px}.bub small{color:var(--soft);font-size:13.5px}
 .bub:hover .ball{transform:scale(1.08) rotate(-3deg)}
 .bubs.sm .bub{width:clamp(130px,14vw,170px)}.bubs.sm .ball{width:clamp(120px,12.5vw,150px)}.bubs.sm .nm{font-size:clamp(22px,2.4vw,30px)}
-.subg{text-align:center;margin:16px 0 4px}.subg h3{font-size:22px}.subg p{margin:4px 0 0;color:var(--soft)}
+.subg{margin:34px 0 14px}.subg h3{font-size:22px}.subg p{margin:4px 0 0;color:var(--soft)}
 @keyframes bubf{50%{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.bub{animation:none}}
 </style>
@@ -1063,8 +1098,8 @@ html[data-theme=nuit] img{filter:brightness(.92)}
 
 <script src="data.js?v=28"></script>
 <script src="usmap.js?v=1"></script>
-<script src="quest.js?v=4"></script>
-<script src="audio/list.js?v=1"></script>
+<script src="quest.js?v=5"></script>
+<script src="audio/list.js?v=2"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -1212,15 +1247,19 @@ function home(focus){
       <div class="hnav"><button type="button" id="hPrev" aria-label="Photo précédente">‹</button><span id="place">${esc(photos[0] ? photos[0].legende : PLACE[decors[0]])}</span><button type="button" id="hNext" aria-label="Photo suivante">›</button></div>
     </section>
     ${B.groupes.filter(g => !g.dans).map(g => {
-      const bub = c => { const n = c.axes.reduce((a, ax) => a + countSeances(ax.sequences || []), 0);
-        return `<a class="bub" href="#c-${esc(slug(c.id))}" style="--c:${esc(c.couleur)};--d:${(Math.random() * 3).toFixed(2)}s">
-          <span class="ball">${c.photo ? `<img src="${esc(c.photo)}" alt="" loading="lazy" style="object-position:${esc(c.photoPos || 'center')}">` : ''}<span class="nm">${esc(c.nom)}</span></span>
-          <b>${esc(c.sousTitre)}</b><small>${n ? plural(n, 'séance') : 'séquences à venir'}</small></a>`; };
+      const poster = c => {
+          const n = c.axes.reduce((a, ax) => a + countSeances(ax.sequences || []), 0);
+          const last = c.axes[c.axes.length - 1];
+          const culture = c.axes.length === 6 ? `<span class="chip">${esc(last.titre)}</span>` : '';
+          return `<a class="poster stampc" href="#c-${esc(slug(c.id))}" style="--c:${esc(c.couleur)}">
+            <div class="stampw"><div class="stamp"><div class="sin">${POSTMARK}<span class="top">ENGLISH</span>${bigName(c.nom)}</div></div></div>
+            <div class="info"><b>${esc(c.sousTitre)}</b>${culture}
+              <span class="meta">${plural(c.axes.length, motAxe(c).toLowerCase())} · ${n ? plural(n, 'séance') : 'séquences à venir'}</span></div></a>`; };
       const subs = B.groupes.filter(x => x.dans === g.id);
       return `<section class="group" id="g-${esc(g.id)}">
         <div class="ghead"><h2>${esc(g.titre)}</h2><p>${esc(g.texte)}</p></div>
-        <div class="bubs">${B.classes.filter(c => c.groupe === g.id).map(bub).join('')}</div>
-        ${subs.map(sg => `<div class="subg" id="g-${esc(sg.id)}"><h3>${esc(sg.titre)}</h3><p>${esc(sg.texte)}</p></div><div class="bubs sm">${B.classes.filter(c => c.groupe === sg.id).map(bub).join('')}</div>`).join('')}</section>`;
+        <div class="posters">${B.classes.filter(c => c.groupe === g.id).map(poster).join('')}</div>
+        ${subs.map(sg => `<div class="subg" id="g-${esc(sg.id)}"><h3>${esc(sg.titre)}</h3><p>${esc(sg.texte)}</p></div><div class="posters">${B.classes.filter(c => c.groupe === sg.id).map(poster).join('')}</div>`).join('')}</section>`;
     }).join('')}
     <section class="group" id="g-outils"><div class="ghead"><h2>Outils & jeux</h2><p>Pour gérer la classe en un clic.</p></div>
       <div class="tools">
@@ -1356,7 +1395,7 @@ function wireProf(url){
     }));
     $('#profLock').addEventListener('click', () => { sessionStorage.removeItem('teb-prof'); box.hidden = true; box.innerHTML = ''; btn.hidden = false; });
   };
-  const tryCode = async code => { msg.textContent = 'Ouverture…'; try { show(await unlock(url, code), code); msg.textContent = ''; } catch(e) { msg.textContent = 'Code incorrect.'; sessionStorage.removeItem('teb-prof'); form.hidden = false; btn.hidden = true; } };
+  const tryCode = async code => { msg.textContent = 'Ouverture…'; try { show(await unlock(url, code), code); msg.textContent = ''; store.set('teb-themes-all', '1'); dispatchEvent(new Event('teb-theme')); } catch(e) { msg.textContent = 'Code incorrect.'; sessionStorage.removeItem('teb-prof'); form.hidden = false; btn.hidden = true; } };
   btn.addEventListener('click', () => { const c = sessionStorage.getItem('teb-prof'); if (c) tryCode(c); else { form.hidden = false; btn.hidden = true; form.code.focus(); } });
   form.addEventListener('submit', e => { e.preventDefault(); if (form.code.value) tryCode(form.code.value); });
 }
@@ -2547,6 +2586,30 @@ function boardView(){
 
 /* ---------- Routing: #accueil #g-college #c-4e #a-4e-6 #s-6e-s1-1 ---------- */
 /* ---------- English Quest (jeu : code joueur, XP, niveaux, rubriques d'activités) ---------- */
+/* ---------- Thèmes du site : liste et déblocage (niveau dans English Quest, ou 'geo' = explorer le globe) ---------- */
+const THEMES = [
+  ['', 'Rose', 'linear-gradient(135deg,#fde3ea,#f0a3b6)', 0],
+  ['bleu', 'Bleu', 'linear-gradient(135deg,#e2eefa,#93c1ec)', 0],
+  ['menthe', 'Menthe', 'linear-gradient(135deg,#e0f3e9,#8fd3b3)', 3],
+  ['lavande', 'Lavande', 'linear-gradient(135deg,#ece3fa,#c3aef0)', 5],
+  ['peche', 'Pêche', 'linear-gradient(135deg,#fde6d9,#f7a47f)', 7],
+  ['citron', 'Citron', 'linear-gradient(135deg,#fff6c9,#f2cd3c)', 10],
+  ['nuit', 'Nuit', 'linear-gradient(135deg,#2d2535,#16131b)', 12],
+  ['ocean', 'Océan', 'linear-gradient(135deg,#bfe6ea,#1aa3b3 70%,#0d5c68)', 15],
+  ['foret', 'Forêt', 'linear-gradient(135deg,#cfe3c4,#4f9a44 60%,#25472a)', 18],
+  ['uk', 'Union Jack', 'url(img/flag-uk.svg) center/cover', 20],
+  ['us', 'Stars & Stripes', 'url(img/flag-us.svg) left top/cover', 23],
+  ['candy', 'Bubblegum', 'radial-gradient(circle at 30% 30%,#fff 0 12%,transparent 13%),linear-gradient(135deg,#ff9fd6,#7cc8ff)', 26],
+  ['geek', 'Geek', 'linear-gradient(transparent 45%,#39ff88 45% 55%,transparent 55%) 6px 0/8px 100% no-repeat,#070b08', 30],
+  ['sunset', 'Sunset', 'linear-gradient(160deg,#ffd27a,#ff8a65 45%,#b066d8)', 34],
+  ['galaxy', 'Galaxy', 'radial-gradient(circle at 70% 30%,#fff 0 4%,transparent 5%),radial-gradient(circle at 30% 65%,#fff 0 3%,transparent 4%),linear-gradient(135deg,#3b2a8a,#0d0b1f)', 38],
+  ['gold', 'Royal Gold', 'linear-gradient(135deg,#d4af37 0 30%,#0f1526 30%)', 44],
+  ['rainbow', 'Rainbow', 'conic-gradient(#ff6b6b,#ffb347,#ffe66d,#7cd67c,#5bc0eb,#9b7cf0,#ff6b6b)', 50],
+  ['explorer', 'Explorer', 'repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px 6px),radial-gradient(circle at 40% 40%,#7fd0f0,#1f6fa8)', 'geo']
+];
+const themeTeacher = () => store.get('teb-themes-all') === '1';
+const setTheme = id => { document.documentElement.dataset.theme = id; store.set('teb-theme', id); dispatchEvent(new Event('teb-theme')); };
+const themeReq = t => !t[3] ? 'Gratuit' : t[3] === 'geo' ? 'Visite tous les pays anglophones en mode 🌐 Globe' : 'Niveau ' + t[3] + ' dans English Quest';
 const GQ = (() => {
   const K = 'teb-quest', KC = 'teb-quest-cur', KP = 'teb-quest-prof';
   const AV_FREE = ['🦊','🐼','🐸','🐱','🐶','🐰'];
@@ -2608,15 +2671,16 @@ const GQ = (() => {
 
   /* ---------- Contenus : mondes, unités, activités ---------- */
   const SND = () => window.QUEST_SOUNDS || {}, VERBS = () => window.QUEST_VERBS || [];
-  const KINDS = {words: ['🔤', 'Words', 'Vocabulaire : associer, écouter, traduire'], lesson: ['📝', 'Lesson', 'Questions sur la trace écrite'], quest: ['⚔️', 'Challenge', 'Le défi de la séance'], write: ['✍️', 'Write', 'Production écrite, vérifiée tout de suite']};
+  const KINDS = {words: ['🔤', 'Words', 'Vocabulaire : associer, écouter, traduire'], lesson: ['📝', 'Lesson', 'Questions sur la trace écrite'], quest: ['⚔️', 'Challenge', 'Le défi de la séance'], write: ['✍️', 'Write', 'Production écrite, vérifiée tout de suite'], sounds: ['🗣️', 'Sounds', 'Écouter, accentuer, prononcer les mots de la séance']};
   function W(){
-    const X = window.QUEST_EXTRA || {}, PR = window.QUEST_PROD || {};
+    const X = window.QUEST_EXTRA || {}, PR = window.QUEST_PROD || {}, PN = window.QUEST_PRON || {};
     const seq = ((window.QUEST || {}).worlds || []).map(w => {
       const units = w.quests.map((q0, i) => {
         const q = Object.assign({}, q0, X[q0.id] || {}), p = PR[q0.id];
         const A = [];
         if (q.mots) A.push(mk(q.id + '-words', 'words', () => wordsQ(q.mots), 8));
         if (q.lesson) A.push(mk(q.id + '-lesson', 'lesson', () => q.lesson.slice(), q.lesson.length));
+        if (PN[q0.id]) A.push(mk(q.id + '-sounds', 'sounds', () => pronQ(PN[q0.id], q.mots || []), 8));
         A.push(mk(q.id, 'quest', () => q.questions.slice(), q.questions.length));
         if (p) A.push(mk(q.id + '-write', 'write', () => [Object.assign({t: 'write'}, p)], 1));
         return {id: q.id, icon: q.icon, titre: q.titre, num: i + 1, acts: A, soon: w.ouvert != null && i >= w.ouvert};
@@ -2670,6 +2734,14 @@ const GQ = (() => {
   }
   function stressQ(){ return mix(SND().stress).slice(0, 8).map(([w, a]) => ({t: 'stress', word: w, a, q: 'Quelle syllabe est accentuée ?', w: `${w.split('·').map((s, k) => k === a ? s.toUpperCase() : s).join('·')} : on appuie plus fort sur « ${w.split('·')[a]} ».`})); }
   function pairsQ(){ return mix(SND().pairs).slice(0, 8).map(p => { const k = Math.random() < .5 ? 0 : 1; return {t: 'mcq', say: p[k], hide: true, q: 'Écoute bien : quel mot entends-tu ?', c: p.slice(), a: k, keep: true, w: `Tu as entendu « ${p[k]} ». Réécoute les deux : « ${p[0]} » / « ${p[1]} ».`, f: {[p[1 - k]]: `C'était « ${p[k]} », pas « ${p[1 - k]} ».`}}; }); }
+  function pronQ(pn, mots){
+    const Q = [], all = mots.map(([en, fr]) => ({en, fr})), M = mix(all);
+    for (const x of M.slice(0, 2)) { const o = mix(all.filter(y => y.en !== x.en)).slice(0, 3); Q.push({t: 'mcq', say: x.en, hide: true, q: 'Écoute : quel mot entends-tu ?', c: [x.en, ...o.map(y => y.en)], a: 0, w: `Tu as entendu « ${x.en} » (${x.fr}).`, f: Object.fromEntries(o.map(y => [y.en, `${y.en} = ${y.fr}.`]))}); }
+    for (const [w, a] of mix(pn.stress).slice(0, 2)) Q.push({t: 'stress', word: w, a, q: 'Quelle syllabe est accentuée ?', w: `${w.split('·').map((s, k) => k === a ? s.toUpperCase() : s).join('·')} : on appuie plus fort sur « ${w.split('·')[a].replace(/-$/, '')} ».`});
+    for (const s of mix(pn.dict).slice(0, 2)) Q.push({t: 'dict', say: s, a: [s], q: 'Écoute et écris la phrase.', w: s});
+    for (const s of mix(pn.say).slice(0, 2)) Q.push({t: 'say', text: s, a: [s], q: 'Prononce : ' + s, w: s});
+    return Q;
+  }
   function dictQ(){ return mix(SND().dict).slice(0, 5).map(s => ({t: 'dict', say: s, a: [s], q: 'Écoute et écris la phrase.', w: s})); }
   function sayQ(){ return mix(SND().say).slice(0, 6).map(s => ({t: 'say', text: s, a: [s], q: 'Prononce : ' + s, w: s})); }
 
@@ -2759,8 +2831,10 @@ const GQ = (() => {
     const rk = r.up ? rank(r.up) : null, newRank = r.up && rank(r.from) !== rk;
     const avs = r.up ? AV_LVL.filter((a, i) => i + 2 > r.from && i + 2 <= r.up) : [];
     const bav = r.fresh.map(id => BADGES.find(b => b[0] === id)[4]);
+    const ths = r.up ? THEMES.filter(t => typeof t[3] === 'number' && t[3] > r.from && t[3] <= r.up) : [];
     d.innerHTML = `<div class="box">${r.up ? `<div class="burst">${rk[1]}</div><small>LEVEL UP!</small><h2>Level ${r.up}</h2>${newRank ? `<p>Nouveau rang : <b>${rk[0]}</b></p>` : `<p>${esc(P.pseudo)}, rang ${rk[0]}</p>`}` : ''}
       ${avs.length || bav.length ? `<p>Nouvel avatar débloqué : <span class="big">${avs.concat(bav).join(' ')}</span><br><small class="hint">Va dans l'onglet Levels pour le choisir.</small></p>` : ''}
+      ${ths.length ? `<p>🎨 Nouveau thème pour le site : ${ths.map(t => `<span class="gqthchip"><i style="background:${t[2]}"></i>${esc(t[1])}</span>`).join(' ')}<br><small class="hint">Va dans l'onglet Thèmes pour l'essayer.</small></p>` : ''}
       ${r.fresh.length ? `<h3>${r.fresh.length > 1 ? 'Nouveaux badges' : 'Nouveau badge'}</h3><div class="gqbad">${r.fresh.map(id => { const b = BADGES.find(b => b[0] === id); return `<div class="bd on"><span>${b[1]}</span><b>${b[2]}</b><small>${esc(b[3])}</small></div>`; }).join('')}</div>` : ''}
       <button type="button" class="go-accent">Super !</button></div>`;
     document.body.appendChild(d); confetti(d);
@@ -2771,11 +2845,22 @@ const GQ = (() => {
     const cols = ['#f0a3b6','#ffcf3f','#5bb4e8','#7cc576','#a52f52','#b68cf0'];
     for (let i = 0; i < 60; i++) { const c = document.createElement('i'); c.className = 'cf'; c.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};animation-delay:${Math.random() * .6}s;animation-duration:${1.8 + Math.random() * 1.4}s;--r:${Math.random() * 720 - 360}deg`; host.appendChild(c); }
   }
+  const EN_N = 58;
+  const geoDone = P => (P.geo || []).length >= (P.geoN || EN_N);
+  const themeOK = (t, P = me()) => !t[3] || themeTeacher() || !!(P && (t[3] === 'geo' ? geoDone(P) : lvl(P.xp).L >= t[3]));
+  function visit(iso, total){
+    const P = me(); if (!P) return null;
+    P.geo = P.geo || []; P.geoN = total;
+    if (P.geo.includes(iso)) return {n: P.geo.length, N: total};
+    const was = geoDone(P); P.geo.push(iso); save();
+    if (!was && geoDone(P)) { toast('🌍 Bravo, explorateur ! Le thème « Explorer » est débloqué (onglet 🎨 Thèmes).'); }
+    return {n: P.geo.length, N: total, fresh: true};
+  }
   const starsH = n => `<span class="gqst">${[0,1,2].map(k => `<i class="${k < n ? 'on' : ''}">★</i>`).join('')}</span>`;
 
   /* ---------- Connexion : un code à 6 chiffres ---------- */
   const home = () => { if (location.hash === '#game') route(); else location.hash = '#game'; };
-  function enter(c){ const P = DB.p[c]; P.last = Date.now(); save(); ss.set(KC, c); hud(); home(); }
+  function enter(c){ const P = DB.p[c]; P.last = Date.now(); save(); ss.set(KC, c); const t = THEMES.find(t => t[0] === P.theme); if (P.theme != null && t && themeOK(t, P)) setTheme(P.theme); else dispatchEvent(new Event('teb-theme')); hud(); home(); }
   function login(msg){
     renderNav('game');
     $('#app').innerHTML = `<div class="gq"><section class="gqhero"><div><small>Le jeu de The English Board</small><h1>English Quest</h1><p>Gagne de l'XP à chaque activité, monte de niveau, débloque des avatars et des badges… et progresse en anglais !</p></div><div class="gqlogo">🎮</div></section>
@@ -2857,7 +2942,7 @@ const GQ = (() => {
   function readMsg(code){ const m = code.replace(/\s+/g, '').match(/^EQM-(.+)-([0-9a-z]{1,6})$/); if (!m || hash(SALT + m[1]).slice(0, 6) !== m[2]) return null; try { return unb64(m[1]); } catch(e) { return null; } }
 
   /* ---------- Hub ---------- */
-  const TABS = [['quests', '🗺️ Quests'], ['levels', '📈 Levels'], ['badges', '🏅 Badges'], ['profile', '👤 Profil']];
+  const TABS = [['quests', '🗺️ Quests'], ['levels', '📈 Levels'], ['badges', '🏅 Badges'], ['themes', '🎨 Thèmes'], ['profile', '👤 Profil']];
   function hub(tab, wid){
     const P = me(); if (!P) return login();
     renderNav('game');
@@ -2873,7 +2958,8 @@ const GQ = (() => {
       <nav class="gqtabs">${TABS.map(t => `<a href="#game-${t[0]}" class="${t[0] === tab ? 'on' : ''}">${t[1]}</a>`).join('')}</nav>
       <div id="gqBody"></div></div>`;
     if (unread.length) { unread.forEach(m => m.seen = true); save(); }
-    ({quests, levels, badges, profile})[tab](P, $('#gqBody'), wid);
+    if (tab === 'quests' && !wid) return bubbles(P, $('#gqBody'));
+    ({quests, levels, badges, themes, profile})[tab](P, $('#gqBody'), wid);
   }
   const unitOpen = (P, w, i) => {
     const u = w.units[i]; if (u.soon) return false;
@@ -2881,6 +2967,26 @@ const GQ = (() => {
     if (i === 0) return true; const p = w.units[i - 1]; return p.acts.filter(a => P.done[a.id]).length >= Math.min(2, p.acts.length);
   };
   const bossOpen = (P, w) => w.boss && !w.boss.soon && w.units.every(u => u.soon || u.acts.filter(a => P.done[a.id]).length >= Math.min(2, u.acts.length));
+  const wpct = (P, w) => { const A = w.units.filter(u => !u.soon).flatMap(u => u.acts); return A.length ? Math.round(A.filter(a => P.done[a.id]).length / A.length * 100) : 0; };
+  function bubbles(P, el){
+    const WS = W(), nTh = THEMES.filter(t => themeOK(t, P)).length;
+    const ring = (p, c) => `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5"/><circle cx="50" cy="50" r="47" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${p * 2.953} 400" transform="rotate(-90 50 50)"/></svg>`;
+    const bw = (w, i) => { const p = wpct(P, w);
+      return `<a class="bub gqbub" href="#game-w-${esc(w.id)}" style="--c:${esc(w.couleur)};--d:${(i * .9).toFixed(1)}s"><span class="ball">${w.photo ? `<img src="${esc(w.photo)}" alt="">` : `<span class="em">${w.emoji || '📚'}</span>`}${ring(p, '#ffd54a')}<span class="nm">${p} %</span></span>
+        <b>${esc(w.titre)}</b><small>${w.type === 'seq' ? 'Séquence · ' + esc(w.classe) : 'Entraînement'}</small></a>`; };
+    const bm = (h, em, t, sub, c, i) => `<a class="bub gqbub sm" href="${h}" style="--c:${c};--d:${(i * .7 + .4).toFixed(1)}s"><span class="ball"><span class="em">${em}</span></span><b>${t}</b><small>${sub}</small></a>`;
+    el.innerHTML = `<p class="gqhow gqbubhow">Choisis une bulle pour jouer. ⚡ <b>${energy(P)} activité${energy(P) > 1 ? 's' : ''}</b> possible${energy(P) > 1 ? 's' : ''} aujourd'hui.</p>
+      <div class="bubs gqbubs">${WS.map(bw).join('')}</div>
+      <div class="bubs sm gqbubs">${bm('#game-levels', '📈', 'Levels', `niveau ${lvl(P.xp).L} / ${MAXL}`, '#f2a93b', 0)}${bm('#game-badges', '🏅', 'Badges', `${P.badges.length} / ${BADGES.length}`, '#e0607f', 1)}${bm('#game-themes', '🎨', 'Thèmes', `${nTh} / ${THEMES.length} débloqués`, '#8a66d6', 2)}${bm('#game-profile', '👤', 'Profil', 'code, rapport au prof', '#4a86e0', 3)}</div>`;
+  }
+  function themes(P, el){
+    const cur = document.documentElement.dataset.theme || '', g = (P.geo || []).length, N = P.geoN || EN_N;
+    el.innerHTML = `<p class="gqlead">Change les couleurs de tout le site ! Les thèmes se débloquent en montant de niveau. Le thème <b>Explorer</b> est le plus difficile : il faut visiter <b>tous les pays anglophones</b> sur la carte du monde, en mode 🌐 <b>Globe</b> (bouton 🌍 en haut à droite).</p>
+      <p class="gqlead">🧭 Pays anglophones visités en mode globe : <b>${g} / ${N}</b></p>
+      <div class="gqths">${THEMES.map(t => { const ok = themeOK(t, P);
+        return `<button type="button" class="gqth${t[0] === cur ? ' on' : ''}" data-t="${t[0]}" ${ok ? '' : 'disabled'}><i style="background:${t[2]}">${ok ? '' : '🔒'}</i><b>${esc(t[1])}</b><small>${t[0] === cur ? '✓ Thème actuel' : ok ? 'Choisir' : esc(themeReq(t))}</small></button>`; }).join('')}</div>`;
+    el.querySelectorAll('.gqth:not([disabled])').forEach(b => b.addEventListener('click', () => { setTheme(b.dataset.t); P.theme = b.dataset.t; save(); hub('themes'); toast('Thème changé !'); }));
+  }
   function quests(P, el, wid){
     const WS = W(), cur = WS.find(w => w.id === wid) || WS[0];
     const pct = w => { const A = w.units.filter(u => !u.soon).flatMap(u => u.acts); return A.length ? Math.round(A.filter(a => P.done[a.id]).length / A.length * 100) : 0; };
@@ -2894,7 +3000,7 @@ const GQ = (() => {
       return `<a class="gqact ${d ? 'done due' : ''}" href="#game-play-${esc(a.id)}"><span class="ai">${a.icon}</span><span><b>${esc(a.label)}</b><small>${d ? starsH(d.stars) + ' · 🔁 à réviser !' : esc(a.desc)}</small></span></a>`; };
     const head = w.type === 'seq'
       ? `<div class="gqwh" style="background-image:linear-gradient(90deg,rgba(20,10,20,.85),rgba(20,10,20,.25)),url('${esc(w.photo)}')"><small>Séquence · ${esc(w.classe)}</small><h2>${esc(w.titre)}</h2><p>${esc(w.sousTitre)}</p><span class="gqprog">${pct(w)} %</span></div>
-         <p class="gqhow">Dans chaque séance : <b>🔤 Words</b>, <b>📝 Lesson</b>, <b>⚔️ Challenge</b> et <b>✍️ Write</b>. Termine <b>2 activités</b> pour ouvrir la séance suivante.</p><p class="gqhow">⚡ <b>${RULES.energie} activités par jour</b>, et chaque activité se révise quelques jours plus tard (1 jour, puis 3, puis 7) : c'est comme ça qu'on retient pour de bon !</p>`
+         <p class="gqhow">Dans chaque séance : <b>🔤 Words</b>, <b>📝 Lesson</b>, <b>🗣️ Sounds</b>, <b>⚔️ Challenge</b> et <b>✍️ Write</b>. Termine <b>2 activités</b> pour ouvrir la séance suivante.</p><p class="gqhow">⚡ <b>${RULES.energie} activités par jour</b>, et chaque activité se révise quelques jours plus tard (1 jour, puis 3, puis 7) : c'est comme ça qu'on retient pour de bon !</p>`
       : `<div class="gqwh gqwh2" style="--k:${w.couleur}"><span class="em">${w.emoji}</span><small>Entraînement</small><h2>${esc(w.titre)}</h2><p>${esc(w.sousTitre)}</p><span class="gqprog">${pct(w)} %</span></div>
          <p class="gqhow">Les unités s'ouvrent quand tu montes de niveau : gagne de l'XP partout pour débloquer la suite !${w.id === 'sounds' ? ' 🔊 Monte le son (ou mets un casque). « Say it! » a besoin d\'un micro et de Chrome, Edge ou Safari.' : ''}</p>`;
     const units = w.units.map((u, i) => { const open = unitOpen(P, w, i), n = u.acts.filter(a => P.done[a.id]).length;
@@ -2909,12 +3015,12 @@ const GQ = (() => {
   const worldXP = w => w.units.filter(u => !u.soon).reduce((s, u) => s + u.acts.reduce((t, a) => t + a.n * 10 + 20 + 30, 0), 0);
   function levels(P, el){
     const L = lvl(P.xp).L, WS = W(), tot = WS.reduce((s, w) => s + worldXP(w), 0);
-    el.innerHTML = `<p class="gqlead">Il y a <b>${MAXL} niveaux</b> et un <b>nouveau rang tous les 5 niveaux</b>. Chaque niveau débloque un avatar, et chaque badge un avatar spécial.</p>
+    el.innerHTML = `<p class="gqlead">Il y a <b>${MAXL} niveaux</b> et un <b>nouveau rang tous les 5 niveaux</b>. Chaque niveau débloque un avatar, chaque badge un avatar spécial, et les niveaux marqués 🎨 un <b>thème de couleurs</b> pour le site.</p>
       <p class="gqlead">🎯 Toutes les activités ouvertes en ce moment rapportent jusqu'à <b>${tot} XP</b> la première fois (de quoi atteindre le <b>niveau ${lvl(tot).L}</b>). Les quiz, le Vocab Lab et les messages de ton prof t'emmènent encore plus loin !</p>
       <ol class="gqranks">${RANKS.map((r, i) => { const a = i * 5 + 1, b = Math.min(a + 4, MAXL), here = L >= a && L <= b, past = L > b;
         return `<li class="${here ? 'here' : past ? 'past' : ''}"><span class="ri">${r[1]}</span><div class="rk"><b>${r[0]}</b><p>Niveaux ${a} à ${b} · dès ${at(a)} XP</p>
           <div class="lv">${[...Array(b - a + 1).keys()].map(k => { const n = a + k;
-            return `<div class="${n < L ? 'ok' : n === L ? 'me' : ''}" title="Niveau ${n} : ${at(n)} XP"><i>${n === L ? P.av : n}</i><small>${at(n)} XP</small><em>${n > 1 ? AV_LVL[n - 2] || '' : ''}</em></div>`; }).join('')}</div></div></li>`; }).join('')}</ol>
+            return `<div class="${n < L ? 'ok' : n === L ? 'me' : ''}" title="Niveau ${n} : ${at(n)} XP"><i>${n === L ? P.av : n}</i><small>${at(n)} XP</small><em>${n > 1 ? AV_LVL[n - 2] || '' : ''}${THEMES.some(t => t[3] === n) ? `<span title="Thème ${esc(THEMES.find(t => t[3] === n)[1])}">🎨</span>` : ''}</em></div>`; }).join('')}</div></div></li>`; }).join('')}</ol>
       <h3 class="gqh">Mes avatars <small>(${AV.filter(a => avOK(P, a)).length} / ${AV.length} débloqués)</small></h3><div class="gqavs big">${AV.map(a => { const ok = avOK(P, a), n = avNeed(a);
         return `<button type="button" data-a="${a}" class="${a === P.av ? 'on' : ''}${n.b ? ' bav' : ''}" ${ok ? '' : 'disabled'} title="${ok ? 'Choisir cet avatar' : n.b ? 'Badge « ' + n.b[2] + ' » : ' + n.b[3] : 'Débloqué au niveau ' + n.L}">${ok ? a : `<span class="lk">${n.b ? n.b[1] : '🔒'}<small>${n.b ? 'badge' : 'Lv ' + n.L}</small></span>`}</button>`; }).join('')}</div>
       <h3 class="gqh">Comment gagner de l'XP ?</h3><ul class="gqrules"><li><b>+10 XP</b> par bonne réponse (et par paire trouvée du premier coup)</li><li><b>+20 XP</b> pour un sans-faute, <b>+30 XP</b> la première fois que tu termines une activité, <b>+100 XP</b> pour un boss vaincu</li><li><b>${RULES.energie} activités par jour</b> ⚡. Une activité se <b>révise</b> plus tard (1 jour, puis 3, puis 7) : <b>+10 XP</b> de révision, et <b>+15 XP</b> si tu bats ton record</li><li>Les <b>quiz</b> et le <b>Vocab Lab</b> rapportent aussi de l'XP quand tu es connecté</li><li>Ton <b>prof</b> peut t'envoyer un message avec des XP en bonus</li></ul>`;
@@ -2945,7 +3051,7 @@ const GQ = (() => {
       const r = commit(P, before, out); hub('profile'); toast(o.x ? `📩 Message de ton prof · +${o.x} XP` : '📩 Message de ton prof');
       if (r.up || r.fresh.length) setTimeout(() => celebrate(r), 700);
     });
-    $('#gqOut').addEventListener('click', () => { ss.del(KC); hud(); home(); });
+    $('#gqOut').addEventListener('click', () => { ss.del(KC); const t = THEMES.find(t => t[0] === (document.documentElement.dataset.theme || '')); if (t && !themeOK(t, null)) setTheme(''); else dispatchEvent(new Event('teb-theme')); hud(); home(); });
     $('#gqDel').addEventListener('click', () => { if (prompt(`Pour supprimer définitivement ta partie, tape ton code (${fmt(P.code)}) :`)?.replace(/\D/g, '') !== P.code) return; delete DB.p[P.code]; ss.del(KC); save(); hud(); home(); });
   }
 
@@ -3004,15 +3110,22 @@ const GQ = (() => {
       $('#qW').innerHTML = ok ? `<div class="why ok"><p><span class="r">✓</span> ${esc(it.w)}</p></div>`
         : `<div class="why ko">${wrong ? `<p><span class="x">✗</span> <b>${esc(wrong)}</b>${fx ? ' : ' + esc(fx) : ''}</p>` : ''}<p><span class="r">✓</span> <b>${esc(good)}</b> : ${esc(it.w)}</p></div>`;
       $('#fb').textContent = ok ? ['Correct!', 'Great!', 'Well done!', 'Brilliant!'][Math.floor(Math.random() * 4)] : 'Not quite…';
-      $('#fb').className = 'fb ' + (ok ? 'ok' : 'ko');
+      $('#fb').className = 'fb ' + (ok ? 'ok' : 'ko'); if ($('#gqSkipA')) $('#gqSkipA').hidden = true;
       if (ok) bump(); else rec.push(`${esc((it.say && it.hide ? '🔊 ' + it.say : it.q).replace('___', '…'))} <em>→ <b>${esc(good)}</b>${wrong ? `, pas « ${esc(wrong)} »` : ''}</em>`);
       showNext();
+    }
+    function skipQ(){
+      document.querySelectorAll('.gqplay button:not(#next):not(.gqplaybtn):not(.gqsay), .gqplay input').forEach(x => { x.disabled = true; });
+      $('#gqSkipA').hidden = true;
+      $('#qW').innerHTML = `<div class="why"><p>⏭️ Question passée : pas de point, et ce n'est pas compté comme une erreur.</p></div>`;
+      $('#fb').textContent = 'Skipped'; $('#fb').className = 'fb'; showNext();
     }
     const playBtn = (t, big) => `<button type="button" class="gqplaybtn${big ? ' big' : ''}" data-say="${esc(t)}" aria-label="Écouter">🔊${big ? '<span>Écouter</span>' : ''}</button>${big ? `<button type="button" class="gqplaybtn slow" data-say="${esc(t)}" data-slow="1" aria-label="Écouter lentement">🐢</button>` : ''}`;
     function step(){
       if (i >= QS.length) return end();
       const it = QS[i];
-      const foot = `<div id="qW" aria-live="polite"></div><div class="foot"><span class="fb" id="fb" role="status"></span><button type="button" class="go-accent" id="next" hidden>${i + 1 < QS.length ? 'Next ›' : 'Résultats'}</button></div>`;
+      const aud = !!(it.say || it.t === 'stress' || it.t === 'say');
+      const foot = `<div id="qW" aria-live="polite"></div><div class="foot"><span class="fb" id="fb" role="status"></span>${aud ? `<button type="button" class="gqskip" id="gqSkipA" title="Si le son ou le micro ne marche pas">${it.t === 'say' ? '🎤✗ Pas de micro ?' : '🔇 Pas de son ?'} Passer</button>` : ''}<button type="button" class="go-accent" id="next" hidden>${i + 1 < QS.length ? 'Next ›' : 'Résultats'}</button></div>`;
       const sp = !it.say && it.t !== 'say' && it.t !== 'write' && isEN(it.q) && (window.speechSynthesis || hasAud(it.q)) ? `<button type="button" class="gqsay" data-say="${esc(it.q)}" title="Écouter la question" aria-label="Écouter la question">🔊</button>` : '';
       const spk = it.say || (it.t === 'stress' ? it.word.replace(/·/g, '') : it.t === 'say' ? it.text : ''), nv = spk && !hasAud(spk) ? noVoice() : '';
       const head = `<div class="qn">Question ${i + 1} / ${QS.length}</div>${nv ? `<p class="gqmsg">${esc(nv)}</p>` : ''}<h2 class="${['order', 'match', 'write', 'dict'].includes(it.t) ? 'sm' : ''}">${esc(it.q).replace('___', '<span class="gap">___</span>')}${sp}</h2>`;
@@ -3050,13 +3163,13 @@ const GQ = (() => {
         }));
       } else if (it.t === 'say') {
         let tries = 0;
-        $('#app').innerHTML = frame(`<div class="qn">Question ${i + 1} / ${QS.length}</div><h2 class="sm">Prononce à voix haute :</h2><div class="gqsaytxt">${esc(it.text)}</div><div class="gqlisten">${playBtn(it.text, true)}<button type="button" class="gqmic" id="gqMic">🎤 <span>Je parle</span></button></div><p class="gqhint" id="gqHeard">Écoute le modèle si tu veux, puis clique sur 🎤 et parle. Tu as 3 essais.</p><div class="gqbtns"><button type="button" id="gqSkip">Passer</button></div>` + foot);
+        $('#app').innerHTML = frame(`<div class="qn">Question ${i + 1} / ${QS.length}</div><h2 class="sm">Prononce à voix haute :</h2><div class="gqsaytxt">${esc(it.text)}</div><div class="gqlisten">${playBtn(it.text, true)}<button type="button" class="gqmic" id="gqMic">🎤 <span>Je parle</span></button></div><p class="gqhint" id="gqHeard">${REC ? 'Écoute le modèle si tu veux, puis clique sur 🎤 et parle. Tu as 3 essais.' : 'Ce navigateur ne reconnaît pas la voix (il faut Chrome, Edge ou Safari). Entraîne-toi à voix haute avec le modèle 🔊, puis passe la question.'}</p>` + foot);
         const mic = $('#gqMic'), heard = $('#gqHeard');
-        const done = ok => { mic.disabled = true; $('#gqSkip').disabled = true;
+        if (!REC) mic.disabled = true;
+        const done = ok => { mic.disabled = true; $('#gqSkipA').hidden = true;
           $('#qW').innerHTML = ok ? `<div class="why ok"><p><span class="r">✓</span> Bien prononcé : « ${esc(it.text)} »</p></div>` : `<div class="why ko"><p>Le site n'a pas reconnu « ${esc(it.text)} ». Réécoute le modèle 🔊 et entraîne-toi encore !</p></div>`;
           $('#fb').textContent = ok ? 'Great pronunciation!' : 'Keep practising…'; $('#fb').className = 'fb ' + (ok ? 'ok' : 'ko');
           if (ok) bump(); else rec.push(`🎤 ${esc(it.text)}`); showNext(); };
-        $('#gqSkip').addEventListener('click', () => done(false));
         mic.addEventListener('click', () => {
           const r = new REC(); r.lang = 'en-GB'; r.maxAlternatives = 5; r.interimResults = false;
           mic.classList.add('on'); mic.querySelector('span').textContent = 'Je t\'écoute…';
@@ -3140,6 +3253,7 @@ const GQ = (() => {
         });
       }
       document.querySelectorAll('.gqsay,.gqplaybtn').forEach(b => b.addEventListener('click', () => say(b.dataset.say, b.dataset.slow)));
+      if ($('#gqSkipA')) $('#gqSkipA').addEventListener('click', skipQ);
       $('#next').addEventListener('click', () => { i++; step(); });
     }
     function end(){
@@ -3182,7 +3296,7 @@ const GQ = (() => {
     renderNav('game');
     if (ss.get('teb-qprof') !== '1') {
       $('#app').innerHTML = `<div class="gq"><section class="gqcard gqnew"><div class="gqav">🧑‍🏫</div><h2>Espace prof · English Quest</h2>${msg ? `<p class="gqmsg">${esc(msg)}</p>` : ''}<form id="gqPf" class="gqpf"><input type="password" name="c" placeholder="Code de l'espace prof" autocomplete="current-password" aria-label="Code de l'espace prof"><button type="submit" class="primary">Entrer</button></form><p class="soft"><a href="#game">← Retour au jeu</a></p></section></div>`;
-      $('#gqPf').addEventListener('submit', e => { e.preventDefault(); if (hash('teb-prof:' + e.target.c.value.trim()) === PROF) { ss.set('teb-qprof', '1'); prof(); } else prof('Code incorrect.'); });
+      $('#gqPf').addEventListener('submit', e => { e.preventDefault(); if (hash('teb-prof:' + e.target.c.value.trim()) === PROF) { ss.set('teb-qprof', '1'); store.set('teb-themes-all', '1'); dispatchEvent(new Event('teb-theme')); prof(); } else prof('Code incorrect.'); });
       return;
     }
     let R; try { R = JSON.parse(store.get(KP) || '{}'); } catch(e) { R = {}; }
@@ -3225,14 +3339,17 @@ const GQ = (() => {
     hub('quests');
   }
   hud();
-  return {show, award, me};
+  addEventListener('teb-theme', () => { const P = me(), t = document.documentElement.dataset.theme || ''; if (P && P.theme !== t) { P.theme = t; save(); } });
+  return {show, award, me, themeOK, visit};
 })();
 /* ---------- Thèmes ---------- */
-{ const T = [['', 'Rose', 'linear-gradient(135deg,#fde3ea,#f0a3b6)'], ['bleu', 'Bleu', 'linear-gradient(135deg,#e2eefa,#93c1ec)'], ['menthe', 'Menthe', 'linear-gradient(135deg,#e0f3e9,#8fd3b3)'], ['lavande', 'Lavande', 'linear-gradient(135deg,#ece3fa,#c3aef0)'], ['nuit', 'Nuit', 'linear-gradient(135deg,#2d2535,#16131b)'], ['uk', 'Union Jack', 'url(img/flag-uk.svg) center/cover'], ['us', 'Stars & Stripes', 'url(img/flag-us.svg) left top/cover'], ['geek', 'Geek', 'linear-gradient(transparent 45%,#39ff88 45% 55%,transparent 55%) 6px 0/8px 100% no-repeat,#070b08']];
-  const box = $('#themes'), cur = () => document.documentElement.dataset.theme || '';
-  const draw = () => { box.innerHTML = 'Thème du site :' + T.map(t => `<button type="button" data-t="${t[0]}" class="${cur() === t[0] ? 'on' : ''}" aria-pressed="${cur() === t[0]}"><i style="background:${t[2]}"></i>${t[1]}</button>`).join('');
-    box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { document.documentElement.dataset.theme = b.dataset.t; store.set('teb-theme', b.dataset.t); draw(); })); };
-  draw(); }
+{ const box = $('#themes'), cur = () => document.documentElement.dataset.theme || '';
+  const draw = () => { box.innerHTML = 'Thème du site :' + THEMES.map(t => { const ok = GQ.themeOK(t);
+      return `<button type="button" data-t="${t[0]}" class="${cur() === t[0] ? 'on' : ''}${ok ? '' : ' lk'}" aria-pressed="${cur() === t[0]}" ${ok ? '' : `title="${esc(themeReq(t))}" aria-disabled="true"`}><i style="background:${t[2]}"></i>${ok ? '' : '🔒 '}${t[1]}</button>`; }).join('') + `<small class="thhint">🎮 Les thèmes 🔒 se débloquent en jouant à <a href="#game">English Quest</a>.</small>`;
+    box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { const t = THEMES.find(t => t[0] === b.dataset.t);
+      if (!GQ.themeOK(t)) { alert('🔒 ' + t[1] + ' : ' + themeReq(t) + '.'); return; }
+      setTheme(b.dataset.t); })); };
+  addEventListener('teb-theme', draw); draw(); }
 function route(){
   if (cur) closeProj();
   const h = location.hash.slice(1);
@@ -3270,7 +3387,7 @@ const WM = (() => {
   const NS = 'http://www.w3.org/2000/svg', SUBS = {US: 'us', GB: 'gb', CA: 'ca', AU: 'au'}, KIND = {us: 'U.S. state', gb: 'Nation of the United Kingdom', ca: 'Province / territory of Canada', au: 'State / territory of Australia'};
   const CTRY = {us: 'US', gb: 'GB', ca: 'CA', au: 'AU', ie: 'IE'}, IN = {us: 'the USA', gb: 'the UK', ca: 'Canada', au: 'Australia', ie: 'Ireland'};
   let M = null, vb = null, home = null, selKey = '', anim = 0, loading = null;
-  const gsvg = $('#wmGlobe'); let mode = 'map', G = null, gload = null, gz = 1, rot = [-5, -35], spin = 0, gpaths = [], gcaps = [];
+  const gsvg = $('#wmGlobe'); let xp = null, mode = 'map', G = null, gload = null, gz = 1, rot = [-5, -35], spin = 0, gpaths = [], gcaps = [];
   const nf = n => n ? Math.round(n).toLocaleString('en-GB') : '—';
   const flag = k => { const I = M.I[k]; return I && I.fl ? 'world/flags/' + I.fl : ''; };
   function load(){
@@ -3303,8 +3420,8 @@ const WM = (() => {
     const s = v.w / M.W, r = map.getBoundingClientRect(), px = v.w / Math.max(1, r.width);
     svg.querySelectorAll('.rgl').forEach(t => { t.style.fontSize = (11 * px) + 'px'; t.style.strokeWidth = (3 * px) + 'px'; t.style.display = +t.dataset.a / (px * px) > 2500 ? '' : 'none'; });
     svg.querySelectorAll('.city circle').forEach(c => c.setAttribute('r', 4 * px));
-    svg.querySelectorAll('.cap rect').forEach(c => { c.setAttribute('x', -3 * px); c.setAttribute('y', -3 * px); c.setAttribute('width', 6 * px); c.setAttribute('height', 6 * px); });
-    svg.querySelectorAll('.cap text').forEach(t => { t.setAttribute('x', 6 * px); t.setAttribute('y', 3.5 * px); t.style.fontSize = (10.5 * px) + 'px'; t.style.strokeWidth = (3 * px) + 'px'; });
+    svg.querySelectorAll('.cap rect').forEach(c => { c.setAttribute('x', -1.8 * px); c.setAttribute('y', -1.8 * px); c.setAttribute('width', 3.6 * px); c.setAttribute('height', 3.6 * px); c.setAttribute('rx', 1.8 * px); });
+    svg.querySelectorAll('.cap text').forEach(t => { t.setAttribute('x', 4.5 * px); t.setAttribute('y', 3.5 * px); t.style.fontSize = (10 * px) + 'px'; t.style.strokeWidth = (3 * px) + 'px'; });
     svg.querySelectorAll('.city text').forEach(t => { t.setAttribute('x', 6 * px); t.setAttribute('y', 3.5 * px); t.style.fontSize = (11.5 * px) + 'px'; t.style.strokeWidth = (3 * px) + 'px'; });
     $('#wmHint').hidden = s < .99;
     const keep = [];
@@ -3349,6 +3466,8 @@ const WM = (() => {
     const iso = ctryOf(key), hasSub = !!SUBS[iso];
     svg.querySelectorAll(`[data-k="${CSS.escape(key)}"]`).forEach(x => { if (!(key[0] === 'c' && hasSub)) x.classList.add('sel'); });
     if (key[0] !== 'c' && !hasSub) svg.querySelectorAll(`[data-k="c-${iso}"]`).forEach(x => x.classList.add('sel'));
+    xp = null;
+    if (mode === 'globe' && key[0] === 'c' && M.I[key].en) xp = GQ.visit(key.slice(2), Object.keys(M.I).filter(k => k[0] === 'c' && M.I[k].en).length);
     layers(key); panel(key);
     const b = bounds(key);
     if (mode === 'globe') { gsel(); if (zoom) gfly(key, b); return; }
@@ -3366,7 +3485,7 @@ const WM = (() => {
     side.innerHTML = `${I.ph ? `<figure class="wmph" style="margin:0"><img src="world/ph/${esc(I.ph)}" alt="${esc(I.pc || I.n)}"><figcaption>${I.pc ? `<b>${esc(I.pc)}</b>` : ''}Photo : ${esc(cr.a || 'Wikimedia Commons')}${cr.l ? ' · ' + esc(cr.l) : ''}${cr.s ? ` · <a href="${esc(cr.s)}" target="_blank" rel="noopener">source</a>` : ''}</figcaption></figure>` : ''}
       <div class="bd">${parent ? `<button type="button" class="back" data-go="${esc(parent)}">‹ ${esc(CI.n || '')}</button>` : ''}
       <h3>${fl ? `<img src="${esc(fl)}" alt="">` : ''}${esc(I.n)}</h3><p class="kind">${esc(kind)}</p>
-      ${t === 'c' && I.en ? '<p class="badge">🇬🇧 English-speaking country</p>' : ''}
+      ${t === 'c' && I.en ? '<p class="badge">🇬🇧 English-speaking country</p>' : ''}${xp ? `<p class="wmexp">🧭 <b>Explorer</b> : ${xp.n} / ${xp.N} pays anglophones visités en mode globe${xp.n >= xp.N ? ' · thème débloqué 🎉' : xp.fresh ? ' · nouveau pays !' : ''}</p>` : ''}
       <dl class="wmfacts">${I.cap && I.cap.length ? `<div><dt>Capital</dt><dd>${esc(I.cap.join(', '))}</dd></div>` : ''}<div><dt>Population</dt><dd>${nf(I.pop)}</dd></div>${I.area ? `<div><dt>Area</dt><dd>${nf(I.area)} km²</dd></div>` : ''}</dl>
       ${t === 'c' ? (() => { const L = [['🌍', 'Continent', (I.ct || []).join(', ')], ['🗣️', I.lg && I.lg.length > 1 ? 'Languages' : 'Language', (I.lg || []).slice(0, 5).join(', ') + ((I.lg || []).length > 5 ? '…' : '')], ['💰', 'Currency', (I.cu || []).join(', ')], ['🚗', 'Drives on the', I.dr ? (I.dr === 'L' ? 'left ⬅️' : 'right ➡️') : ''], ['📞', 'Phone code', (I.tel || []).join(', ')], ['💻', 'Internet', (I.tld || []).join(' ')], ['🎵', 'Anthem', I.an || '']].filter(r => r[2]);
         return L.length ? `<ul class="wmmore">${L.map(r => `<li>${r[0]}<span>${r[1]}</span><b>${esc(r[2])}</b></li>`).join('')}</ul>` : ''; })() : ''}
@@ -3388,7 +3507,7 @@ const WM = (() => {
     const gc = el('g', {}, gsvg);
     gpaths = G.feats.map(f => { const I = M.I['c-' + f.id]; return [f, el('path', {class: 'cty' + (I && I.en ? ' en' : '') + (I ? '' : ' nd'), 'data-k': I ? 'c-' + f.id : '', 'data-n': I ? I.n : f.properties.n}, gc)]; });
     const gk = el('g', {class: 'caps'}, gsvg);
-    gcaps = [...M.K].sort((a, b) => pop(b) - pop(a)).map(k => { const a = el('g', {class: 'cap', 'data-k': 'c-' + k.i, 'data-n': k.n + ' · ' + ((M.I['c-' + k.i] || {}).n || '')}, gk); el('rect', {x: -3.5, y: -3.5, width: 7, height: 7}, a); const t = el('text', {x: 7, y: 4}, a); t.textContent = k.n; return [k, a, t]; });
+    gcaps = [...M.K].sort((a, b) => pop(b) - pop(a)).map(k => { const a = el('g', {class: 'cap', 'data-k': 'c-' + k.i, 'data-n': k.n + ' · ' + ((M.I['c-' + k.i] || {}).n || '')}, gk); el('rect', {x: -2, y: -2, width: 4, height: 4, rx: 2}, a); const t = el('text', {x: 5, y: 3.5}, a); t.textContent = k.n; return [k, a, t]; });
     G.glow = el('circle', {class: 'glow'}, gsvg);
   }
   const R0 = () => { const r = map.getBoundingClientRect(); return [r.width, r.height, Math.min(r.width, r.height) / 2 * .88]; };
@@ -3437,7 +3556,7 @@ const WM = (() => {
   }
   box.querySelectorAll('.wmmode button').forEach(b => b.addEventListener('click', () => { if (M && b.dataset.m !== mode) setMode(b.dataset.m); }));
   function intro(){
-    side.innerHTML = `<div class="wmintro"><h3>🌍 The World</h3><p>Clique sur un pays pour voir son drapeau, sa capitale, ses langues, sa monnaie, une photo… Chaque capitale est marquée d'un petit carré <span style="display:inline-block;width:9px;height:9px;border:2px solid #7a1f3d;background:#fff"></span> (zoome pour lire les noms).</p><p>Le bouton <b>🌐 Globe</b> transforme la carte en globe que l'on fait tourner à la souris ou au doigt.</p><p>Les pays <b style="color:#d6456d">en rose</b> ont l'anglais comme langue officielle. Pour les <b>États-Unis</b>, le <b>Royaume-Uni</b>, le <b>Canada</b> et l'<b>Australie</b>, on peut aussi explorer les États, les nations et les grandes villes ; pour l'<b>Irlande</b>, les villes.</p><h4>English-speaking countries</h4><div class="wmchips">${Object.keys(M.I).filter(k => k[0] === 'c' && M.I[k].en).sort((a, b) => M.I[a].n.localeCompare(M.I[b].n)).map(k => `<button type="button" data-go="${k}">${esc(M.I[k].n)}</button>`).join('')}</div></div>`;
+    side.innerHTML = `<div class="wmintro"><h3>🌍 The World</h3><p>Clique sur un pays pour voir son drapeau, sa capitale, ses langues, sa monnaie, une photo… Chaque capitale est marquée d'un petit point (zoome pour lire les noms).</p><p>Le bouton <b>🌐 Globe</b> transforme la carte en globe que l'on fait tourner à la souris ou au doigt.</p>${GQ.me() ? '<p class="wmexp">🧭 <b>Défi Explorer</b> : visite tous les pays anglophones en mode globe pour débloquer un thème secret !</p>' : ''}<p>Les pays <b style="color:#d6456d">en rose</b> ont l'anglais comme langue officielle. Pour les <b>États-Unis</b>, le <b>Royaume-Uni</b>, le <b>Canada</b> et l'<b>Australie</b>, on peut aussi explorer les États, les nations et les grandes villes ; pour l'<b>Irlande</b>, les villes.</p><h4>English-speaking countries</h4><div class="wmchips">${Object.keys(M.I).filter(k => k[0] === 'c' && M.I[k].en).sort((a, b) => M.I[a].n.localeCompare(M.I[b].n)).map(k => `<button type="button" data-go="${k}">${esc(M.I[k].n)}</button>`).join('')}</div></div>`;
   }
   side.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) select(b.dataset.go); });
   // pan & zoom

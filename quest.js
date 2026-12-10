@@ -441,3 +441,29 @@ window.QUEST_SOUNDS = {
 
 /* Rythme du jeu : nombre d'activités par jour, et jours d'attente avant de pouvoir réviser une activité (1re, 2e, 3e révision…) */
 window.QUEST_RULES = { energie: 5, attente: [1, 3, 7] };
+
+/* Prononciation dans chaque séance de la séquence : syllabe accentuée (mot coupé avec ·, numéro de la syllabe accentuée en partant de 0),
+   dictée (phrases courtes), « Say it! » (mots ou phrases à prononcer au micro). Les mots de la séance servent aussi à « écoute et choisis ». */
+window.QUEST_PRON = {
+  'eb-1': { stress: [['beau·ti·ful', 0], ['per·so·na·li·ty', 2], ['sub·jec·tive', 1], ['kind·ness', 0], ['ou·ter', 0], ['in·ner', 0]],
+            dict: ['Beauty is subjective.', 'My inner beauty is my kindness.', 'She has a beautiful smile.'],
+            say: ['inner beauty', 'personality', "What's beautiful about you?", 'Beauty is subjective'] },
+  'eb-2': { stress: [['in·clu·sive', 1], ['con·fi·dent', 0], ['self-·con·scious', 1], ['di·ver·si·ty', 1], ['A·me·ri·can', 1], ['cur·vy', 0]],
+            dict: ['Good American is an inclusive brand.', 'The campaign shows different body shapes.', 'I feel confident.'],
+            say: ['inclusive', 'body shape', 'I feel confident', 'Good American is an inclusive brand'] },
+  'eb-3': { stress: [['i·co·nic', 1], ['ge·ne·ra·tion', 2], ['time·less', 0], ['ac·tress', 0], ['now·a·days', 0], ['re·main', 1]],
+            dict: ['Marilyn Monroe was a beauty icon.', 'Her beauty is timeless.', 'Beauty standards change.'],
+            say: ['iconic', 'generation', 'timeless beauty', 'Nowadays, beauty standards are different'] },
+  'eb-4': { stress: [['ca·reer', 1], ['chal·lenge', 0], ['de·spite', 1], ['dis·cou·ra·ging', 1], ['block·bus·ter', 0], ['star·dom', 0]],
+            dict: ['He was rejected by agents.', 'Today, he stars in blockbusters.', 'He managed to become a star.'],
+            say: ['career', 'challenge', 'stardom', 'He managed to become a star'] },
+  'eb-5': { stress: [['self-·con·fi·dent', 1], ['em·brace', 1], ['a·shamed', 1], ['re·touch', 1], ['i·mage', 0], ['mo·del', 0]],
+            dict: ['She is proud of her body.', 'Ashley Graham is a plus-size model.', 'Embrace your body.'],
+            say: ['proud', 'ashamed', 'self-confident', 'I am proud of my body'] },
+  'eb-6': { stress: [['dis·tor·tion', 1], ['dis·or·der', 1], ['cos·me·tic', 1], ['self-·es·teem', 2], ['em·po·wer', 1], ['flaw·less', 0]],
+            dict: ['Social media can hurt self-esteem.', 'This photo is not retouched.', 'Nobody is flawless.'],
+            say: ['self-esteem', 'flawless', 'social media', 'Nobody is perfect'] },
+  'eb-7': { stress: [['mis·take', 1], ['spel·ling', 0], ['how·e·ver', 1], ['where·as', 1], ['ad·di·tion', 1], ['ge·ne·ra·tion', 2]],
+            dict: ['However, she was not happy.', 'Back then, beauty standards were different.', 'I fixed my mistakes.'],
+            say: ['however', 'whereas', 'a mistake', 'as well as'] }
+};
