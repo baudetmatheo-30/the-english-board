@@ -189,3 +189,114 @@ window.QUEST = {
     }
   ]
 };
+
+/* Activités en plus du Challenge, pour chaque séance :
+   mots   : [anglais, français] → activité « Words » générée automatiquement (associer, traduire, QCM)
+   lesson : questions sur la trace écrite / le cours (mêmes types que plus haut) */
+window.QUEST_EXTRA = {
+  'eb-1': {
+    mots: [['inner beauty', 'la beauté intérieure'], ['outer beauty', 'la beauté extérieure'], ['kindness', 'la gentillesse'], ['personality', 'la personnalité'], ['face', 'le visage'], ['body', 'le corps'], ['subjective', 'subjectif'], ['eyes', 'les yeux'], ['smile', 'le sourire'], ['beautiful', 'beau, belle']],
+    lesson: [
+      { t: 'type', q: 'In this video, most people talk about ___ beauty.', a: ['inner'], h: 'intérieure', w: 'inner beauty = la beauté intérieure.' },
+      { t: 'type', q: 'Inner beauty: kindness and ___ .', a: ['personality'], h: 'la personnalité', w: 'personality = la personnalité.' },
+      { t: 'type', q: 'Outer beauty: the body and the ___ .', a: ['face'], h: 'le visage', w: 'face = le visage.' },
+      { t: 'tf', q: 'Most people in the video talk about their body and their face.', a: false, w: 'Non : la plupart parlent de beauté intérieure (inner beauty).' },
+      { t: 'mcq', q: '"Instead of" means…', c: ['au lieu de', 'à cause de', 'en plus de', 'grâce à'], a: 0, w: 'instead of = au lieu de.',
+        f: { 'à cause de': 'à cause de = because of.', 'en plus de': 'en plus de = in addition to.', 'grâce à': 'grâce à = thanks to.' } },
+      { t: 'order', q: 'Remets la phrase de la trace écrite dans l\'ordre.', a: 'Outer beauty is about the body and the face', w: 'Outer beauty (sujet) + is about (parle de) + the body and the face.' }
+    ]
+  },
+  'eb-2': {
+    mots: [['brand', 'une marque'], ['inclusive', 'inclusif, inclusive'], ['plus-size', 'grande taille'], ['curvy', 'qui a des formes'], ['slender', 'mince'], ['body shape', 'la silhouette'], ['height', 'la taille (hauteur)'], ['weight', 'le poids'], ['larger sizes', 'des tailles plus grandes'], ['self-conscious', 'complexé(e)'], ['to feel confident', 'se sentir sûr(e) de soi'], ['skin color', 'la couleur de peau']],
+    lesson: [
+      { t: 'type', q: 'Good American is an ___ fashion brand.', a: ['inclusive'], h: 'inclusive', w: 'inclusive = qui inclut tout le monde.' },
+      { t: 'type', q: 'It was founded by Emma Grede and Khloe ___ .', a: ['kardashian'], h: 'K…', w: 'Khloé Kardashian et Emma Grede ont fondé Good American.' },
+      { t: 'type', q: 'They worked with ___ for the first time on a major collaboration.', a: ['zara'], h: 'une marque espagnole', w: 'La collaboration avec Zara incluait des tailles plus grandes.' },
+      { t: 'mcq', q: 'The campaign was cast with well-known curve models, including Precious Lee and…', c: ['Devyn Garcia', 'Marilyn Monroe', 'Billie Eilish', 'Lana Del Rey'], a: 0, w: 'Precious Lee et Devyn Garcia sont des curve models.',
+        f: { 'Marilyn Monroe': 'Marilyn Monroe, c\'est la séance 3.', 'Billie Eilish': 'Billie Eilish, c\'est la séance 6.', 'Lana Del Rey': 'Lana Del Rey a copié Marilyn Monroe (séance 3).' } },
+      { t: 'type', q: 'Different body shapes: from slender to ___ .', a: ['curvy'], h: 'qui a des formes', w: 'slender (mince) ≠ curvy (qui a des formes).' },
+      { t: 'mcq', q: 'The brand wants people to feel ___ instead of self-conscious.', c: ['confident', 'ashamed', 'skinny', 'filtered'], a: 0, w: 'to feel confident = se sentir sûr(e) de soi.',
+        f: { 'ashamed': 'ashamed = honteux : c\'est le contraire.', 'skinny': 'skinny = maigre.', 'filtered': 'filtered = filtré.' } },
+      { t: 'mcq', q: '"By showing this range of bodies" means…', c: ['En montrant cette variété de corps', 'Pour cacher ces corps', 'Après avoir montré un seul corps', 'Sans montrer de corps'], a: 0, w: 'by + V-ing = en + participe présent : en montrant.',
+        f: { 'Pour cacher ces corps': 'cacher = to hide.', 'Après avoir montré un seul corps': 'range = une gamme, une variété : il y en a plusieurs.', 'Sans montrer de corps': 'sans = without.' } },
+      { t: 'order', q: 'Remets la phrase de la trace écrite dans l\'ordre.', a: 'Good American defies traditional beauty standards', w: 'to defy = défier, aller contre.' }
+    ]
+  },
+  'eb-3': {
+    mots: [['timeless beauty', 'la beauté intemporelle'], ['iconic', 'emblématique, culte'], ['to copy', 'copier'], ['to remain', 'rester, demeurer'], ['to last', 'durer'], ['a generation', 'une génération'], ['looks', 'l\'apparence physique'], ['an actress', 'une actrice'], ['nowadays', 'de nos jours'], ['beauty standards', 'les normes de beauté']],
+    lesson: [
+      { t: 'mcq', q: 'They copied Marilyn Monroe because of her timeless beauty and her iconic ___ .', c: ['style', 'size', 'brand', 'filter'], a: 0, w: 'her iconic style = son style culte.',
+        f: { 'size': 'size = une taille de vêtement.', 'brand': 'brand = une marque.', 'filter': 'filter = un filtre.' } },
+      { t: 'type', q: 'Nowadays, Marilyn Monroe ___ an icon of beauty. (to remain)', a: ['remains'], h: 'au présent, avec she', w: 'she → remains (-s au présent simple).' },
+      { t: 'type', q: 'Being iconic means lasting through ___ .', a: ['generations'], h: 'des générations', w: 'lasting through generations = traverser les générations.' },
+      { t: 'mcq', q: 'She is the beauty ___ in the USA.', c: ['standard', 'stardom', 'troll', 'height'], a: 0, w: 'the beauty standard = la norme de beauté.',
+        f: { 'stardom': 'stardom = la célébrité.', 'troll': 'troll = un harceleur en ligne.', 'height': 'height = la taille (hauteur).' } },
+      { t: 'tf', q: 'People will remember her for her looks and for being an actress.', a: true, w: 'Oui : pour son apparence (her looks) et pour sa carrière d\'actrice.' },
+      { t: 'mcq', q: '"Because of" means…', c: ['à cause de, grâce à', 'au lieu de', 'malgré', 'ensuite'], a: 0, w: 'because of + nom = à cause de / grâce à.',
+        f: { 'au lieu de': 'au lieu de = instead of.', 'malgré': 'malgré = despite.', 'ensuite': 'ensuite = then.' } },
+      { t: 'order', q: 'Remets la phrase de la trace écrite dans l\'ordre.', a: 'Being iconic means lasting through generations', w: 'Being iconic (sujet en -ing) + means + lasting through generations.' }
+    ]
+  },
+  'eb-4': {
+    mots: [['a challenge', 'un défi, une difficulté'], ['a career', 'une carrière'], ['to reject', 'rejeter, refuser'], ['skinny', 'maigre'], ['indie projects', 'des films indépendants'], ['stardom', 'la célébrité'], ['a blockbuster', 'un film à gros budget'], ['a path', 'un parcours'], ['to manage to', 'réussir à'], ['despite', 'malgré'], ['discouraging', 'décourageant'], ['to prove oneself', 'faire ses preuves']],
+    lesson: [
+      { t: 'type', q: 'Timothée Chalamet ___ many challenges at the beginning of his career. (to face, past)', a: ['faced'], h: 'prétérit de to face', w: 'face → faced (prétérit régulier).' },
+      { t: 'type', q: 'He was repeatedly ___ by agents. (to reject)', a: ['rejected'], h: 'participe passé', w: 'was rejected = a été refusé (passif) ; -ed se prononce /ɪd/ après t.' },
+      { t: 'mcq', q: 'He was rejected because of his ___ ; he was considered too skinny.', c: ['body', 'voice', 'family', 'age'], a: 0, w: 'À cause de son corps : trop maigre (too skinny).',
+        f: { 'voice': 'Ce n\'est pas sa voix.', 'family': 'Ce n\'est pas sa famille.', 'age': 'Ce n\'est pas son âge.' } },
+      { t: 'type', q: 'He decided to try ___ projects instead.', a: ['indie'], h: 'indépendants', w: 'indie projects = des films indépendants.' },
+      { t: 'type', q: 'This brought him ___ .', a: ['stardom'], h: 'la célébrité', w: 'stardom = le statut de star.' },
+      { t: 'mcq', q: 'Today, he has also managed to star in blockbuster movies, like…', c: ['Dune', 'Titanic', 'Grease', 'Jaws'], a: 0, w: 'Dune (2021) est un blockbuster avec Timothée Chalamet.',
+        f: { 'Titanic': 'Titanic (1997) : Chalamet avait 2 ans !', 'Grease': 'Grease date de 1978.', 'Jaws': 'Jaws (Les Dents de la mer) date de 1975.' } },
+      { t: 'mcq', q: '"Despite asking for big action roles" means…', c: ['Malgré ses demandes de grands rôles d\'action', 'Parce qu\'il demandait des rôles d\'action', 'Sans jamais demander de rôles', 'Après avoir joué des rôles d\'action'], a: 0, w: 'despite + V-ing = malgré le fait de…',
+        f: { 'Parce qu\'il demandait des rôles d\'action': 'parce que = because.', 'Sans jamais demander de rôles': 'sans = without.', 'Après avoir joué des rôles d\'action': 'après = after.' } },
+      { t: 'order', q: 'Remets la phrase de la trace écrite dans l\'ordre.', a: 'This shows that his path was different', w: 'This shows that… = cela montre que…' }
+    ]
+  },
+  'eb-5': {
+    mots: [['a plus-size model', 'une mannequin grande taille'], ['a troll', 'un harceleur en ligne'], ['self-confident', 'sûr(e) de soi'], ['to retouch', 'retoucher'], ['proud', 'fier, fière'], ['ashamed', 'honteux, honteuse'], ['to embrace', 'accepter pleinement'], ['to answer', 'répondre'], ['love', 'l\'amour, la bienveillance'], ['body image', 'l\'image de son corps']],
+    lesson: [
+      { t: 'mcq', q: 'Ashley Graham is a ___ model.', c: ['plus-size', 'skinny', 'curve-less', 'retouched'], a: 0, w: 'plus-size model = mannequin grande taille.',
+        f: { 'skinny': 'skinny = maigre.', 'curve-less': 'Ce mot n\'est pas employé.', 'retouched': 'retouched = retouché.' } },
+      { t: 'tf', q: 'Ashley Graham feels ashamed of her body.', a: false, w: 'Non : elle est fière de son corps (proud) et sûre d\'elle (self-confident).' },
+      { t: 'type', q: 'She answers trolls with ___ .', a: ['love'], h: 'l\'amour', w: 'She answers trolls with love : elle répond avec bienveillance.' },
+      { t: 'type', q: 'She refuses to ___ her photos.', a: ['retouch'], h: 'retoucher', w: 'refuse to + base verbale : to retouch.' },
+      { t: 'type', q: 'Ashley Graham is self-___ .', a: ['confident'], h: 'sûre d\'elle', w: 'self-confident = sûr(e) de soi. Accent : self-CONfident.' },
+      { t: 'mcq', q: 'What is her message?', c: ['Every body is beautiful', 'You must be skinny', 'Hide your body', 'Always use filters'], a: 0, w: 'Son message : tous les corps sont beaux.',
+        f: { 'You must be skinny': 'C\'est l\'ancienne norme qu\'elle combat.', 'Hide your body': 'Au contraire, elle montre son corps.', 'Always use filters': 'Elle refuse les retouches.' } },
+      { t: 'order', q: 'Remets la phrase dans l\'ordre.', a: 'She is proud of her body', w: 'to be proud of = être fier de.' }
+    ]
+  },
+  'eb-6': {
+    mots: [['a filter', 'un filtre'], ['filtered', 'filtré(e)'], ['retouched', 'retouché(e)'], ['unretouched', 'non retouché(e)'], ['self-esteem', 'l\'estime de soi'], ['to empower', 'donner confiance, du pouvoir'], ['a distortion', 'une déformation'], ['a disorder', 'un trouble'], ['cosmetic surgery', 'la chirurgie esthétique'], ['social media', 'les réseaux sociaux'], ['flawless', 'sans défaut']],
+    lesson: [
+      { t: 'type', q: 'Filters give the ___ that people are more beautiful than in reality.', a: ['illusion'], h: 'l\'illusion', w: 'illusion = l\'illusion (même mot qu\'en français).' },
+      { t: 'tf', q: 'Brandy Melville offers many different sizes.', a: false, w: 'Non : Brandy Melville ne propose qu\'une seule taille (one size).' },
+      { t: 'mcq', q: 'Aerie is a brand that shows ___ photos.', c: ['unretouched', 'filtered', 'retouched', 'edited'], a: 0, w: 'Aerie montre des photos non retouchées : c\'est le contre-exemple de Brandy Melville.',
+        f: { 'filtered': 'filtered = filtré.', 'retouched': 'retouched = retouché : c\'est le contraire.', 'edited': 'edited = modifié : c\'est le contraire.' } },
+      { t: 'type', q: 'Billie Eilish\'s body image was ___ by Brandy Melville. (to distort)', a: ['distorted'], h: 'déformée', w: 'distort → distorted : son image d\'elle-même a été déformée.' },
+      { t: 'mcq', q: 'Filtered photos can damage…', c: ['self-esteem', 'sizes', 'brands', 'cameras'], a: 0, w: 'Les photos filtrées peuvent abîmer l\'estime de soi.',
+        f: { 'sizes': 'sizes = les tailles.', 'brands': 'brands = les marques.', 'cameras': 'cameras = les appareils photo.' } },
+      { t: 'mcq', q: '"Cosmetic surgery" means…', c: ['la chirurgie esthétique', 'le maquillage', 'un produit de beauté', 'un régime'], a: 0, w: 'cosmetic surgery = la chirurgie esthétique.',
+        f: { 'le maquillage': 'le maquillage = make-up.', 'un produit de beauté': 'un produit de beauté = a beauty product.', 'un régime': 'un régime = a diet.' } },
+      { t: 'order', q: 'Remets la phrase dans l\'ordre.', a: 'Social media can damage self-esteem', w: 'can + base verbale : can damage.' }
+    ]
+  },
+  'eb-7': {
+    mots: [['a mistake', 'une erreur'], ['to spot', 'repérer'], ['to fix', 'corriger'], ['spelling', 'l\'orthographe'], ['a tense', 'un temps (de conjugaison)'], ['in addition to', 'en plus de'], ['as well as', 'ainsi que'], ['whereas', 'alors que (opposition)'], ['while', 'tandis que'], ['however', 'cependant'], ['back then', 'à l\'époque']],
+    lesson: [
+      { t: 'mcq', q: 'Action terminée dans le passé (in 1950, back then) →', c: ['prétérit', 'present perfect', 'présent simple'], a: 0, w: 'Passé terminé, coupé du présent → prétérit (were, copied…).',
+        f: { 'present perfect': 'Le present perfect garde un lien avec aujourd\'hui (since, so far).', 'présent simple': 'Le présent simple, c\'est pour aujourd\'hui ou une habitude.' } },
+      { t: 'mcq', q: 'Changement lié au présent (since, so far) →', c: ['present perfect', 'prétérit', 'présent simple'], a: 0, w: 'have / has + participe passé : have changed.',
+        f: { 'prétérit': 'Le prétérit coupe le lien avec aujourd\'hui.', 'présent simple': 'Le présent simple ne montre pas l\'évolution.' } },
+      { t: 'mcq', q: 'Situation actuelle, habitude (nowadays, today) →', c: ['présent simple', 'prétérit', 'present perfect'], a: 0, w: 'Nowadays, brands show diversity → présent simple.',
+        f: { 'prétérit': 'Le prétérit, c\'est pour le passé terminé.', 'present perfect': 'Le present perfect, c\'est pour un changement lié au présent.' } },
+      { t: 'type', q: 'Back then, models ___ very thin. (to be)', a: ['were'], h: 'prétérit, pluriel', w: 'Back then → prétérit ; models = they → were.' },
+      { t: 'type', q: 'Nowadays, many brands ___ diversity. (to show)', a: ['show'], h: 'présent, pluriel', w: 'brands = they → show, sans -s.' },
+      { t: 'mcq', q: 'Au présent simple, avec he / she / it, on ajoute…', c: ['-s', 'rien', '-ed', '-ing'], a: 0, w: 'He / she / it → -s : she embraces, it shows.',
+        f: { 'rien': 'Sans -s, c\'est l\'erreur la plus fréquente !', '-ed': '-ed, c\'est le prétérit.', '-ing': '-ing, c\'est la forme be + V-ing.' } },
+      { t: 'mcq', q: 'Le connecteur qui veut dire « alors que » (opposition) :', c: ['whereas', 'as well as', 'in addition to', 'because'], a: 0, w: 'whereas = alors que, tandis que.',
+        f: { 'as well as': 'as well as = ainsi que (ajout).', 'in addition to': 'in addition to = en plus de (ajout).', 'because': 'because = parce que (cause).' } }
+    ]
+  }
+};
