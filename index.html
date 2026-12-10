@@ -1138,7 +1138,7 @@ html[data-theme=explorer] body{background:linear-gradient(rgba(238,246,251,.55),
 <script src="data.js?v=28"></script>
 <script src="usmap.js?v=1"></script>
 <script src="quest.js?v=5"></script>
-<script src="audio/list.js?v=2"></script>
+<script src="audio/list.js?v=3"></script>
 <script>
 {
 const B = window.BOARD || {groupes: [], classes: []};
@@ -2689,20 +2689,20 @@ const GQ = (() => {
 
   /* ---------- Voix et micro ---------- */
   let VOICE = null;
-  const pickVoice = () => { if (!window.speechSynthesis) return; const V = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang)); VOICE = V.find(v => /en[-_]GB/i.test(v.lang) && /Google|Natural|Online|Daniel|Serena|Libby|Sonia|Ryan/i.test(v.name)) || V.find(v => /Google|Natural|Online|Samantha|Aria|Jenny|Guy/i.test(v.name)) || V.find(v => /en[-_]GB/i.test(v.lang)) || V[0] || null; };
+  const pickVoice = () => { if (!window.speechSynthesis) return; const V = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang)); VOICE = V.find(v => /en[-_]US/i.test(v.lang) && /Google|Natural|Online|Samantha|Aria|Jenny|Guy|Alex|Allison|Ava/i.test(v.name)) || V.find(v => /en[-_]US/i.test(v.lang)) || V.find(v => /Google|Natural|Online/i.test(v.name)) || V[0] || null; };
   if (window.speechSynthesis) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); }
   const AUD = new Set((window.QAUDIO || '').split(' ')), akey = t => hash(String(t).replace(/___/g, 'blank').replace(/[«»"·]/g, '').replace(/\s+/g, ' ').trim().toLowerCase());
   const hasAud = t => AUD.has(akey(t));
   let CUR = null;
   function say(t, slow){
     if (CUR) { CUR.pause(); CUR = null; }
-    if (hasAud(t)) { if (window.speechSynthesis) speechSynthesis.cancel(); const a = new Audio('audio/' + akey(t) + '.mp3'); a.playbackRate = slow ? .7 : 1; CUR = a; a.play().catch(() => tts(t, slow)); return; }
+    if (hasAud(t)) { if (window.speechSynthesis) speechSynthesis.cancel(); const a = new Audio('audio/' + akey(t) + '.mp3?v=us1'); a.playbackRate = slow ? .7 : 1; CUR = a; a.play().catch(() => tts(t, slow)); return; }
     tts(t, slow);
   }
   function tts(t, slow){
     if (!window.speechSynthesis) return;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(t).replace(/___/g, 'blank').replace(/[«»"·]/g, '')); u.lang = VOICE ? VOICE.lang : 'en-GB'; u.rate = slow ? .6 : .9; if (VOICE) u.voice = VOICE;
+    const u = new SpeechSynthesisUtterance(String(t).replace(/___/g, 'blank').replace(/[«»"·]/g, '')); u.lang = VOICE ? VOICE.lang : 'en-US'; u.rate = slow ? .6 : .9; if (VOICE) u.voice = VOICE;
     speechSynthesis.speak(u);
   }
   const REC = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2838,14 +2838,14 @@ const GQ = (() => {
   function award(kind, key, score, total){
     const P = me(); if (!P) return;
     const before = P.xp, out = []; dayReset(P);
-    const dk = kind + ':' + key; P.daily[dk] = (P.daily[dk] || 0) + 1;
-    if (P.daily[dk] <= 3) {
+    const dk = kind === 'map' ? 'map' : kind + ':' + key, cap = kind === 'map' ? 2 : 3; P.daily[dk] = (P.daily[dk] || 0) + 1;
+    if (P.daily[dk] <= cap) {
       if (kind === 'quiz') { P.quiz = (P.quiz || 0) + 1; gain(P, score * 5 + (score === total ? 10 : 0), `Quiz : ${score} / ${total}`, out); }
       else if (kind === 'map') { P.mapq = (P.mapq || 0) + 1; gain(P, score * 3 + (score === total ? 10 : 0), `Quiz de la carte : ${score} / ${total}`, out); }
       else { P.vocab = (P.vocab || 0) + 1; gain(P, 15 + (score === total ? 10 : 0), 'Jeu du Vocab Lab terminé', out); }
     }
     const r = commit(P, before, out);
-    toast(r.total ? `+${r.total} XP` : 'Déjà joué 3 fois aujourd\'hui : 0 XP', r.total ? '' : 'mute');
+    toast(r.total ? `+${r.total} XP` : kind === 'map' ? 'Quiz de la carte : seuls les 2 premiers de la journée rapportent de l\'XP' : 'Déjà joué 3 fois aujourd\'hui : 0 XP', r.total ? '' : 'mute');
     if (r.up || r.fresh.length) setTimeout(() => celebrate(r), 700);
   }
 
@@ -3097,6 +3097,17 @@ const GQ = (() => {
 
   /* ---------- Activités ---------- */
   const norm = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[.!?,;:"]/g, '').replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+  /* Reconnaissance vocale : on compare mot à mot, avec une tolérance sur les sons proches (weight / wait, etc.) */
+  const NUM = {0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'};
+  const sw = s => norm(s).replace(/'/g, '').split(' ').filter(Boolean).map(w => NUM[w] || w);
+  const skel = w => { w = w.replace(/ph/g, 'f').replace(/gh/g, '').replace(/ck/g, 'k').replace(/c(?=[eiy])/g, 's').replace(/[cq]/g, 'k').replace(/x/g, 'ks').replace(/z/g, 's').replace(/wh/g, 'w').replace(/^kn/, 'n').replace(/^wr/, 'r').replace(/(.)\1+/g, '$1'); return w[0] + w.slice(1).replace(/[aeiouy]/g, ''); };
+  const wOK = (a, b) => a === b || !((/th/.test(b) && !/th/.test(a)) || (b[0] === 'h' && a[0] !== 'h')) && ( skel(a) === skel(b) || (b.length >= 4 && lev(a, b) <= Math.max(1, Math.floor(b.length / 4))) || (b.length >= 4 && !/th/.test(b) && lev(skel(a), skel(b)) <= 1 && a[0] === b[0]));
+  function sayOK(heard, target){
+    const H = sw(heard), T = sw(target); if (!H.length) return false;
+    if (H.join('') === T.join('') || lev(H.join(''), T.join('')) <= Math.floor(T.join('').length / 6)) return true;
+    const hit = T.filter(t => H.some(h => wOK(h, t)) || (t.length > 6 && H.join('').includes(t))).length;
+    return T.length <= 2 ? hit === T.length : hit / T.length >= .7;
+  }
   const words = t => (String(t).match(/[A-Za-z][A-Za-z'’-]*/g) || []);
   /* Vérification d'une production écrite */
   function checkWrite(it, txt){
@@ -3207,19 +3218,19 @@ const GQ = (() => {
         const mic = $('#gqMic'), heard = $('#gqHeard');
         if (!REC) mic.disabled = true;
         const done = ok => { mic.disabled = true; $('#gqSkipA').hidden = true;
-          $('#qW').innerHTML = ok ? `<div class="why ok"><p><span class="r">✓</span> Bien prononcé : « ${esc(it.text)} »</p></div>` : `<div class="why ko"><p>Le site n'a pas reconnu « ${esc(it.text)} ». Réécoute le modèle 🔊 et entraîne-toi encore !</p></div>`;
-          $('#fb').textContent = ok ? 'Great pronunciation!' : 'Keep practising…'; $('#fb').className = 'fb ' + (ok ? 'ok' : 'ko');
-          if (ok) bump(); else rec.push(`🎤 ${esc(it.text)}`); showNext(); };
+          $('#qW').innerHTML = ok ? `<div class="why ok"><p><span class="r">✓</span> Bien prononcé : « ${esc(it.text)} »</p></div>` : `<div class="why"><p>Le site n'a pas réussi à reconnaître « ${esc(it.text)} ». La reconnaissance vocale n'est pas parfaite : <b>ce n'est pas compté comme une erreur</b>. Réécoute le modèle 🔊 et entraîne-toi encore !</p></div>`;
+          $('#fb').textContent = ok ? 'Great pronunciation!' : 'Keep practising…'; $('#fb').className = 'fb ' + (ok ? 'ok' : '');
+          if (ok) bump(); showNext(); };
         mic.addEventListener('click', () => {
-          const r = new REC(); r.lang = 'en-GB'; r.maxAlternatives = 5; r.interimResults = false;
+          const r = new REC(); r.lang = 'en-US'; r.maxAlternatives = 10; r.interimResults = false;
           mic.classList.add('on'); mic.querySelector('span').textContent = 'Je t\'écoute…';
           let got = false;
           r.onresult = e => { got = true; const alts = [...e.results[0]].map(x => norm(x.transcript)), t = norm(it.text);
-            const ok = alts.some(x => x === t || x.includes(t) || lev(x, t) <= Math.max(1, Math.floor(t.length / 8)));
+            const ok = alts.some(x => sayOK(x, t));
             tries++;
             if (ok) return done(true);
             heard.innerHTML = `J'ai entendu : « ${esc(e.results[0][0].transcript)} ». ${tries < 3 ? `Essaie encore (${3 - tries} essai${3 - tries > 1 ? 's' : ''}).` : ''}`;
-            if (tries >= 3) done(false); };
+            if (tries >= 3) done(null); };
           r.onerror = e => { heard.textContent = e.error === 'not-allowed' ? 'Le micro est bloqué : autorise-le dans le navigateur (icône à gauche de l\'adresse).' : e.error === 'no-speech' ? 'Je n\'ai rien entendu : parle un peu plus fort.' : 'Le micro ne marche pas ici.'; };
           r.onend = () => { mic.classList.remove('on'); mic.querySelector('span').textContent = 'Je parle'; if (!got && !mic.disabled) {} };
           try { r.start(); } catch(e) {}
@@ -3380,7 +3391,8 @@ const GQ = (() => {
   }
   hud();
   addEventListener('teb-theme', () => { const P = me(), t = document.documentElement.dataset.theme || ''; if (P && P.theme !== t) { P.theme = t; save(); } });
-  return {show, award, me, themeOK, visit};
+  const mapLeft = () => { const P = me(); if (!P) return 0; dayReset(P); return Math.max(0, 2 - (P.daily.map || 0)); };
+  return {show, award, me, themeOK, visit, mapLeft};
 })();
 /* ---------- Thèmes ---------- */
 { const box = $('#themes'), cur = () => document.documentElement.dataset.theme || '';
@@ -3433,7 +3445,7 @@ const WM = (() => {
   function load(){
     if (M) return Promise.resolve();
     if (loading) return loading;
-    return loading = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'world/world.js?v=5'; s.onload = () => { M = window.WMAP; build(); const z = document.createElement('script'); z.src = 'world/quiz.js?v=1'; z.onload = z.onerror = () => ok(); document.head.appendChild(z); }; s.onerror = ko; document.head.appendChild(s); });
+    return loading = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'world/world.js?v=6'; s.onload = () => { M = window.WMAP; build(); const z = document.createElement('script'); z.src = 'world/quiz.js?v=1'; z.onload = z.onerror = () => ok(); document.head.appendChild(z); }; s.onerror = ko; document.head.appendChild(s); });
   }
   function el(tag, at, parent){ const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
   function build(){
@@ -3496,8 +3508,9 @@ const WM = (() => {
   const ctryOf = key => key[0] === 'c' ? key.slice(2) : key[0] === 'r' ? CTRY[(M.R.find(r => 'r-' + r.n === key) || {}).k] : CTRY[key.slice(2).split('-')[0]];
   function layers(key){
     const iso = key ? ctryOf(key) : '', s = Object.keys(SUBS).find(x => x === iso) ? SUBS[iso] : '', ck = Object.keys(CTRY).find(k => CTRY[k] === iso) || '';
-    svg.querySelectorAll('.sub').forEach(g => g.classList.toggle('on', g.dataset.s === s || g.dataset.s === 't' + ck));
+    [svg, gsvg].forEach(S => S.querySelectorAll('.sub').forEach(g => g.classList.toggle('on', g.dataset.s === s || g.dataset.s === 't' + ck)));
     svg.querySelectorAll('.cap').forEach(g => g.classList.toggle('off', !!ck && g.classList.contains('kc-' + iso)));
+    if (mode === 'globe') grender();
   }
   function select(key, zoom = true){
     if (!M.I[key]) return;
@@ -3536,17 +3549,25 @@ const WM = (() => {
   }
   // globe
   const pop = k => (M.I['c-' + k.i] || {}).pop || 0;
+  const wind = f => { const g = f.geometry, bad = p => d3.geoArea({type: 'Polygon', coordinates: p}) > 2 * Math.PI, rev = p => p.map(r => r.slice().reverse());
+    if (g.type === 'Polygon' && bad(g.coordinates)) g.coordinates = rev(g.coordinates); else if (g.type === 'MultiPolygon') g.coordinates = g.coordinates.map(p => bad(p) ? rev(p) : p); return f; };
   function gLoad(){
     if (G) return Promise.resolve();
     if (gload) return gload;
-    return gload = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'world/globe.js?v=1'; s.onload = () => { const T = window.WGLOBE; G = {feats: topojson.feature(T, T.objects.countries).features, gr: d3.geoGraticule10()}; gbuild(); ok(); }; s.onerror = ko; document.head.appendChild(s); });
+    return gload = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'world/globe.js?v=2'; s.onload = () => { const T = window.WGLOBE; G = {feats: topojson.feature(T, T.objects.countries).features, gr: d3.geoGraticule10(), regs: window.WGLOBER ? topojson.feature(WGLOBER, WGLOBER.objects.regions).features.map(wind) : []}; gbuild(); ok(); }; s.onerror = ko; document.head.appendChild(s); });
   }
   function gbuild(){
     gsvg.innerHTML = '<defs><radialGradient id="wmShade" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b2a4a" stop-opacity=".3"/></radialGradient></defs>';
     G.sph = el('path', {class: 'sph'}, gsvg); G.grat = el('path', {class: 'grat'}, gsvg);
     const gc = el('g', {}, gsvg);
     gpaths = G.feats.map(f => { const I = M.I['c-' + f.id]; return [f, el('path', {class: 'cty' + (I && I.en ? ' en' : '') + (I ? '' : ' nd'), 'data-k': I ? 'c-' + f.id : '', 'data-n': I ? I.n : f.properties.n}, gc)]; });
+    G.rp = []; G.rl = []; G.ct = [];
+    Object.values(SUBS).forEach(k => { const g = el('g', {class: 'sub', 'data-s': k}, gsvg);
+      G.regs.filter(f => f.properties.k === k).forEach(f => G.rp.push([f, el('path', {class: 'rg', 'data-k': 'r-' + f.properties.n, 'data-n': f.properties.n}, g), g]));
+      M.R.filter(r => r.k === k && r.ll).forEach(r => { const t = el('text', {class: 'rgl'}, g); t.textContent = r.n; G.rl.push([r, t, g]); }); });
     const gk = el('g', {class: 'caps'}, gsvg);
+    Object.keys(CTRY).forEach(k => { const g = el('g', {class: 'sub cities', 'data-s': 't' + k}, gsvg);
+      M.T.filter(t => t.k === k && t.ll).forEach(t => { const a = el('g', {class: 'city', 'data-k': `t-${k}-${t.n}`, 'data-n': t.n}, g); el('circle', {r: 3.5}, a); const tx = el('text', {x: 5.5, y: 3.5}, a); tx.textContent = t.n; G.ct.push([t, a, tx, g]); }); });
     gcaps = [...M.K].sort((a, b) => pop(b) - pop(a)).map(k => { const a = el('g', {class: 'cap', 'data-k': 'c-' + k.i, 'data-n': k.n + ' · ' + ((M.I['c-' + k.i] || {}).n || '')}, gk); el('rect', {x: -2, y: -2, width: 4, height: 4, rx: 2}, a); const t = el('text', {x: 5, y: 3.5}, a); t.textContent = k.n; return [k, a, t]; });
     G.glow = el('circle', {class: 'glow'}, gsvg);
   }
@@ -3558,7 +3579,12 @@ const WM = (() => {
     const pr = d3.geoOrthographic().translate([W / 2, H / 2]).scale(R).rotate(rot).clipAngle(90).precision(.6), pa = d3.geoPath(pr);
     G.sph.setAttribute('d', pa({type: 'Sphere'})); G.grat.setAttribute('d', pa(G.gr));
     gpaths.forEach(([f, e]) => e.setAttribute('d', pa(f) || ''));
-    const c = [-rot[0], -rot[1]], keep = [];
+    const c = [-rot[0], -rot[1]], keep = [], vis = ll => d3.geoDistance(ll, c) < Math.PI / 2 - .03;
+    G.rp.forEach(([f, e, g]) => { if (g.classList.contains('on')) e.setAttribute('d', pa(f) || ''); });
+    G.ct.forEach(([t, a, tx, g]) => { if (!g.classList.contains('on')) return; const v = vis(t.ll); a.style.display = v ? '' : 'none'; if (!v) return; const p = pr(t.ll); a.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
+      const bx = [p[0] - 4, p[1] - 9, p[0] + 10 + t.n.length * 6.3, p[1] + 7]; if (gz < 2.2 || keep.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) tx.style.display = 'none'; else { tx.style.display = ''; keep.push(bx); } });
+    G.rl.forEach(([r, t, g]) => { if (!g.classList.contains('on')) return; const v = vis(r.ll) && gz > 2; if (!v) { t.style.display = 'none'; return; } const p = pr(r.ll); t.setAttribute('x', p[0].toFixed(1)); t.setAttribute('y', p[1].toFixed(1));
+      const w = r.n.length * 6, bx = [p[0] - w / 2, p[1] - 8, p[0] + w / 2, p[1] + 4]; if (keep.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) t.style.display = 'none'; else { t.style.display = ''; keep.push(bx); } });
     gcaps.forEach(([k, a, t]) => { const vis = d3.geoDistance(k.ll, c) < Math.PI / 2 - .03; a.style.display = vis ? '' : 'none'; if (!vis) return;
       const p = pr(k.ll); a.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
       if (gz < 1.5) { t.style.display = 'none'; return; }
@@ -3569,7 +3595,9 @@ const WM = (() => {
   function gsel(){
     if (!G) return;
     gsvg.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
-    if (selKey) gsvg.querySelectorAll(`[data-k="c-${CSS.escape(ctryOf(selKey) || '')}"]`).forEach(x => x.classList.add('sel'));
+    if (!selKey) return; const iso = ctryOf(selKey) || '';
+    if (!SUBS[iso]) gsvg.querySelectorAll(`[data-k="c-${CSS.escape(iso)}"]`).forEach(x => x.classList.add('sel'));
+    if (selKey[0] !== 'c') gsvg.querySelectorAll(`[data-k="${CSS.escape(selKey)}"]`).forEach(x => x.classList.add('sel'));
   }
   function gto(ll, z1, D = 900){
     stopSpin(); cancelAnimationFrame(anim);
@@ -3635,7 +3663,6 @@ const WM = (() => {
   const mark = (k, c) => [svg, gsvg].forEach(g => g.querySelectorAll(`[data-k="${CSS.escape(k)}"]`).forEach(x => x.classList.add(c)));
   function look(k, ctry, wide){
     const ck = ctry ? 'c-' + ctry : k;
-    if (k[0] !== 'c' && mode === 'globe') setMode('map');
     layers(ctry ? ck : ''); svg.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); gsel();
     const b = bounds(ck); if (!b) return;
     if (mode === 'globe') gfly(ck, b); else fly(fit(b, wide ? .9 : .3));
@@ -3643,7 +3670,7 @@ const WM = (() => {
   function qzMenu(){
     stopT(); QZ = null; map.classList.remove('wqfind'); q.disabled = false; qzClear();
     const P = GQ.me();
-    side.innerHTML = `<div class="bd wqz"><h3>🎯 Map quizzes</h3><p class="kind">${P ? `Connecté : ${esc(P.pseudo)} · les quiz rapportent de l'XP dans English Quest (3 fois par jour et par quiz).` : 'Connecte-toi à English Quest (🎮) pour gagner de l\'XP avec les quiz.'}</p>
+    side.innerHTML = `<div class="bd wqz"><h3>🎯 Map quizzes</h3><p class="kind">${P ? `Connecté : ${esc(P.pseudo)} · seuls les <b>2 premiers quiz de la journée</b> rapportent de l'XP dans English Quest${(() => { const n = GQ.mapLeft(); return ` (encore ${n} aujourd'hui)`; })()}. Les suivants, c'est pour le plaisir !` : 'Connecte-toi à English Quest (🎮) pour gagner de l\'XP avec les quiz.'}</p>
       <div class="wqmodes">${Object.entries(QM).map(([k, v]) => `<button type="button" data-qm="${k}"><span>${v[0]}</span><b>${v[1]}</b><small>${v[2]}</small></button>`).join('')}</div>
       <h4>🌟 English-speaking countries</h4><p class="kind">Quiz approfondi : capitale, drapeau, monnaie, États et villes sur la carte, culture…</p>
       <div class="wqbig">${BIG.map(i => `<button type="button" data-qm="big:${i}"><img src="${esc(flag('c-' + i))}" alt="">${esc(nm('c-' + i))}</button>`).join('')}<button type="button" data-qm="big:all" class="all">🌟 The Big Eight (mix)</button></div>
