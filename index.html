@@ -1807,6 +1807,13 @@ function quizPlay(q){
 /* ---------- Floating windows: drag + free resize ---------- */
 let zTop = 60;
 const bringFront = el => { el.style.zIndex = ++zTop; };
+const SFX = (() => {
+  const C = {}, get = k => C[k] || (C[k] = Object.assign(new Audio('audio/fx/' + k + '.mp3?v=1'), {preload: 'auto'}));
+  let ok = false;
+  const unlock = () => { if (ok) return; ok = true; ['bigben', 'bigben-court', 'bip', 'shh', 'gong', 'alerte'].forEach(k => { const a = get(k); if (a._real) return; a.muted = true; const p = a.play(); if (p) p.then(() => { if (!a._real) { a.pause(); a.currentTime = 0; } a.muted = false; }).catch(() => { a.muted = false; ok = false; }); }); };
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach(e => addEventListener(e, unlock, {passive: true, capture: true}));
+  return (k, fb) => { const a = get(k); a._real = 1; a.muted = false; a.volume = 1; try { a.currentTime = 0; } catch(e) {} const p = a.play(); if (p) p.catch(() => { if (fb) fb(); }); };
+})();
 const toggleFull = el => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); };
 function addGrip(el, st, save, onResize){
   const g = document.createElement('div'); g.className = 'grip'; g.title = 'Tirer pour changer la taille'; el.appendChild(g);
@@ -1915,7 +1922,11 @@ const HUSH = (() => {
   $('#nzSnd').innerHTML = SNDS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
   let lastAlarm = 0, muteUntil = 0, wasOver = false;
   function alarm(ctx){
-    if (st.snd === 'off' || !ctx) return;
+    if (st.snd === 'off') return;
+    SFX({shh: 'shh', gong: 'gong', bip: 'alerte'}[st.snd] || 'shh', () => synth(ctx || new (window.AudioContext || window.webkitAudioContext)()));
+  }
+  function synth(ctx){
+    if (!ctx) return; if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     const t = ctx.currentTime + .02, out = ctx.destination;
     if (st.snd === 'shh') {
       const len = 1.2, b = ctx.createBuffer(1, Math.round(ctx.sampleRate * len), ctx.sampleRate), d = b.getChannelData(0);
@@ -1980,7 +1991,7 @@ const HUSH = (() => {
     lvlEl.style.setProperty('--w', lvl + '%'); el.style.setProperty('--lv', (lvl / 100).toFixed(3));
     if (tm < muteUntil) { raf = requestAnimationFrame(loop); return; }
     const over = lvl > st.thr, z = S[st.mode].zoo; el.classList.toggle('loud', over);
-    if (over && loud > 700 && !wasOver && tm - lastAlarm > 6000) { wasOver = true; lastAlarm = tm; muteUntil = tm + 1800; alarm(ac); }
+    if (over && loud > 700 && !wasOver && tm - lastAlarm > 6000) { wasOver = true; lastAlarm = tm; muteUntil = tm + 3200; alarm(ac); }
     if (!over && loud === 0) wasOver = false;
     if (over) { quiet = 0; loud += dt; if (loud > 1000) { flee(); loud = 200; } }
     else { loud = Math.max(0, loud - dt); quiet += dt; if (z && quiet > st.rate * 1000 && n < z.length) { add(); quiet = 0; } }
@@ -1992,9 +2003,10 @@ const HUSH = (() => {
   }
   async function start(){
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say('Micro indisponible sur ce navigateur', 'loud'); return; }
+    const ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume().catch(() => {});
     try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); }
-    catch(e) { say('Autorise le micro dans le navigateur', 'loud'); return; }
-    ac = new (window.AudioContext || window.webkitAudioContext)();
+    catch(e) { ctx.close().catch(() => {}); say('Autorise le micro dans le navigateur', 'loud'); return; }
+    ac = ctx; if (ac.state === 'suspended') ac.resume().catch(() => {});
     an = ac.createAnalyser(); an.fftSize = 2048; buf = new Float32Array(an.fftSize);
     ac.createMediaStreamSource(stream).connect(an);
     running = true; prev = 0; go.textContent = '⏸ Pause'; raf = requestAnimationFrame(loop);
@@ -2009,7 +2021,7 @@ const HUSH = (() => {
   go.addEventListener('click', () => running ? stop() : start());
   sens.addEventListener('input', () => { st.thr = +sens.value; thrUI(); save(); });
   $('#nzRate').addEventListener('change', e => { st.rate = +e.target.value; save(); });
-  $('#nzSnd').addEventListener('change', e => { st.snd = e.target.value; save(); const c = ac || new (window.AudioContext || window.webkitAudioContext)(); alarm(c); if (!ac) setTimeout(() => c.close(), 2500); });
+  $('#nzSnd').addEventListener('change', e => { st.snd = e.target.value; save(); alarm(ac); });
   $('#nzReset').addEventListener('click', () => scene());
   $('#nzFull').addEventListener('click', () => toggleFull(el));
   $('#nzHide').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (running) stop(); st.on = false; save(); place(); });
@@ -2397,7 +2409,11 @@ const T = (() => {
     });
   }
   function beep(preview){
-    if (st.snd === 'off' || !audio()) return;
+    if (st.snd === 'off') return;
+    SFX(st.snd === 'bip' ? 'bip' : preview ? 'bigben-court' : 'bigben', () => synth(preview));
+  }
+  function synth(preview){
+    if (!audio()) return;
     const t0 = ac.currentTime + .05;
     if (st.snd === 'bip') { [0, .35, .7].forEach(t => bell(880, t0 + t, .3, .35)); return; }
     const N = {G: 415.3, F: 369.99, E: 329.63, B: 246.94};
