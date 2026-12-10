@@ -426,8 +426,10 @@ input.blank:focus{outline:2px solid var(--accent);background:#fff}
 .hmf i{font-weight:400}
 .hmf input,.hmrow select{font:inherit;font-size:17px;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;min-width:0}
 .hmf input:focus{outline:none;border-color:var(--accent)}
-.hmpw{display:flex;gap:6px}.hmpw input{flex:1;letter-spacing:.15em}
-.hmpw button{border:2px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;font-size:17px}
+.hmpw{display:flex;gap:6px}.hmbox{flex:1;position:relative;display:grid;min-width:0}.hmpw input{width:100%;letter-spacing:.15em}
+.hmbox.hide input{color:transparent;caret-color:var(--ink)}.hmbox.hide input::selection{background:var(--line)}
+.hmmask{display:none;position:absolute;inset:0;padding:9px 14px;font-size:17px;line-height:1.6;letter-spacing:.2em;color:var(--ink);pointer-events:none;overflow:hidden;white-space:nowrap}.hmbox.hide .hmmask{display:block}
+.hmpw button{border:2px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;font-size:15px;font-weight:700;color:var(--soft);white-space:nowrap}.hmpw button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-ink)}
 .hmchars{display:flex;flex-wrap:wrap;gap:8px}
 .hmchars label{display:grid;justify-items:center;gap:2px;width:80px;padding:4px 3px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-size:11.5px;font-weight:700;color:var(--ink);text-align:center;line-height:1.15}
 .hmchars label:has(input:checked){border-color:var(--accent-ink);background:#fdeef2}
@@ -781,7 +783,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
     <button type="button" id="hmNew" title="Nouveau mot">✎</button><button type="button" id="hmFull" aria-label="Plein écran">⛶</button><button type="button" id="hmHide" aria-label="Fermer">✕</button></div>
   <div class="hmbody">
     <form class="hmset" id="hmSet" autocomplete="off">
-      <label class="hmf"><span>Mot secret</span><span class="hmpw"><input type="password" id="hmWord" placeholder="ex. Statue of Liberty" spellcheck="false" autocomplete="new-password" aria-label="Mot secret"><button type="button" id="hmPeek" title="Montrer / cacher le mot">👁</button></span></label>
+      <label class="hmf"><span>Mot secret</span><span class="hmpw"><span class="hmbox hide"><input type="text" id="hmWord" placeholder="ex. Statue of Liberty" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-lpignore="true" data-1p-ignore data-form-type="other" aria-label="Mot secret"><span class="hmmask" id="hmMask" aria-hidden="true"></span></span><button type="button" id="hmPeek" aria-pressed="false" title="Afficher ou cacher le mot pendant que tu l'écris">👁 Afficher</button></span></label>
       <label class="hmf"><span>Indice <i>(facultatif, visible)</i></span><input id="hmHint" placeholder="ex. A famous monument in New York" spellcheck="false"></label>
       <div class="hmf"><span>Personnage</span><div class="hmchars" id="hmChars"></div></div>
       <div class="hmrow"><label>Erreurs permises <select id="hmLives"><option value="6">6</option><option value="8" selected>8</option><option value="10">10</option></select></label>
@@ -1983,7 +1985,7 @@ const HM = (() => {
     if (!st.on || el.classList.contains('setup') || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
     const L = base(e.key); if (/^[A-Z]$/.test(L)) { e.preventDefault(); guess(L); }
   });
-  function setup(){ el.classList.add('setup'); wIn.value = ''; wIn.type = 'password'; setTimeout(() => wIn.focus(), 50); }
+  function setup(){ el.classList.add('setup'); wIn.value = ''; mask(); setTimeout(() => wIn.focus(), 50); }
   $('#hmSet').addEventListener('submit', e => {
     e.preventDefault();
     const w = wIn.value.trim().replace(/\s+/g, ' ');
@@ -1991,10 +1993,15 @@ const HM = (() => {
     word = w; found = new Set(); tried = new Set(); err = 0; over = false; max = +lives.value;
     ch = (el.querySelector('[name=hmc]:checked') || {}).value || 'columbus';
     hintOut.textContent = hIn.value.trim() ? '💡 ' + hIn.value.trim() : '';
-    wIn.value = ''; wIn.type = 'password'; fig.dataset.n = 0;
+    wIn.value = ''; peek(false); fig.dataset.n = 0;
     el.classList.remove('setup'); scene(); render();
   });
-  $('#hmPeek').addEventListener('click', () => { wIn.type = wIn.type === 'password' ? 'text' : 'password'; wIn.focus(); });
+  const box = wIn.parentNode, pk = $('#hmPeek');
+  function mask(){ $('#hmMask').textContent = '•'.repeat([...wIn.value].length); }
+  function peek(on){ box.classList.toggle('hide', !on); pk.setAttribute('aria-pressed', on); pk.textContent = on ? '🙈 Cacher' : '👁 Afficher'; mask(); }
+  wIn.addEventListener('input', mask);
+  wIn.addEventListener('scroll', () => { $('#hmMask').scrollLeft = wIn.scrollLeft; });
+  pk.addEventListener('click', () => { peek(box.classList.contains('hide')); wIn.focus(); });
   $('#hmNew').addEventListener('click', setup);
   $('#hmFull').addEventListener('click', () => toggleFull(el));
   $('#hmHide').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); st.on = false; save(); place(); });
