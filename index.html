@@ -610,7 +610,7 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 .wmleg{display:flex;gap:14px;font-size:13px;font-weight:700;color:#556677}.wmleg span{display:flex;align-items:center;gap:6px}.wmleg i{width:16px;height:12px;border-radius:3px;background:var(--accent2)}.wmleg i.o{background:#d8dee6}
 .wmtop .x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid #dfe7ef;background:var(--paper);font-size:18px;padding:0;justify-content:center}
 .wmmap{position:relative;overflow:hidden;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 40%,#f5fbff,#dcebf7)}
-.wmmap.drag{cursor:grabbing}
+.wmmap.drag{cursor:grabbing}.wmmap svg[hidden]{display:none!important}
 .wmmap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wmmap .sph{fill:#bfe0f5}.wmmap .grat{fill:none;stroke:#fff;stroke-opacity:.55;vector-effect:non-scaling-stroke;stroke-width:.6}
 .wmmap .cty{fill:#e3e7ec;stroke:#fff;stroke-width:.7;vector-effect:non-scaling-stroke;transition:fill .15s;cursor:pointer}
@@ -625,6 +625,14 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 .wmmap .city{cursor:pointer}.wmmap .city circle{fill:#1d3a8a;stroke:#fff;vector-effect:non-scaling-stroke;stroke-width:1.5}
 .wmmap .city:hover circle,.wmmap .city.sel circle{fill:#f2b705}
 .wmmap .city text{font:800 10px Nunito,system-ui,sans-serif;fill:#14213d;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.wmmap .cap{cursor:pointer}.wmmap .cap rect{fill:#fff;stroke:#7a1f3d;vector-effect:non-scaling-stroke;stroke-width:1.6}
+.wmmap .cap text{font:800 10px Nunito,system-ui,sans-serif;fill:#3a1020;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.wmmap .cap:hover rect,.wmmap .cap.sel rect{fill:#f2b705}.wmmap .cap.off{display:none}
+#wmGlobe .sph{fill:#bfe0f5;stroke:#9cc8e6;stroke-width:1.5}#wmGlobe .glow{fill:url(#wmShade);pointer-events:none}
+.wmmode{display:flex;background:#eef3f8;border-radius:999px;padding:3px}.wmmode button{min-height:0;border:0;background:none;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:800;color:#556677}
+.wmmode button.on{background:var(--paper);color:#1d2b3a;box-shadow:0 2px 8px -3px rgba(20,40,70,.35)}
+.wmmore{display:grid;gap:6px;margin:0 0 14px;padding:0;list-style:none}.wmmore li{display:grid;grid-template-columns:24px 118px 1fr;align-items:baseline;gap:6px;font-size:14.5px;color:#33414f;border-bottom:1px dashed #e3eaf1;padding:0 0 6px}
+.wmmore li span{font-size:12px;font-weight:800;color:#7a8b9c;text-transform:uppercase;letter-spacing:.04em}.wmmore li b{color:#1d2b3a}
 .wmtip{position:absolute;pointer-events:none;z-index:4;background:#1d2b3a;color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));display:flex;align-items:center;gap:6px}
 .wmtip img{width:20px;height:15px;object-fit:cover;border-radius:2px}
 .wmzoom{position:absolute;right:14px;bottom:14px;display:grid;gap:6px;z-index:3}
@@ -1017,9 +1025,10 @@ html[data-theme=nuit] img{filter:brightness(.92)}
 <div id="wm" role="dialog" aria-label="World map">
   <div class="wmtop"><h2>🌍 World Map</h2>
     <div class="wmsearch"><input id="wmQ" placeholder="Search a country, a state, a city…" autocomplete="off" spellcheck="false" aria-label="Rechercher"><div class="wmsug" id="wmSug" hidden></div></div>
+    <div class="wmmode" role="group" aria-label="Affichage"><button type="button" data-m="map" class="on">🗺️ Map</button><button type="button" data-m="globe">🌐 Globe</button></div>
     <div class="wmleg"><span><i></i>English-speaking</span><span><i class="o"></i>Other countries</span></div>
     <button type="button" class="x" id="wmX" aria-label="Fermer">✕</button></div>
-  <div class="wmmap" id="wmMap"><svg id="wmSvg" aria-label="Carte du monde"></svg><div class="wmtip" id="wmTip" hidden></div>
+  <div class="wmmap" id="wmMap"><svg id="wmSvg" aria-label="Carte du monde"></svg><svg id="wmGlobe" aria-label="Globe" hidden></svg><div class="wmtip" id="wmTip" hidden></div>
     <span class="wmhint" id="wmHint">Molette ou pincer pour zoomer · glisser pour se déplacer</span>
     <div class="wmzoom"><button type="button" id="wmIn" aria-label="Zoomer">+</button><button type="button" id="wmOut" aria-label="Dézoomer">−</button><button type="button" id="wmHome" aria-label="Vue du monde" title="Vue du monde">⌂</button></div></div>
   <aside class="wmside" id="wmSide"></aside>
@@ -3261,12 +3270,13 @@ const WM = (() => {
   const NS = 'http://www.w3.org/2000/svg', SUBS = {US: 'us', GB: 'gb', CA: 'ca', AU: 'au'}, KIND = {us: 'U.S. state', gb: 'Nation of the United Kingdom', ca: 'Province / territory of Canada', au: 'State / territory of Australia'};
   const CTRY = {us: 'US', gb: 'GB', ca: 'CA', au: 'AU', ie: 'IE'}, IN = {us: 'the USA', gb: 'the UK', ca: 'Canada', au: 'Australia', ie: 'Ireland'};
   let M = null, vb = null, home = null, selKey = '', anim = 0, loading = null;
+  const gsvg = $('#wmGlobe'); let mode = 'map', G = null, gload = null, gz = 1, rot = [-5, -35], spin = 0, gpaths = [], gcaps = [];
   const nf = n => n ? Math.round(n).toLocaleString('en-GB') : '—';
   const flag = k => { const I = M.I[k]; return I && I.fl ? 'world/flags/' + I.fl : ''; };
   function load(){
     if (M) return Promise.resolve();
     if (loading) return loading;
-    return loading = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'world/world.js?v=3'; s.onload = () => { M = window.WMAP; build(); ok(); }; s.onerror = ko; document.head.appendChild(s); });
+    return loading = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'world/world.js?v=4'; s.onload = () => { M = window.WMAP; build(); ok(); }; s.onerror = ko; document.head.appendChild(s); });
   }
   function el(tag, at, parent){ const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
   function build(){
@@ -3284,6 +3294,8 @@ const WM = (() => {
       const g = el('g', {class: 'sub cities', 'data-s': 't' + k}, svg);
       M.T.filter(t => t.k === k).forEach(t => { const a = el('g', {class: 'city', 'data-k': `t-${k}-${t.n}`, 'data-n': t.n, transform: `translate(${t.x} ${t.y})`}, g); el('circle', {r: 2}, a); const tx = el('text', {x: 3, y: 1}, a); tx.textContent = t.n; });
     });
+    const gk = el('g', {class: 'caps'}, svg);
+    [...M.K].sort((a, b) => ((M.I['c-' + b.i] || {}).pop || 0) - ((M.I['c-' + a.i] || {}).pop || 0)).forEach(k => { const a = el('g', {class: 'cap kc-' + k.i, 'data-k': 'c-' + k.i, 'data-n': k.n + ' · ' + ((M.I['c-' + k.i] || {}).n || ''), transform: `translate(${k.x} ${k.y})`}, gk); el('rect', {}, a); const tx = el('text', {}, a); tx.textContent = k.n; });
     setVB(vb);
   }
   function setVB(v){
@@ -3291,6 +3303,8 @@ const WM = (() => {
     const s = v.w / M.W, r = map.getBoundingClientRect(), px = v.w / Math.max(1, r.width);
     svg.querySelectorAll('.rgl').forEach(t => { t.style.fontSize = (11 * px) + 'px'; t.style.strokeWidth = (3 * px) + 'px'; t.style.display = +t.dataset.a / (px * px) > 2500 ? '' : 'none'; });
     svg.querySelectorAll('.city circle').forEach(c => c.setAttribute('r', 4 * px));
+    svg.querySelectorAll('.cap rect').forEach(c => { c.setAttribute('x', -3 * px); c.setAttribute('y', -3 * px); c.setAttribute('width', 6 * px); c.setAttribute('height', 6 * px); });
+    svg.querySelectorAll('.cap text').forEach(t => { t.setAttribute('x', 6 * px); t.setAttribute('y', 3.5 * px); t.style.fontSize = (10.5 * px) + 'px'; t.style.strokeWidth = (3 * px) + 'px'; });
     svg.querySelectorAll('.city text').forEach(t => { t.setAttribute('x', 6 * px); t.setAttribute('y', 3.5 * px); t.style.fontSize = (11.5 * px) + 'px'; t.style.strokeWidth = (3 * px) + 'px'; });
     $('#wmHint').hidden = s < .99;
     const keep = [];
@@ -3298,6 +3312,8 @@ const WM = (() => {
       const t = g.querySelector('text'); t.style.display = ''; const r = t.getBoundingClientRect();
       if (keep.some(k => r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top)) t.style.display = 'none'; else keep.push(r);
     });
+    svg.querySelectorAll('.cap:not(.off) text').forEach(t => { t.style.display = ''; if (s > .55) { t.style.display = 'none'; return; } const r = t.getBoundingClientRect();
+      if (keep.some(k => r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top)) t.style.display = 'none'; else keep.push(r); });
     svg.querySelectorAll('.sub.on .rgl').forEach(t => { if (t.style.display === 'none') return; const r = t.getBoundingClientRect(); if (keep.some(k => r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top)) t.style.display = 'none'; else keep.push(r); });
   }
   function fit(b, pad = .12){
@@ -3324,6 +3340,7 @@ const WM = (() => {
   function layers(key){
     const iso = key ? ctryOf(key) : '', s = Object.keys(SUBS).find(x => x === iso) ? SUBS[iso] : '', ck = Object.keys(CTRY).find(k => CTRY[k] === iso) || '';
     svg.querySelectorAll('.sub').forEach(g => g.classList.toggle('on', g.dataset.s === s || g.dataset.s === 't' + ck));
+    svg.querySelectorAll('.cap').forEach(g => g.classList.toggle('off', !!ck && g.classList.contains('kc-' + iso)));
   }
   function select(key, zoom = true){
     if (!M.I[key]) return;
@@ -3333,7 +3350,9 @@ const WM = (() => {
     svg.querySelectorAll(`[data-k="${CSS.escape(key)}"]`).forEach(x => { if (!(key[0] === 'c' && hasSub)) x.classList.add('sel'); });
     if (key[0] !== 'c' && !hasSub) svg.querySelectorAll(`[data-k="c-${iso}"]`).forEach(x => x.classList.add('sel'));
     layers(key); panel(key);
-    const b = bounds(key); if (zoom && b) fly(fit(b, key[0] === 't' ? 1.2 : .12));
+    const b = bounds(key);
+    if (mode === 'globe') { gsel(); if (zoom) gfly(key, b); return; }
+    if (zoom && b) fly(fit(b, key[0] === 't' ? 1.2 : .12));
   }
   function panel(key){
     const I = M.I[key], t = key[0], iso = ctryOf(key), CI = M.I['c-' + iso] || {};
@@ -3349,31 +3368,96 @@ const WM = (() => {
       <h3>${fl ? `<img src="${esc(fl)}" alt="">` : ''}${esc(I.n)}</h3><p class="kind">${esc(kind)}</p>
       ${t === 'c' && I.en ? '<p class="badge">🇬🇧 English-speaking country</p>' : ''}
       <dl class="wmfacts">${I.cap && I.cap.length ? `<div><dt>Capital</dt><dd>${esc(I.cap.join(', '))}</dd></div>` : ''}<div><dt>Population</dt><dd>${nf(I.pop)}</dd></div>${I.area ? `<div><dt>Area</dt><dd>${nf(I.area)} km²</dd></div>` : ''}</dl>
+      ${t === 'c' ? (() => { const L = [['🌍', 'Continent', (I.ct || []).join(', ')], ['🗣️', I.lg && I.lg.length > 1 ? 'Languages' : 'Language', (I.lg || []).slice(0, 5).join(', ') + ((I.lg || []).length > 5 ? '…' : '')], ['💰', 'Currency', (I.cu || []).join(', ')], ['🚗', 'Drives on the', I.dr ? (I.dr === 'L' ? 'left ⬅️' : 'right ➡️') : ''], ['📞', 'Phone code', (I.tel || []).join(', ')], ['💻', 'Internet', (I.tld || []).join(' ')], ['🎵', 'Anthem', I.an || '']].filter(r => r[2]);
+        return L.length ? `<ul class="wmmore">${L.map(r => `<li>${r[0]}<span>${r[1]}</span><b>${esc(r[2])}</b></li>`).join('')}</ul>` : ''; })() : ''}
       ${I.x ? `<p class="ex">${esc(I.x)}</p>${I.u ? `<a class="more" href="${esc(I.u)}" target="_blank" rel="noopener">Read more on Wikipedia ›</a>` : ''}` : ''}
       ${kids.length ? `<h4>${iso === 'GB' ? 'Nations' : iso === 'US' ? 'States' : 'States & territories'}</h4><div class="wmchips">${kids.map(chip).join('')}</div>` : ''}
       ${towns.length ? `<h4>Cities</h4><div class="wmchips">${towns.map(chip).join('')}</div>` : ''}</div>`;
     side.scrollTop = 0;
   }
+  // globe
+  const pop = k => (M.I['c-' + k.i] || {}).pop || 0;
+  function gLoad(){
+    if (G) return Promise.resolve();
+    if (gload) return gload;
+    return gload = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'world/globe.js?v=1'; s.onload = () => { const T = window.WGLOBE; G = {feats: topojson.feature(T, T.objects.countries).features, gr: d3.geoGraticule10()}; gbuild(); ok(); }; s.onerror = ko; document.head.appendChild(s); });
+  }
+  function gbuild(){
+    gsvg.innerHTML = '<defs><radialGradient id="wmShade" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b2a4a" stop-opacity=".3"/></radialGradient></defs>';
+    G.sph = el('path', {class: 'sph'}, gsvg); G.grat = el('path', {class: 'grat'}, gsvg);
+    const gc = el('g', {}, gsvg);
+    gpaths = G.feats.map(f => { const I = M.I['c-' + f.id]; return [f, el('path', {class: 'cty' + (I && I.en ? ' en' : '') + (I ? '' : ' nd'), 'data-k': I ? 'c-' + f.id : '', 'data-n': I ? I.n : f.properties.n}, gc)]; });
+    const gk = el('g', {class: 'caps'}, gsvg);
+    gcaps = [...M.K].sort((a, b) => pop(b) - pop(a)).map(k => { const a = el('g', {class: 'cap', 'data-k': 'c-' + k.i, 'data-n': k.n + ' · ' + ((M.I['c-' + k.i] || {}).n || '')}, gk); el('rect', {x: -3.5, y: -3.5, width: 7, height: 7}, a); const t = el('text', {x: 7, y: 4}, a); t.textContent = k.n; return [k, a, t]; });
+    G.glow = el('circle', {class: 'glow'}, gsvg);
+  }
+  const R0 = () => { const r = map.getBoundingClientRect(); return [r.width, r.height, Math.min(r.width, r.height) / 2 * .88]; };
+  function grender(){
+    if (!G) return;
+    const [W, H, r0] = R0(), R = r0 * gz;
+    gsvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const pr = d3.geoOrthographic().translate([W / 2, H / 2]).scale(R).rotate(rot).clipAngle(90).precision(.6), pa = d3.geoPath(pr);
+    G.sph.setAttribute('d', pa({type: 'Sphere'})); G.grat.setAttribute('d', pa(G.gr));
+    gpaths.forEach(([f, e]) => e.setAttribute('d', pa(f) || ''));
+    const c = [-rot[0], -rot[1]], keep = [];
+    gcaps.forEach(([k, a, t]) => { const vis = d3.geoDistance(k.ll, c) < Math.PI / 2 - .03; a.style.display = vis ? '' : 'none'; if (!vis) return;
+      const p = pr(k.ll); a.setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`);
+      if (gz < 1.5) { t.style.display = 'none'; return; }
+      const bx = [p[0] - 4, p[1] - 9, p[0] + 10 + k.n.length * 6.3, p[1] + 7];
+      if (keep.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) t.style.display = 'none'; else { t.style.display = ''; keep.push(bx); } });
+    G.glow.setAttribute('cx', W / 2); G.glow.setAttribute('cy', H / 2); G.glow.setAttribute('r', R);
+  }
+  function gsel(){
+    if (!G) return;
+    gsvg.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+    if (selKey) gsvg.querySelectorAll(`[data-k="c-${CSS.escape(ctryOf(selKey) || '')}"]`).forEach(x => x.classList.add('sel'));
+  }
+  function gto(ll, z1, D = 900){
+    stopSpin(); cancelAnimationFrame(anim);
+    const z0 = gz, ip = d3.geoInterpolate([-rot[0], -rot[1]], ll), t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / D), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, c = ip(e);
+      rot = [-c[0], -c[1]]; gz = z0 + (z1 - z0) * e; grender(); if (k < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
+  }
+  function gfly(key, b){
+    const id = key.slice(2), o = key[0] === 'c' ? M.C.find(c => c.i === id) : key[0] === 'r' ? M.R.find(r => r.n === id) : M.T.find(t => `t-${t.k}-${t.n}` === key);
+    if (!o || !o.ll) return;
+    const w = b ? Math.max(b[2] - b[0], (b[3] - b[1]) * 1.4) : 10;
+    gto(o.ll, key[0] === 't' ? 9 : Math.min(9, Math.max(1, 230 / w)));
+  }
+  const stopSpin = () => { cancelAnimationFrame(spin); spin = 0; };
+  function startSpin(){ stopSpin(); let last = performance.now(); const f = t => { rot = [rot[0] + (t - last) * .006, rot[1]]; last = t; grender(); spin = requestAnimationFrame(f); }; spin = requestAnimationFrame(f); }
+  const HINT = {map: 'Molette ou pincer pour zoomer · glisser pour se déplacer', globe: 'Glisser pour faire tourner le globe · molette ou pincer pour zoomer'};
+  function setMode(m){
+    mode = m; box.querySelectorAll('.wmmode button').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.setAttribute('aria-pressed', b.dataset.m === m); });
+    stopSpin(); cancelAnimationFrame(anim); tip.hidden = true; $('#wmHint').textContent = HINT[m];
+    if (m === 'globe') { svg.setAttribute('hidden', ''); gsvg.removeAttribute('hidden'); $('#wmHint').hidden = false;
+      gLoad().then(() => { if (mode !== 'globe') return; gsel(); if (selKey) gfly(selKey, bounds(selKey)); else { grender(); startSpin(); } }).catch(() => { side.innerHTML = '<div class="wmintro">Le globe n\'a pas pu se charger.</div>'; }); }
+    else { gsvg.setAttribute('hidden', ''); svg.removeAttribute('hidden'); if (M) setVB(selKey ? fit(bounds(selKey) || [0, 0, M.W, M.H], selKey[0] === 't' ? 1.2 : .12) : homeView()); }
+  }
+  box.querySelectorAll('.wmmode button').forEach(b => b.addEventListener('click', () => { if (M && b.dataset.m !== mode) setMode(b.dataset.m); }));
   function intro(){
-    side.innerHTML = `<div class="wmintro"><h3>🌍 The World</h3><p>Clique sur un pays pour voir son drapeau, sa capitale, sa population et une photo.</p><p>Les pays <b style="color:#d6456d">en rose</b> ont l'anglais comme langue officielle. Pour les <b>États-Unis</b>, le <b>Royaume-Uni</b>, le <b>Canada</b> et l'<b>Australie</b>, on peut aussi explorer les États, les nations et les grandes villes ; pour l'<b>Irlande</b>, les villes.</p><h4>English-speaking countries</h4><div class="wmchips">${Object.keys(M.I).filter(k => k[0] === 'c' && M.I[k].en).sort((a, b) => M.I[a].n.localeCompare(M.I[b].n)).map(k => `<button type="button" data-go="${k}">${esc(M.I[k].n)}</button>`).join('')}</div></div>`;
+    side.innerHTML = `<div class="wmintro"><h3>🌍 The World</h3><p>Clique sur un pays pour voir son drapeau, sa capitale, ses langues, sa monnaie, une photo… Chaque capitale est marquée d'un petit carré <span style="display:inline-block;width:9px;height:9px;border:2px solid #7a1f3d;background:#fff"></span> (zoome pour lire les noms).</p><p>Le bouton <b>🌐 Globe</b> transforme la carte en globe que l'on fait tourner à la souris ou au doigt.</p><p>Les pays <b style="color:#d6456d">en rose</b> ont l'anglais comme langue officielle. Pour les <b>États-Unis</b>, le <b>Royaume-Uni</b>, le <b>Canada</b> et l'<b>Australie</b>, on peut aussi explorer les États, les nations et les grandes villes ; pour l'<b>Irlande</b>, les villes.</p><h4>English-speaking countries</h4><div class="wmchips">${Object.keys(M.I).filter(k => k[0] === 'c' && M.I[k].en).sort((a, b) => M.I[a].n.localeCompare(M.I[b].n)).map(k => `<button type="button" data-go="${k}">${esc(M.I[k].n)}</button>`).join('')}</div></div>`;
   }
   side.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) select(b.dataset.go); });
   // pan & zoom
   let drag = null;
   const toSvg = (cx, cy) => { const r = map.getBoundingClientRect(); return [vb.x + (cx - r.left) / r.width * vb.w, vb.y + (cy - r.top) / r.height * vb.h]; };
   function zoomAt(f, cx, cy){
+    if (mode === 'globe') { stopSpin(); cancelAnimationFrame(anim); gz = Math.min(14, Math.max(.8, gz / f)); grender(); return; }
     const [px, py] = toSvg(cx, cy), w = Math.min(M.W * 1.6, Math.max(M.W / 90, vb.w * f)), k = w / vb.w, h = vb.h * k;
     cancelAnimationFrame(anim); setVB({x: px - (px - vb.x) * k, y: py - (py - vb.y) * k, w, h});
   }
   map.addEventListener('wheel', e => { if (!M) return; e.preventDefault(); zoomAt(Math.exp(e.deltaY * .0015), e.clientX, e.clientY); }, {passive: false});
   const pts = new Map();
-  map.addEventListener('pointerdown', e => { if (!M || e.target.closest('.wmzoom')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); drag = {x: e.clientX, y: e.clientY, v: {...vb}, moved: false, d: pts.size === 2 ? Math.hypot(...[...pts.values()].reduce((a, p) => [a[0] - p[0], a[1] - p[1]])) : 0}; map.setPointerCapture(e.pointerId); });
+  map.addEventListener('pointerdown', e => { if (!M || e.target.closest('.wmzoom')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); stopSpin(); drag = {x: e.clientX, y: e.clientY, v: {...vb}, r: [...rot], moved: false, d: pts.size === 2 ? Math.hypot(...[...pts.values()].reduce((a, p) => [a[0] - p[0], a[1] - p[1]])) : 0}; map.setPointerCapture(e.pointerId); });
   map.addEventListener('pointermove', e => {
     if (M && !drag) { const t = e.target.closest('[data-n]'); if (t) { const k = t.dataset.k, f = k && (flag(k) || (k[0] === 't' ? flag('c-' + ctryOf(k)) : '')); const r = map.getBoundingClientRect(); tip.hidden = false; tip.innerHTML = (f ? `<img src="${esc(f)}" alt="">` : '') + esc(t.dataset.n); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; } else tip.hidden = true; }
     if (!drag) return;
     pts.set(e.pointerId, [e.clientX, e.clientY]);
     if (pts.size === 2) { const p = [...pts.values()], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); if (drag.d) zoomAt(drag.d / d, (p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2); drag.d = d; drag.moved = true; return; }
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) { drag.moved = true; map.classList.add('drag'); tip.hidden = true; }
+    if (drag.moved && mode === 'globe') { const k = 57.3 / (R0()[2] * gz); cancelAnimationFrame(anim); $('#wmHint').hidden = true; rot = [drag.r[0] + dx * k, Math.max(-85, Math.min(85, drag.r[1] - dy * k))]; grender(); return; }
     if (drag.moved) { const r = map.getBoundingClientRect(); cancelAnimationFrame(anim); setVB({...vb, x: drag.v.x - dx / r.width * drag.v.w, y: drag.v.y - dy / r.height * drag.v.h}); }
   });
   const up = e => { pts.delete(e.pointerId); if (!drag) return; const d = drag; drag = null; map.classList.remove('drag');
@@ -3382,7 +3466,7 @@ const WM = (() => {
   map.addEventListener('pointerleave', () => { tip.hidden = true; });
   $('#wmIn').addEventListener('click', () => { const r = map.getBoundingClientRect(); zoomAt(.6, r.left + r.width / 2, r.top + r.height / 2); });
   $('#wmOut').addEventListener('click', () => { const r = map.getBoundingClientRect(); zoomAt(1.6, r.left + r.width / 2, r.top + r.height / 2); });
-  $('#wmHome').addEventListener('click', () => { selKey = ''; svg.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); layers(''); intro(); fly(homeView()); });
+  $('#wmHome').addEventListener('click', () => { selKey = ''; svg.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); layers(''); intro(); if (mode === 'globe') { gsel(); gto([-rot[0], 20], 1, 700); } else fly(homeView()); });
   // search
   let hits = [], hi = 0;
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -3402,14 +3486,14 @@ const WM = (() => {
   q.addEventListener('blur', () => setTimeout(() => { sug.hidden = true; }, 150));
   function open(on){
     box.classList.toggle('open', on); document.body.style.overflow = on ? 'hidden' : '';
-    if (!on) return;
+    if (!on) { stopSpin(); cancelAnimationFrame(anim); return; }
     side.innerHTML = '<div class="wmintro">Chargement de la carte…</div>';
-    load().then(() => { if (!selKey) { intro(); setVB(homeView()); } }).catch(() => { side.innerHTML = '<div class="wmintro">La carte n\'a pas pu se charger.</div>'; });
+    load().then(() => { if (!selKey) { intro(); setVB(homeView()); } if (mode === 'globe') setMode('globe'); }).catch(() => { side.innerHTML = '<div class="wmintro">La carte n\'a pas pu se charger.</div>'; });
   }
   $('#wmBtn').addEventListener('click', () => open(true));
   $('#wmX').addEventListener('click', () => open(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open') && document.activeElement !== q) open(false); });
-  addEventListener('resize', () => { if (M && box.classList.contains('open')) setVB(selKey ? fit(bounds(selKey) || [0, 0, M.W, M.H], selKey[0] === 't' ? 1.2 : .12) : homeView()); });
+  addEventListener('resize', () => { if (M && box.classList.contains('open') && mode === 'globe') { grender(); return; } if (M && box.classList.contains('open')) setVB(selKey ? fit(bounds(selKey) || [0, 0, M.W, M.H], selKey[0] === 't' ? 1.2 : .12) : homeView()); });
   return {open};
 })();
 }
