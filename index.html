@@ -1305,6 +1305,7 @@ function home(focus){
     <section class="group" id="g-outils"><div class="ghead"><h2>Outils & jeux</h2><p>Pour gérer la classe en un clic.</p></div>
       <div class="tools">
         <button type="button" class="tool" id="hTimer"><span class="ti">${TI.timer}</span><b>Timer</b><span>Déplaçable, il reste affiché sur toutes les pages.</span></button>
+        <button type="button" class="tool" data-qr><span class="ti">${TI.qr}</span><b>QR code du site</b><span>À afficher au tableau : les élèves scannent et arrivent directement sur le site.</span></button>
         ${toolCards()}
       </div></section>
     <section class="group" id="g-jeu"><div class="ghead"><h2>English Quest</h2><p>Le jeu pour réviser en autonomie.</p></div>
@@ -1312,6 +1313,7 @@ function home(focus){
         <span class="tx"><small>🎮 Pour les élèves</small><b>English Quest</b><span>Révise la séquence en jouant : gagne de l'XP, monte de niveau, débloque des avatars et des thèmes pour le site. Il suffit d'un code à 6 chiffres.</span></span>
         <span class="go">▶ Jouer</span></a></section>`;
   $('#hTimer').addEventListener('click', () => T.show());
+  $('#app').querySelectorAll('[data-qr]').forEach(b => b.addEventListener('click', () => { $('#qrOv').hidden = false; }));
   $('.hero').addEventListener('click', e => { if (!e.target.closest('a,button')) location.hash = '#tableau'; });
   wireWR();
   dropMissingPhotos($('#app'));
@@ -1498,6 +1500,7 @@ function seanceView(x){
 
 /* ---------- Tools page ---------- */
 const TI = {
+  qr: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3h-1"/></svg>',
   cloud: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/><path d="M9 14h3M14 12h2"/></svg>',
   timer: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
   link: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
@@ -1545,9 +1548,11 @@ function toolsView(){
     <p class="lead">Pour gérer la classe, sur n'importe quelle page.</p>
     <div class="tools">
       <button type="button" class="tool" id="openTimer"><span class="ti">${TI.timer}</span><b>Timer</b><span>Un minuteur que tu peux déplacer, qui reste affiché d'une page à l'autre et même en projection.</span></button>
-      ${toolCards()}
+      <button type="button" class="tool" data-qr><span class="ti">${TI.qr}</span><b>QR code du site</b><span>À afficher au tableau : les élèves scannent et arrivent directement sur le site.</span></button>
+        ${toolCards()}
     </div>`;
   $('#openTimer').addEventListener('click', () => T.show());
+  $('#app').querySelectorAll('[data-qr]').forEach(b => b.addEventListener('click', () => { $('#qrOv').hidden = false; }));
   wireWR();
 }
 
