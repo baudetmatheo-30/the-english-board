@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://baudetmatheo-30.github.io/the-english-board/sitemap.xml

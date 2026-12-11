@@ -595,6 +595,9 @@ textarea{width:100%;height:100%;resize:none;border:0;padding:16px 18px;font:var(
 #msg{font-size:14px;color:var(--soft);width:100%}
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.3fr) minmax(0,1fr)}.notes{border-left:0;border-top:1px solid var(--line)}.res{grid-template-columns:40px minmax(0,1fr)}.res .go{grid-column:1/-1}.res .ico{width:40px;height:40px}.empty{grid-template-columns:minmax(0,1fr)}.empty .mini{display:none}}
 .globe{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 4px 12px -6px rgba(120,40,70,.35);transition:transform .2s}
+.qrb{margin-left:0;font-size:22px}
+#qrOv{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;cursor:pointer;color:#1c2230;text-align:center;padding:3vh}
+#qrOv[hidden]{display:none}#qrOv img{width:min(70vh,85vw);height:auto;image-rendering:pixelated}#qrOv b{font-size:clamp(18px,3.4vh,34px)}#qrOv code{font-size:clamp(14px,2.6vh,26px);word-break:break-all}#qrOv small{opacity:.6}
 .globe:hover{transform:rotate(-15deg) scale(1.06)}.globe svg{width:28px;height:28px}
 #wm{position:fixed;inset:0;z-index:30;background:#eef5fb;display:none;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr)}
 #wm.open{display:grid}
@@ -952,7 +955,9 @@ html[data-theme=explorer] body{background:linear-gradient(rgba(238,246,251,.55),
 <circle cx="49" cy="52" r="4.2" fill="#ffcf3f"/></g></svg><span><em>The</em><b>English Board</b></span></a>
   <nav id="nav"></nav>
   <button type="button" class="globe" id="wmBtn" title="World map" aria-label="Carte du monde"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#5bb4e8"/><path d="M7 9c3-1 5 1 7 0s2-3 5-2 2 4 0 5-4 0-5 2 2 4 0 6-5 1-6-1-1-4-3-5-1-4 2-5zM20 17c2 0 4 1 4 3s-2 5-4 5-2-3-1-5 0-3 1-3zM22 7c2 1 4 2 5 4-2 0-4-1-5-2s-1-2 0-2z" fill="#7cc576"/><circle cx="16" cy="16" r="14" fill="none" stroke="#2a6f9a" stroke-width="1.6"/><ellipse cx="11" cy="9" rx="4" ry="2" fill="#fff" opacity=".35" transform="rotate(-30 11 9)"/></svg></button>
+  <button type="button" class="globe qrb" id="qrBtn" title="QR code du site" aria-label="Afficher le QR code du site">📱</button>
 </header>
+<div id="qrOv" hidden role="dialog" aria-label="QR code du site"><b>Scanne pour ouvrir le site 📱</b><img src="img/qr.svg" alt="QR code vers le site"><code>baudetmatheo-30.github.io/the-english-board</code><small>Clique n'importe où pour fermer</small></div>
 <main id="app"><p style="padding:40px 0">Chargement…</p></main>
 <footer>
   <p class="fmain">The English Board · Photos d'Irlande : Teacher's Gallery · Autres photos : Wikimedia Commons, licences libres.</p>
@@ -3802,6 +3807,9 @@ const WM = (() => {
     load().then(() => { if (!selKey) { intro(); setVB(homeView()); } if (mode === 'globe') setMode('globe'); }).catch(() => { side.innerHTML = '<div class="wmintro">La carte n\'a pas pu se charger.</div>'; });
   }
   $('#wmBtn').addEventListener('click', () => open(true));
+  $('#qrBtn').addEventListener('click', () => { $('#qrOv').hidden = false; });
+  $('#qrOv').addEventListener('click', () => { $('#qrOv').hidden = true; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') $('#qrOv').hidden = true; });
   $('#wmX').addEventListener('click', () => open(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open') && document.activeElement !== q) open(false); });
   addEventListener('resize', () => { if (M && box.classList.contains('open') && mode === 'globe') { grender(); return; } if (M && box.classList.contains('open')) setVB(selKey ? fit(bounds(selKey) || [0, 0, M.W, M.H], selKey[0] === 't' ? 1.2 : .12) : homeView()); });
