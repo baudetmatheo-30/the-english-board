@@ -1144,7 +1144,7 @@ html[data-theme=explorer] body{background:linear-gradient(rgba(238,246,251,.55),
 <script src="data.js?v=28"></script>
 <script src="usmap.js?v=1"></script>
 <script src="quest.js?v=5"></script>
-<script src="route66.js?v=1"></script>
+<script src="classgames.js?v=1"></script>
 <script src="audio/list.js?v=3"></script>
 <script>
 {
@@ -1271,7 +1271,8 @@ const topG = id => (B.groupes.find(g => g.id === id) || {}).dans || id;
 function renderNav(groupe){
   groupe = topG(groupe);
   $('#nav').innerHTML = B.groupes.filter(g => !g.dans).map(g => `<a href="#g-${esc(g.id)}" class="${groupe === g.id ? 'on' : ''}">${esc(g.titre)}</a>`).join('') +
-    `<a href="#tous" class="${groupe === 'tous' ? 'on' : ''}">Tous niveaux</a><a href="#outils" class="${groupe === 'outils' ? 'on' : ''}">Outils</a>`;
+    `<a href="#tous" class="${groupe === 'tous' ? 'on' : ''}">Tous niveaux</a><a href="#outils" class="${groupe === 'outils' ? 'on' : ''}">Outils</a>` +
+    (store.get('teb-themes-all') === '1' ? `<a href="#jeux" class="${groupe === 'jeux' ? 'on' : ''}">Jeux de classe</a>` : '');
 }
 
 /* ---------- Views ---------- */
@@ -1528,7 +1529,7 @@ function toolCards(){
     <button type="button" class="tool" data-pk><span class="ti">${TI.dice}</span><b>Name Picker</b><span>Les prénoms sur la carte des USA : une fléchette plante le drapeau sur l'élève choisi. Ou la roue, au choix. Rien n'est enregistré.</span></button>
     <button type="button" class="tool" data-hm><span class="ti">${TI.hang}</span><b>Hangman</b><span>Tape un mot secret (il reste caché), choisis le personnage : Christopher Columbus, un soldat américain, un cowboy…</span></button>
     <button type="button" class="tool" data-sc><span class="ti">${TI.trophy}</span><b>Team Scores</b><span>De 2 à 8 équipes, avec leurs noms et leurs points, pour les quiz et jeux en classe.</span></button>
-    <a class="tool" href="#route66"><span class="ti">${TI.road}</span><b>Route 66 · Class Road Trip</b><span>Jeu de plateau à projeter : tu colles ta liste, chacun répond à son tour pour faire avancer le bus de la classe… avant la voiture du prof !</span></a>
+    <a class="tool" href="#jeux"><span class="ti">${TI.road}</span><b>🔒 Jeux de classe</b><span>Réservé au prof : Route 66 et Showtime! Team Quiz, des jeux à projeter avec ta liste d'élèves (rien n'est enregistré).</span></a>
     <a class="tool" href="#tableau"><span class="ti">${TI.board}</span><b>Whiteboard</b><span>L'heure, la date en anglais et une grande page pour écrire ou dessiner.</span></a>`;
 }
 function wireWR(){
@@ -1569,7 +1570,6 @@ function gamesView(){
   $('#app').innerHTML = `
     <h1 class="pagehead" style="margin-top:32px">Games</h1>
     <p class="lead">Des quiz et des jeux pour réviser en classe ou en autonomie.</p>
-    <section class="gsec"><h2>Jeu de classe</h2><div class="tools"><a class="tool" href="#route66"><span class="ti">${TI.road}</span><b>Route 66 · Class Road Trip</b><span>Jeu de plateau à projeter : tu colles ta liste, chacun répond à son tour pour faire avancer le bus de la classe… avant la voiture du prof !</span></a></div></section>
     <section class="gsec"><h2>Quiz</h2><div class="tools">${Q.map(q => `<a class="tool qcard" href="#q-${esc(slug(q.id))}"><span class="ti">${TI.quiz}</span>
       <b>${esc(q.titre)}</b><span>${esc(q.classe ? q.classe + ' · ' : '')}${plural(q.questions.length, 'question')}${q.texte ? ' · ' + esc(q.texte) : ''}</span></a>`).join('') || '<p class="lead">Bientôt des quiz ici !</p>'}</div></section>
     ${V.map(v => `<section class="gsec"><h2>Vocabulaire · ${esc(v.titre)} <small class="meta">${esc(v.classe)}</small></h2><div class="tools">
@@ -3423,7 +3423,9 @@ const GQ = (() => {
   hud();
   addEventListener('teb-theme', () => { const P = me(), t = document.documentElement.dataset.theme || ''; if (P && P.theme !== t) { P.theme = t; save(); } });
   const mapLeft = () => { const P = me(); if (!P) return 0; dayReset(P); return Math.max(0, 2 - (P.daily.map || 0)); };
-  return {show, award, me, themeOK, visit, mapLeft};
+  return {show, award, me, themeOK, visit, mapLeft,
+    profOK: c => hash('teb-prof:' + String(c).trim()) === PROF, profOn: () => ss.get('teb-qprof') === '1',
+    profSet: () => { ss.set('teb-qprof', '1'); store.set('teb-themes-all', '1'); dispatchEvent(new Event('teb-theme')); }};
 })();
 /* ---------- Thèmes ---------- */
 { const box = $('#themes'), cur = () => document.documentElement.dataset.theme || '';
@@ -3444,7 +3446,8 @@ function route(){
   if (h === 'quiz' || h === 'games') { gamesView(); window.scrollTo(0, 0); return; }
   if (h === 'vocab') { vocabHome(); window.scrollTo(0, 0); return; }
   if (h === 'tableau') { boardView(); return; }
-  if (h === 'route66') { R66.show({B, $, esc, store, renderNav, toggleFull, SFX}); window.scrollTo(0, 0); return; }
+  if (h === 'route66') { location.replace('#jeux'); return; }
+  if (h === 'jeux' || h.startsWith('jeux-')) { CG.show({B, $, esc, store, renderNav, toggleFull, SFX, GQ}, h); window.scrollTo(0, 0); return; }
   if (h === 'notes') { toolsView(); NT.show(); window.scrollTo(0, 0); return; }
   if (h === 'volume') { toolsView(); NZ.show(); window.scrollTo(0, 0); return; }
   if (h.startsWith('v-')) { const r = h.slice(2), v = (B.vocab || []).find(v => r === v.id || r.startsWith(v.id + '-')); if (v) { vocabView(v, r.slice(v.id.length + 1)); window.scrollTo(0, 0); return; } }
