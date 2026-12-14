@@ -1,4 +1,4 @@
-/* Jeux de classe (espace prof) : Route 66 · Class Road Trip et Showtime! Team Quiz.
+/* Jeux de classe (espace prof) : Route 66 · Class Road Trip, Team Towers et The Time Machine.
    La liste des élèves et leurs niveaux restent seulement en mémoire, dans la page :
    rien n'est enregistré ni envoyé, tout disparaît quand on ferme ou recharge la page. */
 (() => {
@@ -23,19 +23,23 @@ const css = `
 .cgsteps i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;color:#1b1f45;display:grid;place-items:center;font:800 14px/1 system-ui,sans-serif}
 .cgsteps button.ok i{background:#52d68a;color:#0b3a20}
 .cgstep{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px 24px;margin-bottom:18px;box-shadow:0 18px 36px -30px rgba(40,20,60,.5);scroll-margin-top:90px}
-.cgstep>h2,.cgclass>summary{font-size:26px;display:flex;align-items:center;gap:12px;margin:0 0 6px;flex-wrap:wrap}
+.cgstep>h2{font-size:26px;display:flex;align-items:center;gap:12px;margin:0 0 6px;flex-wrap:wrap}
 .cgnum{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#6a4cf0,#e0607f);color:#fff;display:grid;place-items:center;font:800 18px/1 system-ui,sans-serif;flex:none;box-shadow:0 8px 16px -8px #6a4cf0}
 .cgstep p.sub{margin:0 0 16px;color:var(--soft);font-size:15px}
-.cgclass>summary{cursor:pointer;list-style:none;margin:0}.cgclass>summary::-webkit-details-marker{display:none}
-.cgclass>summary .h{font-family:Fraunces,Georgia,serif;font-weight:800}
-.cgclass>summary .more{margin-left:auto;font:700 14px/1 system-ui,sans-serif;color:var(--soft);padding:8px 12px;border-radius:99px;border:1px solid var(--line)}
-.cgclass[open]>summary{margin-bottom:6px}.cgclass[open] #cgSumTop{display:none}.cgclass[open]>summary .more{display:none}
+.cgclass{margin:-4px 0 18px;border-radius:18px;border:1px dashed var(--line);background:var(--card);font-size:15px}
+.cgclass>summary{cursor:pointer;list-style:none;margin:0;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--soft)}.cgclass>summary b{color:var(--ink)}
+.cgclin{padding:4px 16px 16px}.cgclin>.cgnote{margin:0 0 10px}
+.cgroster textarea:not(:focus){filter:blur(5px)}
+.cgbtnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cgbtnrow button{min-height:34px;padding:4px 12px;font-size:14px;border-width:1px}
+#cgLv{margin-top:12px;padding:12px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}.cgclass>summary::-webkit-details-marker{display:none}
+.cgclass>summary .more{margin-left:auto;font:700 13px/1 system-ui,sans-serif;padding:7px 12px;border-radius:99px;border:1px solid var(--line)}
+.cgclass[open]>summary .more{display:none}.cgclass[open]>summary .more{display:none}
 .cgroster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}@media (max-width:820px){.cgroster{grid-template-columns:1fr}}
 .cgroster textarea{width:100%;height:220px;font:15px/1.45 ui-monospace,Consolas,monospace;border:2px solid var(--line);border-radius:16px;padding:10px 12px;resize:vertical;background:var(--paper);color:var(--ink)}
 .cgnote{font-size:14px;color:var(--soft);margin:8px 0 0}.cgnote b{color:var(--ink)}
 .cgsum{display:flex;flex-wrap:wrap;gap:6px;font-family:system-ui,sans-serif}.cgsum>span{padding:5px 12px;border-radius:99px;font-weight:700;font-size:14px;background:var(--paper);border:1px solid var(--line)}
 #cgSumIn{margin-bottom:10px}
-.cglv{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}.cglv.l1{background:#52b788}.cglv.l2{background:#f4a261}.cglv.l3{background:#7b2cbf}.cglv.l0{background:#c9c2b6}
+.cglv{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}.cglv.l1{background:#52b788}.cglv.l2{background:#f4a261}.cglv.l3{background:#7b2cbf}.cglv.l4{background:#e0a100;box-shadow:0 0 0 2px #ffe08a}.cglv.l0{background:#c9c2b6}
 .cgchips{display:flex;flex-wrap:wrap;gap:6px;max-height:200px;overflow:auto;padding:2px}
 .cgchips button{min-height:34px;padding:4px 12px;font-size:14px;border-width:1px;border-color:var(--line);background:var(--paper);border-radius:99px;font-weight:600}
 .cgchips button:hover{border-color:var(--accent2)}
@@ -164,21 +168,46 @@ const css = `
 .r6post .stamp{position:absolute;right:10px;top:10px;width:44px;height:52px;border:2px dashed #c9b48f;border-radius:4px;display:grid;place-items:center;background:#fff}
 @keyframes r6in{from{transform:translateY(-30px) rotate(-6deg);opacity:0}}
 
-/* ---- Showtime! Team Quiz ---- */
-.sh{background:radial-gradient(1200px 520px at 50% -18%,#33508f 0,#14213d 55%,#0b1326 100%);color:#fff}
-.shstage{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:14px 18px 10px;position:relative}
-.shcats,.shgrid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
-.shcats div{text-align:center;font:800 clamp(13px,1.25vw,17px)/1.15 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#ffd166;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.07);display:grid;place-items:center;min-height:54px}
-.shgrid{grid-template-rows:repeat(var(--r),minmax(0,1fr))}
-.shgrid button{height:100%;min-height:0;justify-content:center;border:0;border-radius:16px;background:linear-gradient(160deg,#2c4a8a,#1b2f5e);box-shadow:inset 0 0 0 2px rgba(255,209,102,.35),0 8px 18px -8px rgba(0,0,0,.6);color:#ffd166;font:800 clamp(28px,4vw,58px)/1 Fraunces,Georgia,serif;transition:transform .15s,box-shadow .15s}
-.shgrid button:hover:not(:disabled){transform:translateY(-3px) scale(1.02);box-shadow:inset 0 0 0 2px #ffd166,0 14px 26px -8px rgba(0,0,0,.7)}
-.shgrid button:disabled{background:rgba(255,255,255,.04);box-shadow:none;color:transparent;cursor:default}
-.shteams{display:grid;grid-template-columns:repeat(var(--t),minmax(0,1fr));gap:10px;padding:10px 18px 14px;background:rgba(0,0,0,.25)}
-.shteam{border-radius:18px;padding:10px 14px;background:rgba(255,255,255,.08);border-top:5px solid var(--c);display:flex;align-items:center;gap:12px;transition:transform .2s,background .2s}
-.shteam.on{background:rgba(255,255,255,.18);transform:translateY(-4px);box-shadow:0 0 0 3px var(--c),0 12px 26px -10px rgba(0,0,0,.6)}
-.shteam .em{font-size:30px}.shteam .nm{font-weight:800;font-size:clamp(15px,1.4vw,19px);line-height:1.1}.shteam .nm small{display:block;font-weight:600;font-size:12px;opacity:.75}
-.shteam .sc{margin-left:auto;font:800 clamp(24px,2.6vw,38px)/1 Fraunces,Georgia,serif}
-.shturn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+/* ---- Team Towers ---- */
+.tt{background:radial-gradient(900px 500px at 50% -10%,#4b33a8 0,#1a1440 55%,#0b0920 100%);color:#fff}
+.tt::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(1.4px 1.4px at 12% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 32% 60%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 58% 12%,#fff 50%,transparent),radial-gradient(1px 1px at 82% 38%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 92% 18%,#cfd6ff 50%,transparent);background-size:460px 260px}
+.tt .gxtop{background:rgba(11,9,32,.6);backdrop-filter:blur(6px)}
+.ttrd{margin-left:14px;font-weight:600;font-size:15px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.1)}.ttrd:empty{display:none}
+.ttstage{position:relative;min-height:0;padding:12px 18px 10px}
+.ttcols{height:100%;display:grid;grid-template-columns:repeat(var(--t),minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
+.ttcol{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;min-height:0;transition:transform .35s}
+.ttcol.on{transform:translateY(-6px)}
+.ttcol .tower{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:22px;background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--c) 16%,transparent));padding-top:8px}
+.ttcol.on .tower{background:linear-gradient(180deg,transparent 10%,color-mix(in srgb,var(--c) 30%,transparent))}
+.ttcol .stack{flex:1;min-height:0;width:100%;display:flex;flex-direction:column-reverse;align-items:center;gap:4px}
+.ttcol .stack i{flex:none;display:block;width:min(64%,150px);height:calc((100% - var(--cap) * 4px) / var(--cap));max-height:48px;border-radius:9px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.45),0 6px 12px -6px rgba(0,0,0,.6)}
+.ttcol .stack i.g{background:linear-gradient(180deg,#fff3c4,#ffb703);box-shadow:inset 0 -6px 0 rgba(140,80,0,.3),0 0 18px rgba(255,200,60,.7)}
+.ttcol .stack i.s{background:repeating-linear-gradient(-45deg,var(--c) 0 8px,color-mix(in srgb,var(--c) 65%,#fff) 8px 16px)}
+.ttcol .stack i.new{animation:ttdrop .7s cubic-bezier(.3,1.35,.5,1)}
+@keyframes ttdrop{from{transform:translateY(-55vh) rotate(-8deg);opacity:.4}}
+.ttcol .base{width:86%;height:10px;border-radius:6px;background:var(--c);margin-top:4px;box-shadow:0 0 22px var(--c)}
+.ttcol .crown{flex:none;font-size:clamp(26px,2.6vw,40px);line-height:1;margin-bottom:2px;animation:ttbob 1.8s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(255,200,60,.6))}
+@keyframes ttbob{50%{transform:translateY(-6px) rotate(4deg)}}
+.ttban{border-radius:20px;padding:10px 12px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-top:5px solid var(--c);transition:background .3s,box-shadow .3s}
+.ttcol.on .ttban{background:color-mix(in srgb,var(--c) 26%,rgba(20,16,50,.8));box-shadow:0 0 0 3px var(--c),0 16px 30px -12px var(--c)}
+.ttcol.flash .ttban{animation:ttfl .45s}@keyframes ttfl{40%{box-shadow:0 0 0 4px var(--c),0 0 30px var(--c)}}
+.ttban .hd{display:flex;align-items:center;gap:8px}.ttban .em{font-size:clamp(22px,2.2vw,32px)}
+.ttban b{font:800 clamp(14px,1.45vw,22px)/1.1 Fraunces,Georgia,serif;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttban .sc{margin-left:auto;font:800 clamp(22px,2.4vw,36px)/1 Fraunces,Georgia,serif;color:var(--c)}
+.ttban .mem{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;min-height:24px}
+.ttban .mem span{font-size:clamp(11px,.92vw,15px);font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.1);white-space:nowrap}
+.ttban .mem span.cur{background:#7cf0ff;color:#0b1a2a;box-shadow:0 0 14px rgba(124,240,255,.7)}
+.ttban .mem span.pop{animation:ttpop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes ttpop{from{transform:scale(.2);opacity:0}}
+.ttban .mem em{font-style:normal;color:#ffd166;margin-left:4px}.ttban .mem .vol{opacity:.7}
+.ttpool{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:min(1000px,92%);max-height:62%;overflow:auto;padding:20px 24px;border-radius:28px;background:rgba(12,10,36,.8);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);text-align:center;z-index:3;box-shadow:0 30px 60px -30px #000;animation:gxpop .3s}
+.ttpool[hidden]{display:none}
+.ttpool h2{color:#fff;font-size:clamp(28px,3.2vw,46px);margin:0 0 4px}.ttpool p{margin:0 0 14px;color:#cfd0ff;font-size:18px}
+.ttpool .cloud{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}
+.ttpool .cloud span{font-weight:800;font-size:clamp(15px,1.35vw,21px);padding:7px 15px;border-radius:99px;background:rgba(255,255,255,.12);transition:transform .15s,opacity .3s,background .08s}
+.ttpool .cloud span.hl{background:#fff;color:#1a1440;transform:scale(1.18)}
+.ttpool .cloud span.out{opacity:0;transform:scale(.2)}
+.ttpool .gxbtns{justify-content:center}
+.ttbar{background:rgba(255,250,240,.97)}
 .shsteal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-weight:700;color:#5b4b3a;font-size:18px}
 .shsteal button{font-size:17px;border:0;border-radius:99px;padding:8px 16px;color:#fff;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .shdouble{display:inline-block;margin-left:10px;background:#ffb703;color:#14213d;padding:3px 10px;border-radius:8px;font-weight:800;font-size:15px;animation:gxpop .4s}
@@ -230,7 +259,6 @@ const css = `
 .gxsb .ft{font-size:12px;color:#9aa3d6;text-align:center;line-height:1.3}
 .gxchal{display:inline-block;margin-left:10px;background:linear-gradient(135deg,#7cf0ff,#b28cff);color:#14213d;padding:4px 12px;border-radius:9px;font-weight:800;font-size:15px;animation:gxpop .4s;box-shadow:0 0 16px rgba(124,240,255,.6)}
 .gxsum{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}.gxsum span{background:#fff;border-radius:16px;padding:10px 18px;font-size:clamp(17px,1.8vw,24px);font-weight:600;color:#1d2440;box-shadow:0 3px 0 #eadfca}
-.sh.themed .shgrid button{background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 75%,#2a1840),#22122f)}
 `;
 document.head.insertAdjacentHTML('beforeend', '<style>' + css + '</style>');
 
@@ -477,6 +505,7 @@ function sources(){
 // Réserve de questions rangées par difficulté ; on pioche au plus près du niveau demandé.
 function pool(items){ const P = {1: [], 2: [], 3: []}; items.forEach(x => P[x.d || 2].push(x)); [1, 2, 3].forEach(d => shuffle(P[d])); return {P, i: {1: 0, 2: 0, 3: 0}, n: items.length}; }
 function take(pl, L){
+  if (L >= 4) { const q = take(pl, 3); if (q && q.k === 'mcq' && (q.tn || /_{2,}/.test(q.q)) && q.d === 3) return Object.assign(q, {k: 'open', ans: q.c[q.a], expert: true}); return q; }
   if (!L) L = Math.random() < .4 ? 1 : Math.random() < .67 ? 2 : 3;
   for (const d of L === 1 ? [1, 2, 3] : L === 3 ? [3, 2, 1] : [2, 1, 3]) {
     const a = pl.P[d]; if (!a.length) continue;
@@ -489,10 +518,11 @@ function take(pl, L){
 }
 
 /* ================= La classe (en mémoire seulement) ================= */
-let RAW = '', ROSTER = [], OVR = {}, TH = {lo: 10, hi: 15}, OPT = null;
-const loadOpt = () => { if (OPT) return; OPT = {src: [], len: 24, board: true, vs: true, timer: 0, teams: 4, rows: 4, stimer: 0, tlen: 36, ttimer: 0}; try { Object.assign(OPT, JSON.parse(store.get('teb-cg') || '{}')); } catch(e) {} };
+let RAW = '', ROSTER = [], OVR = {}, TH = {lo: 10, hi: 15, top: 17}, OPT = null;
+const loadOpt = () => { if (OPT) return; OPT = {src: [], len: 24, board: true, vs: true, timer: 0, teams: 4, rows: 4, tmin: 15, stimer: 0, tlen: 36, ttimer: 0}; try { Object.assign(OPT, JSON.parse(store.get('teb-cg') || '{}')); } catch(e) {} };
 const saveOpt = () => store.set('teb-cg', JSON.stringify(OPT)); // seulement les réglages, jamais les élèves
 const FLAG = /diffic|ppre|\bpap\b|\bpps\b|dys|fragile|soutien|aide|^x$|^oui$|^⚠/i, HEAD = /^(nom|noms|pr[ée]noms?|[ée]l[èe]ves?|moyennes?|classe|niveau|remarques?|difficult[ée]s?)$/i;
+const TOPF = /tr[eè]s\s*bon|excellent|^tb$|^\+\+$|^⭐/i;
 const caps = w => w.length > 1 && w === w.toUpperCase() && /[A-ZÀ-Ý]/.test(w);
 function parseRoster(text){
   const rows = [];
@@ -506,10 +536,11 @@ function parseRoster(text){
   }
   const out = [];
   rows.forEach(({cells}) => {
-    let note = null, flag = false; const txt = [];
+    let note = null, flag = false, top = false; const txt = [];
     cells.forEach(c => {
       const m = c.replace(',', '.').match(/^(\d{1,2}(?:\.\d+)?)(?:\s*\/\s*20)?$/);
       if (m && +m[1] <= 20) { if (note === null) note = +m[1]; }
+      else if (TOPF.test(c)) top = true;
       else if (FLAG.test(c)) flag = true;
       else if (/^(abs|absent|disp|n\.?n\.?|-|—)$/i.test(c)) {}
       else txt.push(c);
@@ -517,7 +548,7 @@ function parseRoster(text){
     let words = txt.join(' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean); if (!words.length) return;
     let ini = '';
     if (words.some(caps) && words.some(w => !caps(w))) { ini = words.find(caps)[0]; words = words.filter(w => !caps(w)); }
-    out.push({n: words.join(' '), ini, lv: flag ? 1 : note === null ? 0 : note < TH.lo ? 1 : note >= TH.hi ? 3 : 2});
+    out.push({n: words.join(' '), ini, lv: flag ? 1 : top ? 4 : note === null ? 0 : note < TH.lo ? 1 : note >= TH.top ? 4 : note >= TH.hi ? 3 : 2});
   });
   const cnt = {}; out.forEach(s => cnt[s.n] = (cnt[s.n] || 0) + 1);
   const seen = {}; out.forEach(s => { if (cnt[s.n] > 1) { seen[s.n] = (seen[s.n] || 0) + 1; s.n += ' ' + (s.ini ? s.ini + '.' : seen[s.n]); } });
@@ -525,7 +556,8 @@ function parseRoster(text){
   uniq.forEach(s => { if (s.n in OVR) s.lv = OVR[s.n]; });
   return uniq.slice(0, 60);
 }
-const LVN = ['non précisé', 'en difficulté → questions accessibles', 'moyen', 'à l\'aise → questions plus dures'];
+const LVN = ['non précisé', 'en difficulté → questions accessibles', 'moyen', 'à l\'aise → questions plus dures', 'très bon → questions expert (sans choix de réponses)'];
+const LVS = ['sans niveau', 'en difficulté', 'moyen', 'à l\'aise', 'très bon'];
 
 /* ================= Accès prof ================= */
 const isProf = () => (GQ && GQ.profOn && GQ.profOn()) || !!sessionStorage.getItem('teb-prof');
@@ -544,17 +576,14 @@ const ART66 = `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><
   <path d="M0 96 Q200 86 400 96 L400 150 L0 150Z" fill="url(#a6g)"/><path d="M150 150 L192 92 L208 92 L250 150Z" fill="#3d405b"/><path d="M200 96 L200 104 M200 112 L200 124 M200 132 L200 150" stroke="#ffd166" stroke-width="3"/>
   <g transform="translate(60 100)"><path d="M0 0v-26a4 4 0 0 1 8 0V0M8-14h6v-8a3 3 0 0 1 6 0v12H8M0-10h-5v-9a3 3 0 0 0-6 0v12H0" fill="#2d6a4f"/></g>
   <g transform="translate(66 22) scale(.86)"><path d="M8 6h84l-2 14c6 8 8 18 6 28-3 22-22 40-46 56C26 88 7 70 4 48 2 38 4 28 10 20z" fill="#fff" stroke="#14213d" stroke-width="5"/><text x="50" y="36" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="17" fill="#14213d">ROUTE</text><text x="50" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="44" fill="#14213d">66</text></g></svg>`;
-const ARTSH = `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="ashg" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#3b5aa0"/><stop offset=".7" stop-color="#14213d"/></radialGradient></defs><rect width="400" height="150" fill="url(#ashg)"/>
-  <path d="M70 0 L130 150 L10 150Z M330 0 L390 150 L270 150Z" fill="#fff" opacity=".06"/>
-  ${[0, 1, 2, 3, 4].map(c => [0, 1, 2].map(r => `<rect x="${58 + c * 58}" y="${22 + r * 40}" width="50" height="33" rx="7" fill="#2c4a8a" stroke="#ffd166" stroke-opacity=".5"/><text x="${83 + c * 58}" y="${45 + r * 40}" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="16" fill="#ffd166">${(r + 1) * 100}</text>`).join('')).join('')}</svg>`;
 const ARTTM = `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="atm" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#2d2a78"/><stop offset="1" stop-color="#070819"/></radialGradient></defs><rect width="400" height="150" fill="url(#atm)"/>
   ${[[40, 30], [90, 110], [330, 24], [370, 100], [250, 130], [150, 20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('')}
   <g transform="translate(110 75)"><circle r="52" fill="#0e1235" stroke="#2a2f66" stroke-width="3"/>${TNK.map((k, i) => `<circle r="44" fill="none" stroke="${TN[k][1]}" stroke-width="8" stroke-dasharray="${(2 * Math.PI * 44 / 4 - 6).toFixed(1)} 400" transform="rotate(${-90 + i * 90})"/>`).join('')}<circle r="34" fill="#232a6a"/><line y2="-24" stroke="#ffd166" stroke-width="3" stroke-linecap="round" transform="rotate(40)"/><line y2="-16" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(-60)"/></g>
   ${TNK.map((k, i) => `<g transform="translate(${205 + i * 46} 34)"><rect width="30" height="84" rx="7" fill="none" stroke="${TN[k][1]}" stroke-width="2.5"/>${[0, 1, 2, 3].map(j => `<rect x="5" y="${62 - j * 19}" width="20" height="15" rx="3" fill="${TN[k][1]}" opacity="${j < 4 - i % 3 ? 1 : .15}"/>`).join('')}</g>`).join('')}</svg>`;
 let CAT = 'seq';
 const DUR = {r6: [[18, '⚡ 10 min', 'fin de cours'], [24, '15 min', 'court'], [36, '25 min', 'moyen'], [50, '40 min', 'long']],
+  tt: [[10, '⚡ 10 min', 'fin de cours'], [15, '15 min', 'court'], [25, '25 min', 'moyen'], [40, '40 min', 'long']],
   tm: [[12, '⚡ 10 min', 'fin de cours'], [24, '15 min', 'court'], [36, '25 min', 'moyen'], [50, '35 min', 'long']]};
-const shMin = (cols, rows) => Math.max(5, Math.round(cols * rows * 1.25 / 5) * 5);
 function hub(){
   loadOpt(); renderNav('jeux');
   const S = sources(), byId = Object.fromEntries(S.map(s => [s.id, s])), sel = new Set(OPT.src.filter(id => byId[id]));
@@ -562,19 +591,21 @@ function hub(){
   const seg = (k, list, v) => `<div class="cgseg" data-o="${k}">${list.map(([x, a, b]) => `<button type="button" data-v="${x}" class="${x === v ? 'on' : ''}"><span>${a}</span><small>${b}</small></button>`).join('')}</div>`;
   $('#app').innerHTML = `<div class="cg">
     <div class="cghero"><div class="deco" aria-hidden="true"><span>🎲</span><span>⏳</span><span>🏆</span></div>
-      <h1>Jeux en classe</h1><p>Des jeux à projeter et à animer en direct. Chaque élève reçoit une question à son niveau… et des défis pour progresser.</p>
-      <div class="cgsteps"><button type="button" data-go="cg1" id="cgSt1"><i>1</i>Ma classe</button><button type="button" data-go="cg2" id="cgSt2"><i>2</i>Ce qu'on révise</button><button type="button" data-go="cg3"><i>3</i>Le jeu</button></div></div>
-    <details class="cgstep cgclass" id="cg1" ${ROSTER.length ? '' : 'open'}><summary><span class="cgnum">1</span><span class="h">Ma classe</span><span class="cgsum" id="cgSumTop"></span><span class="more">Modifier ▾</span></summary>
-      <p class="sub">Colle ta liste depuis Excel ou Pronote : prénoms et, si tu veux, la moyenne ou une colonne « difficulté ».</p>
-      <div class="cgroster"><div><textarea id="cgRaw" spellcheck="false" placeholder="Exemples (copier-coller depuis Excel) :&#10;DUPONT Emma	14,5&#10;MARTIN Lucas	8	difficulté&#10;Chloé	17&#10;Noah&#10;&#10;…ou juste des prénoms, un par ligne.">${esc(RAW)}</textarea>
-        <p class="cgnote">🔒 <b>Rien n'est enregistré ni envoyé.</b> La liste et les niveaux restent dans cette page et disparaissent dès que tu la fermes ou la recharges. Les noms de famille en MAJUSCULES sont retirés.</p></div>
-        <div><div class="cgsum" id="cgSumIn"></div><div class="cgchips" id="cgChips"></div>
-          <div class="cgth">Moyenne sous <input type="number" id="cgLo" min="0" max="20" step=".5" value="${TH.lo}"> → <span><span class="cglv l1"></span>en difficulté</span> · à partir de <input type="number" id="cgHi" min="0" max="20" step=".5" value="${TH.hi}"> → <span><span class="cglv l3"></span>à l'aise</span></div>
-          <p class="cgnote">Clique sur un prénom pour changer son niveau. 💡 À faire avant d'allumer le projecteur.</p></div></div>
-      <div class="cgadapt"><span class="em">🚀</span><div><b>Les élèves progressent pendant le jeu.</b> Deux bonnes réponses d'affilée : la question suivante est un « Challenge », juste un cran au-dessus (★★ si c'est réussi, rien de perdu sinon). Deux erreurs d'affilée : un cran plus facile. Les niveaux ne s'affichent jamais.</div></div></details>
-    <section class="cgstep" id="cg2"><h2><span class="cgnum">2</span>Qu'est-ce qu'on révise ?</h2><p class="sub">Choisis une catégorie, puis une ou plusieurs séries. Tu peux piocher dans plusieurs catégories.</p>
+      <h1>Jeux en classe</h1><p>Des jeux à projeter et à animer en direct, pour toute la classe.</p>
+      <div class="cgsteps"><button type="button" data-go="cg2" id="cgSt2"><i>1</i>Ce qu'on révise</button><button type="button" data-go="cg3"><i>2</i>Le jeu</button></div></div>
+    <details class="cgclass" id="cg1"><summary><span class="lk">🔒</span><b>Liste de classe</b><span class="cgsum" id="cgSumTop"></span><span class="more">Ouvrir</span></summary>
+      <div class="cgclin"><p class="cgnote">💡 À préparer <b>avant d'allumer le projecteur</b>. Colle ta liste depuis Excel ou Pronote : prénoms et, si tu veux, la moyenne ou une colonne « difficulté » / « très bon ». Le texte reste flouté tant que tu ne cliques pas dedans.</p>
+      <div class="cgroster"><div><textarea id="cgRaw" spellcheck="false" placeholder="Exemples (copier-coller depuis Excel) :&#10;DUPONT Emma	14,5&#10;MARTIN Lucas	8	difficulté&#10;Chloé	18&#10;Noah&#10;&#10;…ou juste des prénoms, un par ligne.">${esc(RAW)}</textarea>
+        <p class="cgnote">🔒 <b>Rien n'est enregistré ni envoyé.</b> Tout disparaît quand tu fermes ou recharges la page. Les noms de famille en MAJUSCULES sont retirés.</p></div>
+        <div><div class="cgchips" id="cgChips"></div>
+          <div class="cgbtnrow"><button type="button" id="cgEye">👁 Afficher les niveaux</button><button type="button" id="cgHide">Fermer ▴</button></div>
+          <div id="cgLv" hidden><div class="cgsum" id="cgSumIn"></div>
+          <div class="cgth">Moyenne sous <input type="number" id="cgLo" min="0" max="20" step=".5" value="${TH.lo}"> → <span><span class="cglv l1"></span>en difficulté</span> · dès <input type="number" id="cgHi" min="0" max="20" step=".5" value="${TH.hi}"> → <span><span class="cglv l3"></span>à l'aise</span> · dès <input type="number" id="cgTop" min="0" max="20" step=".5" value="${TH.top}"> → <span><span class="cglv l4"></span>très bon</span></div>
+          <p class="cgnote">Clique sur un prénom pour changer son niveau. Les « très bons » reçoivent les questions les plus dures, parfois sans les choix de réponses.</p>
+          <p class="cgnote">🚀 Pendant le jeu : 2 bonnes réponses d'affilée → question « Challenge » un cran au-dessus (★★ si réussie, rien de perdu sinon) ; 2 erreurs d'affilée → un cran plus facile.</p></div></div></div></div></details>
+    <section class="cgstep" id="cg2"><h2><span class="cgnum">1</span>Qu'est-ce qu'on révise ?</h2><p class="sub">Choisis une catégorie, puis une ou plusieurs séries. Tu peux piocher dans plusieurs catégories.</p>
       <div class="cgcats" id="cgCats"></div><div class="cgpanel" id="cgPanel"></div><div class="cgsel" id="cgSel"></div></section>
-    <section class="cgstep" id="cg3"><h2><span class="cgnum">3</span>Choisis ton jeu</h2><p class="sub">Le temps indiqué est une estimation pour une classe entière, explications comprises.</p>
+    <section class="cgstep" id="cg3"><h2><span class="cgnum">2</span>Choisis ton jeu</h2><p class="sub">Le temps indiqué est une estimation pour une classe entière, explications comprises.</p>
       <div class="cggames">
         <article class="cggame"><div class="art">${ART66}<span class="dur">⏱ 10 à 40 min</span></div><div class="bd">
           <div class="cgtags"><span>👥 Toute la classe</span><span>🎲 Plateau</span><span>📋 Ta sélection</span></div>
@@ -583,13 +614,14 @@ function hub(){
           <div class="cgopts"><label>⏱ Chrono <select id="o66tm"><option value="0">Sans</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">1 min</option></select></label>
             <label><input type="checkbox" id="o66vs" ${OPT.vs ? 'checked' : ''}> Course contre le prof 🚗</label></div>
           <div class="cgbtns"><button type="button" class="cgplay" id="go66">🚌 Jouer</button>${R6 && !R6.over ? '<button type="button" class="cgplay alt" id="back66">▶ Reprendre</button>' : ''}</div></div></article>
-        <article class="cggame"><div class="art">${ARTSH}<span class="dur" id="shDur"></span></div><div class="bd">
-          <div class="cgtags"><span>🏆 Par équipes</span><span>💯 Points</span><span>📋 Ta sélection</span></div>
-          <h3>Showtime! Team Quiz</h3><p>Chaque équipe choisit une case : plus elle rapporte, plus c'est dur. Mauvaise réponse ? Une autre équipe peut voler les points !</p>
-          <div class="cglbl">Durée (une colonne par série choisie)</div><div id="shSeg"></div>
+        <article class="cggame"><div class="art">${ARTTT}<span class="dur">⏱ 10 à 40 min</span></div><div class="bd">
+          <div class="cgtags"><span>🏆 Par équipes</span><span>🎲 Tirage au sort</span><span>📋 Ta sélection</span></div>
+          <h3>Team Towers</h3><p>Les équipes sont tirées au sort sous les yeux des élèves. Chaque bonne réponse ajoute un bloc à la tour de l'équipe. Raté ? Une autre équipe peut voler le bloc !</p>
+          <div class="cglbl">Durée</div>${seg('tmin', DUR.tt, OPT.tmin)}
           <div class="cgopts"><label>Équipes <select id="oshT">${[2, 3, 4, 5, 6].map(n => `<option>${n}</option>`).join('')}</select></label>
             <label>⏱ Chrono <select id="oshtm"><option value="0">Sans</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option></select></label></div>
-          <div class="cgbtns"><button type="button" class="cgplay" id="gosh">🎤 Jouer</button>${SH && !SH.over ? '<button type="button" class="cgplay alt" id="backsh">▶ Reprendre</button>' : ''}</div></div></article>
+          <p class="cgnote">Équipes équilibrées en secret selon les niveaux. Chaque élève reçoit une question adaptée.</p>
+          <div class="cgbtns"><button type="button" class="cgplay" id="gosh">🏰 Jouer</button>${TT && !TT.over ? '<button type="button" class="cgplay alt" id="backsh">▶ Reprendre</button>' : ''}</div></div></article>
         <article class="cggame"><div class="art">${ARTTM}<span class="dur">⏱ 10 à 35 min</span></div><div class="bd">
           <div class="cgtags"><span>👥 Toute la classe</span><span>⏳ Les 4 temps</span></div>
           <h3>The Time Machine</h3><p>Chaque bonne réponse recharge une batterie : présent simple, -ing, prétérit, present perfect. Trop d'erreurs ? Paradoxe temporel !</p>
@@ -613,15 +645,10 @@ function hub(){
     else P.innerHTML = `<div class="cgitems">${S.filter(s => s.cats.includes(CAT)).map(s => item(s, C.c)).join('')}</div>`;
     const L = [...sel].map(id => byId[id]);
     $('#cgSel').innerHTML = L.length ? `<b>📋 Ta sélection :</b>${L.map(s => `<span class="ch" style="--c:${catOf(s).c}">${s.e} ${esc(s.pack && s.l === 'Le cours' ? 'Cours ' + s.pack.titre : s.l)}<button type="button" data-rm="${esc(s.id)}" aria-label="Retirer">✕</button></span>`).join('')}<span class="tot">${L.reduce((t, s) => t + s.n, 0)} questions</span><button type="button" class="clr" id="cgClr">Tout retirer</button>`
-      : '<b>📋 Ta sélection est vide :</b> choisis au moins une série pour Route 66 et Showtime.';
+      : '<b>📋 Ta sélection est vide :</b> choisis au moins une série pour Route 66 et Team Towers.';
     $('#cgSt2').classList.toggle('ok', L.length > 0);
-    shTimes();
   };
-  const shTimes = () => {
-    const cols = Math.min(6, sel.size) || 4;
-    $('#shSeg').innerHTML = seg('rows', [2, 3, 4, 5].map(r => [r, (r === 2 ? '⚡ ' : '') + shMin(cols, r) + ' min', r * 100 + ' pts max']), OPT.rows);
-    $('#shDur').textContent = `⏱ ${shMin(cols, 2)} à ${shMin(cols, 5)} min`;
-  };
+
   $('#cgCats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { CAT = b.dataset.cat; paint(); } });
   $('#cgPanel').addEventListener('click', e => {
     const b = e.target.closest('[data-id]'), pk = e.target.closest('[data-pack]');
@@ -636,24 +663,26 @@ function hub(){
   $('#o66tm').value = String(OPT.timer); $('#oshT').value = String(OPT.teams); $('#oshtm').value = String(OPT.stimer); $('#otmtm').value = String(OPT.ttimer);
   // ---- 1. la classe ----
   const ta = $('#cgRaw');
+  let eye = false;
   const draw = () => {
     ROSTER = parseRoster(RAW);
-    const c = [0, 0, 0, 0]; ROSTER.forEach(s => c[s.lv]++);
-    const sum = ROSTER.length ? `<span>👥 ${ROSTER.length} élève${ROSTER.length > 1 ? 's' : ''}</span>${[1, 2, 3, 0].filter(l => c[l]).map(l => `<span><span class="cglv l${l}"></span>${c[l]} ${['sans niveau', 'en difficulté', 'moyen' + (c[2] > 1 ? 's' : ''), 'à l\'aise'][l]}</span>`).join('')}` : '';
-    $('#cgSumIn').innerHTML = sum || '<span>Aucun élève pour l\'instant (on peut jouer sans liste : un volontaire répond)</span>';
-    $('#cgSumTop').innerHTML = sum || '<span>Pas encore de liste</span>';
-    $('#cgSt1').classList.toggle('ok', ROSTER.length > 0);
-    $('#cgChips').innerHTML = ROSTER.map((s, i) => `<button type="button" data-i="${i}" title="${esc(LVN[s.lv])} · clique pour changer"><span class="cglv l${s.lv}"></span>${esc(s.n)}</button>`).join('');
+    const c = [0, 0, 0, 0, 0]; ROSTER.forEach(s => c[s.lv]++);
+    $('#cgSumTop').innerHTML = `<span>${ROSTER.length ? `👥 ${ROSTER.length} élève${ROSTER.length > 1 ? 's' : ''} prêts` : 'pas encore de liste'}</span>`;
+    $('#cgSumIn').innerHTML = [1, 2, 3, 4, 0].filter(l => c[l]).map(l => `<span><span class="cglv l${l}"></span>${c[l]} ${LVS[l]}</span>`).join('');
+    $('#cgChips').innerHTML = ROSTER.length ? ROSTER.map((s, i) => `<button type="button" data-i="${i}"${eye ? ` title="${esc(LVN[s.lv])} · clique pour changer"` : ''}>${eye ? `<span class="cglv l${s.lv}"></span>` : ''}${esc(s.n)}</button>`).join('') : '<span class="cgnote">Aucun élève : on peut aussi jouer sans liste (un volontaire répond).</span>';
   };
   ta.addEventListener('input', () => { RAW = ta.value; draw(); });
-  $('#cgChips').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const s = ROSTER[+b.dataset.i]; OVR[s.n] = (s.lv + 1) % 4; draw(); });
-  ['cgLo', 'cgHi'].forEach(id => $('#' + id).addEventListener('input', () => { TH.lo = +$('#cgLo').value || 0; TH.hi = +$('#cgHi').value || 20; OVR = {}; draw(); }));
+  $('#cgChips').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b || !eye) return; const s = ROSTER[+b.dataset.i]; OVR[s.n] = (s.lv + 1) % 5; draw(); });
+  $('#cgEye').addEventListener('click', () => { eye = !eye; $('#cgLv').hidden = !eye; $('#cgEye').textContent = eye ? '🙈 Masquer les niveaux' : '👁 Afficher les niveaux'; draw(); });
+  $('#cgHide').addEventListener('click', () => { $('#cg1').open = false; eye = false; $('#cgLv').hidden = true; $('#cgEye').textContent = '👁 Afficher les niveaux'; draw(); });
+  $('#cg1').addEventListener('toggle', () => { if (!$('#cg1').open && eye) $('#cgHide').click(); });
+  ['cgLo', 'cgHi', 'cgTop'].forEach(id => $('#' + id).addEventListener('input', () => { TH.lo = +$('#cgLo').value || 0; TH.hi = +$('#cgHi').value || 20; TH.top = +$('#cgTop').value || 20; OVR = {}; draw(); }));
   draw();
-  const chosen = () => { const L = S.filter(s => sel.has(s.id)); if (!L.length) { alert('Choisis d\'abord au moins une série de questions (étape 2).'); $('#cg2').scrollIntoView({behavior: 'smooth'}); return null; } return L; };
+  const chosen = () => { const L = S.filter(s => sel.has(s.id)); if (!L.length) { alert('Choisis d\'abord au moins une série de questions (étape 1).'); $('#cg2').scrollIntoView({behavior: 'smooth'}); return null; } return L; };
   $('#go66').addEventListener('click', () => { const L = chosen(); if (!L) return;
     OPT.timer = +$('#o66tm').value; OPT.vs = $('#o66vs').checked; saveOpt(); newRoad(L); location.hash = '#jeux-route66'; });
   $('#gosh').addEventListener('click', () => { const L = chosen(); if (!L) return;
-    OPT.teams = +$('#oshT').value; OPT.stimer = +$('#oshtm').value; saveOpt(); newShow(L); location.hash = '#jeux-show'; });
+    OPT.teams = +$('#oshT').value; OPT.stimer = +$('#oshtm').value; saveOpt(); newTeams(L); location.hash = '#jeux-show'; });
   $('#gotm').addEventListener('click', () => { OPT.ttimer = +$('#otmtm').value; saveOpt(); newTime(); location.hash = '#jeux-time'; });
   if ($('#back66')) $('#back66').addEventListener('click', () => { location.hash = '#jeux-route66'; });
   if ($('#backsh')) $('#backsh').addEventListener('click', () => { location.hash = '#jeux-show'; });
@@ -669,7 +698,7 @@ function askCard(ov, o){
   const q = o.q, [kn, kc] = KIND[q.k];
   const qtxt = esc(q.q).replace(/_{2,}/g, '<span class="bl"></span>');
   ov.hidden = false;
-  ov.innerHTML = `<div class="gxcard" style="--k:${kc}"><div class="gxhd"><span class="kd">${esc(kn)}</span>${o.double ? '<span class="shdouble">⭐ DOUBLE POINTS</span>' : ''}${o.ch ? '<span class="gxchal">🚀 Challenge</span>' : ''}<span class="who">${o.who || ''}${o.pts ? `<span class="pts">${o.pts}</span>` : ''}</span>
+  ov.innerHTML = `<div class="gxcard" style="--k:${kc}"><div class="gxhd"><span class="kd">${esc(kn)}</span>${o.double ? '<span class="shdouble">⭐ DOUBLE POINTS</span>' : ''}${o.ch ? '<span class="gxchal">🚀 Challenge</span>' : ''}${q.expert ? '<span class="gxchal">🧠 No choices!</span>' : ''}<span class="who">${o.who || ''}${o.pts ? `<span class="pts">${o.pts}</span>` : ''}</span>
     ${o.timer ? `<svg class="gxclock" viewBox="0 0 62 62"><circle cx="31" cy="31" r="26" stroke="rgba(255,255,255,.25)"/><circle id="gxArc" cx="31" cy="31" r="26" stroke="#fff" stroke-dasharray="163.4" stroke-dashoffset="0" transform="rotate(-90 31 31)" stroke-linecap="round"/><text id="gxSec" x="31" y="38" text-anchor="middle">${o.timer}</text></svg>` : ''}</div>
     <div class="gxbd"><div class="gxq">${qtxt}</div>
     ${q.k === 'mcq' ? `<div class="gxch">${q.c.map((c, i) => `<button type="button" data-i="${i}"${q.tc ? ` style="--k:${q.tc[i]}"` : ''}><kbd>${'ABCD'[i]}</kbd>${esc(c)}</button>`).join('')}</div>` : ''}
@@ -716,12 +745,12 @@ const AD = {};
 const adOf = n => AD[n] || (AD[n] = {run: 0, miss: 0, up: 0});
 function nextLv(n){
   if (!n) return {L: 0, ch: false};
-  const b = lvOf(n) || 2, a = adOf(n), cur = Math.max(1, Math.min(3, b + a.up));
-  return a.run >= 2 && cur < 3 ? {L: cur + 1, ch: true} : {L: cur, ch: false};
+  const b = lvOf(n) || 2, a = adOf(n), cur = Math.max(1, Math.min(4, b + a.up));
+  return a.run >= 2 && cur < 4 ? {L: cur + 1, ch: true} : {L: cur, ch: false};
 }
 function adJudge(n, ok, ch){
   if (!n) return; const b = lvOf(n) || 2, a = adOf(n);
-  if (ok) { a.miss = 0; if (ch) { a.up = Math.min(3 - b, a.up + 1); a.run = 0; } else a.run++; }
+  if (ok) { a.miss = 0; if (ch) { a.up = Math.min(4 - b, a.up + 1); a.run = 0; } else a.run++; }
   else { a.run = 0; if (!ch && ++a.miss >= 2) { a.up = Math.max(1 - b, a.up - 1); a.miss = 0; } }
 }
 const adSnap = () => JSON.stringify(AD), adLoad = s => { if (!s) return; Object.keys(AD).forEach(k => delete AD[k]); Object.assign(AD, JSON.parse(s)); };
@@ -977,86 +1006,133 @@ function undo(){
   $('#r6ov').hidden = true; document.querySelectorAll('.r6post').forEach(x => x.remove()); place(); bar();
 }
 
-/* ================= Showtime! Team Quiz ================= */
-const TEAMS = [['New York', '#e63946', '🗽'], ['London', '#4895ef', '🎡'], ['Sydney', '#2a9d8f', '🦘'], ['Dublin', '#52b788', '☘️'], ['Toronto', '#f4a261', '🍁'], ['Edinburgh', '#9d4edd', '🏰']];
-const ROWD = {2: [1, 2], 3: [1, 2, 3], 4: [1, 2, 2, 3], 5: [1, 1, 2, 3, 3]};
-let SH = null;
-function newShow(L){
-  const nT = OPT.teams, rows = OPT.rows, cols = L.slice(0, 6);
-  // équipes équilibrées : on classe par niveau puis on distribue en serpentin
+let AC = null;
+const blip = f => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.6, t + .09); g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .16); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .17); } catch(e) {} };
+/* ================= Team Towers (par équipes) ================= */
+const TEAMS = [['New York', '#ff4d6d', '🗽'], ['London', '#4cc9f0', '🎡'], ['Sydney', '#2ec4b6', '🦘'], ['Dublin', '#80ed99', '☘️'], ['Toronto', '#ffb703', '🍁'], ['Edinburgh', '#b388ff', '🏰']];
+let TT = null;
+// équipes équilibrées en secret (serpentin sur les niveaux), puis mélangées pour que rien ne se devine
+function makeTeams(nT){
   const st = shuffle(ROSTER.slice()).sort((a, b) => (b.lv || 2) - (a.lv || 2));
-  const teams = TEAMS.slice(0, nT).map(([n, c, e]) => ({n, c, e, m: [], pts: 0}));
-  st.forEach((s, i) => { const r = Math.floor(i / nT), k = r % 2 ? nT - 1 - i % nT : i % nT; teams[k].m.push(s.n); });
-  const tiles = [];
-  cols.forEach((s, ci) => { const pl = pool(s.get()); ROWD[rows].forEach((d, ri) => tiles.push({ci, ri, d, pts: (ri + 1) * 100, q: take(pl, d), used: false})); });
-  const cand = tiles.filter(t => t.ri > 0); if (cand.length) pick(cand).dbl = true;
-  const pk = (L.find(s => s.pack) || {}).pack || null;
-  SH = {sb: sbNew(ROSTER.map(s => s.n)), cur: null, theme: pk ? {titre: pk.titre, photo: pk.photo, c: pk.couleur} : null, teams, cols: cols.map(s => s.c), rows, tiles, turn: 0, played: {}, timer: OPT.stimer, hist: [], over: false, pools: cols.map(s => pool(s.get()))};
+  const tm = shuffle(TEAMS.slice(0, nT).map(([n, c, e]) => ({n, c, e, m: [], h: []})));
+  st.forEach((s, i) => { const r = Math.floor(i / nT), k = r % 2 ? nT - 1 - i % nT : i % nT; tm[k].m.push(s.n); });
+  tm.forEach(t => shuffle(t.m));
+  return TEAMS.slice(0, nT).map(([n]) => tm.find(t => t.n === n));
 }
-function show(){
-  if (!SH) { location.hash = '#jeux'; return; }
+function newTeams(L){
+  const nT = OPT.teams, pk = (L.find(s => s.pack) || {}).pack || null;
+  TT = {teams: makeTeams(nT), R: Math.max(1, Math.round(OPT.tmin / nT)), turn: 0, round: 1, played: {}, sb: sbNew(ROSTER.map(s => s.n)), pool: pool(L.flatMap(s => s.get())),
+    phase: ROSTER.length ? 'draw' : 'play', timer: OPT.stimer, hist: [], over: false, cur: null, asked: 0, right: 0, last: -1,
+    theme: pk ? {titre: pk.titre, photo: pk.photo} : null};
+}
+const ARTTT = `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="att" cx=".5" cy="0" r="1.1"><stop offset="0" stop-color="#4b33a8"/><stop offset="1" stop-color="#120d33"/></radialGradient></defs><rect width="400" height="150" fill="url(#att)"/>
+  ${[[60, 4, '#ff4d6d'], [140, 3, '#4cc9f0'], [220, 5, '#ffb703'], [300, 2, '#80ed99']].map(([x, n, c]) => `<rect x="${x - 4}" y="134" width="56" height="6" rx="3" fill="${c}" opacity=".7"/>` + Array.from({length: n}, (_, i) => `<rect x="${x + 2}" y="${116 - i * 18}" width="44" height="15" rx="4" fill="${i === n - 1 && x === 220 ? '#ffd166' : c}"/><rect x="${x + 2}" y="${127 - i * 18}" width="44" height="4" rx="2" fill="#000" opacity=".18"/>`).join('')).join('')}
+  <text x="244" y="${116 - 5 * 18 - 4}" text-anchor="middle" font-size="22">👑</text>
+  ${[[30, 20], [110, 40], [360, 24], [380, 90], [180, 18]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.5" fill="#fff"/>`).join('')}</svg>`;
+function ttView(){
+  if (!TT) { location.hash = '#jeux'; return; }
   renderNav('jeux');
-  const th = SH.theme;
-  $('#app').innerHTML = `<section class="gx sh${th ? ' themed' : ''}" id="gx" ${th ? `style="--sc:${th.c};background:linear-gradient(180deg,rgba(24,10,32,.82),rgba(14,8,24,.94)),url('${esc(th.photo)}') center/cover"` : ''}>
-    <div class="gxtop"><span style="font-size:24px">🎤</span><span class="ttl">Showtime! Team Quiz${th ? ' · ' + esc(th.titre) : ''}</span><span class="sp"></span>
-      ${sbBtn}<button type="button" id="shundo" title="Annuler le dernier score">↩ Annuler</button><button type="button" id="shend" title="Terminer la partie">🏁 Terminer</button><button type="button" id="shfull">⛶ Plein écran</button><button type="button" id="shquit" title="Retour aux jeux">✕</button></div>
-    <div class="shstage"><div class="shcats" style="--n:${SH.cols.length}">${SH.cols.map(c => `<div>${esc(c)}</div>`).join('')}</div>
-      <div class="shgrid" id="shgrid" style="--n:${SH.cols.length};--r:${SH.rows}"></div><div class="gxov" id="shov" hidden></div></div>
-    <div class="shteams" id="shteams" style="--t:${SH.teams.length}"></div><aside class="gxsb" id="gxsb" hidden></aside></section>`;
-  sbWire(() => SH);
-  $('#shfull').addEventListener('click', () => toggleFull($('#gx')));
-  $('#shquit').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
-  $('#shend').addEventListener('click', () => { if (confirm('Terminer la partie et afficher le podium ?')) { SH.over = true; shEnd(); } });
-  $('#shundo').addEventListener('click', shUndo);
-  shPaint(); if (SH.over) shEnd();
+  const th = TT.theme;
+  $('#app').innerHTML = `<section class="gx tt" id="gx" ${th ? `style="background:radial-gradient(900px 500px at 50% -10%,rgba(75,51,168,.75) 0,rgba(26,20,64,.92) 55%,rgba(11,9,32,.97) 100%),url('${esc(th.photo)}') center/cover"` : ''}>
+    <div class="gxtop"><span style="font-size:24px">🏰</span><span class="ttl">Team Towers${th ? ' · ' + esc(th.titre) : ''}</span><span class="ttrd" id="ttrd"></span><span class="sp"></span>
+      <button type="button" id="ttundo" title="Annuler le dernier tour">↩ Annuler</button><button type="button" id="ttend" title="Terminer la partie">🏁 Terminer</button><button type="button" id="ttfull">⛶ Plein écran</button><button type="button" id="ttquit" title="Retour aux jeux">✕</button></div>
+    <div class="ttstage"><div class="ttcols" id="ttcols" style="--t:${TT.teams.length}"></div><div class="ttpool" id="ttpool" hidden></div><div class="gxov" id="ttov" hidden></div></div>
+    <div class="r6bar ttbar"><div class="r6who" id="ttwho"></div><div class="r6act" id="ttact"></div><div class="r6mvp" id="ttinfo"></div></div></section>`;
+  $('#ttfull').addEventListener('click', () => toggleFull($('#gx')));
+  $('#ttquit').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
+  $('#ttend').addEventListener('click', () => { if (TT.phase === 'play' && confirm('Terminer la partie et afficher les résultats ?')) { TT.over = true; ttEnd(); } });
+  $('#ttundo').addEventListener('click', ttUndo);
+  if (TT.phase === 'draw') ttDrawTeams(); else { ttPaint(); if (TT.over) ttEnd(); else ttBar(); }
 }
-function shPaint(){
-  const g = $('#shgrid'), byPos = [];
-  SH.tiles.forEach((t, i) => byPos[t.ri * SH.cols.length + t.ci] = i);
-  g.innerHTML = byPos.map(i => { const t = SH.tiles[i]; return `<button type="button" data-t="${i}" ${t.used ? 'disabled' : ''}>${t.used ? '' : t.pts}</button>`; }).join('');
-  g.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => shOpen(+b.dataset.t)));
-  sbPaint(SH.sb, SH.cur);
-  $('#shteams').innerHTML = SH.teams.map((t, i) => `<div class="shteam ${i === SH.turn ? 'on' : ''}" style="--c:${t.c}"><span class="em">${t.e}</span><span class="nm">${esc(t.n)}<small>${i === SH.turn ? '▶ Your turn to choose!' : t.m.length ? t.m.length + ' players' : ''}</small></span><span class="sc">${t.pts}</span></div>`).join('');
+function ttPaint(newT){
+  if (!$('#ttcols')) return;
+  const cap = Math.max(TT.R + 2, ...TT.teams.map(t => t.h.length + 1)), top = Math.max(...TT.teams.map(t => t.h.length));
+  $('#ttcols').innerHTML = TT.teams.map((t, i) => `<div class="ttcol${i === TT.turn && TT.phase === 'play' && !TT.over ? ' on' : ''}" style="--c:${t.c};--cap:${cap}">
+    <div class="tower"><div class="stack">${t.h.map((g, k) => `<i class="${g === 2 ? 'g' : g === 3 ? 's' : ''}${newT === i && k === t.h.length - 1 ? ' new' : ''}"></i>`).join('')}${top && t.h.length === top ? '<span class="crown">👑</span>' : ''}</div><div class="base"></div></div>
+    <div class="ttban"><div class="hd"><span class="em">${t.e}</span><b>${esc(t.n)}</b><span class="sc">${t.h.length}</span></div>
+      <div class="mem">${t.m.map(n => { const x = TT.sb[n]; return `<span class="${n === TT.cur ? 'cur' : ''}">${esc(n)}${x && x.s ? `<em>★${x.s}</em>` : ''}${x && x.ch ? '🚀' : ''}</span>`; }).join('') || '<span class="vol">🙋 volunteers</span>'}</div></div></div>`).join('');
+  $('#ttrd').innerHTML = TT.phase === 'play' ? `Round <b>${Math.min(TT.round, TT.R)}</b> / ${TT.R}` : '';
+  $('#ttinfo').innerHTML = TT.phase !== 'play' ? '' : (TT.asked ? `✅ <b>${TT.right}/${TT.asked}</b> good answers<br>` : '') + `⭐ ${sbTot(TT.sb)} stars for the class`;
 }
-function shWho(team, d){
-  if (!team.m.length) return null;
-  const sc = n => (SH.played[n] || 0) * 10 + Math.abs((lvOf(n) || 2) - d) * 3 + Math.random() * 2;
-  return team.m.slice().sort((a, b) => sc(a) - sc(b))[0];
+// Tirage au sort des équipes, sous les yeux des élèves
+function ttDrawTeams(){
+  ttPaint(); TT.teams.forEach(t => t.view = []);
+  const all = TT.teams.flatMap((t, i) => t.m.map(n => ({n, i})));
+  $('#ttcols').querySelectorAll('.mem').forEach(m => m.innerHTML = '');
+  const pl = $('#ttpool'); pl.hidden = false;
+  pl.innerHTML = `<h2>🎲 Team draw!</h2><p>Who will be in your team? Let's find out…</p><div class="cloud">${shuffle(all.map(x => x.n)).map(n => `<span data-n="${esc(n)}">${esc(n)}</span>`).join('')}</div>
+    <div class="gxbtns"><button type="button" class="go" id="ttmix" data-p>🎲 Make the teams!</button></div>`;
+  $('#ttwho').innerHTML = `<div><div class="lb">Team draw</div><div class="nm">${all.length} players</div></div>`; $('#ttact').innerHTML = '';
+  $('#ttmix').addEventListener('click', async () => {
+    $('#ttmix').closest('.gxbtns').innerHTML = ''; busy = true;
+    const order = shuffle(all.slice()), chips = () => [...pl.querySelectorAll('.cloud span:not(.out)')];
+    for (const a of order) {
+      for (let k = 0; k < 4; k++) { const c = pick(chips()); if (!c) break; c.classList.add('hl'); await wait(45); c.classList.remove('hl'); }
+      if (!document.body.contains(pl)) { busy = false; return; }
+      const c = pl.querySelector(`.cloud span[data-n="${CSS.escape(a.n)}"]`); c.classList.add('hl'); await wait(160); c.classList.add('out'); setTimeout(() => { c.style.display = 'none'; }, 300);
+      const col = $('#ttcols').children[a.i], m = col.querySelector('.mem');
+      m.insertAdjacentHTML('beforeend', `<span class="pop">${esc(a.n)}</span>`); col.classList.remove('flash'); void col.offsetWidth; col.classList.add('flash');
+      blip(520 + a.i * 90); await wait(140);
+    }
+    busy = false; if (!document.body.contains(pl)) return;
+    pl.innerHTML = `<h2>The teams are ready! 🎉</h2><div class="gxbtns"><button type="button" id="ttagain">🔀 Shuffle again</button><button type="button" class="go" id="ttgo" data-p>▶ Let's play!</button></div>`;
+    $('#ttagain').addEventListener('click', () => { TT.teams = makeTeams(TT.teams.length); ttDrawTeams(); });
+    $('#ttgo').addEventListener('click', () => { pl.hidden = true; TT.phase = 'play'; ttPaint(); ttBar(); });
+  });
 }
-function shOpen(i){
-  const t = SH.tiles[i], team = SH.teams[SH.turn], ov = $('#shov');
-  if (!t.q) t.q = take(SH.pools[t.ci], t.d);
-  const go = () => {
-    const who = shWho(team, t.d), pts = t.pts * (t.dbl ? 2 : 1); SH.cur = who; sbPaint(SH.sb, who);
-    askCard(ov, {q: t.q, double: t.dbl, pts, who: `${team.e} ${esc(team.n)}${who ? ' · 🎤 ' + esc(who) : ''}`, timer: SH.timer ? Math.round(SH.timer * (who && lvOf(who) === 1 ? 1.5 : 1)) : 0,
-      onSkip: () => { t.q = take(SH.pools[t.ci], t.d); go(); },
-      onJudge: ok => {
-        SH.hist.push(JSON.stringify({tiles: SH.tiles.map(x => x.used), pts: SH.teams.map(x => x.pts), turn: SH.turn, played: SH.played, sb: SH.sb, ad: adSnap()}));
-        t.used = true; if (who) { SH.played[who] = (SH.played[who] || 0) + 1; adJudge(who, ok, false); sbAdd(SH.sb, who, ok, false); sbPaint(SH.sb, who, ok ? who : null); }
-        const fin = () => { SH.cur = null; SH.turn = (SH.turn + 1) % SH.teams.length; ov.hidden = true; shPaint(); if (SH.tiles.every(x => x.used)) { SH.over = true; shEnd(); } };
-        if (ok) { team.pts += pts; $('#gxBtns').innerHTML = `<button type="button" class="go" id="shnext" data-p>+${pts} for ${esc(team.n)}! ➡</button>`; $('#shnext').addEventListener('click', fin, {once: true}); return; }
-        const others = SH.teams.filter(x => x !== team);
-        $('#gxBtns').innerHTML = `<div class="shsteal">🕵️ Steal! Another team can answer:${others.map(x => `<button type="button" style="--c:${x.c}" data-s="${SH.teams.indexOf(x)}">${x.e} ${esc(x.n)} +${pts}</button>`).join('')}<button type="button" class="sm" id="shnone" data-p>Nobody ➡</button></div>`;
-        $('#gxBtns').querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { SH.teams[+b.dataset.s].pts += pts; fin(); }, {once: true}));
-        $('#shnone').addEventListener('click', fin, {once: true});
-      }});
-  };
-  if (t.dbl) { bigCard(ov, `<div class="em">⭐</div><h2>Double points!</h2><p>This question is worth <b>${t.pts * 2}</b> points for ${team.e} ${esc(team.n)}!</p><div class="gxbtns"><button type="button" class="go" id="shgo" data-p>Let's go! ➡</button></div>`); $('#shgo').addEventListener('click', go, {once: true}); }
-  else go();
+function ttBar(){
+  TT.cur = null; ttPaint();
+  const t = TT.teams[TT.turn];
+  $('#ttwho').innerHTML = `<div><div class="lb">${t.e} Team ${esc(t.n)}</div><div class="nm">${t.m.length ? '?' : 'A volunteer!'}</div></div>`;
+  $('#ttact').innerHTML = `<button type="button" id="ttnext" data-p style="background:${t.c};box-shadow:0 5px 0 rgba(0,0,0,.35);color:#14213d">🎯 Draw a player</button>`;
+  $('#ttnext').addEventListener('click', ttPick);
 }
-function shUndo(){
-  if (!SH.hist.length) return;
-  const s = JSON.parse(SH.hist.pop()); s.tiles.forEach((u, i) => SH.tiles[i].used = u); s.pts.forEach((p, i) => SH.teams[i].pts = p); SH.turn = s.turn; SH.played = s.played; SH.over = false; if (s.sb) SH.sb = s.sb; adLoad(s.ad); SH.cur = null;
-  stopClock(); $('#shov').hidden = true; shPaint();
+async function ttPick(){
+  if (busy) return; busy = true; $('#ttact').innerHTML = '';
+  const t = TT.teams[TT.turn];
+  if (t.m.length) {
+    const lo = Math.min(...t.m.map(n => TT.played[n] || 0)), cand = t.m.filter(n => (TT.played[n] || 0) === lo && n !== TT.last);
+    const who = pick(cand.length ? cand : t.m.filter(n => (TT.played[n] || 0) === lo)), nm = $('#ttwho .nm'); nm.classList.add('spin');
+    for (let i = 0; i < 14; i++) { nm.textContent = pick(t.m); await wait(50 + i * 9); }
+    busy = false; if (!document.body.contains(nm)) return;
+    TT.cur = who; TT.last = who; nm.textContent = who; nm.classList.remove('spin'); $('#ttwho .lb').textContent = `${t.e} Your turn!`; ttPaint(); await wait(450);
+  } else { TT.cur = null; busy = false; }
+  if ($('#ttov')) ttAsk();
 }
-function shEnd(){
-  const ov = $('#shov'), rk = SH.teams.slice().sort((a, b) => b.pts - a.pts), top = rk[0], tie = rk[1] && rk[1].pts === top.pts;
+function ttAsk(){
+  const t = TT.teams[TT.turn], ov = $('#ttov'), nx = nextLv(TT.cur), q = take(TT.pool, nx.L); if (!q) return;
+  askCard(ov, {q, ch: nx.ch, who: `${t.e} ${esc(t.n)}${TT.cur ? ' · 🎤 ' + esc(TT.cur) : ''}`, timer: TT.timer ? Math.round(TT.timer * (TT.cur && lvOf(TT.cur) === 1 ? 1.5 : 1)) : 0, absent: !!TT.cur,
+    onSkip: ttAsk,
+    onAbsent: () => { const n = TT.cur; t.m = t.m.filter(x => x !== n); delete TT.sb[n]; TT.cur = null; ov.hidden = true; ttBar(); ttPick(); },
+    onJudge: ok => {
+      TT.hist.push(JSON.stringify({teams: TT.teams, turn: TT.turn, round: TT.round, played: TT.played, sb: TT.sb, asked: TT.asked, right: TT.right, ad: adSnap()})); if (TT.hist.length > 30) TT.hist.shift();
+      TT.asked++; if (ok) TT.right++;
+      if (TT.cur) { TT.played[TT.cur] = (TT.played[TT.cur] || 0) + 1; adJudge(TT.cur, ok, nx.ch); sbAdd(TT.sb, TT.cur, ok, nx.ch); }
+      const ti = TT.turn, fin = (bt, g) => { if (bt >= 0) { for (let k = 0; k < g; k++) TT.teams[bt].h.push(g === 2 ? 2 : bt === ti ? 1 : 3); }
+        ov.hidden = true; TT.cur = null; ttPaint(bt); if (bt >= 0) blip(780);
+        TT.turn = (TT.turn + 1) % TT.teams.length; if (!TT.turn) TT.round++;
+        setTimeout(() => { if (!$('#ttov')) return; if (TT.round > TT.R) { TT.over = true; ttEnd(); } else ttBar(); }, bt >= 0 ? 700 : 100); };
+      if (ok) { const g = nx.ch ? 2 : 1; $('#gxBtns').innerHTML = `<button type="button" class="go" id="ttok" data-p style="background:${t.c};color:#14213d">🧱 +${g} block${g > 1 ? 's' : ''} for ${esc(t.n)}! ➡</button>`; $('#ttok').addEventListener('click', () => fin(ti, g), {once: true}); return; }
+      const others = TT.teams.filter(x => x !== t);
+      $('#gxBtns').innerHTML = `<div class="shsteal">🕵️ Steal! Another team can answer:${others.map(x => `<button type="button" style="--c:${x.c}" data-s="${TT.teams.indexOf(x)}">${x.e} ${esc(x.n)} +1</button>`).join('')}<button type="button" class="sm" id="ttnone" data-p>Nobody ➡</button></div>`;
+      $('#gxBtns').querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => fin(+b.dataset.s, 1), {once: true}));
+      $('#ttnone').addEventListener('click', () => fin(-1, 0), {once: true});
+    }});
+}
+function ttUndo(){
+  if (busy || !TT.hist.length || TT.phase !== 'play') return;
+  const s = JSON.parse(TT.hist.pop()); Object.assign(TT, {teams: s.teams, turn: s.turn, round: s.round, played: s.played, sb: s.sb, asked: s.asked, right: s.right, over: false, cur: null}); adLoad(s.ad);
+  stopClock(); $('#ttov').hidden = true; ttBar();
+}
+function ttEnd(){
+  const ov = $('#ttov'); if (!ov) return; TT.cur = null; ttPaint(); $('#ttact').innerHTML = ''; $('#ttwho').innerHTML = '<div><div class="lb">Game over</div><div class="nm">🏆</div></div>';
+  const rk = TT.teams.slice().sort((a, b) => b.h.length - a.h.length), top = rk[0], tie = rk[1] && rk[1].h.length === top.h.length;
   if (SFX) SFX('bigben-court');
-  bigCard(ov, `<div class="em">🏆</div><h2>${tie ? 'It\'s a tie!' : `${top.e} ${esc(top.n)} wins!`}</h2><p>${tie ? 'What a show! Everybody played really well.' : `Congratulations, Team ${esc(top.n)}: ${top.pts} points!`}</p>
-    <div class="gxpod">${rk.map((t, i) => `<div style="box-shadow:0 3px 0 ${t.c}">${['🥇', '🥈', '🥉', '4.', '5.', '6.'][i]} ${t.e} ${esc(t.n)} · ${t.pts}</div>`).join('')}</div>${sbEnd(SH.sb)}
-    <div class="gxbtns"><button type="button" id="shback">↩ Back to the board</button><button type="button" class="go" id="shmenu">🎲 Back to the games</button></div>`);
-  $('#shback').addEventListener('click', () => { ov.hidden = true; });
-  $('#shmenu').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
+  bigCard(ov, `<div class="em">🏆</div><h2>${tie ? 'It\'s a tie!' : `${top.e} Team ${esc(top.n)} wins!`}</h2><p>${tie ? 'What a battle! Well done, everybody.' : `The tallest tower: ${top.h.length} blocks!`}</p>
+    <div class="gxpod">${rk.map((t, i) => `<div style="box-shadow:0 3px 0 ${t.c}">${['🥇', '🥈', '🥉', '4.', '5.', '6.'][i]} ${t.e} ${esc(t.n)} · ${t.h.length} 🧱</div>`).join('')}</div>${sbEnd(TT.sb)}
+    <div class="gxbtns"><button type="button" id="ttback">👀 See the towers</button><button type="button" class="go" id="ttmenu">🎲 Back to the games</button></div>`);
+  $('#ttback').addEventListener('click', () => { ov.hidden = true; });
+  $('#ttmenu').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
 }
 
 /* ================= The Time Machine (les temps) ================= */
@@ -1199,7 +1275,7 @@ addEventListener('keydown', e => {
 });
 window.CG = {show(ctx, h){
   ({B, $, esc, store, renderNav, toggleFull, SFX, GQ} = ctx);
-  const go = () => h === 'jeux-route66' ? road() : h === 'jeux-show' ? show() : h === 'jeux-time' ? timeView() : hub();
+  const go = () => h === 'jeux-route66' ? road() : h === 'jeux-show' ? ttView() : h === 'jeux-time' ? timeView() : hub();
   if (!isProf()) gate(go); else go();
 }};
 })();
