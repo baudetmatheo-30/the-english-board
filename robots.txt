@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://baudetmatheo-30.github.io/the-english-board/sitemap.xml
+Sitemap: https://the-english-board.forge.apps.education.fr/the-english-board/sitemap.xml
