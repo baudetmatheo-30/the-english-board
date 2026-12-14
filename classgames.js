@@ -27,7 +27,7 @@ const css = `
 .cgsrc label{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:15px}
 .cgsrc label:has(input:checked){border-color:#14213d;box-shadow:inset 0 0 0 1px #14213d}
 .cgsrc input{width:19px;height:19px;accent-color:#14213d}.cgsrc small{color:var(--soft);margin-left:auto;white-space:nowrap}
-.cggames{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:820px){.cggames{grid-template-columns:1fr}}
+.cggames{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .cggame{border-radius:24px;overflow:hidden;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
 .cggame .art{height:150px;position:relative;overflow:hidden}.cggame .art svg{width:100%;height:100%;display:block}
 .cggame .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -80,7 +80,7 @@ const css = `
 .gxbig h2{font-size:clamp(32px,4.2vw,58px);margin:10px 0;color:#14213d}.gxbig p{font-size:clamp(18px,1.9vw,25px);margin:6px 0;color:#4a4036}
 .gxbig .gxbtns{justify-content:center}
 .gxpod{display:flex;justify-content:center;gap:12px;margin:18px 0 4px;flex-wrap:wrap}
-.gxpod div{background:#fff;border-radius:16px;padding:10px 18px;font-size:clamp(17px,1.9vw,25px);font-weight:800;box-shadow:0 3px 0 #eadfca}
+.gxpod div{background:#fff;border-radius:16px;padding:10px 18px;font-size:clamp(17px,1.9vw,25px);font-weight:800;color:#1d2440;box-shadow:0 3px 0 #eadfca}
 .gxdie{width:66px;height:66px;flex:none;border-radius:16px;background:linear-gradient(#fff,#f1ece2);box-shadow:inset 0 -4px 0 #ddd3c2,0 8px 16px -6px rgba(0,0,0,.35);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px}
 .gxdie i{width:11px;height:11px;border-radius:50%;background:#14213d;place-self:center;visibility:hidden}
 .gxdie.roll{animation:gxroll .14s linear infinite}@keyframes gxroll{50%{transform:rotate(14deg) scale(1.07)}}
@@ -128,6 +128,40 @@ const css = `
 .shsteal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-weight:700;color:#5b4b3a;font-size:18px}
 .shsteal button{font-size:17px;border:0;border-radius:99px;padding:8px 16px;color:#fff;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .shdouble{display:inline-block;margin-left:10px;background:#ffb703;color:#14213d;padding:3px 10px;border-radius:8px;font-weight:800;font-size:15px;animation:gxpop .4s}
+/* ---- The Time Machine ---- */
+.tm{background:radial-gradient(ellipse at 28% 18%,#2d2a78 0,#151542 45%,#070819 100%);color:#fff}
+.tm::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1.4px 1.4px at 12% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 32% 70%,#fff 50%,transparent),radial-gradient(1.6px 1.6px at 58% 14%,#fff 50%,transparent),radial-gradient(1px 1px at 78% 48%,#fff 50%,transparent),radial-gradient(1.3px 1.3px at 90% 80%,#fff 50%,transparent),radial-gradient(1px 1px at 44% 42%,#cfd6ff 50%,transparent),radial-gradient(1.2px 1.2px at 6% 62%,#cfd6ff 50%,transparent),radial-gradient(1px 1px at 68% 88%,#fff 50%,transparent);background-size:420px 300px}
+.tm .gxtop{background:rgba(7,8,25,.65);backdrop-filter:blur(6px)}
+.tmpar{display:flex;align-items:center;gap:4px;margin-left:14px;font-weight:800;font-size:14px;color:#ffb3b3}.tmpar span{margin-right:6px}
+.tmpar i{width:16px;height:12px;border-radius:3px;background:rgba(255,255,255,.12)}.tmpar i.on{background:#ff4d6d;box-shadow:0 0 10px #ff4d6d}
+.tmstage{position:relative;min-height:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:2vw;align-items:center;padding:1.5vh 3vw}
+.tmmach{height:100%;min-height:0;display:grid;place-items:center;--spd:6s}.tmmach svg{width:100%;height:100%;max-height:52vh;filter:drop-shadow(0 0 30px rgba(120,130,255,.35))}
+.tmh2{animation:tmspin var(--spd) linear infinite}.tmh1{animation:tmspin calc(var(--spd) * 12) linear infinite}
+.tmg1 path{animation:tmspin 14s linear infinite;transform-box:fill-box;transform-origin:center}.tmg2 path{animation:tmspin 11s linear infinite reverse;transform-box:fill-box;transform-origin:center}
+@keyframes tmspin{to{transform:rotate(360deg)}}
+.tmmach.warp{--spd:.25s}.tmmach.warp svg{filter:drop-shadow(0 0 60px #fff)}
+.gx.shake{animation:tmshake .12s linear infinite}@keyframes tmshake{25%{transform:translate(3px,-2px)}75%{transform:translate(-3px,2px)}}
+.tmflash{position:absolute;inset:0;background:#fff;z-index:9;animation:tmflash .9s ease-out forwards;pointer-events:none}@keyframes tmflash{to{opacity:0}}
+.tmcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4vw;height:100%;max-height:56vh}
+.tmcell{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 10px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);min-height:0}
+.tmcell b{font:800 clamp(14px,1.35vw,20px)/1.1 system-ui,sans-serif;color:var(--c);text-align:center;text-shadow:0 0 14px color-mix(in srgb,var(--c) 60%,transparent)}
+.tmcell .bat{flex:1;width:min(90px,70%);display:flex;flex-direction:column-reverse;gap:6px;padding:8px;border-radius:16px;border:3px solid color-mix(in srgb,var(--c) 55%,#fff 0%);background:rgba(0,0,0,.3);position:relative;min-height:0}
+.tmcell .bat::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:34%;height:7px;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--c) 55%,#fff 0%)}
+.tmcell .bat i{flex:1;border-radius:8px;background:rgba(255,255,255,.06);transition:background .5s,box-shadow .5s}
+.tmcell .bat i.on{background:var(--c);box-shadow:0 0 16px var(--c),inset 0 2px 0 rgba(255,255,255,.4)}
+.tmcell span{font-weight:800;font-size:clamp(14px,1.3vw,18px);color:#cfd6ff}
+.tmcell.full{background:color-mix(in srgb,var(--c) 18%,transparent);border-color:var(--c);box-shadow:0 0 30px -6px var(--c)}
+.tmline{padding:0 3vw 4px}.tmline svg{width:100%;height:clamp(64px,10vh,100px);display:block;font-family:system-ui,sans-serif}
+.tmbar{background:rgba(255,250,240,.97)}
+.tmtag{font:800 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-radius:99px;color:#14213d;margin-right:6px}
+.tmgain{font-weight:800;font-size:20px;padding:8px 16px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,#fff);color:#14213d;border:2px solid var(--c)}.tmgain.bad{--c:#ff4d6d}
+.tmk{font-weight:800;font-size:22px!important;margin:0!important}.tmsent{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.6vw,34px)!important;color:#14213d!important}.tmsent u{text-decoration:none;background:color-mix(in srgb,var(--c) 35%,transparent);padding:0 .15em;border-radius:6px}
+.cgpacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:16px}
+.cgpack{position:relative;border-radius:20px;overflow:hidden;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;color:#fff;background:#222 center/cover}
+.cgpack::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0,rgba(10,10,25,.85) 80%)}
+.cgpack>*{position:relative}.cgpack small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;opacity:.85}.cgpack b{font-family:Fraunces,Georgia,serif;font-size:24px}
+.cgpack button{margin-top:8px;align-self:flex-start;min-height:38px;padding:6px 14px;font-size:15px;border:0;border-radius:99px;background:#fff;color:#14213d}
+.sh.themed .shgrid button{background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 75%,#2a1840),#22122f)}
 `;
 document.head.insertAdjacentHTML('beforeend', '<style>' + css + '</style>');
 
@@ -259,15 +293,105 @@ function verbQs(){
   }));
   return out;
 }
+/* ---------- Les temps : présent simple, présent be + -ing, prétérit, present perfect ---------- */
+const TN = {pret: ['Preterit', '#ff6b6b'], pp: ['Present perfect', '#f7b801'], ps: ['Present simple', '#2ec4b6'], pc: ['Present -ing', '#a66cff']};
+const TNK = ['pret', 'pp', 'ps', 'pc'];
+const TNW = {pret: 'Action terminée et datée dans le passé (yesterday, ago, in 1962…) → prétérit.', pp: 'Lien entre le passé et maintenant : bilan, expérience, since / for / ever / never → present perfect (have + participe passé).',
+  ps: 'Habitude ou vérité générale (every day, usually, often…) → présent simple.', pc: 'Action en cours, en ce moment (now, look!, at the moment) → présent be + -ing.'};
+const R = (s, tn, d = 1) => ({k: 'mcq', q: `Which tense is it? « ${s} »`, c: TNK.map(k => TN[k][0]), a: TNK.indexOf(tn), tc: TNK.map(k => TN[k][1]), w: TNW[tn], tn, d});
+const MT = (tn, q, c, w, d = 1) => Object.assign(M(q, c, w || TNW[tn], d), {tn});
+const OT = (tn, q, ans, w, d = 3) => Object.assign(O(q, ans, w || TNW[tn], d), {tn});
+const TENSES = [
+  R('Marilyn Monroe became an icon in the 1950s.', 'pret'), R('Good American has changed the fashion industry.', 'pp'), R('Many influencers post filtered photos every day.', 'ps'),
+  R('Look! The models are walking on the catwalk.', 'pc'), R('Timothée Chalamet has starred in many blockbusters.', 'pp'), R('Agents rejected him because he was too skinny.', 'pret'),
+  R('Teenagers often compare themselves to influencers.', 'ps'), R('Right now, brands are featuring more diverse models.', 'pc'), R('In 2016, Ashley Graham appeared on the cover of a famous magazine.', 'pret', 2),
+  R('Beauty standards have evolved since the 1950s.', 'pp', 2), R('At the moment, I am writing my article for Teen Vogue.', 'pc'), R('She doesn\'t wear make-up at school.', 'ps', 2),
+  R('Have you ever felt self-conscious about your body?', 'pp', 2), R('Did Marilyn Monroe dye her hair?', 'pret', 2), R('What are you doing on your phone?', 'pc', 2), R('Billie Eilish has never followed beauty standards.', 'pp', 2),
+  MT('pp', 'Which word goes with the present perfect?', ['since', 'yesterday', 'ago', 'last year']), MT('pret', 'Which word goes with the preterit?', ['ago', 'since', 'ever', 'already']),
+  MT('pc', 'Which words go with the present -ing?', ['right now', 'every day', 'usually', 'never']), MT('ps', 'Which words go with the present simple?', ['every day', 'right now', 'at the moment', 'yesterday']),
+  MT('pret', 'Yesterday, Khloé Kardashian ___ a new campaign.', ['launched', 'launches', 'has launched', 'is launching']), MT('pc', 'Look! She ___ a selfie.', ['is taking', 'takes', 'took', 'has taken']),
+  MT('ps', 'Influencers ___ photos on Instagram every day.', ['post', 'are posting', 'posted', 'have posted']), MT('pp', 'Good American ___ an inclusive brand since 2016.', ['has been', 'was', 'is', 'is being']),
+  MT('pret', 'Marilyn Monroe ___ in 1962.', ['died', 'has died', 'dies', 'is dying']), MT('ps', 'She ___ make-up every morning.', ['wears', 'is wearing', 'wore', 'has worn']),
+  MT('pc', 'Shh! The teacher ___ .', ['is talking', 'talks', 'talked', 'has talked']), MT('pp', 'I ___ this video three times!', ['have watched', 'watched', 'watch', 'am watching'], null, 2),
+  MT('pret', 'Timothée Chalamet ___ in « Dune » in 2021.', ['starred', 'has starred', 'stars', 'is starring'], null, 2), MT('pp', 'So far, he ___ in several blockbusters.', ['has starred', 'starred', 'stars', 'is starring'], null, 2),
+  MT('pp', 'Have you ever ___ self-conscious about your body?', ['felt', 'feel', 'feeling', 'fell'], null, 2), MT('pp', 'Ashley Graham ___ a model for more than 20 years.', ['has been', 'is', 'was', 'is being'], null, 2),
+  MT('pret', 'Two years ago, the campaign ___ a lot of reactions.', ['caused', 'has caused', 'causes', 'is causing'], null, 2), MT('pp', 'Beauty standards ___ a lot over the last decades.', ['have changed', 'changed', 'change', 'are changing'], null, 2),
+  MT('ps', 'She doesn\'t ___ filters on her photos.', ['use', 'uses', 'using', 'used'], null, 2), MT('pret', 'Did Marilyn Monroe ___ in many films?', ['act', 'acted', 'acting', 'acts'], null, 2),
+  MT('pp', 'He ___ given up: he still wants big roles.', ['hasn\'t', 'didn\'t', 'doesn\'t', 'isn\'t'], null, 2), MT('pp', 'She has been a model ___ 2001.', ['since', 'for', 'ago', 'during'], null, 2),
+  MT('pp', 'She has been a model ___ more than 20 years.', ['for', 'since', 'ago', 'from'], null, 2), MT('pret', 'He became famous seven years ___ .', ['ago', 'since', 'for', 'before'], null, 2),
+  MT('pp', 'She has ___ an article about body image.', ['written', 'wrote', 'writed', 'writing'], null, 2), MT('pc', 'Why ___ you ___ ? It\'s a nice photo!', ['are … laughing', 'do … laugh', 'did … laugh', 'have … laughed'], null, 2),
+  MT('ps', 'How often ___ you ___ selfies?', ['do … take', 'are … taking', 'did … take', 'have … taken'], null, 2),
+  MT('pp', 'Why the present perfect in « Beauty standards have changed »?', ['It links the past and now: we see the result today', 'The action is finished and dated', 'It\'s a habit', 'It\'s happening right now'], null, 3),
+  MT('pret', 'Why the preterit in « Marilyn Monroe died in 1962 »?', ['The action is finished and dated in the past', 'It links the past and now', 'It\'s a habit', 'It\'s happening right now'], null, 3),
+  MT('pc', 'Why the present -ing in « She is posting a selfie right now »?', ['The action is happening at the moment', 'It\'s a habit', 'The action is finished', 'It started in the past and continues'], null, 3),
+  MT('ps', 'Why the present simple in « Influencers post every day »?', ['It\'s a habit / a general truth', 'It\'s happening right now', 'It\'s finished and dated', 'It links the past and now'], null, 3),
+  OT('pp', 'Present perfect: « Brands (become) more inclusive. »', 'Brands have become more inclusive.', null, 2), OT('pret', 'Preterit: « Marilyn Monroe (be) an icon in the 1950s. »', 'Marilyn Monroe was an icon in the 1950s.', null, 2),
+  OT('pp', 'Present perfect: « Billie Eilish (wear) baggy clothes for years. »', 'Billie Eilish has worn baggy clothes for years.'), OT('pc', 'Present -ing: « Look! He (wear) a suit. »', 'Look! He is wearing a suit.', null, 2),
+  OT('pret', 'Spot and fix the mistake: « Yesterday, I have seen a filtered photo. »', 'Yesterday, I saw a filtered photo.'), OT('ps', 'Spot and fix the mistake: « She is wearing make-up every day. »', 'She wears make-up every day.'),
+  OT('pp', 'Spot and fix the mistake: « Since 2016, Good American defies beauty standards. »', 'Since 2016, Good American has defied beauty standards.'), OT('pc', 'Spot and fix the mistake: « Look! He wear a suit. »', 'Look! He is wearing a suit.', null, 2),
+  OT('pret', 'Spot and fix the mistake: « When he was young, agents have rejected him. »', 'When he was young, agents rejected him.'), OT('pp', 'Spot and fix the mistake: « I know her since 2020. »', 'I have known her since 2020.'),
+  OT('ps', 'Spot and fix the mistake: « Teenagers compares themselves to influencers. »', 'Teenagers compare themselves to influencers.', null, 2),
+  OT('pp', 'Translate: « Elle est mannequin depuis 10 ans. »', 'She has been a model for 10 years.'), OT('pret', 'Translate: « Il y a 70 ans, Marilyn Monroe était une icône. »', '70 years ago, Marilyn Monroe was an icon.'),
+  OT('pc', 'Translate: « Regarde ! Elle porte une robe rouge. »', 'Look! She is wearing a red dress.'), OT('ps', 'Translate: « Les influenceurs retouchent souvent leurs photos. »', 'Influencers often retouch their photos.'),
+  OT('pret', 'Ask the question: « Marilyn Monroe dyed her hair. » → Did…?', 'Did Marilyn Monroe dye her hair?', null, 2), OT('pp', 'Make it negative: « He has given up. »', 'He hasn\'t given up.', null, 2),
+];
+/* ---------- Packs de séquence ---------- */
+const LESSON_EB = [
+  M('Inner beauty is about…', ['your personality and kindness', 'your face and your body', 'your clothes', 'your hair']),
+  M('Outer beauty is about…', ['the body and the face', 'kindness', 'personality', 'friendship']),
+  T('In the video « What\'s Beautiful About You? », most people talk about their body and their face.', false, 'Non : ils parlent surtout de beauté intérieure (inner beauty).'),
+  M('Good American is…', ['an inclusive fashion brand', 'a TV show', 'a magazine', 'a movie']),
+  M('Good American was founded by Emma Grede and…', ['Khloé Kardashian', 'Kim Kardashian', 'Ashley Graham', 'Billie Eilish'], null, 2),
+  M('Good American worked with which brand on a major collaboration?', ['Zara', 'Nike', 'Gucci', 'Adidas'], null, 2),
+  M('In the Good American campaign, the models have…', ['different body shapes, heights and skin colors', 'exactly the same body', 'the same height', 'the same skin color']),
+  M('Curve models are also called…', ['plus-size models', 'skinny models', 'role models', 'top models'], null, 2),
+  M('The brand wants people to feel confident instead of…', ['self-conscious', 'proud', 'happy', 'beautiful'], null, 2),
+  O('Complete: « By showing this range of bodies, Good American ___ traditional beauty standards. »', 'defies (to defy = défier, aller contre)', null, 3),
+  M('« By doing this, the brand redefines beauty. » « By doing this » means…', ['En faisant cela', 'Malgré cela', 'Avant cela', 'À cause de cela'], null, 2),
+  M('Marilyn Monroe was an icon of the…', ['1950s', '1990s', '1920s', '2010s']),
+  M('Lana Del Rey and Michelle Williams copied Marilyn Monroe because of her…', ['timeless beauty and iconic style', 'cooking', 'sense of humor', 'music'], null, 2),
+  M('Being iconic means…', ['lasting through generations', 'being famous for one day', 'being skinny', 'being rich'], null, 2),
+  O('Why is Marilyn Monroe still an icon today?', 'Because of her timeless beauty and iconic style: she still defines beauty standards in the USA.', null, 3),
+  M('At the beginning of his career, Timothée Chalamet was considered too…', ['skinny', 'tall', 'old', 'loud']),
+  M('Agents repeatedly ___ Timothée Chalamet for big action roles.', ['rejected', 'hired', 'paid', 'chose'], null, 2),
+  M('Today, Timothée Chalamet has starred in blockbusters like…', ['Dune', 'Titanic', 'Frozen', 'Jaws'], null, 2),
+  M('« Despite » means…', ['malgré', 'grâce à', 'parce que', 'depuis'], null, 2),
+  M('« Although this was discouraging, he decided to try other films. » « Although » means…', ['bien que', 'parce que', 'donc', 'ensuite'], null, 3),
+  M('Ashley Graham is a famous…', ['plus-size model', 'singer', 'politician', 'tennis player']),
+  M('Billie Eilish is a…', ['singer', 'model', 'politician', 'tennis player']),
+  M('Filtered and retouched photos can hurt teenagers\'…', ['self-esteem', 'eyes', 'grades', 'phones'], null, 2),
+  M('« To embrace your body » means…', ['to accept it fully', 'to hide it', 'to change it', 'to forget it'], null, 2),
+  M('On social media, a troll is someone who…', ['harasses people online', 'takes nice photos', 'sells clothes', 'helps people'], null, 2),
+  T('Beauty standards are the same in every period of history.', false, 'Non : ils changent selon les époques (1950s ≠ today).'),
+  T('An inclusive brand shows only one type of body.', false, 'Non : inclusive = qui inclut tout le monde, tous les corps.', 2),
+  M('The final task is an article for…', ['Teen Vogue', 'The Guardian', 'National Geographic', 'Time']),
+  M('For the final task, you write at least…', ['100 words', '10 words', '1,000 words', '50 words']),
+  O('Give 3 words to describe a beauty standard in the USA.', 'e.g. skinny · fair skin · flawless · blond · natural look', null, 2),
+  O('Give the opposite of « self-confident ».', 'insecure / self-conscious', null, 2),
+  O('Translate: « Elle défie les standards de beauté traditionnels. »', 'She defies traditional beauty standards.', null, 3),
+  O('Translate: « Les marques devraient montrer une plus grande diversité de corps. »', 'Brands should feature a wider range of bodies.', null, 3),
+];
+const SPEAK_EB = [
+  [1, 'Name 3 words to describe someone\'s appearance.'], [1, 'Say one thing you like about yourself (inner beauty!).'], [1, 'Name 2 celebrities we studied in this sequence.'],
+  [2, 'Describe Marilyn Monroe\'s style in 2 sentences.'], [2, 'What is inner beauty? Give an example.'], [2, 'Is social media good or bad for self-esteem? Give 1 argument.'],
+  [2, 'Describe the Good American campaign in 2 sentences.'], [2, 'Name 2 things that make a person feel self-conscious.'],
+  [3, 'Tell Timothée Chalamet\'s story in 3 sentences (preterit + present perfect).'], [3, 'Have beauty standards changed? Why? (use the present perfect!)'],
+  [3, 'Give advice to a teenager who feels self-conscious ("You should…").'], [3, 'Pitch your Teen Vogue article: what is your title and your main idea?'],
+].map(([d, q]) => ({k: 'speak', q, d}));
+const PACKS = [{id: 'everybody', titre: '#everyBODY', sous: 'Beauty standards in the USA', classe: '2nde', couleur: '#e0607f', photo: 'documents/beauty/good-american.jpg',
+  src: ['seq:everybody:lesson', 'vocab:everybody', 'tenses', 'seq:everybody:speak'], lesson: LESSON_EB, speak: SPEAK_EB}];
 function sources(){
   const S = [];
   S.push({id: 'usa', g: 'Tous niveaux', l: '🗽 Culture : USA & Route 66', c: 'USA', get: () => USA});
   S.push({id: 'speak', g: 'Tous niveaux', l: '🎤 Défis à l\'oral (tu valides ✓ ou ✗)', c: 'Speaking', get: () => SPEAK});
   S.push({id: 'basics', g: 'Tous niveaux', l: '🔤 Les bases (6e – 5e)', c: 'Basics', get: () => BASICS});
   S.push({id: 'gram', g: 'Tous niveaux', l: '🧩 Grammaire (4e – lycée)', c: 'Grammar', get: () => GRAM});
-  if ((window.QUEST_VERBS || []).length) S.push({id: 'verbs', g: 'Tous niveaux', l: '⏳ Verbes irréguliers', c: 'Irregular verbs', get: verbQs});
+  S.push({id: 'tenses', g: 'Tous niveaux', l: '⏳ Les temps : présent, -ing, prétérit, present perfect', c: 'Tenses', get: () => TENSES});
+  PACKS.forEach(P => { S.push({id: 'seq:' + P.id + ':lesson', g: 'Séquence ' + P.titre, l: '📚 Cours : traces écrites et documents', cl: P.classe, c: 'Lesson', pack: P, get: () => P.lesson});
+    S.push({id: 'seq:' + P.id + ':speak', g: 'Séquence ' + P.titre, l: '🎤 Prise de parole sur la séquence', cl: P.classe, c: 'Speak up!', pack: P, get: () => P.speak}); });
+  if ((window.QUEST_VERBS || []).length) S.push({id: 'verbs', g: 'Tous niveaux', l: '🔁 Verbes irréguliers', c: 'Irregular verbs', get: verbQs});
   (B.quiz || []).forEach(q => S.push({id: 'quiz:' + q.id, g: 'Quiz du site', l: q.titre, cl: q.classe, c: q.titre, get: () => q.questions.map(x => ({k: 'mcq', q: x.q, c: x.choix, a: x.bonne, w: x.pourquoi, d: mcqD(x.q, x.choix)}))}));
-  (B.vocab || []).forEach(v => S.push({id: 'vocab:' + v.id, g: 'Vocabulaire des séquences', l: v.titre, cl: v.classe, c: 'Vocab · ' + v.titre, get: () => vocabQs(v.themes.flatMap(t => t.mots))}));
+  (B.vocab || []).forEach(v => S.push({id: 'vocab:' + v.id, g: 'Vocabulaire des séquences', l: v.titre, cl: v.classe, c: 'Vocabulary', get: () => vocabQs(v.themes.flatMap(t => t.mots))}));
   ((window.QUEST || {}).worlds || []).forEach(w => S.push({id: 'quest:' + w.id, g: 'English Quest', l: w.titre + (w.sousTitre ? ' · ' + w.sousTitre : ''), cl: w.classe, c: w.titre, get: () => questQs(w)}));
   return S;
 }
@@ -287,7 +411,7 @@ function take(pl, L){
 
 /* ================= La classe (en mémoire seulement) ================= */
 let RAW = '', ROSTER = [], OVR = {}, TH = {lo: 10, hi: 15}, OPT = null;
-const loadOpt = () => { if (OPT) return; OPT = {src: ['usa', 'speak', 'basics'], len: 36, vs: true, timer: 0, teams: 4, rows: 4, stimer: 0}; try { Object.assign(OPT, JSON.parse(store.get('teb-cg') || '{}')); } catch(e) {} };
+const loadOpt = () => { if (OPT) return; OPT = {src: ['usa', 'speak', 'basics'], len: 36, vs: true, timer: 0, teams: 4, rows: 4, stimer: 0, tlen: 36, ttimer: 0}; try { Object.assign(OPT, JSON.parse(store.get('teb-cg') || '{}')); } catch(e) {} };
 const saveOpt = () => store.set('teb-cg', JSON.stringify(OPT)); // seulement les réglages, jamais les élèves
 const FLAG = /diffic|ppre|\bpap\b|\bpps\b|dys|fragile|soutien|aide|^x$|^oui$|^⚠/i, HEAD = /^(nom|noms|pr[ée]noms?|[ée]l[èe]ves?|moyennes?|classe|niveau|remarques?|difficult[ée]s?)$/i;
 const caps = w => w.length > 1 && w === w.toUpperCase() && /[A-ZÀ-Ý]/.test(w);
@@ -344,6 +468,10 @@ const ART66 = `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><
 const ARTSH = `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="ashg" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#3b5aa0"/><stop offset=".7" stop-color="#14213d"/></radialGradient></defs><rect width="400" height="150" fill="url(#ashg)"/>
   <path d="M70 0 L130 150 L10 150Z M330 0 L390 150 L270 150Z" fill="#fff" opacity=".06"/>
   ${[0, 1, 2, 3, 4].map(c => [0, 1, 2].map(r => `<rect x="${58 + c * 58}" y="${22 + r * 40}" width="50" height="33" rx="7" fill="#2c4a8a" stroke="#ffd166" stroke-opacity=".5"/><text x="${83 + c * 58}" y="${45 + r * 40}" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="16" fill="#ffd166">${(r + 1) * 100}</text>`).join('')).join('')}</svg>`;
+const ARTTM = `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="atm" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#2d2a78"/><stop offset="1" stop-color="#070819"/></radialGradient></defs><rect width="400" height="150" fill="url(#atm)"/>
+  ${[[40, 30], [90, 110], [330, 24], [370, 100], [250, 130], [150, 20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('')}
+  <g transform="translate(110 75)"><circle r="52" fill="#0e1235" stroke="#2a2f66" stroke-width="3"/>${TNK.map((k, i) => `<circle r="44" fill="none" stroke="${TN[k][1]}" stroke-width="8" stroke-dasharray="${(2 * Math.PI * 44 / 4 - 6).toFixed(1)} 400" transform="rotate(${-90 + i * 90})"/>`).join('')}<circle r="34" fill="#232a6a"/><line y2="-24" stroke="#ffd166" stroke-width="3" stroke-linecap="round" transform="rotate(40)"/><line y2="-16" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(-60)"/></g>
+  ${TNK.map((k, i) => `<g transform="translate(${205 + i * 46} 34)"><rect width="30" height="84" rx="7" fill="none" stroke="${TN[k][1]}" stroke-width="2.5"/>${[0, 1, 2, 3].map(j => `<rect x="5" y="${62 - j * 19}" width="20" height="15" rx="3" fill="${TN[k][1]}" opacity="${j < 4 - i % 3 ? 1 : .15}"/>`).join('')}</g>`).join('')}</svg>`;
 function hub(){
   loadOpt(); renderNav('jeux');
   const S = sources(), groups = [...new Set(S.map(s => s.g))];
@@ -356,6 +484,7 @@ function hub(){
           <div class="cgth">Moyenne sous <input type="number" id="cgLo" min="0" max="20" step=".5" value="${TH.lo}"> → <span><span class="cglv l1"></span>en difficulté</span> · à partir de <input type="number" id="cgHi" min="0" max="20" step=".5" value="${TH.hi}"> → <span><span class="cglv l3"></span>à l'aise</span></div>
           <p class="cgnote">Clique sur un prénom pour changer son niveau. 💡 Fais ce réglage avant d'allumer le projecteur.</p></div></div></section>
     <section class="cgstep"><h2><i>2</i>Les questions</h2><p class="sub">Coche une ou plusieurs séries. Chaque question a un niveau (accessible, moyen, difficile) : le jeu choisit celle qui convient à l'élève interrogé.</p>
+      <div class="cgpacks">${PACKS.map(P => `<div class="cgpack" style="background-image:url('${esc(P.photo)}')"><small>Séquence · ${esc(P.classe)}</small><b>${esc(P.titre)}</b><span>${esc(P.sous)}</span><button type="button" data-pack="${esc(P.id)}">✨ Préparer cette séquence (cours, vocabulaire, temps, oral)</button></div>`).join('')}</div>
       <div class="cgsrc">${groups.map(g => `<h3>${esc(g)}</h3>${S.filter(s => s.g === g).map(s => `<label><input type="checkbox" value="${esc(s.id)}" ${OPT.src.includes(s.id) ? 'checked' : ''}><span>${esc(s.l)}</span>${s.cl ? `<small>${esc(s.cl)}</small>` : ''}</label>`).join('')}`).join('')}</div></section>
     <section class="cgstep"><h2><i>3</i>Choisis un jeu</h2>
       <div class="cggames">
@@ -372,7 +501,19 @@ function hub(){
             <label>Chrono <select id="oshtm"><option value="0">Sans</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option></select></label></div>
           <p class="cgnote">Équipes faites au hasard et équilibrées selon les niveaux. Une colonne par série cochée (6 au maximum).</p>
           <div class="cgbtns"><button type="button" class="cgplay" id="gosh">🎤 Nouvelle partie</button>${SH && !SH.over ? '<button type="button" class="cgplay alt" id="backsh">▶ Reprendre</button>' : ''}</div></div></div>
+        <div class="cggame"><div class="art">${ARTTM}</div><div class="bd"><h3>The Time Machine</h3>
+          <p>Le jeu des temps : chaque bonne réponse recharge une batterie (présent simple, présent -ing, prétérit, present perfect). Trop d'erreurs ? Paradoxe temporel !</p>
+          <div class="cgopts"><label>Durée <select id="otmlen"><option value="24">≈ 15 min</option><option value="36">≈ 30 min</option><option value="50">≈ 45 min</option></select></label>
+            <label>Chrono <select id="otmtm"><option value="0">Sans</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option></select></label></div>
+          <p class="cgnote">Uniquement des questions sur les 4 temps, avec des exemples de #everyBODY (n'utilise pas les cases cochées).</p>
+          <div class="cgbtns"><button type="button" class="cgplay" id="gotm">⏳ Nouvelle partie</button>${TMG && !TMG.over ? '<button type="button" class="cgplay alt" id="backtm">▶ Reprendre</button>' : ''}</div></div></div>
       </div></section></div>`;
+  $('#otmlen').value = String(OPT.tlen); $('#otmtm').value = String(OPT.ttimer);
+  $('#gotm').addEventListener('click', () => { OPT.tlen = +$('#otmlen').value; OPT.ttimer = +$('#otmtm').value; saveOpt(); newTime(); location.hash = '#jeux-time'; });
+  if ($('#backtm')) $('#backtm').addEventListener('click', () => { location.hash = '#jeux-time'; });
+  document.querySelectorAll('[data-pack]').forEach(b => b.addEventListener('click', () => { const P = PACKS.find(x => x.id === b.dataset.pack);
+    document.querySelectorAll('.cgsrc input').forEach(i => { i.checked = P.src.includes(i.value); }); OPT.src = P.src.slice(); saveOpt();
+    b.textContent = '✓ Séquence prête : choisis un jeu ci-dessous'; }));
   $('#o66len').value = String(OPT.len); $('#o66tm').value = String(OPT.timer); $('#oshT').value = String(OPT.teams); $('#oshR').value = String(OPT.rows); $('#oshtm').value = String(OPT.stimer);
   const ta = $('#cgRaw');
   const draw = () => {
@@ -414,7 +555,7 @@ function askCard(ov, o){
   ov.innerHTML = `<div class="gxcard" style="--k:${kc}"><div class="gxhd"><span class="kd">${esc(kn)}</span>${o.double ? '<span class="shdouble">⭐ DOUBLE POINTS</span>' : ''}<span class="who">${o.who || ''}${o.pts ? `<span class="pts">${o.pts}</span>` : ''}</span>
     ${o.timer ? `<svg class="gxclock" viewBox="0 0 62 62"><circle cx="31" cy="31" r="26" stroke="rgba(255,255,255,.25)"/><circle id="gxArc" cx="31" cy="31" r="26" stroke="#fff" stroke-dasharray="163.4" stroke-dashoffset="0" transform="rotate(-90 31 31)" stroke-linecap="round"/><text id="gxSec" x="31" y="38" text-anchor="middle">${o.timer}</text></svg>` : ''}</div>
     <div class="gxbd"><div class="gxq">${qtxt}</div>
-    ${q.k === 'mcq' ? `<div class="gxch">${q.c.map((c, i) => `<button type="button" data-i="${i}"><kbd>${'ABCD'[i]}</kbd>${esc(c)}</button>`).join('')}</div>` : ''}
+    ${q.k === 'mcq' ? `<div class="gxch">${q.c.map((c, i) => `<button type="button" data-i="${i}"${q.tc ? ` style="--k:${q.tc[i]}"` : ''}><kbd>${'ABCD'[i]}</kbd>${esc(c)}</button>`).join('')}</div>` : ''}
     ${q.k === 'tf' ? `<div class="gxch"><button type="button" data-b="1"><kbd>A</kbd>True</button><button type="button" data-b="0"><kbd>B</kbd>False</button></div>` : ''}
     ${q.k === 'order' ? `<div class="gxwords">${q.words.map(w => `<span>${esc(w)}</span>`).join('')}</div>` : ''}
     ${q.ans ? `<div class="gxans" id="gxAns" hidden>✅ ${esc(q.ans)}</div>` : ''}
@@ -694,13 +835,15 @@ function newShow(L){
   const tiles = [];
   cols.forEach((s, ci) => { const pl = pool(s.get()); ROWD[rows].forEach((d, ri) => tiles.push({ci, ri, d, pts: (ri + 1) * 100, q: take(pl, d), used: false})); });
   const cand = tiles.filter(t => t.ri > 0); if (cand.length) pick(cand).dbl = true;
-  SH = {teams, cols: cols.map(s => s.c), rows, tiles, turn: 0, played: {}, timer: OPT.stimer, hist: [], over: false, pools: cols.map(s => pool(s.get()))};
+  const pk = (L.find(s => s.pack) || {}).pack || null;
+  SH = {theme: pk ? {titre: pk.titre, photo: pk.photo, c: pk.couleur} : null, teams, cols: cols.map(s => s.c), rows, tiles, turn: 0, played: {}, timer: OPT.stimer, hist: [], over: false, pools: cols.map(s => pool(s.get()))};
 }
 function show(){
   if (!SH) { location.hash = '#jeux'; return; }
   renderNav('jeux');
-  $('#app').innerHTML = `<section class="gx sh" id="gx">
-    <div class="gxtop"><span style="font-size:24px">🎤</span><span class="ttl">Showtime! Team Quiz</span><span class="sp"></span>
+  const th = SH.theme;
+  $('#app').innerHTML = `<section class="gx sh${th ? ' themed' : ''}" id="gx" ${th ? `style="--sc:${th.c};background:linear-gradient(180deg,rgba(24,10,32,.82),rgba(14,8,24,.94)),url('${esc(th.photo)}') center/cover"` : ''}>
+    <div class="gxtop"><span style="font-size:24px">🎤</span><span class="ttl">Showtime! Team Quiz${th ? ' · ' + esc(th.titre) : ''}</span><span class="sp"></span>
       <button type="button" id="shundo" title="Annuler le dernier score">↩ Annuler</button><button type="button" id="shend" title="Terminer la partie">🏁 Terminer</button><button type="button" id="shfull">⛶ Plein écran</button><button type="button" id="shquit" title="Retour aux jeux">✕</button></div>
     <div class="shstage"><div class="shcats" style="--n:${SH.cols.length}">${SH.cols.map(c => `<div>${esc(c)}</div>`).join('')}</div>
       <div class="shgrid" id="shgrid" style="--n:${SH.cols.length};--r:${SH.rows}"></div><div class="gxov" id="shov" hidden></div></div>
@@ -759,19 +902,147 @@ function shEnd(){
   $('#shmenu').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
 }
 
+/* ================= The Time Machine (les temps) ================= */
+const DEST = {pret: ['📽️', '1953 · Hollywood', 'Marilyn Monroe <u>starred</u> in « Gentlemen Prefer Blondes ».'], pp: ['📸', 'Since 2016', 'Ashley Graham <u>has appeared</u> on many magazine covers.'],
+  ps: ['📱', 'Every day', 'Millions of teenagers <u>scroll</u> through filtered photos.'], pc: ['👗', 'Right now', 'Fashion brands <u>are featuring</u> more and more diverse models.']};
+const TMLEN = {24: [3, 5], 36: [5, 7], 50: [7, 9]};
+const gear = (r, n) => { let d = ''; for (let i = 0; i < n * 4; i++) { const a = i / (n * 4) * Math.PI * 2, rr = (i % 4 < 2) ? r : r * .8; d += (i ? 'L' : 'M') + (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr).toFixed(1); } return d + 'Z'; };
+let TMG = null;
+function newTime(){
+  const names = ROSTER.map(s => s.n), [need, pmax] = TMLEN[OPT.tlen] || TMLEN[36];
+  TMG = {names, bag: [], stars: Object.fromEntries(names.map(n => [n, 0])), need, pmax, par: 0, cells: {pret: 0, pp: 0, ps: 0, pc: 0}, timer: OPT.ttimer,
+    pools: Object.fromEntries(TNK.map(k => [k, pool(TENSES.filter(q => q.tn === k))])), cur: null, streak: 0, hist: [], asked: 0, right: 0, over: false, shown: []};
+}
+function timeView(){
+  if (!TMG) { location.hash = '#jeux'; return; }
+  renderNav('jeux');
+  const ticks = Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${(Math.sin(a) * 58).toFixed(1)}" y1="${(-Math.cos(a) * 58).toFixed(1)}" x2="${(Math.sin(a) * (i % 3 ? 52 : 47)).toFixed(1)}" y2="${(-Math.cos(a) * (i % 3 ? 52 : 47)).toFixed(1)}" stroke="#cfd6ff" stroke-width="${i % 3 ? 1.5 : 3}" stroke-linecap="round"/>`; }).join('');
+  $('#app').innerHTML = `<section class="gx tm" id="gx">
+    <div class="gxtop"><span style="font-size:24px">⏳</span><span class="ttl">The Time Machine</span><div class="tmpar" id="tmpar"></div><span class="sp"></span>
+      <button type="button" id="tmundo">↩ Annuler</button><button type="button" id="tmfull">⛶ Plein écran</button><button type="button" id="tmquit" title="Retour aux jeux">✕</button></div>
+    <div class="tmstage">
+      <div class="tmmach" id="tmmach"><svg viewBox="-100 -100 200 200">
+        <defs><radialGradient id="tmface"><stop offset="0" stop-color="#2c3477"/><stop offset="1" stop-color="#141a46"/></radialGradient>
+          <filter id="tmglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <g class="tmg1" transform="translate(-62 -60)"><path d="${gear(30, 10)}" fill="#2a2f66"/><circle r="9" fill="#141a46"/></g>
+        <g class="tmg2" transform="translate(66 58)"><path d="${gear(26, 9)}" fill="#2a2f66"/><circle r="8" fill="#141a46"/></g>
+        <circle r="84" fill="#0e1235" stroke="#2a2f66" stroke-width="4"/>
+        <g id="tmarcs" filter="url(#tmglow)"></g>
+        <circle r="64" fill="url(#tmface)" stroke="#4a55b0" stroke-width="2"/>${ticks}
+        <g class="tmh1"><line y1="6" y2="-34" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+        <g class="tmh2"><line y1="8" y2="-50" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round"/></g>
+        <circle r="5" fill="#ffd166"/><text y="30" text-anchor="middle" font-size="9" font-weight="800" letter-spacing="2" fill="#8f9ae0" font-family="system-ui,sans-serif" id="tmpct">0%</text></svg></div>
+      <div class="tmcells" id="tmcells"></div>
+      <div class="gxov" id="tmov" hidden></div></div>
+    <div class="tmline"><svg viewBox="0 0 1000 96" preserveAspectRatio="xMidYMid meet">
+      <defs><marker id="tmar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8f9ae0"/></marker></defs>
+      <line x1="30" y1="52" x2="975" y2="52" stroke="#8f9ae0" stroke-width="2.5" marker-end="url(#tmar)"/>
+      <text x="40" y="84" font-size="13" font-weight="800" fill="#8f9ae0" letter-spacing="2">PAST</text>
+      <line x1="690" y1="22" x2="690" y2="78" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/><text x="690" y="94" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" letter-spacing="2">NOW</text>
+      <circle cx="230" cy="52" r="8" fill="${TN.pret[1]}"/><text x="230" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.pret[1]}">Preterit</text><text x="230" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">yesterday · ago · in 1962</text>
+      <path d="M380 52 Q535 6 682 52" fill="none" stroke="${TN.pp[1]}" stroke-width="4" marker-end="url(#tmar)"/><circle cx="380" cy="52" r="5" fill="${TN.pp[1]}"/><text x="530" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.pp[1]}">Present perfect</text><text x="530" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">since · for · ever · never · already</text>
+      <path d="M676 52 q3.5 -9 7 0 t7 0 t7 0 t7 0" fill="none" stroke="${TN.pc[1]}" stroke-width="4"/><text x="740" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.pc[1]}">Present -ing</text>
+      ${[810, 850, 890, 930].map(x => `<circle cx="${x}" cy="52" r="4.5" fill="${TN.ps[1]}"/>`).join('')}<text x="890" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.ps[1]}">Present simple</text><text x="890" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">every day · often</text>
+      <text x="740" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">now · look!</text></svg></div>
+    <div class="r6bar tmbar"><div class="r6who" id="tmwho"></div><div class="r6act" id="tmact"></div><div class="r6mvp" id="tmmvp"></div></div></section>`;
+  $('#tmfull').addEventListener('click', () => toggleFull($('#gx')));
+  $('#tmquit').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
+  $('#tmundo').addEventListener('click', tmUndo);
+  tmPaint(); if (TMG.over) tmEnd(TMG.won); else tmBar();
+}
+function tmPaint(){
+  if (!$('#tmcells')) return;
+  const G = TMG, tot = TNK.reduce((s, k) => s + G.cells[k], 0) / (G.need * 4);
+  $('#tmcells').innerHTML = TNK.map(k => { const n = G.cells[k], full = n >= G.need;
+    return `<div class="tmcell ${full ? 'full' : ''}" style="--c:${TN[k][1]}"><b>${TN[k][0]}</b><div class="bat">${Array.from({length: G.need}, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div><span>${full ? '⚡ Charged!' : n + ' / ' + G.need}</span></div>`; }).join('');
+  const C = 2 * Math.PI * 74, q = C / 4;
+  $('#tmarcs').innerHTML = TNK.map((k, i) => `<circle r="74" fill="none" stroke="${TN[k][1]}" stroke-opacity=".16" stroke-width="12" stroke-dasharray="${(q - 4).toFixed(1)} ${(C - q + 4).toFixed(1)}" transform="rotate(${-90 + i * 90})"/>
+    <circle r="74" fill="none" stroke="${TN[k][1]}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${Math.max(.01, (q - 4) * Math.min(1, G.cells[k] / G.need)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(${-90 + i * 90})" style="transition:stroke-dasharray .8s"/>`).join('');
+  $('#tmpct').textContent = Math.round(tot * 100) + '%';
+  $('#tmmach').style.setProperty('--spd', (6 - tot * 4.5).toFixed(2) + 's');
+  $('#tmpar').innerHTML = `<span>⚠ Paradox</span>${Array.from({length: G.pmax}, (_, i) => `<i class="${i < G.par ? 'on' : ''}"></i>`).join('')}`;
+  const top = Object.entries(G.stars).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  $('#tmmvp').innerHTML = (top.length ? `⭐ ${top.map(([n, s]) => `<b>${esc(n)}</b> ${s}`).join(' · ')}<br>` : '') + (G.streak >= 2 ? `🔥 ${G.streak} in a row! · ` : '') + (G.asked ? `${G.right}/${G.asked} good answers` : 'Repair the Time Machine: charge the 4 tenses!');
+}
+function tmBar(){
+  tmPaint();
+  $('#tmwho').innerHTML = `<div><div class="lb">Next time traveler</div><div class="nm">${TMG.names.length ? '?' : 'A volunteer!'}</div></div>`;
+  $('#tmact').innerHTML = `<button type="button" id="tmnext" data-p>🎯 Next player</button>`;
+  $('#tmnext').addEventListener('click', tmDraw);
+}
+async function tmDraw(){
+  if (busy) return; busy = true; $('#tmact').innerHTML = '';
+  const G = TMG;
+  if (G.names.length) {
+    if (!G.bag.length) G.bag = shuffle(G.names.slice());
+    const nm = $('#tmwho .nm'); nm.classList.add('spin');
+    for (let i = 0; i < 14; i++) { nm.textContent = pick(G.names); await wait(50 + i * 9); }
+    G.cur = G.bag.pop(); busy = false; if (!document.body.contains(nm)) return;
+    nm.textContent = G.cur; nm.classList.remove('spin'); $('#tmwho .lb').textContent = 'Your turn!'; await wait(450);
+  } else { G.cur = null; busy = false; }
+  if ($('#tmov')) tmAsk();
+}
+function tmAsk(){
+  const G = TMG, open = TNK.filter(k => G.cells[k] < G.need), lo = Math.min(...open.map(k => G.cells[k]));
+  const tn = pick(open.filter(k => G.cells[k] === lo)), L = G.cur ? lvOf(G.cur) : 0, q = take(G.pools[tn], L), ov = $('#tmov');
+  askCard(ov, {q, who: `<span class="tmtag" style="background:${TN[tn][1]}">${TN[tn][0]}</span>` + (G.cur ? '🎤 ' + esc(G.cur) : '🎤 A volunteer'), timer: G.timer ? Math.round(G.timer * (L === 1 ? 1.5 : 1)) : 0, absent: !!G.cur,
+    onSkip: tmAsk,
+    onAbsent: () => { const n = G.cur; G.names = G.names.filter(x => x !== n); G.bag = G.bag.filter(x => x !== n); delete G.stars[n]; G.cur = null; ov.hidden = true; tmBar(); tmDraw(); },
+    onJudge: ok => {
+      G.hist.push(JSON.stringify(Object.assign({}, G, {pools: null, hist: null}))); if (G.hist.length > 30) G.hist.shift();
+      G.asked++; let bonus = null;
+      if (ok) { G.right++; G.streak++; G.cells[tn] = Math.min(G.need, G.cells[tn] + 1); if (G.cur && G.cur in G.stars) G.stars[G.cur]++;
+        if (G.streak % 3 === 0) { const op = TNK.filter(k => G.cells[k] < G.need); if (op.length) { const m = Math.min(...op.map(k => G.cells[k])); bonus = pick(op.filter(k => G.cells[k] === m)); G.cells[bonus]++; } } }
+      else { G.streak = 0; G.par++; }
+      $('#gxBtns').innerHTML = (ok ? `<span class="tmgain" style="--c:${TN[tn][1]}">⚡ +1 ${TN[tn][0]}</span>` + (bonus ? `<span class="tmgain" style="--c:${TN[bonus][1]}">🔥 3 in a row! Turbo: +1 ${TN[bonus][0]}</span>` : '')
+        : `<span class="tmgain bad">⚠ +1 time paradox</span>`) + '<span class="sp"></span><button type="button" class="go" id="tmok" data-p>Continue ➡</button>';
+      $('#tmok').addEventListener('click', tmAfter, {once: true});
+    }});
+}
+async function tmAfter(){
+  const G = TMG, ov = $('#tmov'); ov.hidden = true; busy = true; tmPaint(); await wait(900); busy = false; if (!$('#tmov')) return;
+  const nf = TNK.find(k => G.cells[k] >= G.need && !G.shown.includes(k));
+  if (nf) { G.shown.push(nf); const [em, when, s] = DEST[nf];
+    await new Promise(res => { bigCard(ov, `<div class="em">${em}</div><p class="tmk" style="color:${TN[nf][1]}">⚡ ${TN[nf][0]} charged!</p><h2>Test trip: ${esc(when)}</h2><p class="tmsent" style="--c:${TN[nf][1]}">${s}</p>
+      <div class="gxbtns"><button type="button" class="go" id="tmgo" data-p>Back to the present ➡</button></div>`); $('#tmgo').addEventListener('click', () => { ov.hidden = true; res(); }, {once: true}); }); }
+  if (TNK.every(k => G.cells[k] >= G.need)) { G.over = true; G.won = true; return tmLaunch(); }
+  if (G.par >= G.pmax) { G.over = true; G.won = false; return tmEnd(false); }
+  tmBar();
+}
+async function tmLaunch(){
+  const m = $('#tmmach'); m.classList.add('warp'); $('#gx').classList.add('shake'); await wait(1800);
+  if (!$('#gx')) return; $('#gx').classList.remove('shake'); $('#gx').insertAdjacentHTML('beforeend', '<div class="tmflash"></div>'); await wait(600); tmEnd(true);
+}
+function tmEnd(win){
+  const G = TMG, ov = $('#tmov'); if (!ov) return;
+  const top = Object.entries(G.stars).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  if (SFX) SFX(win ? 'bigben-court' : 'gong');
+  bigCard(ov, `<div class="em">${win ? '🚀✨' : '💥🕰️'}</div><h2>${win ? 'Time travel successful!' : 'Time paradox!'}</h2>
+    <p>${win ? 'The class charged the 4 tenses and repaired the Time Machine. You are masters of time!' : 'Too many mistakes broke the Time Machine… Let\'s repair it next time!'}</p><p>${G.right} good answers out of ${G.asked} questions.</p>
+    ${top.length ? `<div class="gxpod">${top.map(([n, s], i) => `<div>${['🥇', '🥈', '🥉', '⭐', '⭐'][i]} ${esc(n)} · ${s}</div>`).join('')}</div>` : ''}
+    <div class="gxbtns"><button type="button" class="go" id="tmagain">🔁 Play again</button><button type="button" id="tmmenu">🎲 Back to the games</button></div>`);
+  $('#tmagain').addEventListener('click', () => { const keep = G.names; newTime(); TMG.names = keep; TMG.stars = Object.fromEntries(keep.map(n => [n, 0])); timeView(); });
+  $('#tmmenu').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
+}
+function tmUndo(){
+  if (busy || !TMG.hist.length) return;
+  const p = TMG.pools, h = TMG.hist; Object.assign(TMG, JSON.parse(h.pop()), {pools: p, hist: h, over: false}); stopClock();
+  $('#tmov').hidden = true; $('#tmmach').classList.remove('warp'); tmBar();
+}
+
 /* ================= Clavier & entrée ================= */
 addEventListener('keydown', e => {
   const gx = $('#gx'); if (!gx || e.target.closest('input,textarea,select')) return;
   const ov = gx.querySelector('.gxov');
   if (e.key === ' ' || e.key === 'Enter') {
-    const b = (ov && !ov.hidden && ov.querySelector('[data-p]')) || (ov && ov.hidden && gx.querySelector('#r6act [data-p]'));
+    const b = (ov && !ov.hidden && ov.querySelector('[data-p]')) || (ov && ov.hidden && gx.querySelector('.r6act [data-p]'));
     if (b) { e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); b.click(); }
   }
   const i = 'abcd'.indexOf(e.key.toLowerCase()); if (i >= 0 && ov && !ov.hidden) { const b = ov.querySelectorAll('.gxch button:not(:disabled)')[i]; if (b) b.click(); }
 });
 window.CG = {show(ctx, h){
   ({B, $, esc, store, renderNav, toggleFull, SFX, GQ} = ctx);
-  const go = () => h === 'jeux-route66' ? road() : h === 'jeux-show' ? show() : hub();
+  const go = () => h === 'jeux-route66' ? road() : h === 'jeux-show' ? show() : h === 'jeux-time' ? timeView() : hub();
   if (!isProf()) gate(go); else go();
 }};
 })();
