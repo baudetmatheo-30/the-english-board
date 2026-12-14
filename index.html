@@ -585,11 +585,19 @@ footer code{background:var(--card);padding:1px 6px;border-radius:6px}
 .showcorr input.blank{display:none}.showcorr .ans{display:inline;animation:ansIn .35s ease both}@keyframes ansIn{from{opacity:0;transform:translateY(4px)}}
 .trcorr{float:right;margin:0 0 .6em 1em;font:700 15px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid #00B050;background:#e6f7ec;color:#00703a;cursor:pointer}.tracev .trcorr{font-size:clamp(15px,1.3vw,20px)}
 a.globe{text-decoration:none}
+.pfgate{max-width:460px;margin:40px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}.pfgate form{display:flex;gap:8px;justify-content:center;margin:14px 0}.pfgate input{padding:10px 12px;border-radius:10px;border:1px solid var(--line);font:inherit}
+.pfsec h3{margin:18px 0 8px;font-size:16px}.ouvt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}.ouvt th,.ouvt td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.ouvt th{background:color-mix(in srgb,var(--accent) 12%,var(--card));font-size:13px}.ouvt tr.boss td{background:color-mix(in srgb,#f6c445 14%,var(--card));font-weight:700}
+.ouvc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ouvc select,.ouvc input{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--paper,#fff)}.ouvc small{color:var(--soft);font-size:12px}
+.ouvsave{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 16px}.ouvsave label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px}.ouvsave input[type=password]{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);width:220px}.ouvsave .pmsg,.ouvsave .soft{flex-basis:100%;margin:0}
+.trprof{background:#fff6d6;border:1px solid #f0d27a;border-radius:12px;padding:10px 14px;font-size:14px;margin:18px 0 -6px}.trlock .trpage p{font-family:inherit;color:var(--soft);margin:0}
+.hlplink{display:flex;gap:10px;align-items:center;margin-top:14px;padding:14px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}.hlplink span{font-size:24px}.hlplink:hover{border-color:var(--accent-ink)}
+.proflink{text-align:center;margin:30px 0 0;font-size:12.5px}.proflink a{color:var(--soft)}
+@media(max-width:700px){.ouvt thead{display:none}.ouvt tr{display:grid;border-bottom:1px solid var(--line);padding:6px 0}.ouvt td{border:0;padding:4px 12px}}
 .hlpnav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}.hlpnav a{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}.hlpnav a:hover{border-color:var(--accent-ink)}
 .hlps{display:grid;gap:16px}.hlp{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;box-shadow:0 2px 10px #0000000a;scroll-margin-top:90px}
 .hlpi{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:34px;background:color-mix(in srgb,var(--accent) 22%,var(--card))}
 .hlp h2{margin:2px 0 8px;font-size:22px}.hlp p,.hlp li{line-height:1.6;font-size:16px}.hlp ol,.hlp ul{margin:6px 0;padding-left:1.3em}.hlp li{margin-bottom:4px}
-.hlp .tip{background:color-mix(in srgb,var(--accent) 14%,var(--card));border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.hlp .tip.warn{background:#fff1d6;border:1px solid #f0c674}.hlp .tip{background:color-mix(in srgb,var(--accent) 14%,var(--card));border-radius:12px;padding:10px 14px;margin:10px 0 0}
 .hlpteach{margin-top:22px;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:14px 20px}.hlpteach summary{cursor:pointer;font-weight:800}.hlpteach li,.hlpteach p{line-height:1.6;font-size:15px}
 @media(max-width:600px){.hlp{grid-template-columns:1fr;padding:16px}.hlpi{width:48px;height:48px;font-size:26px}}
 .trace .r,.tracev .r{color:#FF0000}.trace .g,.tracev .g{color:#00B050}.trace .b,.tracev .b{color:#0070C0}
@@ -969,8 +977,6 @@ html[data-theme=uk] body::before,html[data-theme=us] body::before,html[data-them
 <circle cx="49" cy="52" r="4.2" fill="#ffcf3f"/></g></svg><span><em>The</em><b>English Board</b></span></a>
   <nav id="nav"></nav>
   <button type="button" class="globe" id="wmBtn" title="World map" aria-label="Carte du monde"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#5bb4e8"/><path d="M7 9c3-1 5 1 7 0s2-3 5-2 2 4 0 5-4 0-5 2 2 4 0 6-5 1-6-1-1-4-3-5-1-4 2-5zM20 17c2 0 4 1 4 3s-2 5-4 5-2-3-1-5 0-3 1-3zM22 7c2 1 4 2 5 4-2 0-4-1-5-2s-1-2 0-2z" fill="#7cc576"/><circle cx="16" cy="16" r="14" fill="none" stroke="#2a6f9a" stroke-width="1.6"/><ellipse cx="11" cy="9" rx="4" ry="2" fill="#fff" opacity=".35" transform="rotate(-30 11 9)"/></svg></button>
-  <a class="globe qrb" href="#aide" title="Mode d'emploi du site" aria-label="Mode d'emploi du site">❓</a>
-  <button type="button" class="globe qrb" id="qrBtn" title="QR code du site" aria-label="Afficher le QR code du site">📱</button>
 </header>
 <div id="qrOv" hidden role="dialog" aria-label="QR code du site"><b>Scanne pour ouvrir le site 📱</b><img src="img/qr.svg" alt="QR code vers le site"><small>Clique n'importe où pour fermer</small></div>
 <main id="app"><p style="padding:40px 0">Chargement…</p></main>
@@ -1282,11 +1288,20 @@ const LABEL = {document:'Document', image:'Image', video:'Vidéo YouTube', lien:
 const motAxe = c => c.motAxe || 'Axe';
 
 const topG = id => (B.groupes.find(g => g.id === id) || {}).dans || id;
+/* ---------- Ouvertures programmées (ouvertures.json, réglées depuis l'espace prof) ---------- */
+let OUV = {traces: {}, missions: {}, boss: {}};
+const ouvLoad = () => fetch('ouvertures.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).then(o => { OUV = Object.assign({traces: {}, missions: {}, boss: {}}, o); }).catch(() => {});
+const isDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const ouvOK = v => v === 'ouvert' || v === true || (isDate(v) && new Date() >= new Date(v + 'T00:00:00'));
+const ouvTxt = v => ouvOK(v) ? 'ouverte' : isDate(v) ? 'ouverte le ' + new Date(v + 'T12:00:00').toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) : 'bloquée';
+const profMode = () => { try { return sessionStorage.getItem('teb-qprof') === '1' || !!sessionStorage.getItem('teb-prof'); } catch(e) { return false; } };
+const isKahoot = r => r.type === 'lien' && /kahoot/i.test(r.url || '');
+const visRes = list => profMode() ? list : (list || []).filter(r => !isKahoot(r));
 function renderNav(groupe){
   groupe = topG(groupe);
   $('#nav').innerHTML = B.groupes.filter(g => !g.dans).map(g => `<a href="#g-${esc(g.id)}" class="${groupe === g.id ? 'on' : ''}">${esc(g.titre)}</a>`).join('') +
     `<a href="#tous" class="${groupe === 'tous' ? 'on' : ''}">Tous niveaux</a><a href="#outils" class="${groupe === 'outils' ? 'on' : ''}">Outils</a>` +
-    (store.get('teb-themes-all') === '1' ? `<a href="#jeux" class="${groupe === 'jeux' ? 'on' : ''}">Jeux de classe</a>` : '');
+    (profMode() ? `<a href="#prof" class="${groupe === 'prof' || groupe === 'jeux' ? 'on' : ''}">Espace prof</a>` : '');
 }
 
 /* ---------- Views ---------- */
@@ -1302,7 +1317,7 @@ function home(focus){
       <div class="txt">
         <h1>The English Board</h1>
         <p>Mes cours d'anglais, du collège au lycée : documents, vidéos et séances, prêts à projeter.</p>
-        <div class="jump">${B.groupes.filter(g => !g.dans).map(g => `<a href="#g-${esc(g.id)}">${esc(g.titre)}</a>`).join('')}<a href="#game">🎮 English Quest</a></div>
+        <div class="jump">${B.groupes.filter(g => !g.dans).map(g => `<a href="#g-${esc(g.id)}">${esc(g.titre)}</a>`).join('')}<a href="#game">🎮 English Quest</a><a href="#aide">❓ Mode d'emploi</a></div>
       </div>
       <a class="bopen" href="#tableau">⤢ Whiteboard</a>
       <div class="hnav"><button type="button" id="hPrev" aria-label="Photo précédente">‹</button><span id="place">${esc(photos[0] ? photos[0].legende : PLACE[decors[0]])}</span><button type="button" id="hNext" aria-label="Photo suivante">›</button></div>
@@ -1327,7 +1342,9 @@ function home(focus){
     <section class="group" id="g-jeu"><div class="ghead"><h2>English Quest</h2><p>Le jeu pour réviser en autonomie.</p></div>
       <a class="gqpromo" href="#game"><span class="fl" aria-hidden="true"><i>🔤</i><i>🗣️</i><i>⏳</i><i>🏆</i><i>🎨</i></span>
         <span class="tx"><small>🎮 Pour les élèves</small><b>English Quest</b><span>Révise la séquence en jouant : gagne de l'XP, monte de niveau, débloque des avatars et des thèmes pour le site. Il suffit d'un code à 6 chiffres.</span></span>
-        <span class="go">▶ Jouer</span></a></section>`;
+        <span class="go">▶ Jouer</span></a>
+      <a class="hlplink" href="#aide"><span>❓</span><b>Première visite ?</b> Découvre comment utiliser le site en 2 minutes ›</a></section>
+    <p class="proflink"><a href="#prof">Espace prof</a></p>`;
   $('#hTimer').addEventListener('click', () => T.show());
   $('#app').querySelectorAll('[data-qr]').forEach(b => b.addEventListener('click', () => { $('#qrOv').hidden = false; }));
   $('.hero').addEventListener('click', e => { if (!e.target.closest('a,button')) location.hash = '#tableau'; });
@@ -1392,7 +1409,7 @@ function seqView(c, ai, qi, tab){
   renderNav(c.groupe);
   const sq = c.axes[ai].sequences[qi], col = sq.couleur || c.couleur, base = `sq-${slug(c.id)}-${ai + 1}-${qi + 1}`;
   const voc = (B.vocab || []).find(v => v.sq === base), quizzes = (B.quiz || []).filter(q => q.sq === base);
-  const kahoots = (sq.seances || []).flatMap(s => s.ressources.filter(r => r.type === 'lien' && /kahoot/i.test(r.url)).map(r => ({...r, seance: s.titre.split(':')[0].trim()})));
+  const kahoots = !profMode() ? [] : (sq.seances || []).flatMap(s => s.ressources.filter(r => r.type === 'lien' && /kahoot/i.test(r.url)).map(r => ({...r, seance: s.titre.split(':')[0].trim()})));
   $('#app').innerHTML = `
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › ${esc(sq.titre)}</div>
     <section class="seqban" style="--c:${esc(col)}">${sq.photo ? `<img src="${esc(sq.photo)}" alt="" style="object-position:${esc(sq.photoPos || 'center')}">` : ''}<div class="scrim"></div>
@@ -1421,7 +1438,7 @@ function seqView(c, ai, qi, tab){
     }
     pane.innerHTML = `<section class="seq">
       ${(sq.seances || []).map(s => `<a class="seance" href="#s-${esc(slug(s.id))}"><span><b>${esc(s.titre)}</b><small>${esc(s.objectif || '')}</small></span>
-        <span class="count">${s.ressources.length ? plural(s.ressources.length, 'ressource') : ''} ›</span></a>`).join('') || '<p class="lead">Aucune séance pour l\'instant.</p>'}
+        <span class="count">${visRes(s.ressources).length ? plural(visRes(s.ressources).length, 'ressource') : ''} ›</span></a>`).join('') || '<p class="lead">Aucune séance pour l\'instant.</p>'}
     </section>`;
   }
   $('#app').querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.st)));
@@ -1498,6 +1515,71 @@ function wireBlanks(root){
     });
   });
 }
+/* ---------- Espace prof (section réservée) ---------- */
+const FORGE = {api: 'https://forge.apps.education.fr/api/v4/projects/26007', file: 'ouvertures.json'};
+function profView(goOuv){
+  renderNav('prof');
+  if (!profMode()) {
+    $('#app').innerHTML = `<div class="pfgate"><div style="font-size:50px">🔒</div><h1>Espace prof</h1><p>Réservé au professeur. Entre ton code prof.</p>
+      <form id="pfForm"><input type="password" name="c" placeholder="Code prof" autocomplete="off" aria-label="Code prof"><button type="submit" class="primary">Entrer</button></form><p class="pmsg" id="pfMsg"></p>
+      <p class="soft">Tu es élève ? Cet espace ne te concerne pas, c'est normal qu'il soit bloqué. <a href="#accueil">← Retour à l'accueil</a></p></div>`;
+    $('#pfForm').c.focus();
+    $('#pfForm').addEventListener('submit', e => { e.preventDefault(); const c = e.target.c.value.trim(); if (GQ.profOK(c)) { GQ.profSet(); try { sessionStorage.setItem('teb-prof', c); } catch(_) {} profView(goOuv); } else $('#pfMsg').textContent = 'Code incorrect.'; });
+    window.scrollTo(0, 0); return;
+  }
+  const seqs = [];
+  B.classes.forEach(c => c.axes.forEach((ax, ai) => (ax.sequences || []).forEach((sq, qi) => seqs.push({c, ai, qi, sq}))));
+  const QW = ((window.QUEST || {}).worlds || []), qBy = {}; QW.forEach(w => w.quests.forEach(q => { if (q.seance) qBy[q.seance] = {w, q}; }));
+  const kah = seqs.map(x => ({x, k: (x.sq.seances || []).flatMap(s => s.ressources.filter(isKahoot).map(r => ({r, s})))})).filter(o => o.k.length);
+  const rows = seqs.map(x => ({x, ss: (x.sq.seances || []).filter(s => s.trace || qBy[s.id]), w: QW.find(w => w.sq === 'sq-' + slug(x.c.id) + '-' + (x.ai + 1) + '-' + (x.qi + 1))})).filter(o => o.ss.length || (o.w && o.w.boss));
+  const ctl = (kind, id, v) => { const mode = ouvOK(v) && !isDate(v) ? 'ouvert' : isDate(v) ? 'date' : 'bloqué';
+    return `<span class="ouvc" data-kind="${kind}" data-id="${esc(id)}"><select aria-label="État">${[['bloqué', '🔒 Bloquée'], ['ouvert', '✅ Ouverte'], ['date', '📅 À partir du…']].map(([k, l]) => `<option value="${k}" ${k === mode ? 'selected' : ''}>${l}</option>`).join('')}</select><input type="date" value="${isDate(v) ? v : ''}" ${mode === 'date' ? '' : 'hidden'}><small>${isDate(v) ? (ouvOK(v) ? '✅ déjà ouverte' : '⏳ pas encore') : ''}</small></span>`; };
+  const tok = () => localStorage.getItem('teb-forge-tok') || sessionStorage.getItem('teb-forge-tok') || '';
+  $('#app').innerHTML = `
+    <div class="crumbs"><a href="#accueil">Accueil</a> › Espace prof</div>
+    <h1 class="pagehead"><small>The English Board</small>Espace prof</h1>
+    <p class="lead">Tout ce qui te sert à toi : les jeux à lancer en classe, les Kahoot, le QR code et le calendrier d'ouverture des traces écrites et des missions.</p>
+    <div class="tools">
+      <a class="tool" href="#jeux"><span class="ti">${TI.games}</span><b>Jeux de classe</b><span>Route 66, Team Towers, Time Machine : révisions en fin d'heure.</span></a>
+      <a class="tool" href="#prof-ouv" id="pfGoOuv"><span class="ti">📅</span><b>Ouvertures</b><span>Bloquer ou programmer les traces écrites, les missions et les boss.</span></a>
+      <button type="button" class="tool" data-qr><span class="ti">${TI.qr}</span><b>QR code du site</b><span>À afficher au tableau pour que les élèves arrivent sur le site.</span></button>
+      <a class="tool" href="#outils"><span class="ti">${TI.timer}</span><b>Outils de classe</b><span>Minuteur, tirage au sort, sonomètre, scores…</span></a>
+    </div>
+    <section class="seq pfsec"><h2>🎯 Kahoot</h2><p class="lead">À projeter en classe (les élèves ne les voient plus dans les séances).</p>
+      ${kah.map(o => `<h3>${esc(o.x.c.nom)} · ${esc(o.x.sq.titre)}</h3><div class="tools">${o.k.map(({r, s}) => `<a class="tool" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="ti">${TI.games}</span><b>${esc(r.titre.replace(/^Kahoot\s*:\s*/i, ''))} ↗</b><span>${esc(s.titre.split(':')[0].trim())}</span></a>`).join('')}</div>`).join('') || '<p class="soft">Aucun Kahoot pour l\'instant.</p>'}</section>
+    <section class="seq pfsec" id="pfOuv"><h2>📅 Ouvertures</h2><p class="lead">Choisis ce que les élèves peuvent voir. <b>Toi, en mode prof, tu vois toujours tout</b> (pratique pour projeter avant d'ouvrir).</p>
+      ${rows.map(o => `<h3>${esc(o.x.c.nom)} · ${esc(o.x.sq.titre)}</h3><table class="ouvt"><thead><tr><th>Séance</th><th>Trace écrite</th><th>Mission English Quest</th></tr></thead><tbody>
+        ${o.ss.map(s => `<tr><td><a href="#s-${esc(slug(s.id))}">${esc(s.titre)}</a></td><td>${s.trace ? ctl('traces', s.id, OUV.traces[s.id]) : '<span class="soft">–</span>'}</td><td>${qBy[s.id] ? ctl('missions', s.id, OUV.missions[s.id] !== undefined ? OUV.missions[s.id] : (qBy[s.id].w.ouvert != null && qBy[s.id].w.quests.indexOf(qBy[s.id].q) >= qBy[s.id].w.ouvert ? 'bloqué' : 'ouvert')) : '<span class="soft">–</span>'}</td></tr>`).join('')}
+        ${o.w && o.w.boss ? `<tr class="boss"><td>👑 ${esc(o.w.boss.titre)}</td><td></td><td>${ctl('boss', o.w.id, OUV.boss[o.w.id] !== undefined ? OUV.boss[o.w.id] : (o.w.bossOuvert === false ? 'bloqué' : 'ouvert'))}</td></tr>` : ''}
+        </tbody></table>`).join('')}
+      <div class="ouvsave"><label>Clé de la Forge <input type="password" id="pfTok" placeholder="glpat-…" value="${esc(tok())}" autocomplete="off"></label>
+        <label class="chk"><input type="checkbox" id="pfMem" ${localStorage.getItem('teb-forge-tok') ? 'checked' : ''}> Se souvenir sur cet ordinateur</label>
+        <button type="button" class="primary" id="pfSave">💾 Enregistrer</button><p class="pmsg" id="pfSMsg"></p>
+        <p class="soft">La clé (jeton de la Forge, portée <b>api</b>) n'est demandée qu'une fois. Les élèves voient les changements 1 à 2 minutes après l'enregistrement.</p></div></section>
+    <p class="soft"><button type="button" id="pfOut">🔒 Quitter le mode prof</button></p>`;
+  $('#app').querySelectorAll('[data-qr]').forEach(b => b.addEventListener('click', () => { $('#qrOv').hidden = false; }));
+  $('#app').querySelectorAll('.ouvc select').forEach(sel => sel.addEventListener('change', () => { const d = sel.nextElementSibling; d.hidden = sel.value !== 'date'; if (!d.hidden && !d.value) { const t = new Date(Date.now() + 864e5); d.value = t.toISOString().slice(0, 10); } }));
+  $('#pfGoOuv').addEventListener('click', e => { e.preventDefault(); $('#pfOuv').scrollIntoView({behavior: 'smooth'}); history.replaceState(null, '', '#prof-ouv'); });
+  $('#pfOut').addEventListener('click', () => { try { sessionStorage.removeItem('teb-prof'); sessionStorage.removeItem('teb-qprof'); } catch(_) {} location.hash = '#accueil'; });
+  $('#pfSave').addEventListener('click', async () => {
+    const msg = $('#pfSMsg'), t = $('#pfTok').value.trim();
+    if (!t) { msg.textContent = 'Colle d\'abord ta clé de la Forge.'; $('#pfTok').focus(); return; }
+    const o = {traces: Object.assign({}, OUV.traces), missions: Object.assign({}, OUV.missions), boss: Object.assign({}, OUV.boss)};
+    for (const c of $('#app').querySelectorAll('.ouvc')) { const m = c.querySelector('select').value, d = c.querySelector('input').value;
+      if (m === 'date' && !isDate(d)) { msg.textContent = 'Choisis une date pour chaque ligne « À partir du… ».'; return; }
+      o[c.dataset.kind][c.dataset.id] = m === 'date' ? d : m; }
+    if ($('#pfMem').checked) { localStorage.setItem('teb-forge-tok', t); sessionStorage.removeItem('teb-forge-tok'); } else { localStorage.removeItem('teb-forge-tok'); sessionStorage.setItem('teb-forge-tok', t); }
+    msg.textContent = 'Enregistrement…';
+    try {
+      const r = await fetch(`${FORGE.api}/repository/files/${encodeURIComponent(FORGE.file)}`, {method: 'PUT', headers: {'PRIVATE-TOKEN': t, 'Content-Type': 'application/json'},
+        body: JSON.stringify({branch: 'main', content: JSON.stringify(o, null, 2) + '\n', commit_message: 'Ouvertures mises à jour depuis l\'espace prof'})});
+      if (r.status === 401 || r.status === 403) throw new Error('La Forge refuse la clé : vérifie qu\'elle est valide et qu\'elle a la portée « api ».');
+      if (!r.ok) throw new Error('La Forge a répondu une erreur (' + r.status + '). Réessaie dans un instant.');
+      OUV = o; msg.textContent = '✅ Enregistré ! Les élèves verront le changement d\'ici 1 à 2 minutes.';
+    } catch(e) { msg.textContent = '❌ ' + (e.message || 'Pas de connexion à la Forge.'); }
+  });
+  if (goOuv) setTimeout(() => $('#pfOuv').scrollIntoView(), 50); else window.scrollTo(0, 0);
+}
 /* ---------- Mode d'emploi ---------- */
 function aideView(){
   renderNav('aide');
@@ -1511,33 +1593,33 @@ function aideView(){
     <a id="aide-cours"></a>${step('📚', 'Retrouver ses cours', `<ol>
       <li>En haut, choisis <b>Collège</b> ou <b>Lycée</b>, puis <b>ta classe</b>.</li>
       <li>Ouvre la <b>séquence</b> en cours (par exemple <i>#everyBODY</i> en 2nde).</li>
-      <li>Onglet <b>Séances</b> : pour chaque séance, tu retrouves les <b>vidéos</b>, les <b>documents</b>, les <b>Kahoot</b> et la <b>trace écrite</b>, la leçon à retenir.</li>
+      <li>Onglet <b>Séances</b> : pour chaque séance, tu retrouves les <b>vidéos</b>, les <b>documents</b> et la <b>trace écrite</b> (la leçon à retenir), dès que ton professeur l'a ouverte.</li>
       <li>Onglet <b>Vocabulary Lab</b> : les mots de la séquence, avec le son, et des jeux pour les apprendre.</li>
       <li>Onglet <b>Quiz</b> : pour vérifier que tu as compris et retenu.</li></ol>
       <p class="tip">💡 Tu as été absent ? Tout ce qui a été fait en classe est dans la séance : regarde la vidéo et recopie la trace écrite dans ton cahier.</p>`)}
-    <a id="aide-prof"></a>${step('🔒', 'Des contenus réservés au professeur', `<p>Certains boutons portent un cadenas : <b>🔒 Espace prof</b>, les <b>Jeux de classe</b>… Ils demandent un code que seul ton professeur connaît : ce sont ses documents de préparation, les corrections ou les jeux qu'il lance en classe.</p>
+    <a id="aide-prof"></a>${step('🔒', 'Des contenus réservés au professeur', `<p>Certaines parties portent un cadenas 🔒 : l'<b>Espace prof</b>, une <b>trace écrite</b> pas encore ouverte… L'Espace prof demande un code que seul ton professeur connaît : ce sont ses documents de préparation, les corrections et les jeux qu'il lance en classe. Une trace écrite s'ouvre après la séance, ou à la date indiquée.</p>
       <p class="tip">✅ C'est <b>normal</b> que ce soit bloqué pour toi : tu n'en as pas besoin pour travailler, et tu ne perds rien.</p>`)}
-    <a id="aide-quest"></a>${step('🎮', 'English Quest, le mode jeu vidéo', `<p>Clique sur la <b>manette 🎮</b> en haut à droite. English Quest transforme les révisions en jeu : des mondes, des missions et des boss à battre, liés à ce qu'on fait en classe.</p>
-      <ul><li><b>Pour jouer</b>, choisis un <b>pseudo</b> (pas ton vrai nom !). Le site te donne un <b>code joueur à 6 chiffres</b> : note-le pour retrouver ta partie.</li>
+    <a id="aide-quest"></a>${step('🎮', 'English Quest, le mode jeu vidéo', `<p>Clique sur la <b>manette 🎮</b> en haut à droite. English Quest transforme les révisions en jeu : chaque séquence est un monde, avec une <b>mission</b> par séance (vocabulaire, leçon, prononciation…) et un <b>boss final</b> à battre à la fin de la séquence.</p>
+      <ul><li><b>Pour jouer</b>, choisis un <b>pseudo</b> (pas ton vrai nom !). Le site te donne un <b>code joueur à 6 chiffres</b>.</li>
       <li><b>Les points (XP)</b> : +10 XP par bonne réponse, des bonus pour un sans-faute, pour une activité terminée la première fois et pour un boss vaincu. Les quiz et le Vocab Lab rapportent aussi de l'XP.</li>
       <li><b>Les niveaux</b> : avec l'XP, tu montes de niveau et tu débloques des <b>avatars</b>, des <b>badges</b> et des <b>thèmes</b> pour changer les couleurs du site.</li>
       <li><b>L'énergie ⚡</b> : quelques activités par jour seulement. Mieux vaut un peu chaque jour que tout d'un coup ! Une activité déjà faite revient <b>en révision</b> quelques jours plus tard, pour bien mémoriser.</li></ul>
+      <p class="tip warn">⚠️ <b>Ton code joueur est primordial : note-le tout de suite</b> dans ton agenda ou ton cahier. Sans lui, impossible de retrouver ta partie, et personne ne peut le retrouver à ta place.</p>
       <p class="tip">💾 Ta partie est enregistrée <b>sur l'ordinateur ou le téléphone où tu joues</b>. Sur un ordinateur partagé, pense à te <b>déconnecter</b> à la fin. Pour changer d'appareil, utilise le <b>code de sauvegarde</b> (onglet Profil).</p>`)}
-    <a id="aide-monde"></a>${step('🌍', 'La carte du monde', `<p>Clique sur le <b>globe 🌍</b> en haut à droite. Clique sur un pays pour voir son <b>drapeau</b>, sa <b>capitale</b>, ses <b>langues</b>, sa <b>monnaie</b> et une photo.</p>
+    <a id="aide-monde"></a>${step('🌍', 'La carte du monde', `<p>Pour devenir <b>expert de la géographie des pays anglophones, et plus encore</b> ! Clique sur le <b>globe 🌍</b> en haut à droite, puis sur un pays pour voir son <b>drapeau</b>, sa <b>capitale</b>, ses <b>langues</b>, sa <b>monnaie</b> et une photo.</p>
       <ul><li>Les pays <b style="color:#d6456d">en rose</b> ont l'anglais comme langue officielle.</li>
       <li>Pour les <b>États-Unis</b>, le <b>Royaume-Uni</b>, le <b>Canada</b>, l'<b>Australie</b> et l'<b>Irlande</b>, on peut explorer les États, les nations et les grandes villes.</li>
       <li>Le bouton <b>🌐 Globe</b> transforme la carte en globe que l'on fait tourner. Il y a aussi des <b>quiz de géographie</b>.</li>
       <li><b>Défi Explorer</b> : visite tous les pays anglophones en mode globe pour débloquer un thème secret 🧭.</li></ul>`)}
-    <a id="aide-plus"></a>${step('✨', 'Les petits plus', `<ul><li><b>🎨 Thèmes</b> : en bas de chaque page, change les couleurs du site (certains se débloquent en jouant).</li>
-      <li><b>📱 QR code</b> : en haut à droite, pour ouvrir le site sur un téléphone en un clin d'œil.</li>
+    <a id="aide-plus"></a>${step('✨', 'Les petits plus', `<ul><li><b>🎨 Thèmes</b> : en bas de chaque page, change les couleurs du site. Certains se débloquent en jouant.</li>
+      <li><b>🦊 Avatars et 🏅 badges</b> : des récompenses à collectionner dans English Quest en montant de niveau et en relevant des défis.</li>
       <li><b>🔊 Le son</b> : dans le Vocab Lab, clique sur un mot pour l'entendre prononcé par une voix anglaise.</li></ul>`)}
-    <a id="aide-info"></a>${step('ℹ️', 'À savoir', `<ul><li><b>Le site n'est pas noté et rien n'est envoyé à ton professeur.</b> C'est un outil pour réviser et s'entraîner, à ton rythme.</li>
-      <li>Quand un exercice te demande d'<b>écrire un texte</b>, ton professeur peut te demander de le recopier sur une feuille ou de le lui envoyer par Pronote : il te le dira en classe.</li>
+    <a id="aide-info"></a>${step('ℹ️', 'À savoir', `<ul><li>Quand un exercice te demande d'<b>écrire un texte</b>, ton professeur peut te demander de le recopier sur une feuille ou de le lui envoyer par Pronote : il te le dira en classe.</li>
       <li><b>Aucune donnée personnelle</b> : pas de compte, pas de nom, pas d'adresse mail. Ta progression reste dans ton navigateur, sur ton appareil.</li></ul>`)}
     </div>
     <details class="hlpteach"><summary>👩‍🏫 Pour les collègues et l'inspection : présentation de l'outil</summary>
       <p><b>The English Board</b> est un site de cours d'anglais conçu et utilisé en classe, du collège au lycée. Il est hébergé sur <b>La Forge des communs numériques éducatifs</b> (apps.education.fr).</p>
-      <ul><li><b>En classe</b> : support projeté des séances (documents, vidéos, traces écrites à compléter puis corrigées), outils du professeur (minuteur, tirage au sort, sonomètre, scores d'équipes) et jeux de classe pour les révisions en fin d'heure.</li>
+      <ul><li><b>En classe</b> : support projeté des séances (traces écrites ouvertes aux élèves après la séance ou à une date choisie) (documents, vidéos, traces écrites à compléter puis corrigées), outils du professeur (minuteur, tirage au sort, sonomètre, scores d'équipes) et jeux de classe pour les révisions en fin d'heure.</li>
       <li><b>Hors de la classe</b> : les élèves retrouvent chaque séance, révisent le vocabulaire avec le son et s'entraînent avec des quiz. Utile en cas d'absence.</li>
       <li><b>Motivation</b> : English Quest gamifie l'entraînement (XP, niveaux, badges) avec une <b>répétition espacée</b> (révisions à 1, 3 puis 7 jours) et une limite d'activités par jour pour favoriser la régularité.</li>
       <li><b>Différenciation</b> : dans les jeux de classe, les questions s'adaptent au niveau de chaque élève, sans que ce niveau ne soit jamais affiché.</li>
@@ -1548,15 +1630,17 @@ function aideView(){
   $('#app').querySelectorAll('.hlpnav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.nextElementSibling.scrollIntoView({behavior: 'smooth', block: 'start'}); }));
 }
 function seanceView(x){
-  const {c, ai, sq, s} = x, col = sq.couleur || c.couleur;
+  const {c, ai, sq, s} = x, col = sq.couleur || c.couleur, trV = OUV.traces[s.id], trOpen = profMode() || ouvOK(trV);
   renderNav(c.groupe);
   $('#app').innerHTML = `
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › <a href="#sq-${esc(slug(c.id))}-${ai + 1}-${x.qi + 1}">${esc(sq.titre)}</a></div>
     <h1 class="pagehead" style="--c:${esc(col)}"><small>${esc(sq.titre)}</small>${esc(s.titre)}</h1>
     <p class="lead">${esc(s.objectif || '')}</p>
-    <div style="--c:${esc(col)}">${resList(s.ressources)}</div>
-    ${s.trace ? `<section class="trace" style="--c:${esc(col)}"><div class="trh"><h2>Trace écrite</h2><button type="button" class="primary" id="trProj">Projeter</button>${s.trace.fill ? '<button type="button" class="sp" id="trClear">Effacer les réponses</button>' : ''}</div><div class="trpage">${traceHTML(s.trace, s.id)}</div></section>` : ''}`;
-  $('#app').querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openProj(s, +b.dataset.i, {couleur: col})));
+    <div style="--c:${esc(col)}">${resList(visRes(s.ressources))}</div>
+    ${s.trace && !trOpen ? `<section class="trace trlock" style="--c:${esc(col)}"><div class="trh"><h2>Trace écrite</h2></div><div class="trpage"><p>🔒 La trace écrite sera disponible ${isDate(trV) ? '<b>le ' + esc(ouvTxt(trV).replace('ouverte le ', '')) + '</b>' : 'après la séance en classe'}.</p></div></section>` : ''}
+    ${s.trace && trOpen ? `${profMode() && !ouvOK(trV) ? `<p class="trprof">👀 Tu es en mode prof : les élèves ne voient pas encore cette trace (${esc(ouvTxt(trV))}). <a href="#prof-ouv">Régler les ouvertures</a></p>` : ''}<section class="trace" style="--c:${esc(col)}"><div class="trh"><h2>Trace écrite</h2><button type="button" class="primary" id="trProj">Projeter</button>${s.trace.fill ? '<button type="button" class="sp" id="trClear">Effacer les réponses</button>' : ''}</div><div class="trpage">${traceHTML(s.trace, s.id)}</div></section>` : ''}`;
+  const sv = Object.assign({}, s, {ressources: visRes(s.ressources)});
+  $('#app').querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openProj(sv, +b.dataset.i, {couleur: col})));
   const tp = $('#trProj');
   if (tp) tp.addEventListener('click', () => openProj({id: s.id + '-trace', ressources: [{type: 'trace', titre: 'Trace écrite', trace: s.trace, sid: s.id}]}, 0, {couleur: col}));
   wireBlanks($('#app'));
@@ -1593,7 +1677,6 @@ function toolCards(){
     <button type="button" class="tool" data-pk><span class="ti">${TI.dice}</span><b>Name Picker</b><span>Les prénoms sur la carte des USA : une fléchette plante le drapeau sur l'élève choisi. Ou la roue, au choix. Rien n'est enregistré.</span></button>
     <button type="button" class="tool" data-hm><span class="ti">${TI.hang}</span><b>Hangman</b><span>Tape un mot secret (il reste caché), choisis le personnage : Christopher Columbus, un soldat américain, un cowboy…</span></button>
     <button type="button" class="tool" data-sc><span class="ti">${TI.trophy}</span><b>Team Scores</b><span>De 2 à 8 équipes, avec leurs noms et leurs points, pour les quiz et jeux en classe.</span></button>
-    <a class="tool" href="#jeux"><span class="ti">${TI.road}</span><b>🔒 Jeux de classe</b><span>Réservé au prof : Route 66 et Showtime! Team Quiz, des jeux à projeter avec ta liste d'élèves (rien n'est enregistré).</span></a>
     <a class="tool" href="#tableau"><span class="ti">${TI.board}</span><b>Whiteboard</b><span>L'heure, la date en anglais et une grande page pour écrire ou dessiner.</span></a>`;
 }
 function wireWR(){
@@ -2817,9 +2900,9 @@ const GQ = (() => {
         if (PN[q0.id]) A.push(mk(q.id + '-sounds', 'sounds', () => pronQ(PN[q0.id], q.mots || []), 8));
         A.push(mk(q.id, 'quest', () => q.questions.slice(), q.questions.length));
         if (p) A.push(mk(q.id + '-write', 'write', () => [Object.assign({t: 'write'}, p)], 1));
-        return {id: q.id, icon: q.icon, titre: q.titre, num: i + 1, acts: A, soon: w.ouvert != null && i >= w.ouvert};
+        return {id: q.id, icon: q.icon, titre: q.titre, num: i + 1, acts: A, soon: q0.seance && OUV.missions[q0.seance] !== undefined ? !ouvOK(OUV.missions[q0.seance]) : (w.ouvert != null && i >= w.ouvert)};
       });
-      const boss = w.boss ? {id: w.boss.id, icon: w.boss.icon, titre: w.boss.titre, boss: true, soon: w.bossOuvert === false, acts: [Object.assign(mk(w.boss.id, 'quest', () => w.boss.questions.slice(), w.boss.questions.length), {icon: '👑', label: 'Boss final', desc: `${w.boss.questions.length} questions · +100 XP de bonus`})]} : null;
+      const boss = w.boss ? {id: w.boss.id, icon: w.boss.icon, titre: w.boss.titre, boss: true, soon: OUV.boss[w.id] !== undefined ? !ouvOK(OUV.boss[w.id]) : w.bossOuvert === false, acts: [Object.assign(mk(w.boss.id, 'quest', () => w.boss.questions.slice(), w.boss.questions.length), {icon: '👑', label: 'Boss final', desc: `${w.boss.questions.length} questions · +100 XP de bonus`})]} : null;
       return Object.assign({}, w, {type: 'seq', units, boss});
     });
     const train = (window.QUEST_TRAIN || []).map(w => Object.assign({}, w, {type: 'train', units: w.units.map(u => Object.assign({}, u, {acts: trainActs(u)}))}));
@@ -3151,7 +3234,7 @@ const GQ = (() => {
   function levels(P, el){
     const L = lvl(P.xp).L, WS = W(), tot = WS.reduce((s, w) => s + worldXP(w), 0);
     el.innerHTML = `<p class="gqlead">Il y a <b>${MAXL} niveaux</b> et un <b>nouveau rang tous les 5 niveaux</b>. Chaque niveau débloque un avatar, chaque badge un avatar spécial, et les niveaux marqués 🎨 un <b>thème de couleurs</b> pour le site.</p>
-      <p class="gqlead">🎯 Toutes les activités ouvertes en ce moment rapportent jusqu'à <b>${tot} XP</b> la première fois (de quoi atteindre le <b>niveau ${lvl(tot).L}</b>). Les quiz, le Vocab Lab et les messages de ton prof t'emmènent encore plus loin !</p>
+      <p class="gqlead">🎯 Toutes les activités ouvertes en ce moment rapportent jusqu'à <b>${tot} XP</b> la première fois (de quoi atteindre le <b>niveau ${lvl(tot).L}</b>). Les quiz et le Vocab Lab t'emmènent encore plus loin !</p>
       <ol class="gqranks">${RANKS.map((r, i) => { const a = i * 5 + 1, b = Math.min(a + 4, MAXL), here = L >= a && L <= b, past = L > b;
         return `<li class="${here ? 'here' : past ? 'past' : ''}"><span class="ri">${r[1]}</span><div class="rk"><b>${r[0]}</b><p>Niveaux ${a} à ${b} · dès ${at(a)} XP</p>
           <div class="lv">${[...Array(b - a + 1).keys()].map(k => { const n = a + k;
@@ -3493,6 +3576,7 @@ function route(){
   if (h === 'game' || h.startsWith('game-')) { GQ.show(h); window.scrollTo(0, 0); return; }
   if (h === 'outils') { toolsView(); window.scrollTo(0, 0); return; }
   if (h === 'aide') { aideView(); window.scrollTo(0, 0); return; }
+  if (h === 'prof' || h === 'prof-ouv') { profView(h === 'prof-ouv'); return; }
   if (h === 'nuage') { toolsView(); WC.show(); window.scrollTo(0, 0); return; }
   if (h === 'quiz' || h === 'games') { gamesView(); window.scrollTo(0, 0); return; }
   if (h === 'vocab') { vocabHome(); window.scrollTo(0, 0); return; }
@@ -3518,7 +3602,7 @@ function route(){
 { const seen = new Set(); const cr = B.classes.map(c => c.credit).concat(...B.classes.map(c => c.axes.map(a => a.credit))).concat((B.accueil || []).map(p => p.credit)).concat(Object.values(B.hush || {})).concat(Object.values(B.hushAnimaux || {}).map(a => a.credit)).concat(Object.values(B.hangmanBg || {}).map(a => a.credit)).filter(c => c && !seen.has(c.source) && seen.add(c.source));
   $('#credits').innerHTML = cr.map(c => `<li><a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.titre)}</a> · ${esc(c.auteur)} (${esc(c.licence)})</li>`).join(''); }
 window.addEventListener('hashchange', route);
-route();
+ouvLoad().then(route);
 /* ---------- World map ---------- */
 const WM = (() => {
   const box = $('#wm'), map = $('#wmMap'), svg = $('#wmSvg'), side = $('#wmSide'), tip = $('#wmTip'), q = $('#wmQ'), sug = $('#wmSug');
@@ -3872,7 +3956,6 @@ const WM = (() => {
     load().then(() => { if (!selKey) { intro(); setVB(homeView()); } if (mode === 'globe') setMode('globe'); }).catch(() => { side.innerHTML = '<div class="wmintro">La carte n\'a pas pu se charger.</div>'; });
   }
   $('#wmBtn').addEventListener('click', () => open(true));
-  $('#qrBtn').addEventListener('click', () => { $('#qrOv').hidden = false; });
   $('#qrOv').addEventListener('click', () => { $('#qrOv').hidden = true; });
   addEventListener('keydown', e => { if (e.key === 'Escape') $('#qrOv').hidden = true; });
   $('#wmX').addEventListener('click', () => open(false));
