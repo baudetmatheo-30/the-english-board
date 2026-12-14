@@ -208,6 +208,32 @@ const css = `
 .ttpool .cloud span.out{opacity:0;transform:scale(.2)}
 .ttpool .gxbtns{justify-content:center}
 .ttbar{background:rgba(255,250,240,.97)}
+.gxov.ttfin{display:block;padding:0;overflow:hidden;background:radial-gradient(ellipse 90% 70% at 50% -5%,rgba(96,72,200,.55),rgba(10,8,28,.97) 72%);backdrop-filter:blur(7px)}
+.tfx{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:2vh 3vw 2.5vh;text-align:center;color:#fff}
+.tfx .beams{position:absolute;inset:-30% -20% 0;pointer-events:none;background:conic-gradient(from 168deg at 26% -8%,transparent 0 6deg,rgba(255,232,170,.11) 11deg,transparent 18deg),conic-gradient(from 176deg at 74% -8%,transparent 0 4deg,rgba(255,232,170,.11) 10deg,transparent 17deg);animation:tfsw 7s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes tfsw{to{transform:rotate(2.5deg) scaleX(1.04)}}
+.tfx .kick{position:relative;font:italic 500 clamp(18px,2vw,28px)/1 Fraunces,Georgia,serif;color:#e2cf98;letter-spacing:.06em;margin:0;opacity:0;animation:tffade 1s .2s forwards}
+.tfx h2{position:relative;font:800 clamp(36px,5vw,72px)/1.05 Fraunces,Georgia,serif;margin:8px 0 3vh;background:linear-gradient(180deg,#fff8e1 10%,#f2c14e 55%,#b07d22);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px rgba(242,193,78,.35));min-height:1.1em}
+.tfx h2.on{animation:tfpop .8s cubic-bezier(.2,1.4,.4,1)}
+.tfx .pod{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,1.6vw,24px);width:min(920px,100%)}
+.tfx .pl{flex:1;max-width:270px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(60px);transition:opacity .7s,transform .9s cubic-bezier(.2,1.25,.4,1)}
+.tfx .pl.show{opacity:1;transform:none}
+.tfx .who{display:flex;flex-direction:column;align-items:center;margin-bottom:12px}
+.tfx .em{font-size:clamp(40px,4.4vw,64px);line-height:1.1;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55))}.tfx .p1 .em{font-size:clamp(56px,6.4vw,92px)}
+.tfx .p1.show .em{animation:ttbob 2s ease-in-out infinite}
+.tfx .who b{font:800 clamp(17px,1.9vw,28px)/1.1 Fraunces,Georgia,serif;margin-top:6px}.tfx .who small{color:#d8cfae;font-weight:600;font-size:clamp(13px,1.2vw,17px);letter-spacing:.03em}
+.tfx .step{width:100%;display:flex;justify-content:center;padding-top:16px;border-radius:16px 16px 4px 4px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 50%,#1d1848) 0,#16122f 70%);border-top:4px solid var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -30px 40px -20px rgba(0,0,0,.5),0 24px 40px -22px #000}
+.tfx .p1 .step{height:clamp(130px,22vh,220px)}.tfx .p2 .step{height:clamp(90px,15vh,150px)}.tfx .p3 .step{height:clamp(62px,10vh,104px)}
+.tfx .medal{width:clamp(42px,4.2vw,60px);height:clamp(42px,4.2vw,60px);border-radius:50%;display:grid;place-items:center;font:800 clamp(18px,2vw,28px)/1 Fraunces,Georgia,serif;box-shadow:0 0 0 3px rgba(255,255,255,.22),0 8px 16px rgba(0,0,0,.5)}
+.tfx .m1{color:#3a2a00;background:radial-gradient(circle at 35% 30%,#fff8d0,#f2c14e 55%,#a8761c)}.tfx .m2{color:#1e2630;background:radial-gradient(circle at 35% 30%,#fff,#c9d1dc 55%,#7d8796)}.tfx .m3{color:#2e1606;background:radial-gradient(circle at 35% 30%,#ffe1c4,#d08b4f 55%,#8a4f22)}
+.tfx .rest{position:relative;display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}.tfx .rest span{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-weight:700}
+.tfx .after{position:relative;opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s;margin-top:2vh}.tfx .after.show{opacity:1;transform:none}
+.tfx .gxsum span{background:rgba(255,255,255,.07);color:#f3ecd6;box-shadow:none;border:1px solid rgba(242,193,78,.3)}
+.tfx .gxbtns{justify-content:center;margin-top:14px}.tfx .gxbtns .go{background:linear-gradient(180deg,#f6d77a,#d9a93a);color:#2a1d00;box-shadow:0 4px 0 #8a6414}
+.tfx .conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tfx .conf i{position:absolute;top:-5vh;height:14px;border-radius:2px;opacity:.95;animation:tfall linear forwards}
+@keyframes tfall{to{transform:translateY(115vh) rotate(760deg)}}@keyframes tffade{to{opacity:1}}@keyframes tfpop{from{transform:scale(.55);opacity:0}}
+
 .shsteal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-weight:700;color:#5b4b3a;font-size:18px}
 .shsteal button{font-size:17px;border:0;border-radius:99px;padding:8px 16px;color:#fff;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .shdouble{display:inline-block;margin-left:10px;background:#ffb703;color:#14213d;padding:3px 10px;border-radius:8px;font-weight:800;font-size:15px;animation:gxpop .4s}
@@ -393,90 +419,141 @@ function verbQs(){
 /* ---------- Les temps : présent simple, présent be + -ing, prétérit, present perfect ---------- */
 const TN = {pret: ['Preterit', '#ff6b6b'], pp: ['Present perfect', '#f7b801'], ps: ['Present simple', '#2ec4b6'], pc: ['Present -ing', '#a66cff']};
 const TNK = ['pret', 'pp', 'ps', 'pc'];
-const TNW = {pret: 'Action terminée et datée dans le passé (yesterday, ago, in 1962…) → prétérit.', pp: 'Lien entre le passé et maintenant : bilan, expérience, since / for / ever / never → present perfect (have + participe passé).',
-  ps: 'Habitude ou vérité générale (every day, usually, often…) → présent simple.', pc: 'Action en cours, en ce moment (now, look!, at the moment) → présent be + -ing.'};
+const TNW = {pret: 'Prétérit : une action terminée du passé (in the 1950s, back then, at that time…). Verbes réguliers en -ed, sinon la liste des verbes irréguliers.',
+  pp: 'Present perfect (have / has + participe passé) : un changement passé qui a un lien avec le présent : on en voit le résultat aujourd\'hui.',
+  ps: 'Présent simple : la situation actuelle, une habitude ou une vérité générale (today, nowadays…). N\'oublie pas le -s avec he / she / it !',
+  pc: 'Présent be + -ing : une action en train de se passer en ce moment (now, look!). Vu au collège.'};
 const R = (s, tn, d = 1) => ({k: 'mcq', q: `Which tense is it? « ${s} »`, c: TNK.map(k => TN[k][0]), a: TNK.indexOf(tn), tc: TNK.map(k => TN[k][1]), w: TNW[tn], tn, d});
 const MT = (tn, q, c, w, d = 1) => Object.assign(M(q, c, w || TNW[tn], d), {tn});
 const OT = (tn, q, ans, w, d = 3) => Object.assign(O(q, ans, w || TNW[tn], d), {tn});
+// Les temps tels qu'ils ont été vus dans #everyBODY : prétérit (révision), present perfect (lien avec le présent), présent ; -ing = rappel du collège.
 const TENSES = [
-  R('Marilyn Monroe became an icon in the 1950s.', 'pret'), R('Good American has changed the fashion industry.', 'pp'), R('Many influencers post filtered photos every day.', 'ps'),
-  R('Look! The models are walking on the catwalk.', 'pc'), R('Timothée Chalamet has starred in many blockbusters.', 'pp'), R('Agents rejected him because he was too skinny.', 'pret'),
-  R('Teenagers often compare themselves to influencers.', 'ps'), R('Right now, brands are featuring more diverse models.', 'pc'), R('In 2016, Ashley Graham appeared on the cover of a famous magazine.', 'pret', 2),
-  R('Beauty standards have evolved since the 1950s.', 'pp', 2), R('At the moment, I am writing my article for Teen Vogue.', 'pc'), R('She doesn\'t wear make-up at school.', 'ps', 2),
-  R('Have you ever felt self-conscious about your body?', 'pp', 2), R('Did Marilyn Monroe dye her hair?', 'pret', 2), R('What are you doing on your phone?', 'pc', 2), R('Billie Eilish has never followed beauty standards.', 'pp', 2),
-  MT('pp', 'Which word goes with the present perfect?', ['since', 'yesterday', 'ago', 'last year']), MT('pret', 'Which word goes with the preterit?', ['ago', 'since', 'ever', 'already']),
-  MT('pc', 'Which words go with the present -ing?', ['right now', 'every day', 'usually', 'never']), MT('ps', 'Which words go with the present simple?', ['every day', 'right now', 'at the moment', 'yesterday']),
-  MT('pret', 'Yesterday, Khloé Kardashian ___ a new campaign.', ['launched', 'launches', 'has launched', 'is launching']), MT('pc', 'Look! She ___ a selfie.', ['is taking', 'takes', 'took', 'has taken']),
-  MT('ps', 'Influencers ___ photos on Instagram every day.', ['post', 'are posting', 'posted', 'have posted']), MT('pp', 'Good American ___ an inclusive brand since 2016.', ['has been', 'was', 'is', 'is being']),
-  MT('pret', 'Marilyn Monroe ___ in 1962.', ['died', 'has died', 'dies', 'is dying']), MT('ps', 'She ___ make-up every morning.', ['wears', 'is wearing', 'wore', 'has worn']),
-  MT('pc', 'Shh! The teacher ___ .', ['is talking', 'talks', 'talked', 'has talked']), MT('pp', 'I ___ this video three times!', ['have watched', 'watched', 'watch', 'am watching'], null, 2),
-  MT('pret', 'Timothée Chalamet ___ in « Dune » in 2021.', ['starred', 'has starred', 'stars', 'is starring'], null, 2), MT('pp', 'So far, he ___ in several blockbusters.', ['has starred', 'starred', 'stars', 'is starring'], null, 2),
-  MT('pp', 'Have you ever ___ self-conscious about your body?', ['felt', 'feel', 'feeling', 'fell'], null, 2), MT('pp', 'Ashley Graham ___ a model for more than 20 years.', ['has been', 'is', 'was', 'is being'], null, 2),
-  MT('pret', 'Two years ago, the campaign ___ a lot of reactions.', ['caused', 'has caused', 'causes', 'is causing'], null, 2), MT('pp', 'Beauty standards ___ a lot over the last decades.', ['have changed', 'changed', 'change', 'are changing'], null, 2),
-  MT('ps', 'She doesn\'t ___ filters on her photos.', ['use', 'uses', 'using', 'used'], null, 2), MT('pret', 'Did Marilyn Monroe ___ in many films?', ['act', 'acted', 'acting', 'acts'], null, 2),
-  MT('pp', 'He ___ given up: he still wants big roles.', ['hasn\'t', 'didn\'t', 'doesn\'t', 'isn\'t'], null, 2), MT('pp', 'She has been a model ___ 2001.', ['since', 'for', 'ago', 'during'], null, 2),
-  MT('pp', 'She has been a model ___ more than 20 years.', ['for', 'since', 'ago', 'from'], null, 2), MT('pret', 'He became famous seven years ___ .', ['ago', 'since', 'for', 'before'], null, 2),
-  MT('pp', 'She has ___ an article about body image.', ['written', 'wrote', 'writed', 'writing'], null, 2), MT('pc', 'Why ___ you ___ ? It\'s a nice photo!', ['are … laughing', 'do … laugh', 'did … laugh', 'have … laughed'], null, 2),
-  MT('ps', 'How often ___ you ___ selfies?', ['do … take', 'are … taking', 'did … take', 'have … taken'], null, 2),
-  MT('pp', 'Why the present perfect in « Beauty standards have changed »?', ['It links the past and now: we see the result today', 'The action is finished and dated', 'It\'s a habit', 'It\'s happening right now'], null, 3),
-  MT('pret', 'Why the preterit in « Marilyn Monroe died in 1962 »?', ['The action is finished and dated in the past', 'It links the past and now', 'It\'s a habit', 'It\'s happening right now'], null, 3),
-  MT('pc', 'Why the present -ing in « She is posting a selfie right now »?', ['The action is happening at the moment', 'It\'s a habit', 'The action is finished', 'It started in the past and continues'], null, 3),
-  MT('ps', 'Why the present simple in « Influencers post every day »?', ['It\'s a habit / a general truth', 'It\'s happening right now', 'It\'s finished and dated', 'It links the past and now'], null, 3),
-  OT('pp', 'Present perfect: « Brands (become) more inclusive. »', 'Brands have become more inclusive.', null, 2), OT('pret', 'Preterit: « Marilyn Monroe (be) an icon in the 1950s. »', 'Marilyn Monroe was an icon in the 1950s.', null, 2),
-  OT('pp', 'Present perfect: « Billie Eilish (wear) baggy clothes for years. »', 'Billie Eilish has worn baggy clothes for years.'), OT('pc', 'Present -ing: « Look! He (wear) a suit. »', 'Look! He is wearing a suit.', null, 2),
-  OT('pret', 'Spot and fix the mistake: « Yesterday, I have seen a filtered photo. »', 'Yesterday, I saw a filtered photo.'), OT('ps', 'Spot and fix the mistake: « She is wearing make-up every day. »', 'She wears make-up every day.'),
-  OT('pp', 'Spot and fix the mistake: « Since 2016, Good American defies beauty standards. »', 'Since 2016, Good American has defied beauty standards.'), OT('pc', 'Spot and fix the mistake: « Look! He wear a suit. »', 'Look! He is wearing a suit.', null, 2),
-  OT('pret', 'Spot and fix the mistake: « When he was young, agents have rejected him. »', 'When he was young, agents rejected him.'), OT('pp', 'Spot and fix the mistake: « I know her since 2020. »', 'I have known her since 2020.'),
-  OT('ps', 'Spot and fix the mistake: « Teenagers compares themselves to influencers. »', 'Teenagers compare themselves to influencers.', null, 2),
-  OT('pp', 'Translate: « Elle est mannequin depuis 10 ans. »', 'She has been a model for 10 years.'), OT('pret', 'Translate: « Il y a 70 ans, Marilyn Monroe était une icône. »', '70 years ago, Marilyn Monroe was an icon.'),
-  OT('pc', 'Translate: « Regarde ! Elle porte une robe rouge. »', 'Look! She is wearing a red dress.'), OT('ps', 'Translate: « Les influenceurs retouchent souvent leurs photos. »', 'Influencers often retouch their photos.'),
-  OT('pret', 'Ask the question: « Marilyn Monroe dyed her hair. » → Did…?', 'Did Marilyn Monroe dye her hair?', null, 2), OT('pp', 'Make it negative: « He has given up. »', 'He hasn\'t given up.', null, 2),
+  // reconnaître le temps
+  R('In the 1950s, Marilyn Monroe was an icon.', 'pret'), R('Back then, women wanted to look like Marilyn Monroe.', 'pret'), R('Agents rejected Timothée Chalamet.', 'pret'),
+  R('Beauty standards have changed.', 'pp'), R('Good American has changed the way we see beauty.', 'pp'),
+  R('Today, brands show different body shapes.', 'ps'), R('Nowadays, many teenagers use filters.', 'ps'),
+  R('Look! She is taking a selfie.', 'pc'), R('Right now, the models are smiling.', 'pc'),
+  R('Michelle Williams copied Marilyn Monroe\'s style.', 'pret', 2), R('Billie Eilish didn\'t feel good about her body when she was a child.', 'pret', 2),
+  R('Today, Timothée Chalamet has managed to star in blockbusters.', 'pp', 2), R('« This is the first time we have done a major collaboration. » (Emma Grede)', 'pp', 2),
+  R('Marilyn Monroe remains an icon of beauty.', 'ps', 2), R('Ashley Graham embraces her body.', 'ps', 2), R('Look! The teacher is writing on the board.', 'pc', 2),
+  // repères et formes
+  MT('pret', 'Which words go with the preterit?', ['in the 1950s, back then', 'today, nowadays', 'now, look!', 'every day']),
+  MT('ps', 'Which words go with the present simple?', ['today, nowadays', 'in the 1950s', 'back then', 'at that time']),
+  MT('pc', 'Which word goes with the present -ing?', ['Look!', 'back then', 'in the 1950s', 'at that time']),
+  MT('pp', 'The present perfect is…', ['have / has + participe passé', 'did + verbe', 'be + verbe en -ing', 'verbe + -ed']),
+  MT('pret', 'The preterit of a regular verb is…', ['verbe + -ed', 'have + participe passé', 'be + verbe en -ing', 'verbe + -s']),
+  MT('pret', 'In the 1950s, Marilyn Monroe ___ an icon.', ['was', 'is', 'has been', 'is being']),
+  MT('pret', 'Back then, women ___ to look like Marilyn Monroe.', ['wanted', 'want', 'wants', 'are wanting']),
+  MT('pret', 'Agents ___ Timothée Chalamet because he was too skinny.', ['rejected', 'reject', 'rejects', 'are rejecting']),
+  MT('pret', 'Marilyn Monroe ___ in 1962.', ['died', 'dies', 'is dying', 'die']),
+  MT('ps', 'Nowadays, many teenagers ___ filters.', ['use', 'used', 'uses', 'is using']),
+  MT('ps', 'Today, Ashley Graham ___ her body.', ['embraces', 'embrace', 'embraced', 'embracing']),
+  MT('pc', 'Look! She ___ a selfie.', ['is taking', 'takes', 'took', 'has taken']),
+  MT('pp', 'Beauty standards ___ : today, brands are more inclusive.', ['have changed', 'has change', 'changes', 'is changing']),
+  MT('pp', 'Good American ___ the way we see beauty.', ['has changed', 'have changed', 'has change', 'is change'], null, 2),
+  MT('pp', 'Today, Timothée Chalamet ___ to star in blockbusters.', ['has managed', 'have managed', 'has manage', 'is manage'], null, 2),
+  MT('pret', 'When she was a child, Billie Eilish ___ feel good about her body.', ['didn\'t', 'doesn\'t', 'don\'t', 'isn\'t'], null, 2),
+  MT('ps', 'She ___ filters on her photos.', ['doesn\'t use', 'don\'t use', 'doesn\'t uses', 'isn\'t use'], null, 2),
+  MT('pret', 'Irregular verbs: become → ___', ['became', 'becomed', 'become', 'becoming'], null, 2),
+  MT('pret', 'Irregular verbs: feel → ___', ['felt', 'feeled', 'fell', 'feels'], null, 2),
+  MT('pret', 'Irregular verbs: have → ___', ['had', 'haved', 'has', 'having']),
+  MT('pp', 'Irregular verbs: be → have / has ___', ['been', 'was', 'be', 'being'], null, 2),
+  MT('pp', 'Irregular verbs: become → have / has ___', ['become', 'became', 'becomed', 'becoming'], null, 2),
+  // pourquoi ce temps ? (comme la règle vue en classe)
+  MT('pp', 'Why the present perfect in « Beauty standards have changed »?', ['Un changement passé, avec un résultat aujourd\'hui', 'Une action finie, à une époque passée', 'Une habitude', 'Une action en ce moment'], null, 3),
+  MT('pret', 'Why the preterit in « In the 1950s, Marilyn Monroe was an icon »?', ['Une action finie, dans le passé', 'Un lien avec aujourd\'hui', 'Une habitude', 'Une action en ce moment'], null, 3),
+  MT('ps', 'Why the present simple in « Nowadays, teenagers use filters »?', ['La situation actuelle, une habitude', 'Une action finie', 'Une action en ce moment précis', 'Un lien passé → présent'], null, 3),
+  MT('pc', 'Why the present -ing in « Look! She is taking a selfie »?', ['Une action en train de se passer', 'Une habitude', 'Une action finie', 'Un lien passé → présent'], null, 3),
+  // produire
+  OT('pret', 'Put the verb in the preterit: « In the 1950s, women (want) to look like Marilyn Monroe. »', 'In the 1950s, women wanted to look like Marilyn Monroe.', null, 2),
+  OT('pp', 'Put the verb in the present perfect: « Beauty standards (change). »', 'Beauty standards have changed.', null, 2),
+  OT('pp', 'Put the verb in the present perfect: « Brands (become) more inclusive. »', 'Brands have become more inclusive.'),
+  OT('ps', 'Put the verb in the present simple: « Today, Ashley Graham (embrace) her body. »', 'Today, Ashley Graham embraces her body.', null, 2),
+  OT('pc', 'Put the verb in the present -ing: « Look! He (wear) a suit. »', 'Look! He is wearing a suit.', null, 2),
+  // spot and fix (les erreurs fréquentes de la tâche intermédiaire)
+  OT('pret', 'Spot and fix the mistake: « In the 1950s, Marilyn Monroe is an icon. »', 'In the 1950s, Marilyn Monroe was an icon.', null, 2),
+  OT('pret', 'Spot and fix the mistake: « Back then, agents have rejected him. »', 'Back then, agents rejected him.'),
+  OT('ps', 'Spot and fix the mistake: « Nowadays, Billie Eilish embrace her body. »', 'Nowadays, Billie Eilish embraces her body.', null, 2),
+  OT('ps', 'Spot and fix the mistake: « She don\'t use filters. »', 'She doesn\'t use filters.', null, 2),
+  OT('pp', 'Spot and fix the mistake: « Beauty standards has changed. »', 'Beauty standards have changed.', null, 2),
+  OT('pp', 'Spot and fix the mistake: « Good American have changed the way we see beauty. »', 'Good American has changed the way we see beauty.'),
+  // traduire
+  OT('pret', 'Translate: « Dans les années 1950, Marilyn Monroe était une icône. »', 'In the 1950s, Marilyn Monroe was an icon.'),
+  OT('pp', 'Translate: « Les standards de beauté ont changé. »', 'Beauty standards have changed.'),
+  OT('ps', 'Translate: « De nos jours, les adolescents utilisent des filtres. »', 'Nowadays, teenagers use filters.'),
+  OT('pc', 'Translate: « Regarde ! Elle prend un selfie. »', 'Look! She is taking a selfie.'),
 ];
-/* ---------- Packs de séquence ---------- */
+/* ---------- Packs de séquence : seulement ce qui a été vu en classe ---------- */
 const LESSON_EB = [
-  M('Inner beauty is about…', ['your personality and kindness', 'your face and your body', 'your clothes', 'your hair']),
-  M('Outer beauty is about…', ['the body and the face', 'kindness', 'personality', 'friendship']),
-  T('In the video « What\'s Beautiful About You? », most people talk about their body and their face.', false, 'Non : ils parlent surtout de beauté intérieure (inner beauty).'),
-  M('Good American is…', ['an inclusive fashion brand', 'a TV show', 'a magazine', 'a movie']),
-  M('Good American was founded by Emma Grede and…', ['Khloé Kardashian', 'Kim Kardashian', 'Ashley Graham', 'Billie Eilish'], null, 2),
-  M('Good American worked with which brand on a major collaboration?', ['Zara', 'Nike', 'Gucci', 'Adidas'], null, 2),
-  M('In the Good American campaign, the models have…', ['different body shapes, heights and skin colors', 'exactly the same body', 'the same height', 'the same skin color']),
-  M('Curve models are also called…', ['plus-size models', 'skinny models', 'role models', 'top models'], null, 2),
-  M('The brand wants people to feel confident instead of…', ['self-conscious', 'proud', 'happy', 'beautiful'], null, 2),
-  O('Complete: « By showing this range of bodies, Good American ___ traditional beauty standards. »', 'defies (to defy = défier, aller contre)', null, 3),
-  M('« By doing this, the brand redefines beauty. » « By doing this » means…', ['En faisant cela', 'Malgré cela', 'Avant cela', 'À cause de cela'], null, 2),
-  M('Marilyn Monroe was an icon of the…', ['1950s', '1990s', '1920s', '2010s']),
-  M('Lana Del Rey and Michelle Williams copied Marilyn Monroe because of her…', ['timeless beauty and iconic style', 'cooking', 'sense of humor', 'music'], null, 2),
-  M('Being iconic means…', ['lasting through generations', 'being famous for one day', 'being skinny', 'being rich'], null, 2),
-  O('Why is Marilyn Monroe still an icon today?', 'Because of her timeless beauty and iconic style: she still defines beauty standards in the USA.', null, 3),
-  M('At the beginning of his career, Timothée Chalamet was considered too…', ['skinny', 'tall', 'old', 'loud']),
-  M('Agents repeatedly ___ Timothée Chalamet for big action roles.', ['rejected', 'hired', 'paid', 'chose'], null, 2),
-  M('Today, Timothée Chalamet has starred in blockbusters like…', ['Dune', 'Titanic', 'Frozen', 'Jaws'], null, 2),
+  // séance 1
+  M('Inner beauty is…', ['kindness, personality', 'your body, your face', 'your clothes', 'your hair']),
+  M('Outer beauty is…', ['your body, your face', 'kindness', 'personality', 'friendship']),
+  T('In the video « What\'s Beautiful About You? », most people talk about inner beauty.', true, 'Yes: they talk about kindness and personality, not about their body.'),
+  // séance 2
+  M('Good American is…', ['an inclusive fashion brand', 'a TV show', 'a magazine', 'a film']),
+  M('Who founded Good American with Emma Grede?', ['Khloé Kardashian', 'Marilyn Monroe', 'Ashley Graham', 'Billie Eilish']),
+  M('Good American worked with ___ on a big collaboration.', ['Zara', 'Nike', 'Gucci', 'Adidas'], null, 2),
+  M('The collaboration included…', ['larger sizes', 'only small sizes', 'only shoes', 'only men'], null, 2),
+  M('In the campaign, the girls have different…', ['body shapes, heights and skin colors', 'names', 'phones', 'cars']),
+  M('A plus-size model is also called…', ['a curve model', 'a skinny model', 'a role model', 'a top model'], null, 2),
+  T('Good American wants people to feel self-conscious.', false, 'No: it wants people to feel confident instead of self-conscious.', 2),
+  M('« By doing this » means…', ['en faisant cela', 'malgré cela', 'avant cela', 'à cause de cela'], null, 2),
+  O('Complete: « By doing this, Good American ___ traditional beauty standards. »', 'defies (to defy = défier)', null, 3),
+  // séance 3
+  M('Marilyn Monroe was an icon in the…', ['1950s', '1990s', '1920s', '2010s']),
+  M('Many stars copied Marilyn Monroe because of her…', ['timeless beauty', 'cooking', 'music', 'sport']),
+  M('« Nowadays » means…', ['de nos jours', 'autrefois', 'demain', 'hier']),
+  M('Being iconic means…', ['lasting through generations', 'being famous for one day', 'being rich', 'being young'], null, 2),
+  O('Why is Marilyn Monroe still an icon today?', 'Because of her timeless beauty and her iconic style: she still defines beauty standards.', null, 3),
+  // séance 4
+  M('At the beginning of his career, agents thought Timothée Chalamet was too…', ['skinny', 'tall', 'old', 'loud']),
+  T('Agents rejected Timothée Chalamet for big action roles.', true, 'Yes: he was considered too skinny.'),
+  M('Instead, Timothée Chalamet tried…', ['indie projects', 'sport', 'music', 'politics'], null, 2),
+  M('Today, he stars in blockbusters like…', ['Dune', 'Titanic', 'Frozen', 'Jaws'], null, 2),
   M('« Despite » means…', ['malgré', 'grâce à', 'parce que', 'depuis'], null, 2),
-  M('« Although this was discouraging, he decided to try other films. » « Although » means…', ['bien que', 'parce que', 'donc', 'ensuite'], null, 3),
-  M('Ashley Graham is a famous…', ['plus-size model', 'singer', 'politician', 'tennis player']),
+  M('« Although » means…', ['bien que', 'parce que', 'donc', 'ensuite'], null, 2),
+  M('« To prove oneself » means…', ['faire ses preuves', 'se cacher', 'se maquiller', 'prendre du poids'], null, 3),
+  O('Tell Timothée Chalamet\'s story in one sentence: before → today.', 'e.g. Agents rejected him because he was too skinny, but today he has starred in blockbusters like Dune.', null, 3),
+  // séances 5 et 6
+  M('Ashley Graham is a famous…', ['plus-size model', 'singer', 'actress in Dune', 'politician']),
   M('Billie Eilish is a…', ['singer', 'model', 'politician', 'tennis player']),
-  M('Filtered and retouched photos can hurt teenagers\'…', ['self-esteem', 'eyes', 'grades', 'phones'], null, 2),
-  M('« To embrace your body » means…', ['to accept it fully', 'to hide it', 'to change it', 'to forget it'], null, 2),
-  M('On social media, a troll is someone who…', ['harasses people online', 'takes nice photos', 'sells clothes', 'helps people'], null, 2),
-  T('Beauty standards are the same in every period of history.', false, 'Non : ils changent selon les époques (1950s ≠ today).'),
-  T('An inclusive brand shows only one type of body.', false, 'Non : inclusive = qui inclut tout le monde, tous les corps.', 2),
-  M('The final task is an article for…', ['Teen Vogue', 'The Guardian', 'National Geographic', 'Time']),
-  M('For the final task, you write at least…', ['100 words', '10 words', '1,000 words', '50 words']),
-  O('Give 3 words to describe a beauty standard in the USA.', 'e.g. skinny · fair skin · flawless · blond · natural look', null, 2),
-  O('Give the opposite of « self-confident ».', 'insecure / self-conscious', null, 2),
+  M('Which brand only had one size and hurt Billie Eilish\'s body image?', ['Brandy Melville', 'Good American', 'Zara', 'Nike'], null, 2),
+  M('A « filtered » photo is…', ['a photo with a filter', 'a funny photo', 'an old photo', 'a black and white photo']),
+  M('Filtered photos can hurt teenagers\'…', ['self-esteem', 'eyes', 'phones', 'grades'], null, 2),
+  M('« To embrace your body » means…', ['to accept it', 'to hide it', 'to change it', 'to forget it'], null, 2),
+  // tâche finale
+  M('The final task is an article for…', ['Teen Vogue', 'The Guardian', 'Time', 'National Geographic']),
+  M('How many words for the final task?', ['100 words minimum', '10 words', '1,000 words', '50 words']),
+  M('In the final task, you need at least…', ['2 verbs in the preterit', '10 verbs in the preterit', 'no verb in the preterit', '5 verbs in the present perfect'], null, 2),
+  M('In the final task, you need…', ['2 precise examples', 'no example', '10 examples', 'one word'], null, 2),
+  O('Name 2 examples you can use in your Teen Vogue article.', 'Marilyn Monroe · Good American · Ashley Graham · Timothée Chalamet · Billie Eilish'),
+  // prononciation (-ed)
+  M('How do you pronounce the -ed in « rejected »?', ['/ɪd/ (comme « id »)', '/t/', '/d/', 'on ne le prononce pas'], 'rejected, posted : après t ou d, on prononce /ɪd/.', 3),
+  M('How do you pronounce the -ed in « changed »?', ['/d/', '/ɪd/ (comme « id »)', '/t/', 'on ne le prononce pas'], 'changed, embraced… : pas de syllabe en plus.', 3),
+  // produire
+  O('Give 3 words to describe the traditional beauty standard in the USA.', 'e.g. skinny · fair skin · blond · slender', null, 2),
+  O('Give the opposite of « confident ».', 'self-conscious', null, 2),
   O('Translate: « Elle défie les standards de beauté traditionnels. »', 'She defies traditional beauty standards.', null, 3),
-  O('Translate: « Les marques devraient montrer une plus grande diversité de corps. »', 'Brands should feature a wider range of bodies.', null, 3),
+  O('Translate: « De nos jours, les marques sont plus inclusives. »', 'Nowadays, brands are more inclusive.', null, 3),
 ];
 const SPEAK_EB = [
-  [1, 'Name 3 words to describe someone\'s appearance.'], [1, 'Say one thing you like about yourself (inner beauty!).'], [1, 'Name 2 celebrities we studied in this sequence.'],
-  [2, 'Describe Marilyn Monroe\'s style in 2 sentences.'], [2, 'What is inner beauty? Give an example.'], [2, 'Is social media good or bad for self-esteem? Give 1 argument.'],
-  [2, 'Describe the Good American campaign in 2 sentences.'], [2, 'Name 2 things that make a person feel self-conscious.'],
-  [3, 'Tell Timothée Chalamet\'s story in 3 sentences (preterit + present perfect).'], [3, 'Have beauty standards changed? Why? (use the present perfect!)'],
-  [3, 'Give advice to a teenager who feels self-conscious ("You should…").'], [3, 'Pitch your Teen Vogue article: what is your title and your main idea?'],
+  [1, 'Name 3 words to describe someone\'s appearance.'], [1, 'Say one thing you like about yourself.'], [1, 'Name 2 people we studied in this sequence.'],
+  [2, 'Describe Marilyn Monroe in 2 sentences.'], [2, 'Describe the Good American campaign in 2 sentences.'], [2, 'What is inner beauty? Give an example.'],
+  [2, 'Filters on social media: good or bad? Say why.'], [2, 'What did agents think of Timothée Chalamet? And today?'],
+  [3, 'Tell Timothée Chalamet\'s story: before → today (preterit + present perfect).'], [3, 'Beauty standards in the 1950s and today: what has changed?'],
+  [3, 'Make a sentence with « despite » or « although » about a celebrity.'], [3, 'Present your Teen Vogue article: your title and your main idea.'],
 ].map(([d, q]) => ({k: 'speak', q, d}));
+// Vocabulaire réellement installé en classe (traces écrites, fiches, tableau synoptique)
+const VOCAB_EB = [['inner beauty', 'beauté intérieure'], ['outer beauty', 'beauté extérieure'], ['kindness', 'gentillesse'], ['inclusive', 'inclusif / inclusive'], ['brand', 'marque'],
+  ['plus-size / curve model', 'mannequin grande taille'], ['curvy', 'aux formes généreuses'], ['slender', 'mince, élancé(e)'], ['body shape', 'silhouette, morphologie'], ['height', 'taille (hauteur)'],
+  ['skin color', 'couleur de peau'], ['confident', 'confiant(e), sûr(e) de soi'], ['self-conscious', 'complexé(e)'], ['to defy', 'défier, aller contre'], ['beauty standards', 'standards de beauté'],
+  ['timeless beauty', 'beauté intemporelle'], ['iconic', 'iconique, emblématique'], ['nowadays', 'de nos jours'], ['skinny', 'très mince, maigre'], ['to reject', 'rejeter, refuser'],
+  ['stardom', 'célébrité, statut de star'], ['to prove oneself', 'faire ses preuves'], ['blockbuster', 'superproduction, gros succès'], ['to put on weight', 'prendre du poids'],
+  ['filtered', 'filtré(e)'], ['retouched', 'retouché(e)'], ['self-esteem', 'estime de soi'], ['to embrace', 'accepter pleinement, assumer'], ['fair skin', 'peau claire'],
+  ['blond', 'blond(e)'], ['self-confident', 'sûr(e) de soi'], ['to challenge', 'remettre en question'], ['body positivity', 'le fait d\'aimer son corps tel qu\'il est'], ['diversity', 'diversité'],
+  ['despite', 'malgré'], ['although', 'bien que'], ['instead of', 'au lieu de'], ['well-known', 'célèbre, connu(e)'], ['back then', 'à l\'époque']];
 const PACKS = [{id: 'everybody', titre: '#everyBODY', sous: 'Beauty standards in the USA', classe: '2nde', couleur: '#e0607f', photo: 'documents/beauty/good-american.jpg',
-  src: ['seq:everybody:lesson', 'vocab:everybody', 'tenses', 'seq:everybody:speak'], lesson: LESSON_EB, speak: SPEAK_EB}];
+  src: ['seq:everybody:lesson', 'seq:everybody:vocab', 'tenses', 'seq:everybody:speak'], lesson: LESSON_EB, speak: SPEAK_EB, vocab: VOCAB_EB}];
 const CATS = [
   {id: 'seq', e: '📚', t: 'Séquences', s: 'Tout le contenu d\'une séquence', c: '#e0607f'},
   {id: 'gram', e: '⏳', t: 'Grammaire', s: 'Les temps, les verbes…', c: '#7b5cff'},
@@ -494,6 +571,7 @@ function sources(){
   add({id: 'usa', cats: ['cult'], e: '🗽', l: 'USA & Route 66', sub: 'Culture générale', c: 'USA', get: () => USA});
   PACKS.forEach(P => {
     add({id: 'seq:' + P.id + ':lesson', cats: ['seq'], pack: P, e: '📚', l: 'Le cours', sub: 'Traces écrites et documents', cl: P.classe, c: 'Lesson', get: () => P.lesson});
+    add({id: 'seq:' + P.id + ':vocab', cats: ['seq', 'vocab'], pack: P, e: '🔤', l: 'Vocabulaire vu en cours', sub: 'Traces écrites et fiches de la séquence', cl: P.classe, c: 'Vocabulary', get: () => vocabQs(P.vocab)});
     add({id: 'seq:' + P.id + ':speak', cats: ['seq', 'oral'], pack: P, e: '🎤', l: 'Parler de ' + P.titre, sub: 'Prise de parole sur la séquence', cl: P.classe, c: 'Speak up!', get: () => P.speak});
   });
   (B.vocab || []).forEach(v => add({id: 'vocab:' + v.id, cats: ['vocab'], e: '🔤', l: v.titre, sub: 'Vocabulaire', cl: v.classe, c: 'Vocabulary', get: () => vocabQs(v.themes.flatMap(t => t.mots))}));
@@ -1122,22 +1200,38 @@ function ttAsk(){
 function ttUndo(){
   if (busy || !TT.hist.length || TT.phase !== 'play') return;
   const s = JSON.parse(TT.hist.pop()); Object.assign(TT, {teams: s.teams, turn: s.turn, round: s.round, played: s.played, sb: s.sb, asked: s.asked, right: s.right, over: false, cur: null}); adLoad(s.ad);
-  stopClock(); $('#ttov').hidden = true; ttBar();
+  stopClock(); $('#ttov').hidden = true; $('#ttov').className = 'gxov'; ttBar();
 }
-function ttEnd(){
-  const ov = $('#ttov'); if (!ov) return; TT.cur = null; ttPaint(); $('#ttact').innerHTML = ''; $('#ttwho').innerHTML = '<div><div class="lb">Game over</div><div class="nm">🏆</div></div>';
-  const rk = TT.teams.slice().sort((a, b) => b.h.length - a.h.length), top = rk[0], tie = rk[1] && rk[1].h.length === top.h.length;
-  if (SFX) SFX('bigben-court');
-  bigCard(ov, `<div class="em">🏆</div><h2>${tie ? 'It\'s a tie!' : `${top.e} Team ${esc(top.n)} wins!`}</h2><p>${tie ? 'What a battle! Well done, everybody.' : `The tallest tower: ${top.h.length} blocks!`}</p>
-    <div class="gxpod">${rk.map((t, i) => `<div style="box-shadow:0 3px 0 ${t.c}">${['🥇', '🥈', '🥉', '4.', '5.', '6.'][i]} ${t.e} ${esc(t.n)} · ${t.h.length} 🧱</div>`).join('')}</div>${sbEnd(TT.sb)}
-    <div class="gxbtns"><button type="button" id="ttback">👀 See the towers</button><button type="button" class="go" id="ttmenu">🎲 Back to the games</button></div>`);
-  $('#ttback').addEventListener('click', () => { ov.hidden = true; });
+async function ttEnd(){
+  const ov = $('#ttov'); if (!ov) return; TT.cur = null; ttPaint(); stopClock();
+  $('#ttact').innerHTML = ''; $('#ttwho').innerHTML = '<div><div class="lb">Game over</div><div class="nm">🏆</div></div>';
+  const rk = TT.teams.slice().sort((a, b) => b.h.length - a.h.length), place = t => 1 + rk.filter(x => x.h.length > t.h.length).length;
+  const tie = rk[1] && rk[1].h.length === rk[0].h.length, n = rk.length;
+  ov.className = 'gxov ttfin'; ov.hidden = false;
+  ov.innerHTML = `<div class="tfx"><div class="beams"></div><div class="conf" id="ttconf"></div>
+    <p class="kick">${tie ? 'What a battle…' : 'And the winner is…'}</p><h2 id="ttwin">&nbsp;</h2>
+    <div class="pod">${[1, 0, 2].filter(i => rk[i]).map(i => { const t = rk[i], pl = place(t);
+      return `<div class="pl p${i + 1}" style="--c:${t.c}" id="ttp${i}"><div class="who"><span class="em">${t.e}</span><b>${esc(t.n)}</b><small>${t.h.length} block${t.h.length > 1 ? 's' : ''}</small></div>
+        <div class="step"><span class="medal m${Math.min(pl, 3)}">${pl}</span></div></div>`; }).join('')}</div>
+    ${n > 3 ? `<div class="rest">${rk.slice(3).map(t => `<span>${place(t)}. ${t.e} ${esc(t.n)} · ${t.h.length}</span>`).join('')}</div>` : ''}
+    <div class="after" id="ttafter">${sbEnd(TT.sb)}<div class="gxbtns"><button type="button" id="ttback">👀 See the towers</button><button type="button" class="go" id="ttmenu" data-p>🎲 Back to the games</button></div></div></div>`;
+  $('#ttback').addEventListener('click', () => { ov.hidden = true; ov.className = 'gxov'; });
   $('#ttmenu').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
+  const alive = () => document.body.contains(ov) && ov.classList.contains('ttfin');
+  for (const i of [2, 1]) { await wait(i === 2 ? 700 : 900); if (!alive()) return; const e = $('#ttp' + i); if (e) { e.classList.add('show'); blip(i === 2 ? 440 : 560); } }
+  for (let k = 0; k < 14; k++) { await wait(70); if (!alive()) return; blip(300 + k * 30); }
+  await wait(250); if (!alive()) return;
+  $('#ttp0').classList.add('show'); const w = $('#ttwin');
+  w.textContent = tie ? 'It\'s a tie!' : `${rk[0].e} Team ${rk[0].n}!`; w.classList.add('on');
+  if (SFX) SFX('bigben-court');
+  const cols = ['#f2c14e', '#fff3c4', '#d9a93a', rk[0].c, '#ffffff'];
+  $('#ttconf').innerHTML = Array.from({length: 90}, () => `<i style="left:${(Math.random() * 100).toFixed(1)}%;background:${pick(cols)};animation-duration:${(2.6 + Math.random() * 2.4).toFixed(2)}s;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;transform:rotate(${Math.random() * 360 | 0}deg);width:${6 + Math.random() * 6 | 0}px"></i>`).join('');
+  await wait(900); if (alive()) $('#ttafter').classList.add('show');
 }
 
 /* ================= The Time Machine (les temps) ================= */
-const DEST = {pret: ['📽️', '1953 · Hollywood', 'Marilyn Monroe <u>starred</u> in « Gentlemen Prefer Blondes ».'], pp: ['📸', 'Since 2016', 'Ashley Graham <u>has appeared</u> on many magazine covers.'],
-  ps: ['📱', 'Every day', 'Millions of teenagers <u>scroll</u> through filtered photos.'], pc: ['👗', 'Right now', 'Fashion brands <u>are featuring</u> more and more diverse models.']};
+const DEST = {pret: ['📽️', 'In the 1950s', 'Marilyn Monroe <u>was</u> the beauty standard in the USA.'], pp: ['📸', 'From then to now', 'Beauty standards <u>have changed</u>.'],
+  ps: ['📱', 'Nowadays', 'Ashley Graham <u>embraces</u> her body.'], pc: ['🤳', 'Right now', 'Look! She <u>is taking</u> a selfie.']};
 const TMLEN = {12: [2, 4], 24: [3, 5], 36: [5, 7], 50: [7, 9]};
 const gear = (r, n) => { let d = ''; for (let i = 0; i < n * 4; i++) { const a = i / (n * 4) * Math.PI * 2, rr = (i % 4 < 2) ? r : r * .8; d += (i ? 'L' : 'M') + (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr).toFixed(1); } return d + 'Z'; };
 let TMG = null;
@@ -1172,10 +1266,10 @@ function timeView(){
       <line x1="30" y1="52" x2="975" y2="52" stroke="#8f9ae0" stroke-width="2.5" marker-end="url(#tmar)"/>
       <text x="40" y="84" font-size="13" font-weight="800" fill="#8f9ae0" letter-spacing="2">PAST</text>
       <line x1="690" y1="22" x2="690" y2="78" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/><text x="690" y="94" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" letter-spacing="2">NOW</text>
-      <circle cx="230" cy="52" r="8" fill="${TN.pret[1]}"/><text x="230" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.pret[1]}">Preterit</text><text x="230" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">yesterday · ago · in 1962</text>
-      <path d="M380 52 Q535 6 682 52" fill="none" stroke="${TN.pp[1]}" stroke-width="4" marker-end="url(#tmar)"/><circle cx="380" cy="52" r="5" fill="${TN.pp[1]}"/><text x="530" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.pp[1]}">Present perfect</text><text x="530" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">since · for · ever · never · already</text>
+      <circle cx="230" cy="52" r="8" fill="${TN.pret[1]}"/><text x="230" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.pret[1]}">Preterit</text><text x="230" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">in the 1950s · back then</text>
+      <path d="M380 52 Q535 6 682 52" fill="none" stroke="${TN.pp[1]}" stroke-width="4" marker-end="url(#tmar)"/><circle cx="380" cy="52" r="5" fill="${TN.pp[1]}"/><text x="530" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.pp[1]}">Present perfect</text><text x="530" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">a change we can see today</text>
       <path d="M676 52 q3.5 -9 7 0 t7 0 t7 0 t7 0" fill="none" stroke="${TN.pc[1]}" stroke-width="4"/><text x="740" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.pc[1]}">Present -ing</text>
-      ${[810, 850, 890, 930].map(x => `<circle cx="${x}" cy="52" r="4.5" fill="${TN.ps[1]}"/>`).join('')}<text x="890" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.ps[1]}">Present simple</text><text x="890" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">every day · often</text>
+      ${[810, 850, 890, 930].map(x => `<circle cx="${x}" cy="52" r="4.5" fill="${TN.ps[1]}"/>`).join('')}<text x="890" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.ps[1]}">Present simple</text><text x="890" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">today · nowadays</text>
       <text x="740" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">now · look!</text></svg></div>
     <div class="r6bar tmbar"><div class="r6who" id="tmwho"></div><div class="r6act" id="tmact"></div><div class="r6mvp" id="tmmvp"></div></div><aside class="gxsb" id="gxsb" hidden></aside></section>`;
   sbWire(() => TMG);
