@@ -2439,7 +2439,7 @@ const T = (() => {
   function left(){ return st.run ? (st.end - Date.now()) / 1000 : st.left; }
   function paint(){
     const l = left();
-    if (st.run && l <= 0) { st.run = false; st.left = 0; save(); el.classList.add('done'); beep(); }
+    if (st.run && l <= 0) { st.run = false; st.left = 0; save(); el.classList.add('done'); if (l > -60) beep(); }
     if (el.classList.contains('done') && left() <= 0) txt.innerHTML = `<span>0:00<small>Time's up!</small></span>`; else txt.textContent = fmt(left());
     el.classList.toggle('run', st.run);
     const fr = Math.min(1, Math.max(0, left()) / (st.total || 1)), ang = fr * 2 * Math.PI, [ex, ey] = pt(ang, PR), [hx, hy] = pt(ang, 15);
