@@ -6,38 +6,92 @@ let B, $, esc, store, renderNav, toggleFull, SFX, GQ;
 
 /* ================= Styles ================= */
 const css = `
-.cg{max-width:1120px;margin:26px auto 70px}
-.cghero{display:flex;gap:20px;align-items:center;margin-bottom:20px}
-.cghero .lg{width:84px;height:84px;flex:none;border-radius:24px;display:grid;place-items:center;background:#14213d;font-size:44px;box-shadow:0 14px 30px -14px rgba(20,33,61,.7)}
-.cghero h1{font-size:clamp(32px,4.6vw,50px)}.cghero p{margin:6px 0 0;color:var(--soft);font-size:17px;max-width:720px}
-.cgstep{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 22px;margin-bottom:16px;box-shadow:0 12px 30px -24px rgba(60,20,40,.4)}
-.cgstep>h2{font-size:23px;display:flex;align-items:center;gap:10px;margin-bottom:6px}.cgstep>h2 i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#14213d;color:#fff;display:grid;place-items:center;font:800 16px/1 system-ui,sans-serif}
-.cgstep>p.sub{margin:0 0 12px;color:var(--soft);font-size:15px}
-.cgroster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media (max-width:820px){.cgroster{grid-template-columns:1fr}}
-.cgroster textarea{width:100%;height:230px;font:15px/1.45 ui-monospace,Consolas,monospace;border:2px solid var(--line);border-radius:14px;padding:10px 12px;resize:vertical;background:var(--paper);color:var(--ink)}
+.cg{max-width:1180px;margin:22px auto 70px}
+.cghero{position:relative;overflow:hidden;border-radius:32px;padding:32px 36px 26px;margin-bottom:18px;color:#fff;background:radial-gradient(640px 320px at 88% -30%,#6a4cf0 0,transparent 62%),radial-gradient(560px 300px at -5% 130%,#e0607f 0,transparent 58%),linear-gradient(135deg,#141936,#26215e);box-shadow:0 28px 50px -32px rgba(20,20,70,.85)}
+.cghero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff 50%,transparent),radial-gradient(1px 1px at 40% 70%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 62% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 52% 46%,#cfd6ff 50%,transparent),radial-gradient(1.2px 1.2px at 30% 40%,#fff 50%,transparent);background-size:380px 220px}
+.cghero>*{position:relative;z-index:1}
+.cghero h1{color:#fff;font-size:clamp(36px,5.2vw,60px);margin:0;line-height:1}
+.cghero p{margin:10px 0 0;color:#dfe2ff;font-size:17px;max-width:600px;line-height:1.45}
+.cghero .deco{position:absolute;right:34px;top:50%;transform:translateY(-50%);display:flex;gap:14px;font-size:44px}
+.cghero .deco span{display:grid;place-items:center;width:84px;height:84px;border-radius:24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 30px -16px rgba(0,0,0,.6);animation:cgfl 5s ease-in-out infinite}
+.cghero .deco span:nth-child(1){transform:rotate(-8deg)}.cghero .deco span:nth-child(2){animation-delay:-1.6s;margin-top:-26px}.cghero .deco span:nth-child(3){animation-delay:-3.2s;transform:rotate(7deg)}
+@keyframes cgfl{50%{translate:0 -8px}}
+@media (max-width:900px){.cghero .deco{display:none}}
+.cgsteps{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.cgsteps button{min-height:0;padding:6px 16px 6px 6px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;border:1px solid rgba(255,255,255,.2)}
+.cgsteps button:hover{background:rgba(255,255,255,.2)}
+.cgsteps i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;color:#1b1f45;display:grid;place-items:center;font:800 14px/1 system-ui,sans-serif}
+.cgsteps button.ok i{background:#52d68a;color:#0b3a20}
+.cgstep{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px 24px;margin-bottom:18px;box-shadow:0 18px 36px -30px rgba(40,20,60,.5);scroll-margin-top:90px}
+.cgstep>h2,.cgclass>summary{font-size:26px;display:flex;align-items:center;gap:12px;margin:0 0 6px;flex-wrap:wrap}
+.cgnum{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#6a4cf0,#e0607f);color:#fff;display:grid;place-items:center;font:800 18px/1 system-ui,sans-serif;flex:none;box-shadow:0 8px 16px -8px #6a4cf0}
+.cgstep p.sub{margin:0 0 16px;color:var(--soft);font-size:15px}
+.cgclass>summary{cursor:pointer;list-style:none;margin:0}.cgclass>summary::-webkit-details-marker{display:none}
+.cgclass>summary .h{font-family:Fraunces,Georgia,serif;font-weight:800}
+.cgclass>summary .more{margin-left:auto;font:700 14px/1 system-ui,sans-serif;color:var(--soft);padding:8px 12px;border-radius:99px;border:1px solid var(--line)}
+.cgclass[open]>summary{margin-bottom:6px}.cgclass[open] #cgSumTop{display:none}.cgclass[open]>summary .more{display:none}
+.cgroster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}@media (max-width:820px){.cgroster{grid-template-columns:1fr}}
+.cgroster textarea{width:100%;height:220px;font:15px/1.45 ui-monospace,Consolas,monospace;border:2px solid var(--line);border-radius:16px;padding:10px 12px;resize:vertical;background:var(--paper);color:var(--ink)}
 .cgnote{font-size:14px;color:var(--soft);margin:8px 0 0}.cgnote b{color:var(--ink)}
-.cgsum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.cgsum>span{padding:5px 12px;border-radius:99px;font-weight:700;font-size:14px;background:var(--paper);border:1px solid var(--line)}
+.cgsum{display:flex;flex-wrap:wrap;gap:6px;font-family:system-ui,sans-serif}.cgsum>span{padding:5px 12px;border-radius:99px;font-weight:700;font-size:14px;background:var(--paper);border:1px solid var(--line)}
+#cgSumIn{margin-bottom:10px}
 .cglv{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}.cglv.l1{background:#52b788}.cglv.l2{background:#f4a261}.cglv.l3{background:#7b2cbf}.cglv.l0{background:#c9c2b6}
-.cgchips{display:flex;flex-wrap:wrap;gap:6px;max-height:230px;overflow:auto;padding:2px}
+.cgchips{display:flex;flex-wrap:wrap;gap:6px;max-height:200px;overflow:auto;padding:2px}
 .cgchips button{min-height:34px;padding:4px 12px;font-size:14px;border-width:1px;border-color:var(--line);background:var(--paper);border-radius:99px;font-weight:600}
 .cgchips button:hover{border-color:var(--accent2)}
 .cgth{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--soft);margin-top:10px}.cgth input{width:56px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
-.cgsrc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
-.cgsrc h3{grid-column:1/-1;font:700 13px/1 system-ui,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.07em;margin:8px 0 0}
-.cgsrc label{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:15px}
-.cgsrc label:has(input:checked){border-color:#14213d;box-shadow:inset 0 0 0 1px #14213d}
-.cgsrc input{width:19px;height:19px;accent-color:#14213d}.cgsrc small{color:var(--soft);margin-left:auto;white-space:nowrap}
-.cggames{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.cggame{border-radius:24px;overflow:hidden;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
-.cggame .art{height:150px;position:relative;overflow:hidden}.cggame .art svg{width:100%;height:100%;display:block}
+.cgadapt{display:flex;gap:14px;align-items:center;margin-top:14px;padding:12px 16px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,#6a4cf0 12%,var(--paper)),color-mix(in srgb,#7cf0ff 14%,var(--paper)));font-size:14.5px;line-height:1.45}
+.cgadapt .em{font-size:30px}.cgadapt b{color:var(--ink)}
+.cgcats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin-bottom:14px}
+.cgcat{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 14px 13px;border-radius:20px;border:2px solid transparent;background:color-mix(in srgb,var(--c) 11%,var(--paper));color:var(--ink);text-align:left;min-height:0;transition:transform .15s,box-shadow .15s,background .15s}
+.cgcat:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 17%,var(--paper))}
+.cgcat .e{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 22%,var(--paper));margin-bottom:6px}
+.cgcat b{font-size:17px}.cgcat small{font-weight:500;color:var(--soft);font-size:13px;line-height:1.25}
+.cgcat.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,var(--paper));box-shadow:0 12px 22px -16px var(--c)}
+.cgcat.on .e{background:var(--c)}
+.cgcat .nb{position:absolute;top:10px;right:10px;min-width:26px;height:26px;padding:0 8px;border-radius:99px;background:var(--c);color:#fff;font:800 13px/26px system-ui,sans-serif;text-align:center}
+.cgpanel{border-radius:24px;padding:16px;background:color-mix(in srgb,var(--c) 6%,var(--paper));border:1px solid color-mix(in srgb,var(--c) 28%,var(--line));animation:cgin .25s}
+@keyframes cgin{from{opacity:0;transform:translateY(6px)}}
+.cgitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}
+.cgit{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:left;min-height:66px;justify-content:flex-start;transition:border-color .15s,background .15s,transform .15s}
+.cgit:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--c) 60%,var(--line));background:var(--card)}
+.cgit .e{font-size:26px;flex:none;width:30px;text-align:center}
+.cgit .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:15.5px;line-height:1.25}
+.cgit .tx small{font-weight:500;color:var(--soft);font-size:12.5px}
+.cgit .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:15px;color:transparent;transition:all .15s}
+.cgit.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.cgit.on .ck{background:var(--c);border-color:var(--c);color:#fff;transform:scale(1.08)}
+.cgpk{position:relative;border-radius:20px;overflow:hidden;padding:20px 22px;color:#fff;background:#222 center 30%/cover;margin-bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;min-height:150px;flex-wrap:wrap}
+.cgpk::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,8,30,.88) 0,rgba(18,8,30,.45) 70%,rgba(18,8,30,.2))}
+.cgpk>*{position:relative}.cgpk small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;opacity:.85}
+.cgpk b{display:block;font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.05}.cgpk span{opacity:.9}
+.cgpk button{border:0;background:#fff;color:#14213d;border-radius:99px;font-size:15px}
+.cgpk button:hover{background:#ffe3ea}
+.cgsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:18px;background:var(--paper);border:2px dashed var(--line);font-size:15px}
+.cgsel>b{margin-right:4px}
+.cgsel .ch{display:inline-flex;align-items:center;gap:6px;padding:4px 5px 4px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 15%,var(--card));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-size:14px;font-weight:700}
+.cgsel .ch button{min-height:0;width:24px;height:24px;padding:0;border-radius:50%;border:0;background:rgba(0,0,0,.08);font-size:12px;justify-content:center}
+.cgsel .tot{margin-left:auto;color:var(--soft);font-size:14px}
+.cgsel .clr{min-height:30px;padding:2px 12px;font-size:13px;border-width:1px}
+.cggames{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}
+.cggame{border-radius:26px;overflow:hidden;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:0 20px 36px -30px rgba(20,20,60,.7);transition:transform .2s,box-shadow .2s}
+.cggame:hover{transform:translateY(-3px);box-shadow:0 26px 40px -28px rgba(20,20,60,.8)}
+.cggame .art{height:160px;position:relative;overflow:hidden}.cggame .art svg{width:100%;height:100%;display:block}
+.cggame .dur{position:absolute;right:12px;bottom:12px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.95);color:#14213d;font:800 14px/1 system-ui,sans-serif;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
 .cggame .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.cggame h3{font-size:24px}.cggame p{margin:0;color:var(--soft);font-size:15px}
+.cggame h3{font-size:25px;margin:0}.cggame p{margin:0;color:var(--soft);font-size:15px}
+.cgtags{display:flex;gap:6px;flex-wrap:wrap}.cgtags span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.cglbl{font:800 12px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin-top:4px}
+.cgseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cgseg button{flex-direction:column;gap:2px;min-height:52px;padding:6px 8px;white-space:nowrap;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;justify-content:center;line-height:1.1}
+.cgseg button small{font-weight:600;font-size:11.5px;color:var(--soft)}
+.cgseg button.on{border-color:#14213d;background:#14213d;color:#fff}.cgseg button.on small{color:#c9d0ff}
 .cgopts{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px;font-weight:600}
 .cgopts select{font:inherit;font-weight:600;padding:5px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .cgopts label{display:flex;gap:6px;align-items:center}
-.cgbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
-.cgplay{background:#14213d;border-color:#14213d;color:#fff;font-size:18px;padding:10px 20px;border-radius:14px}.cgplay:hover{background:#22335c}
-.cgplay.alt{background:#e63946;border-color:#e63946}
+.cgbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.cgplay{background:#14213d;border-color:#14213d;color:#fff;font-size:18px;padding:10px 22px;border-radius:16px;box-shadow:0 5px 0 #000}.cgplay:hover{background:#22335c}
+.cgplay.alt{background:#e63946;border-color:#e63946;box-shadow:0 5px 0 #9d1c28}
 .cglock{max-width:460px;margin:60px auto;text-align:center}.cglock form{display:flex;gap:8px;justify-content:center;margin-top:14px}
 .cglock input{font:inherit;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
 
@@ -49,7 +103,7 @@ const css = `
 .gxtop button:hover{background:rgba(255,255,255,.16)}
 .gxov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,22,42,.5);backdrop-filter:blur(3px);padding:2vh 3vw;z-index:4}
 .gxov[hidden]{display:none}
-.gxcard{width:min(1080px,94vw);max-height:100%;overflow:auto;background:var(--cream);border-radius:28px;box-shadow:0 40px 90px -20px rgba(0,0,0,.6);animation:gxpop .28s cubic-bezier(.2,1.4,.4,1)}
+.gxcard{width:min(1080px,100%);max-height:100%;overflow:auto;background:var(--cream);border-radius:28px;box-shadow:0 40px 90px -20px rgba(0,0,0,.6);animation:gxpop .28s cubic-bezier(.2,1.4,.4,1)}
 @keyframes gxpop{from{transform:scale(.92) translateY(14px);opacity:0}}
 .gxhd{display:flex;align-items:center;gap:14px;padding:14px 26px;background:var(--k,#14213d);color:#fff}
 .gxhd .kd{font:800 15px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;opacity:.95}
@@ -156,11 +210,26 @@ const css = `
 .tmtag{font:800 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-radius:99px;color:#14213d;margin-right:6px}
 .tmgain{font-weight:800;font-size:20px;padding:8px 16px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,#fff);color:#14213d;border:2px solid var(--c)}.tmgain.bad{--c:#ff4d6d}
 .tmk{font-weight:800;font-size:22px!important;margin:0!important}.tmsent{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.6vw,34px)!important;color:#14213d!important}.tmsent u{text-decoration:none;background:color-mix(in srgb,var(--c) 35%,transparent);padding:0 .15em;border-radius:6px}
-.cgpacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:16px}
-.cgpack{position:relative;border-radius:20px;overflow:hidden;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;color:#fff;background:#222 center/cover}
-.cgpack::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0,rgba(10,10,25,.85) 80%)}
-.cgpack>*{position:relative}.cgpack small{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;opacity:.85}.cgpack b{font-family:Fraunces,Georgia,serif;font-size:24px}
-.cgpack button{margin-top:8px;align-self:flex-start;min-height:38px;padding:6px 14px;font-size:15px;border:0;border-radius:99px;background:#fff;color:#14213d}
+.gx{--sbw:clamp(230px,19vw,320px)}.gx>.gxtop{grid-column:1/-1}.gx.tm{grid-template-rows:auto minmax(0,1fr) auto auto}
+.gx.sbon{grid-template-columns:minmax(0,1fr) var(--sbw)}.gx.sbon>*:not(.gxtop):not(.gxsb){grid-column:1}
+.gxsb{grid-column:2;grid-row:2/-1;display:flex;flex-direction:column;gap:8px;padding:12px 12px 12px;background:linear-gradient(180deg,#171c42,#0c0f28);color:#fff;min-height:0;z-index:3;box-shadow:-12px 0 30px -18px rgba(0,0,0,.7)}
+.gxsb[hidden]{display:none}
+.gxsb .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 4px}
+.gxsb .hd b{font:800 clamp(16px,1.3vw,22px)/1 Fraunces,Georgia,serif}
+.gxsb .tot{font:800 clamp(16px,1.35vw,22px)/1 system-ui,sans-serif;color:#ffd166;background:rgba(255,209,102,.13);padding:7px 11px;border-radius:99px;white-space:nowrap}
+.gxsb .ls{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(30px,46px);gap:6px;align-content:start;padding:3px}
+.gxsb .t{display:flex;align-items:center;gap:4px;padding:0 9px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);min-width:0;font-weight:700;font-size:clamp(12px,.98vw,17px);transition:background .5s,transform .3s,color .5s}
+.gxsb .t .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gxsb .t i{font-style:normal;font-size:.9em}
+.gxsb .t .s{font-weight:800;color:#ffd166;font-size:.92em;white-space:nowrap}
+.gxsb .t.g1{background:rgba(255,209,102,.15);border-color:rgba(255,209,102,.32)}
+.gxsb .t.g2{background:rgba(255,209,102,.3);border-color:rgba(255,209,102,.6)}
+.gxsb .t.g3{background:linear-gradient(135deg,#ffd166,#f4a261);color:#2a1a00;border-color:#ffe29a}.gxsb .t.g3 .s{color:#6b3d00}
+.gxsb .t.cur{outline:3px solid #7cf0ff;outline-offset:1px;box-shadow:0 0 18px rgba(124,240,255,.55);transform:scale(1.04);z-index:1}
+.gxsb .t.pop{animation:sbpop .9s}@keyframes sbpop{35%{transform:scale(1.2);box-shadow:0 0 26px #ffd166}}
+.gxsb .ft{font-size:12px;color:#9aa3d6;text-align:center;line-height:1.3}
+.gxchal{display:inline-block;margin-left:10px;background:linear-gradient(135deg,#7cf0ff,#b28cff);color:#14213d;padding:4px 12px;border-radius:9px;font-weight:800;font-size:15px;animation:gxpop .4s;box-shadow:0 0 16px rgba(124,240,255,.6)}
+.gxsum{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 4px}.gxsum span{background:#fff;border-radius:16px;padding:10px 18px;font-size:clamp(17px,1.8vw,24px);font-weight:600;color:#1d2440;box-shadow:0 3px 0 #eadfca}
 .sh.themed .shgrid button{background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 75%,#2a1840),#22122f)}
 `;
 document.head.insertAdjacentHTML('beforeend', '<style>' + css + '</style>');
@@ -380,19 +449,29 @@ const SPEAK_EB = [
 ].map(([d, q]) => ({k: 'speak', q, d}));
 const PACKS = [{id: 'everybody', titre: '#everyBODY', sous: 'Beauty standards in the USA', classe: '2nde', couleur: '#e0607f', photo: 'documents/beauty/good-american.jpg',
   src: ['seq:everybody:lesson', 'vocab:everybody', 'tenses', 'seq:everybody:speak'], lesson: LESSON_EB, speak: SPEAK_EB}];
+const CATS = [
+  {id: 'seq', e: '📚', t: 'Séquences', s: 'Tout le contenu d\'une séquence', c: '#e0607f'},
+  {id: 'gram', e: '⏳', t: 'Grammaire', s: 'Les temps, les verbes…', c: '#7b5cff'},
+  {id: 'vocab', e: '🔤', t: 'Vocabulaire', s: 'Les mots des séquences', c: '#2a9d8f'},
+  {id: 'oral', e: '🎤', t: 'Oral', s: 'Prises de parole', c: '#f08a4b'},
+  {id: 'cult', e: '🗽', t: 'Culture', s: 'USA, Route 66…', c: '#4895ef'},
+  {id: 'quiz', e: '🧠', t: 'Quiz & Quest', s: 'Les quiz du site', c: '#9d4edd'}];
 function sources(){
-  const S = [];
-  S.push({id: 'usa', g: 'Tous niveaux', l: '🗽 Culture : USA & Route 66', c: 'USA', get: () => USA});
-  S.push({id: 'speak', g: 'Tous niveaux', l: '🎤 Défis à l\'oral (tu valides ✓ ou ✗)', c: 'Speaking', get: () => SPEAK});
-  S.push({id: 'basics', g: 'Tous niveaux', l: '🔤 Les bases (6e – 5e)', c: 'Basics', get: () => BASICS});
-  S.push({id: 'gram', g: 'Tous niveaux', l: '🧩 Grammaire (4e – lycée)', c: 'Grammar', get: () => GRAM});
-  S.push({id: 'tenses', g: 'Tous niveaux', l: '⏳ Les temps : présent, -ing, prétérit, present perfect', c: 'Tenses', get: () => TENSES});
-  PACKS.forEach(P => { S.push({id: 'seq:' + P.id + ':lesson', g: 'Séquence ' + P.titre, l: '📚 Cours : traces écrites et documents', cl: P.classe, c: 'Lesson', pack: P, get: () => P.lesson});
-    S.push({id: 'seq:' + P.id + ':speak', g: 'Séquence ' + P.titre, l: '🎤 Prise de parole sur la séquence', cl: P.classe, c: 'Speak up!', pack: P, get: () => P.speak}); });
-  if ((window.QUEST_VERBS || []).length) S.push({id: 'verbs', g: 'Tous niveaux', l: '🔁 Verbes irréguliers', c: 'Irregular verbs', get: verbQs});
-  (B.quiz || []).forEach(q => S.push({id: 'quiz:' + q.id, g: 'Quiz du site', l: q.titre, cl: q.classe, c: q.titre, get: () => q.questions.map(x => ({k: 'mcq', q: x.q, c: x.choix, a: x.bonne, w: x.pourquoi, d: mcqD(x.q, x.choix)}))}));
-  (B.vocab || []).forEach(v => S.push({id: 'vocab:' + v.id, g: 'Vocabulaire des séquences', l: v.titre, cl: v.classe, c: 'Vocabulary', get: () => vocabQs(v.themes.flatMap(t => t.mots))}));
-  ((window.QUEST || {}).worlds || []).forEach(w => S.push({id: 'quest:' + w.id, g: 'English Quest', l: w.titre + (w.sousTitre ? ' · ' + w.sousTitre : ''), cl: w.classe, c: w.titre, get: () => questQs(w)}));
+  const S = [], add = o => S.push(o);
+  add({id: 'tenses', cats: ['gram'], e: '⏳', l: 'Les 4 temps', sub: 'Présent, -ing, prétérit, present perfect', c: 'Tenses', get: () => TENSES});
+  if ((window.QUEST_VERBS || []).length) add({id: 'verbs', cats: ['gram'], e: '🔁', l: 'Verbes irréguliers', sub: 'Base, prétérit, participe passé', c: 'Irregular verbs', get: verbQs});
+  add({id: 'gram', cats: ['gram'], e: '🧩', l: 'Grammaire générale', sub: '4e – lycée', c: 'Grammar', get: () => GRAM});
+  add({id: 'basics', cats: ['gram', 'vocab'], e: '🔢', l: 'Les bases', sub: '6e – 5e', c: 'Basics', get: () => BASICS});
+  add({id: 'speak', cats: ['oral'], e: '🎙️', l: 'Défis à l\'oral', sub: 'Tous niveaux · tu valides ✓ ou ✗', c: 'Speaking', get: () => SPEAK});
+  add({id: 'usa', cats: ['cult'], e: '🗽', l: 'USA & Route 66', sub: 'Culture générale', c: 'USA', get: () => USA});
+  PACKS.forEach(P => {
+    add({id: 'seq:' + P.id + ':lesson', cats: ['seq'], pack: P, e: '📚', l: 'Le cours', sub: 'Traces écrites et documents', cl: P.classe, c: 'Lesson', get: () => P.lesson});
+    add({id: 'seq:' + P.id + ':speak', cats: ['seq', 'oral'], pack: P, e: '🎤', l: 'Parler de ' + P.titre, sub: 'Prise de parole sur la séquence', cl: P.classe, c: 'Speak up!', get: () => P.speak});
+  });
+  (B.vocab || []).forEach(v => add({id: 'vocab:' + v.id, cats: ['vocab'], e: '🔤', l: v.titre, sub: 'Vocabulaire', cl: v.classe, c: 'Vocabulary', get: () => vocabQs(v.themes.flatMap(t => t.mots))}));
+  (B.quiz || []).forEach(q => add({id: 'quiz:' + q.id, cats: ['quiz'], e: '✅', l: q.titre, sub: 'Quiz du site', cl: q.classe, c: q.titre, get: () => q.questions.map(x => ({k: 'mcq', q: x.q, c: x.choix, a: x.bonne, w: x.pourquoi, d: mcqD(x.q, x.choix)}))}));
+  ((window.QUEST || {}).worlds || []).forEach(w => add({id: 'quest:' + w.id, cats: ['quiz'], e: '🗺️', l: w.titre, sub: 'English Quest' + (w.sousTitre ? ' · ' + w.sousTitre : ''), cl: w.classe, c: w.titre, get: () => questQs(w)}));
+  S.forEach(s => { try { s.n = s.get().length; } catch(e) { s.n = 0; } });
   return S;
 }
 // Réserve de questions rangées par difficulté ; on pioche au plus près du niveau demandé.
@@ -411,7 +490,7 @@ function take(pl, L){
 
 /* ================= La classe (en mémoire seulement) ================= */
 let RAW = '', ROSTER = [], OVR = {}, TH = {lo: 10, hi: 15}, OPT = null;
-const loadOpt = () => { if (OPT) return; OPT = {src: ['usa', 'speak', 'basics'], len: 36, vs: true, timer: 0, teams: 4, rows: 4, stimer: 0, tlen: 36, ttimer: 0}; try { Object.assign(OPT, JSON.parse(store.get('teb-cg') || '{}')); } catch(e) {} };
+const loadOpt = () => { if (OPT) return; OPT = {src: [], len: 24, board: true, vs: true, timer: 0, teams: 4, rows: 4, stimer: 0, tlen: 36, ttimer: 0}; try { Object.assign(OPT, JSON.parse(store.get('teb-cg') || '{}')); } catch(e) {} };
 const saveOpt = () => store.set('teb-cg', JSON.stringify(OPT)); // seulement les réglages, jamais les élèves
 const FLAG = /diffic|ppre|\bpap\b|\bpps\b|dys|fragile|soutien|aide|^x$|^oui$|^⚠/i, HEAD = /^(nom|noms|pr[ée]noms?|[ée]l[èe]ves?|moyennes?|classe|niveau|remarques?|difficult[ée]s?)$/i;
 const caps = w => w.length > 1 && w === w.toUpperCase() && /[A-ZÀ-Ý]/.test(w);
@@ -464,7 +543,7 @@ const ART66 = `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><
   <rect width="400" height="150" fill="url(#a6s)"/><circle cx="300" cy="70" r="34" fill="#fff3b0" opacity=".9"/><path d="M0 98 L40 70 L92 70 L120 98 Z M250 98 L270 62 L340 62 L366 98Z" fill="#c8683b" opacity=".75"/>
   <path d="M0 96 Q200 86 400 96 L400 150 L0 150Z" fill="url(#a6g)"/><path d="M150 150 L192 92 L208 92 L250 150Z" fill="#3d405b"/><path d="M200 96 L200 104 M200 112 L200 124 M200 132 L200 150" stroke="#ffd166" stroke-width="3"/>
   <g transform="translate(60 100)"><path d="M0 0v-26a4 4 0 0 1 8 0V0M8-14h6v-8a3 3 0 0 1 6 0v12H8M0-10h-5v-9a3 3 0 0 0-6 0v12H0" fill="#2d6a4f"/></g>
-  <g transform="translate(18 18) scale(.9)"><path d="M8 6h84l-2 14c6 8 8 18 6 28-3 22-22 40-46 56C26 88 7 70 4 48 2 38 4 28 10 20z" fill="#fff" stroke="#14213d" stroke-width="5"/><text x="50" y="36" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="17" fill="#14213d">ROUTE</text><text x="50" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="44" fill="#14213d">66</text></g></svg>`;
+  <g transform="translate(66 22) scale(.86)"><path d="M8 6h84l-2 14c6 8 8 18 6 28-3 22-22 40-46 56C26 88 7 70 4 48 2 38 4 28 10 20z" fill="#fff" stroke="#14213d" stroke-width="5"/><text x="50" y="36" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="17" fill="#14213d">ROUTE</text><text x="50" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="44" fill="#14213d">66</text></g></svg>`;
 const ARTSH = `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="ashg" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#3b5aa0"/><stop offset=".7" stop-color="#14213d"/></radialGradient></defs><rect width="400" height="150" fill="url(#ashg)"/>
   <path d="M70 0 L130 150 L10 150Z M330 0 L390 150 L270 150Z" fill="#fff" opacity=".06"/>
   ${[0, 1, 2, 3, 4].map(c => [0, 1, 2].map(r => `<rect x="${58 + c * 58}" y="${22 + r * 40}" width="50" height="33" rx="7" fill="#2c4a8a" stroke="#ffd166" stroke-opacity=".5"/><text x="${83 + c * 58}" y="${45 + r * 40}" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="16" fill="#ffd166">${(r + 1) * 100}</text>`).join('')).join('')}</svg>`;
@@ -472,75 +551,113 @@ const ARTTM = `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><
   ${[[40, 30], [90, 110], [330, 24], [370, 100], [250, 130], [150, 20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('')}
   <g transform="translate(110 75)"><circle r="52" fill="#0e1235" stroke="#2a2f66" stroke-width="3"/>${TNK.map((k, i) => `<circle r="44" fill="none" stroke="${TN[k][1]}" stroke-width="8" stroke-dasharray="${(2 * Math.PI * 44 / 4 - 6).toFixed(1)} 400" transform="rotate(${-90 + i * 90})"/>`).join('')}<circle r="34" fill="#232a6a"/><line y2="-24" stroke="#ffd166" stroke-width="3" stroke-linecap="round" transform="rotate(40)"/><line y2="-16" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(-60)"/></g>
   ${TNK.map((k, i) => `<g transform="translate(${205 + i * 46} 34)"><rect width="30" height="84" rx="7" fill="none" stroke="${TN[k][1]}" stroke-width="2.5"/>${[0, 1, 2, 3].map(j => `<rect x="5" y="${62 - j * 19}" width="20" height="15" rx="3" fill="${TN[k][1]}" opacity="${j < 4 - i % 3 ? 1 : .15}"/>`).join('')}</g>`).join('')}</svg>`;
+let CAT = 'seq';
+const DUR = {r6: [[18, '⚡ 10 min', 'fin de cours'], [24, '15 min', 'court'], [36, '25 min', 'moyen'], [50, '40 min', 'long']],
+  tm: [[12, '⚡ 10 min', 'fin de cours'], [24, '15 min', 'court'], [36, '25 min', 'moyen'], [50, '35 min', 'long']]};
+const shMin = (cols, rows) => Math.max(5, Math.round(cols * rows * 1.25 / 5) * 5);
 function hub(){
   loadOpt(); renderNav('jeux');
-  const S = sources(), groups = [...new Set(S.map(s => s.g))];
+  const S = sources(), byId = Object.fromEntries(S.map(s => [s.id, s])), sel = new Set(OPT.src.filter(id => byId[id]));
+  const catOf = s => CATS.find(c => c.id === s.cats[0]);
+  const seg = (k, list, v) => `<div class="cgseg" data-o="${k}">${list.map(([x, a, b]) => `<button type="button" data-v="${x}" class="${x === v ? 'on' : ''}"><span>${a}</span><small>${b}</small></button>`).join('')}</div>`;
   $('#app').innerHTML = `<div class="cg">
-    <div class="cghero"><div class="lg">🎲</div><div><h1>Jeux de classe</h1><p>Des jeux à projeter, que tu animes en classe. Prépare ta liste et tes questions, puis lance un jeu. Les élèves ne voient jamais leur niveau.</p></div></div>
-    <section class="cgstep"><h2><i>1</i>Ma classe</h2><p class="sub">Colle ta liste depuis Excel ou Pronote : prénoms et, si tu veux, la moyenne ou une colonne « difficulté ». Les questions s'adaptent au niveau de chaque élève.</p>
+    <div class="cghero"><div class="deco" aria-hidden="true"><span>🎲</span><span>⏳</span><span>🏆</span></div>
+      <h1>Jeux en classe</h1><p>Des jeux à projeter et à animer en direct. Chaque élève reçoit une question à son niveau… et des défis pour progresser.</p>
+      <div class="cgsteps"><button type="button" data-go="cg1" id="cgSt1"><i>1</i>Ma classe</button><button type="button" data-go="cg2" id="cgSt2"><i>2</i>Ce qu'on révise</button><button type="button" data-go="cg3"><i>3</i>Le jeu</button></div></div>
+    <details class="cgstep cgclass" id="cg1" ${ROSTER.length ? '' : 'open'}><summary><span class="cgnum">1</span><span class="h">Ma classe</span><span class="cgsum" id="cgSumTop"></span><span class="more">Modifier ▾</span></summary>
+      <p class="sub">Colle ta liste depuis Excel ou Pronote : prénoms et, si tu veux, la moyenne ou une colonne « difficulté ».</p>
       <div class="cgroster"><div><textarea id="cgRaw" spellcheck="false" placeholder="Exemples (copier-coller depuis Excel) :&#10;DUPONT Emma	14,5&#10;MARTIN Lucas	8	difficulté&#10;Chloé	17&#10;Noah&#10;&#10;…ou juste des prénoms, un par ligne.">${esc(RAW)}</textarea>
-        <p class="cgnote">🔒 <b>Rien n'est enregistré ni envoyé.</b> La liste et les niveaux restent dans cette page et disparaissent dès que tu la fermes ou la recharges. Les noms de famille en MAJUSCULES sont retirés automatiquement.</p></div>
-        <div><div class="cgsum" id="cgSum"></div><div class="cgchips" id="cgChips"></div>
+        <p class="cgnote">🔒 <b>Rien n'est enregistré ni envoyé.</b> La liste et les niveaux restent dans cette page et disparaissent dès que tu la fermes ou la recharges. Les noms de famille en MAJUSCULES sont retirés.</p></div>
+        <div><div class="cgsum" id="cgSumIn"></div><div class="cgchips" id="cgChips"></div>
           <div class="cgth">Moyenne sous <input type="number" id="cgLo" min="0" max="20" step=".5" value="${TH.lo}"> → <span><span class="cglv l1"></span>en difficulté</span> · à partir de <input type="number" id="cgHi" min="0" max="20" step=".5" value="${TH.hi}"> → <span><span class="cglv l3"></span>à l'aise</span></div>
-          <p class="cgnote">Clique sur un prénom pour changer son niveau. 💡 Fais ce réglage avant d'allumer le projecteur.</p></div></div></section>
-    <section class="cgstep"><h2><i>2</i>Les questions</h2><p class="sub">Coche une ou plusieurs séries. Chaque question a un niveau (accessible, moyen, difficile) : le jeu choisit celle qui convient à l'élève interrogé.</p>
-      <div class="cgpacks">${PACKS.map(P => `<div class="cgpack" style="background-image:url('${esc(P.photo)}')"><small>Séquence · ${esc(P.classe)}</small><b>${esc(P.titre)}</b><span>${esc(P.sous)}</span><button type="button" data-pack="${esc(P.id)}">✨ Préparer cette séquence (cours, vocabulaire, temps, oral)</button></div>`).join('')}</div>
-      <div class="cgsrc">${groups.map(g => `<h3>${esc(g)}</h3>${S.filter(s => s.g === g).map(s => `<label><input type="checkbox" value="${esc(s.id)}" ${OPT.src.includes(s.id) ? 'checked' : ''}><span>${esc(s.l)}</span>${s.cl ? `<small>${esc(s.cl)}</small>` : ''}</label>`).join('')}`).join('')}</div></section>
-    <section class="cgstep"><h2><i>3</i>Choisis un jeu</h2>
+          <p class="cgnote">Clique sur un prénom pour changer son niveau. 💡 À faire avant d'allumer le projecteur.</p></div></div>
+      <div class="cgadapt"><span class="em">🚀</span><div><b>Les élèves progressent pendant le jeu.</b> Deux bonnes réponses d'affilée : la question suivante est un « Challenge », juste un cran au-dessus (★★ si c'est réussi, rien de perdu sinon). Deux erreurs d'affilée : un cran plus facile. Les niveaux ne s'affichent jamais.</div></div></details>
+    <section class="cgstep" id="cg2"><h2><span class="cgnum">2</span>Qu'est-ce qu'on révise ?</h2><p class="sub">Choisis une catégorie, puis une ou plusieurs séries. Tu peux piocher dans plusieurs catégories.</p>
+      <div class="cgcats" id="cgCats"></div><div class="cgpanel" id="cgPanel"></div><div class="cgsel" id="cgSel"></div></section>
+    <section class="cgstep" id="cg3"><h2><span class="cgnum">3</span>Choisis ton jeu</h2><p class="sub">Le temps indiqué est une estimation pour une classe entière, explications comprises.</p>
       <div class="cggames">
-        <div class="cggame"><div class="art">${ART66}</div><div class="bd"><h3>Route 66 · Class Road Trip</h3>
-          <p>Jeu de plateau : chacun répond à son tour pour faire avancer le bus de la classe de Chicago à Santa Monica… avant la voiture du prof.</p>
-          <div class="cgopts"><label>Durée <select id="o66len"><option value="24">≈ 15 min</option><option value="36">≈ 30 min</option><option value="50">≈ 45 min</option></select></label>
-            <label>Chrono <select id="o66tm"><option value="0">Sans</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">1 min</option></select></label>
-            <label><input type="checkbox" id="o66vs" ${OPT.vs ? 'checked' : ''}> Contre le prof</label></div>
-          <div class="cgbtns"><button type="button" class="cgplay" id="go66">🚌 Nouvelle partie</button>${R6 && !R6.over ? '<button type="button" class="cgplay alt" id="back66">▶ Reprendre</button>' : ''}</div></div></div>
-        <div class="cggame"><div class="art">${ARTSH}</div><div class="bd"><h3>Showtime! Team Quiz</h3>
-          <p>Jeu à points par équipes : chaque équipe choisit une case (100, 200, 300…). Plus c'est cher, plus c'est dur. Mauvaise réponse ? Une autre équipe peut voler les points !</p>
+        <article class="cggame"><div class="art">${ART66}<span class="dur">⏱ 10 à 40 min</span></div><div class="bd">
+          <div class="cgtags"><span>👥 Toute la classe</span><span>🎲 Plateau</span><span>📋 Ta sélection</span></div>
+          <h3>Route 66 · Class Road Trip</h3><p>Chacun répond à son tour pour faire avancer le bus de la classe de Chicago à Santa Monica… avant la voiture du prof.</p>
+          <div class="cglbl">Durée</div>${seg('len', DUR.r6, OPT.len)}
+          <div class="cgopts"><label>⏱ Chrono <select id="o66tm"><option value="0">Sans</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">1 min</option></select></label>
+            <label><input type="checkbox" id="o66vs" ${OPT.vs ? 'checked' : ''}> Course contre le prof 🚗</label></div>
+          <div class="cgbtns"><button type="button" class="cgplay" id="go66">🚌 Jouer</button>${R6 && !R6.over ? '<button type="button" class="cgplay alt" id="back66">▶ Reprendre</button>' : ''}</div></div></article>
+        <article class="cggame"><div class="art">${ARTSH}<span class="dur" id="shDur"></span></div><div class="bd">
+          <div class="cgtags"><span>🏆 Par équipes</span><span>💯 Points</span><span>📋 Ta sélection</span></div>
+          <h3>Showtime! Team Quiz</h3><p>Chaque équipe choisit une case : plus elle rapporte, plus c'est dur. Mauvaise réponse ? Une autre équipe peut voler les points !</p>
+          <div class="cglbl">Durée (une colonne par série choisie)</div><div id="shSeg"></div>
           <div class="cgopts"><label>Équipes <select id="oshT">${[2, 3, 4, 5, 6].map(n => `<option>${n}</option>`).join('')}</select></label>
-            <label>Lignes <select id="oshR"><option value="3">3 (100 → 300)</option><option value="4">4 (100 → 400)</option><option value="5">5 (100 → 500)</option></select></label>
-            <label>Chrono <select id="oshtm"><option value="0">Sans</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option></select></label></div>
-          <p class="cgnote">Équipes faites au hasard et équilibrées selon les niveaux. Une colonne par série cochée (6 au maximum).</p>
-          <div class="cgbtns"><button type="button" class="cgplay" id="gosh">🎤 Nouvelle partie</button>${SH && !SH.over ? '<button type="button" class="cgplay alt" id="backsh">▶ Reprendre</button>' : ''}</div></div></div>
-        <div class="cggame"><div class="art">${ARTTM}</div><div class="bd"><h3>The Time Machine</h3>
-          <p>Le jeu des temps : chaque bonne réponse recharge une batterie (présent simple, présent -ing, prétérit, present perfect). Trop d'erreurs ? Paradoxe temporel !</p>
-          <div class="cgopts"><label>Durée <select id="otmlen"><option value="24">≈ 15 min</option><option value="36">≈ 30 min</option><option value="50">≈ 45 min</option></select></label>
-            <label>Chrono <select id="otmtm"><option value="0">Sans</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option></select></label></div>
-          <p class="cgnote">Uniquement des questions sur les 4 temps, avec des exemples de #everyBODY (n'utilise pas les cases cochées).</p>
-          <div class="cgbtns"><button type="button" class="cgplay" id="gotm">⏳ Nouvelle partie</button>${TMG && !TMG.over ? '<button type="button" class="cgplay alt" id="backtm">▶ Reprendre</button>' : ''}</div></div></div>
+            <label>⏱ Chrono <select id="oshtm"><option value="0">Sans</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option></select></label></div>
+          <div class="cgbtns"><button type="button" class="cgplay" id="gosh">🎤 Jouer</button>${SH && !SH.over ? '<button type="button" class="cgplay alt" id="backsh">▶ Reprendre</button>' : ''}</div></div></article>
+        <article class="cggame"><div class="art">${ARTTM}<span class="dur">⏱ 10 à 35 min</span></div><div class="bd">
+          <div class="cgtags"><span>👥 Toute la classe</span><span>⏳ Les 4 temps</span></div>
+          <h3>The Time Machine</h3><p>Chaque bonne réponse recharge une batterie : présent simple, -ing, prétérit, present perfect. Trop d'erreurs ? Paradoxe temporel !</p>
+          <div class="cglbl">Durée</div>${seg('tlen', DUR.tm, OPT.tlen)}
+          <div class="cgopts"><label>⏱ Chrono <select id="otmtm"><option value="0">Sans</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option></select></label></div>
+          <p class="cgnote">Ses propres questions sur les temps (exemples de #everyBODY) : pas besoin de sélection.</p>
+          <div class="cgbtns"><button type="button" class="cgplay" id="gotm">⏳ Jouer</button>${TMG && !TMG.over ? '<button type="button" class="cgplay alt" id="backtm">▶ Reprendre</button>' : ''}</div></div></article>
       </div></section></div>`;
-  $('#otmlen').value = String(OPT.tlen); $('#otmtm').value = String(OPT.ttimer);
-  $('#gotm').addEventListener('click', () => { OPT.tlen = +$('#otmlen').value; OPT.ttimer = +$('#otmtm').value; saveOpt(); newTime(); location.hash = '#jeux-time'; });
-  if ($('#backtm')) $('#backtm').addEventListener('click', () => { location.hash = '#jeux-time'; });
-  document.querySelectorAll('[data-pack]').forEach(b => b.addEventListener('click', () => { const P = PACKS.find(x => x.id === b.dataset.pack);
-    document.querySelectorAll('.cgsrc input').forEach(i => { i.checked = P.src.includes(i.value); }); OPT.src = P.src.slice(); saveOpt();
-    b.textContent = '✓ Séquence prête : choisis un jeu ci-dessous'; }));
-  $('#o66len').value = String(OPT.len); $('#o66tm').value = String(OPT.timer); $('#oshT').value = String(OPT.teams); $('#oshR').value = String(OPT.rows); $('#oshtm').value = String(OPT.stimer);
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const t = $('#' + b.dataset.go); if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({behavior: 'smooth', block: 'start'}); }));
+  // ---- 2. sélection ----
+  const save = () => { OPT.src = [...sel]; saveOpt(); };
+  const item = (s, c) => `<button type="button" class="cgit ${sel.has(s.id) ? 'on' : ''}" data-id="${esc(s.id)}" style="--c:${c}"><span class="e">${s.e}</span><span class="tx"><b>${esc(s.l)}</b><small>${esc(s.sub)}${s.cl ? ' · ' + esc(s.cl) : ''} · ${s.n} questions</small></span><span class="ck">✓</span></button>`;
+  const paint = () => {
+    $('#cgCats').innerHTML = CATS.map(c => { const n = S.filter(s => s.cats.includes(c.id) && sel.has(s.id)).length;
+      return `<button type="button" class="cgcat ${c.id === CAT ? 'on' : ''}" data-cat="${c.id}" style="--c:${c.c}"><span class="e">${c.e}</span><b>${c.t}</b><small>${c.s}</small>${n ? `<span class="nb">${n}</span>` : ''}</button>`; }).join('');
+    const C = CATS.find(c => c.id === CAT), P = $('#cgPanel'); P.style.setProperty('--c', C.c);
+    if (CAT === 'seq') P.innerHTML = PACKS.map(pk => { const its = pk.src.map(id => byId[id]).filter(Boolean), all = its.every(s => sel.has(s.id));
+      return `<div class="cgpk" style="background-image:url('${esc(pk.photo)}')"><div><small>Séquence · ${esc(pk.classe)}</small><b>${esc(pk.titre)}</b><span>${esc(pk.sous)}</span></div>
+        <button type="button" data-pack="${esc(pk.id)}">${all ? '✓ Toute la séquence est choisie' : '✨ Toute la séquence (cours, vocabulaire, temps, oral)'}</button></div>
+        <div class="cgitems">${its.map(s => item(s, C.c)).join('')}</div>`; }).join('<div style="height:16px"></div>');
+    else P.innerHTML = `<div class="cgitems">${S.filter(s => s.cats.includes(CAT)).map(s => item(s, C.c)).join('')}</div>`;
+    const L = [...sel].map(id => byId[id]);
+    $('#cgSel').innerHTML = L.length ? `<b>📋 Ta sélection :</b>${L.map(s => `<span class="ch" style="--c:${catOf(s).c}">${s.e} ${esc(s.pack && s.l === 'Le cours' ? 'Cours ' + s.pack.titre : s.l)}<button type="button" data-rm="${esc(s.id)}" aria-label="Retirer">✕</button></span>`).join('')}<span class="tot">${L.reduce((t, s) => t + s.n, 0)} questions</span><button type="button" class="clr" id="cgClr">Tout retirer</button>`
+      : '<b>📋 Ta sélection est vide :</b> choisis au moins une série pour Route 66 et Showtime.';
+    $('#cgSt2').classList.toggle('ok', L.length > 0);
+    shTimes();
+  };
+  const shTimes = () => {
+    const cols = Math.min(6, sel.size) || 4;
+    $('#shSeg').innerHTML = seg('rows', [2, 3, 4, 5].map(r => [r, (r === 2 ? '⚡ ' : '') + shMin(cols, r) + ' min', r * 100 + ' pts max']), OPT.rows);
+    $('#shDur').textContent = `⏱ ${shMin(cols, 2)} à ${shMin(cols, 5)} min`;
+  };
+  $('#cgCats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { CAT = b.dataset.cat; paint(); } });
+  $('#cgPanel').addEventListener('click', e => {
+    const b = e.target.closest('[data-id]'), pk = e.target.closest('[data-pack]');
+    if (b) { const id = b.dataset.id; sel.has(id) ? sel.delete(id) : sel.add(id); save(); paint(); }
+    if (pk) { const P = PACKS.find(x => x.id === pk.dataset.pack), all = P.src.every(id => sel.has(id)); P.src.forEach(id => all ? sel.delete(id) : sel.add(id)); save(); paint(); }
+  });
+  $('#cgSel').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { sel.delete(b.dataset.rm); save(); paint(); } if (e.target.id === 'cgClr') { sel.clear(); save(); paint(); } });
+  // ---- 3. jeux ----
+  $('#cg3').addEventListener('click', e => { const b = e.target.closest('.cgseg button'); if (!b) return; const k = b.parentNode.dataset.o; OPT[k] = +b.dataset.v; saveOpt();
+    b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+  paint();
+  $('#o66tm').value = String(OPT.timer); $('#oshT').value = String(OPT.teams); $('#oshtm').value = String(OPT.stimer); $('#otmtm').value = String(OPT.ttimer);
+  // ---- 1. la classe ----
   const ta = $('#cgRaw');
   const draw = () => {
     ROSTER = parseRoster(RAW);
     const c = [0, 0, 0, 0]; ROSTER.forEach(s => c[s.lv]++);
-    $('#cgSum').innerHTML = ROSTER.length ? `<span>${ROSTER.length} élève${ROSTER.length > 1 ? 's' : ''}</span>${[1, 2, 3, 0].filter(l => c[l]).map(l => `<span><span class="cglv l${l}"></span>${c[l]} ${['sans niveau', 'en difficulté', 'moyen' + (c[2] > 1 ? 's' : ''), 'à l\'aise'][l]}</span>`).join('')}` : '<span>Aucun élève pour l\'instant (on peut jouer sans liste : un volontaire répond)</span>';
+    const sum = ROSTER.length ? `<span>👥 ${ROSTER.length} élève${ROSTER.length > 1 ? 's' : ''}</span>${[1, 2, 3, 0].filter(l => c[l]).map(l => `<span><span class="cglv l${l}"></span>${c[l]} ${['sans niveau', 'en difficulté', 'moyen' + (c[2] > 1 ? 's' : ''), 'à l\'aise'][l]}</span>`).join('')}` : '';
+    $('#cgSumIn').innerHTML = sum || '<span>Aucun élève pour l\'instant (on peut jouer sans liste : un volontaire répond)</span>';
+    $('#cgSumTop').innerHTML = sum || '<span>Pas encore de liste</span>';
+    $('#cgSt1').classList.toggle('ok', ROSTER.length > 0);
     $('#cgChips').innerHTML = ROSTER.map((s, i) => `<button type="button" data-i="${i}" title="${esc(LVN[s.lv])} · clique pour changer"><span class="cglv l${s.lv}"></span>${esc(s.n)}</button>`).join('');
   };
   ta.addEventListener('input', () => { RAW = ta.value; draw(); });
   $('#cgChips').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const s = ROSTER[+b.dataset.i]; OVR[s.n] = (s.lv + 1) % 4; draw(); });
   ['cgLo', 'cgHi'].forEach(id => $('#' + id).addEventListener('input', () => { TH.lo = +$('#cgLo').value || 0; TH.hi = +$('#cgHi').value || 20; OVR = {}; draw(); }));
   draw();
-  const readSrc = () => { OPT.src = [...document.querySelectorAll('.cgsrc input:checked')].map(i => i.value); };
-  document.querySelectorAll('.cgsrc input').forEach(i => i.addEventListener('change', () => { readSrc(); saveOpt(); }));
-  const chosen = () => { readSrc(); const L = S.filter(s => OPT.src.includes(s.id)); if (!L.length) { alert('Coche au moins une série de questions.'); return null; } return L; };
-  $('#go66').addEventListener('click', () => {
-    const L = chosen(); if (!L) return;
-    OPT.len = +$('#o66len').value; OPT.timer = +$('#o66tm').value; OPT.vs = $('#o66vs').checked; saveOpt();
-    newRoad(L); location.hash = '#jeux-route66';
-  });
-  $('#gosh').addEventListener('click', () => {
-    const L = chosen(); if (!L) return;
-    OPT.teams = +$('#oshT').value; OPT.rows = +$('#oshR').value; OPT.stimer = +$('#oshtm').value; saveOpt();
-    newShow(L); location.hash = '#jeux-show';
-  });
+  const chosen = () => { const L = S.filter(s => sel.has(s.id)); if (!L.length) { alert('Choisis d\'abord au moins une série de questions (étape 2).'); $('#cg2').scrollIntoView({behavior: 'smooth'}); return null; } return L; };
+  $('#go66').addEventListener('click', () => { const L = chosen(); if (!L) return;
+    OPT.timer = +$('#o66tm').value; OPT.vs = $('#o66vs').checked; saveOpt(); newRoad(L); location.hash = '#jeux-route66'; });
+  $('#gosh').addEventListener('click', () => { const L = chosen(); if (!L) return;
+    OPT.teams = +$('#oshT').value; OPT.stimer = +$('#oshtm').value; saveOpt(); newShow(L); location.hash = '#jeux-show'; });
+  $('#gotm').addEventListener('click', () => { OPT.ttimer = +$('#otmtm').value; saveOpt(); newTime(); location.hash = '#jeux-time'; });
   if ($('#back66')) $('#back66').addEventListener('click', () => { location.hash = '#jeux-route66'; });
   if ($('#backsh')) $('#backsh').addEventListener('click', () => { location.hash = '#jeux-show'; });
+  if ($('#backtm')) $('#backtm').addEventListener('click', () => { location.hash = '#jeux-time'; });
 }
 
 /* ================= Carte question (commune aux deux jeux) ================= */
@@ -552,7 +669,7 @@ function askCard(ov, o){
   const q = o.q, [kn, kc] = KIND[q.k];
   const qtxt = esc(q.q).replace(/_{2,}/g, '<span class="bl"></span>');
   ov.hidden = false;
-  ov.innerHTML = `<div class="gxcard" style="--k:${kc}"><div class="gxhd"><span class="kd">${esc(kn)}</span>${o.double ? '<span class="shdouble">⭐ DOUBLE POINTS</span>' : ''}<span class="who">${o.who || ''}${o.pts ? `<span class="pts">${o.pts}</span>` : ''}</span>
+  ov.innerHTML = `<div class="gxcard" style="--k:${kc}"><div class="gxhd"><span class="kd">${esc(kn)}</span>${o.double ? '<span class="shdouble">⭐ DOUBLE POINTS</span>' : ''}${o.ch ? '<span class="gxchal">🚀 Challenge</span>' : ''}<span class="who">${o.who || ''}${o.pts ? `<span class="pts">${o.pts}</span>` : ''}</span>
     ${o.timer ? `<svg class="gxclock" viewBox="0 0 62 62"><circle cx="31" cy="31" r="26" stroke="rgba(255,255,255,.25)"/><circle id="gxArc" cx="31" cy="31" r="26" stroke="#fff" stroke-dasharray="163.4" stroke-dashoffset="0" transform="rotate(-90 31 31)" stroke-linecap="round"/><text id="gxSec" x="31" y="38" text-anchor="middle">${o.timer}</text></svg>` : ''}</div>
     <div class="gxbd"><div class="gxq">${qtxt}</div>
     ${q.k === 'mcq' ? `<div class="gxch">${q.c.map((c, i) => `<button type="button" data-i="${i}"${q.tc ? ` style="--k:${q.tc[i]}"` : ''}><kbd>${'ABCD'[i]}</kbd>${esc(c)}</button>`).join('')}</div>` : ''}
@@ -572,7 +689,7 @@ function askCard(ov, o){
     if (q.k === 'mcq' || q.k === 'tf') ov.querySelectorAll('.gxch button').forEach(b => { b.disabled = true; const good = q.k === 'mcq' ? +b.dataset.i === q.a : (b.dataset.b === '1') === q.a; b.classList.add(good ? 'ok' : b === btn ? 'no' : 'dim'); });
     if ($('#gxAns')) $('#gxAns').hidden = false;
     if (q.w) { $('#gxW').hidden = false; $('#gxW').textContent = q.w; }
-    $('#gxRes').innerHTML = `<div class="gxres ${ok ? 'ok' : 'no'}">${ok ? pick(['Well done! 🎉', 'Great job! ⭐', 'Awesome! 🙌', 'Correct! 👏', 'Excellent! 🌟']) : pick(['Oops! Not this time.', 'Nice try!', 'Oh no! 😬', 'Not quite!'])}</div>`;
+    $('#gxRes').innerHTML = `<div class="gxres ${ok ? 'ok' : 'no'}">${ok ? (o.ch ? 'Challenge complete! 🚀 ★★' : pick(['Well done! 🎉', 'Great job! ⭐', 'Awesome! 🙌', 'Correct! 👏', 'Excellent! 🌟'])) : o.ch ? 'Good try! It was a challenge question. 💪' : pick(['Oops! Not this time.', 'Nice try!', 'Oh no! 😬', 'Not quite!'])}</div>`;
     o.onJudge(ok);
   };
   ov.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => judge(+b.dataset.i === q.a, b)));
@@ -592,6 +709,44 @@ const dieHTML = (n, big) => { if (!n) return `<div class="gxdie${big ? ' big' : 
   const P = {1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]}[n];
   return `<div class="gxdie${big ? ' big' : ''}">${Array.from({length: 9}, (_, i) => `<i style="${P.includes(i) ? 'visibility:visible' : ''}"></i>`).join('')}</div>`; };
 const lvOf = n => { const s = ROSTER.find(x => x.n === n); return s ? s.lv : 0; };
+
+/* ================= Progression & tableau de la classe (en mémoire seulement) ================= */
+// 2 bonnes réponses d'affilée → question « Challenge » un cran au-dessus ; 2 erreurs d'affilée → un cran plus facile.
+const AD = {};
+const adOf = n => AD[n] || (AD[n] = {run: 0, miss: 0, up: 0});
+function nextLv(n){
+  if (!n) return {L: 0, ch: false};
+  const b = lvOf(n) || 2, a = adOf(n), cur = Math.max(1, Math.min(3, b + a.up));
+  return a.run >= 2 && cur < 3 ? {L: cur + 1, ch: true} : {L: cur, ch: false};
+}
+function adJudge(n, ok, ch){
+  if (!n) return; const b = lvOf(n) || 2, a = adOf(n);
+  if (ok) { a.miss = 0; if (ch) { a.up = Math.min(3 - b, a.up + 1); a.run = 0; } else a.run++; }
+  else { a.run = 0; if (!ch && ++a.miss >= 2) { a.up = Math.max(1 - b, a.up - 1); a.miss = 0; } }
+}
+const adSnap = () => JSON.stringify(AD), adLoad = s => { if (!s) return; Object.keys(AD).forEach(k => delete AD[k]); Object.assign(AD, JSON.parse(s)); };
+const sbNew = names => Object.fromEntries(names.map(n => [n, {s: 0, ch: 0, p: 0}]));
+function sbAdd(sb, n, ok, ch){ const x = sb && sb[n]; if (!x) return 0; x.p++; if (!ok) return 0; const g = ch ? 2 : 1; x.s += g; if (ch) x.ch++; return g; }
+const sbTot = sb => Object.values(sb || {}).reduce((t, x) => t + x.s, 0);
+// Tableau de toute la classe : ordre alphabétique (jamais un classement), rien d'affiché pour qui n'a pas encore d'étoile.
+function sbPaint(sb, cur, pop){
+  const el = $('#gxsb'), gx = $('#gx'); if (!el || !gx) return;
+  const names = Object.keys(sb || {}), on = OPT.board !== false && names.length > 0;
+  gx.classList.toggle('sbon', on); el.hidden = !on; if ($('#gxsbt')) $('#gxsbt').hidden = !names.length;
+  if (!on) return;
+  names.sort((a, b) => a.localeCompare(b, 'fr'));
+  el.innerHTML = `<div class="hd"><b>👥 Our class</b><span class="tot">⭐ ${sbTot(sb)}</span></div>
+    <div class="ls">${names.map(n => { const x = sb[n], t = x.s >= 5 ? 3 : x.s >= 3 ? 2 : x.s ? 1 : 0;
+      return `<div class="t g${t}${n === cur ? ' cur' : ''}${n === pop ? ' pop' : ''}"><span class="n">${esc(n)}</span>${x.ch ? '<i title="Challenge">🚀</i>' : ''}${x.s ? `<span class="s">★${x.s}</span>` : ''}</div>`; }).join('')}</div>
+    <div class="ft">★ good answer · 🚀 challenge = ★★</div>`;
+}
+const sbBtn = '<button type="button" id="gxsbt" title="Afficher / masquer le tableau de la classe">👥 Classe</button>';
+function sbWire(get){ const b = $('#gxsbt'); if (b) b.addEventListener('click', () => { OPT.board = OPT.board === false; saveOpt(); const g = get(); sbPaint(g.sb, g.cur); }); }
+function sbEnd(sb){
+  if (!Object.keys(sb || {}).length) return '';
+  const ch = Object.keys(sb).filter(n => sb[n].ch).sort((a, b) => a.localeCompare(b, 'fr')), played = Object.values(sb).filter(x => x.p).length;
+  return `<div class="gxsum"><span>⭐ <b>${sbTot(sb)}</b> stars for the class</span><span>🎤 <b>${played}</b> students took part</span>${ch.length ? `<span>🚀 Challenge accepted: <b>${ch.map(esc).join(', ')}</b></span>` : ''}</div>`;
+}
 
 /* ================= Route 66 ================= */
 const CITIES = [['Chicago', 'Illinois', 638, 226, 'Route 66 starts here, in Chicago! It is 2,448 miles long (about 3,940 km).'],
@@ -648,7 +803,7 @@ let R6 = null, PTS = [], CSQ = [], busy = false;
 function newRoad(L){
   const names = ROSTER.map(s => s.n);
   const all = L.flatMap(s => s.get());
-  R6 = {names, bag: [], stars: Object.fromEntries(names.map(n => [n, 0])), N: OPT.len, vs: OPT.vs, timer: OPT.timer, pool: pool(all),
+  R6 = {names, bag: [], sb: sbNew(names), N: OPT.len, vs: OPT.vs, timer: OPT.timer, pool: pool(all),
     bus: 0, car: 0, cur: null, team: false, help: false, carSkip: false, hist: [], asked: 0, right: 0, seen: [0], over: false, die: 0};
 }
 function smooth(p){
@@ -663,10 +818,10 @@ function road(){
   renderNav('jeux');
   $('#app').innerHTML = `<section class="gx" id="gx" style="background:#8fd0e8">
     <div class="gxtop"><svg viewBox="-24 -30 48 56" width="30" height="34">${SHIELD()}</svg><span class="ttl">Route 66 · Class Road Trip</span><div class="r6race" id="r6race"></div><span class="sp"></span>
-      <button type="button" id="r6undo" title="Annuler le dernier tour">↩ Annuler</button><button type="button" id="r6full" title="Plein écran">⛶ Plein écran</button><button type="button" id="r6quit" title="Retour aux jeux">✕</button></div>
+      ${sbBtn}<button type="button" id="r6undo" title="Annuler le dernier tour">↩ Annuler</button><button type="button" id="r6full" title="Plein écran">⛶ Plein écran</button><button type="button" id="r6quit" title="Retour aux jeux">✕</button></div>
     <div class="r6map" id="r6map"></div>
-    <div class="r6bar"><div class="r6who" id="r6who"></div><div class="r6act" id="r6act"></div><div class="r6mvp" id="r6mvp"></div></div></section>`;
-  drawBoard();
+    <div class="r6bar"><div class="r6who" id="r6who"></div><div class="r6act" id="r6act"></div><div class="r6mvp" id="r6mvp"></div></div><aside class="gxsb" id="gxsb" hidden></aside></section>`;
+  drawBoard(); sbWire(() => R6);
   $('#r6full').addEventListener('click', () => toggleFull($('#gx')));
   $('#r6quit').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
   $('#r6undo').addEventListener('click', undo);
@@ -733,11 +888,11 @@ function postcard(){
   el.addEventListener('click', () => el.remove()); $('#r6map').appendChild(el); setTimeout(() => el.remove(), 12000);
 }
 function mvp(){
-  const top = Object.entries(R6.stars).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  $('#r6mvp').innerHTML = (top.length ? `⭐ ${top.map(([n, s]) => `<b>${esc(n)}</b> ${s}`).join(' · ')}<br>` : '') + `${R6.asked ? `${R6.right}/${R6.asked} good answers` : 'Ready for the road trip?'}${R6.names.length ? ` · ${R6.names.length - R6.bag.length}/${R6.names.length} played this round` : ''}`;
+  $('#r6mvp').innerHTML = `${R6.asked ? `✅ <b>${R6.right}/${R6.asked}</b> good answers` : 'Ready for the road trip?'}${R6.names.length ? `<br>🎤 ${R6.names.length - R6.bag.length}/${R6.names.length} played this round` : ''}`;
+  sbPaint(R6.sb, R6.cur);
 }
 function bar(){
-  mvp();
+  R6.cur = null; mvp();
   const tm = R6.team || !R6.names.length;
   $('#r6who').innerHTML = `${dieHTML(R6.die)}<div><div class="lb">${R6.team ? '👥 Team time' : 'Next player'}</div><div class="nm">${R6.team ? 'Whole class!' : R6.names.length ? '?' : 'A volunteer!'}</div></div>`;
   $('#r6act').innerHTML = `<button type="button" class="${tm ? 'cl' : ''}" id="r6next" data-p>${tm ? '❓ Question!' : '🎯 Next player'}</button>`;
@@ -750,33 +905,35 @@ async function draw(){
   const nm = $('#r6who .nm'); nm.classList.add('spin');
   for (let i = 0; i < 14; i++) { nm.textContent = pick(R6.names); await wait(50 + i * 9); }
   R6.cur = R6.bag.pop(); busy = false; if (!document.body.contains(nm)) return;
-  nm.textContent = R6.cur; nm.classList.remove('spin'); $('#r6who .lb').textContent = 'Your turn!';
+  nm.textContent = R6.cur; nm.classList.remove('spin'); $('#r6who .lb').textContent = 'Your turn!'; sbPaint(R6.sb, R6.cur);
   await wait(450); if ($('#r6ov')) ask();
 }
 function ask(){
-  const ov = $('#r6ov'), L = R6.team ? 2 : R6.cur ? lvOf(R6.cur) : 0;
+  const ov = $('#r6ov'), nx = R6.team ? {L: 2, ch: false} : nextLv(R6.cur), L = nx.L; R6.ch = nx.ch;
   const q = take(R6.pool, L); if (!q) return;
   const who = R6.team ? '👥 The whole class' : R6.cur ? '🎤 ' + esc(R6.cur) : '🎤 A volunteer';
-  askCard(ov, {q, who: who + (R6.help ? ' · 👍 can ask a friend' : ''), timer: R6.timer ? Math.round(R6.timer * (L === 1 ? 1.5 : 1)) : 0, absent: !!R6.cur,
+  askCard(ov, {q, who: who + (R6.help ? ' · 👍 can ask a friend' : ''), timer: R6.timer ? Math.round(R6.timer * (R6.cur && lvOf(R6.cur) === 1 ? 1.5 : 1)) : 0, absent: !!R6.cur, ch: nx.ch,
     onSkip: ask,
-    onAbsent: () => { const n = R6.cur; R6.names = R6.names.filter(x => x !== n); R6.bag = R6.bag.filter(x => x !== n); delete R6.stars[n]; R6.cur = null; ov.hidden = true; bar(); draw(); },
+    onAbsent: () => { const n = R6.cur; R6.names = R6.names.filter(x => x !== n); R6.bag = R6.bag.filter(x => x !== n); delete R6.sb[n]; R6.cur = null; ov.hidden = true; bar(); draw(); },
     onJudge: ok => judge(ok)});
 }
 function judge(ok){
-  R6.hist.push(JSON.stringify(Object.assign({}, R6, {pool: null, hist: null})));
+  R6.hist.push(JSON.stringify(Object.assign({}, R6, {pool: null, hist: null, ad: adSnap()})));
   if (R6.hist.length > 30) R6.hist.shift();
-  R6.asked++; if (ok) { R6.right++; if (R6.cur && R6.cur in R6.stars) R6.stars[R6.cur]++; }
-  const stuck = !ok && R6.vs && R6.carSkip;
+  R6.asked++; if (ok) R6.right++;
+  if (R6.cur) { adJudge(R6.cur, ok, R6.ch); sbAdd(R6.sb, R6.cur, ok, R6.ch); sbPaint(R6.sb, R6.cur, ok ? R6.cur : null); }
+  const soft = !ok && R6.ch, stuck = !ok && R6.vs && R6.carSkip && !soft;
   $('#gxBtns').innerHTML = ok ? '<button type="button" class="go" id="r6roll" data-p>🎲 Roll the die for the class 🚌</button>'
     : !R6.vs ? '<button type="button" class="go" id="r6roll" data-p>➡ Continue</button>'
+    : soft ? '<button type="button" class="go" id="r6roll" data-p>💪 Challenge question: the teacher\'s car stays! ➡</button>'
     : stuck ? '<button type="button" class="go t" id="r6roll" data-p>🚦 The teacher\'s car is stuck in traffic! ➡</button>'
     : '<button type="button" class="go t" id="r6roll" data-p>🎲 Roll the die for the teacher 🚗</button>';
   R6.team = false; R6.help = false;
-  $('#r6roll').addEventListener('click', () => roll(ok, stuck), {once: true});
+  $('#r6roll').addEventListener('click', () => roll(ok, stuck, soft), {once: true});
 }
-async function roll(ok, stuck){
+async function roll(ok, stuck, soft){
   const ov = $('#r6ov'); busy = true;
-  if (!ok && (!R6.vs || stuck)) { if (stuck) R6.carSkip = false; ov.hidden = true; return next(); }
+  if (!ok && (!R6.vs || stuck || soft)) { if (stuck) R6.carSkip = false; ov.hidden = true; return next(); }
   $('#gxBtns').innerHTML = `<div class="gxdiebox" id="r6db">${dieHTML(1, true)}</div>`;
   const db = $('#r6db'); let n = 1;
   for (let i = 0; i < 12; i++) { n = 1 + Math.random() * 6 | 0; db.innerHTML = dieHTML(n, true); db.firstChild.classList.add('roll'); await wait(60 + i * 12); }
@@ -806,25 +963,23 @@ async function next(){
 }
 function end(){
   document.querySelectorAll('.r6post').forEach(x => x.remove());
-  const win = R6.bus >= R6.N, ov = $('#r6ov');
-  const top = Object.entries(R6.stars).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const win = R6.bus >= R6.N, ov = $('#r6ov'); R6.cur = null; sbPaint(R6.sb, null);
   if (SFX) SFX(win ? 'bigben-court' : 'gong');
   bigCard(ov, `<div class="em">${win ? '🎉🌴🌊' : '🚗💨'}</div><h2>${win ? 'The class wins! Welcome to Santa Monica!' : 'The teacher wins this time!'}</h2>
-    <p>${win ? 'You drove the whole Route 66: 2,448 miles from Chicago to the Pacific Ocean!' : 'The teacher\'s car got to Santa Monica first… Revenge next time? 😉'}</p><p>${R6.right} good answers out of ${R6.asked} questions.</p>
-    ${top.length ? `<div class="gxpod">${top.map(([n, s], i) => `<div>${['🥇', '🥈', '🥉', '⭐', '⭐'][i]} ${esc(n)} · ${s}</div>`).join('')}</div>` : ''}
+    <p>${win ? 'You drove the whole Route 66: 2,448 miles from Chicago to the Pacific Ocean!' : 'The teacher\'s car got to Santa Monica first… Revenge next time? 😉'}</p><p>${R6.right} good answers out of ${R6.asked} questions.</p>${sbEnd(R6.sb)}
     <div class="gxbtns"><button type="button" class="go" id="r6again">🔁 Play again</button><button type="button" id="r6menu">🎲 Back to the games</button></div>`);
-  $('#r6again').addEventListener('click', () => { const p = R6.pool; Object.assign(R6, {bag: [], stars: Object.fromEntries(R6.names.map(x => [x, 0])), bus: 0, car: 0, cur: null, team: false, help: false, carSkip: false, hist: [], asked: 0, right: 0, seen: [0], over: false, die: 0, pool: p}); road(); });
+  $('#r6again').addEventListener('click', () => { const p = R6.pool; Object.assign(R6, {bag: [], sb: sbNew(R6.names), bus: 0, car: 0, cur: null, team: false, help: false, carSkip: false, hist: [], asked: 0, right: 0, seen: [0], over: false, die: 0, pool: p}); road(); });
   $('#r6menu').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
 }
 function undo(){
   if (busy || !R6.hist.length) return;
-  const p = R6.pool, h = R6.hist; Object.assign(R6, JSON.parse(h.pop()), {pool: p, hist: h, over: false}); stopClock();
+  const p = R6.pool, h = R6.hist; Object.assign(R6, JSON.parse(h.pop()), {pool: p, hist: h, over: false}); adLoad(R6.ad); stopClock();
   $('#r6ov').hidden = true; document.querySelectorAll('.r6post').forEach(x => x.remove()); place(); bar();
 }
 
 /* ================= Showtime! Team Quiz ================= */
 const TEAMS = [['New York', '#e63946', '🗽'], ['London', '#4895ef', '🎡'], ['Sydney', '#2a9d8f', '🦘'], ['Dublin', '#52b788', '☘️'], ['Toronto', '#f4a261', '🍁'], ['Edinburgh', '#9d4edd', '🏰']];
-const ROWD = {3: [1, 2, 3], 4: [1, 2, 2, 3], 5: [1, 1, 2, 3, 3]};
+const ROWD = {2: [1, 2], 3: [1, 2, 3], 4: [1, 2, 2, 3], 5: [1, 1, 2, 3, 3]};
 let SH = null;
 function newShow(L){
   const nT = OPT.teams, rows = OPT.rows, cols = L.slice(0, 6);
@@ -836,7 +991,7 @@ function newShow(L){
   cols.forEach((s, ci) => { const pl = pool(s.get()); ROWD[rows].forEach((d, ri) => tiles.push({ci, ri, d, pts: (ri + 1) * 100, q: take(pl, d), used: false})); });
   const cand = tiles.filter(t => t.ri > 0); if (cand.length) pick(cand).dbl = true;
   const pk = (L.find(s => s.pack) || {}).pack || null;
-  SH = {theme: pk ? {titre: pk.titre, photo: pk.photo, c: pk.couleur} : null, teams, cols: cols.map(s => s.c), rows, tiles, turn: 0, played: {}, timer: OPT.stimer, hist: [], over: false, pools: cols.map(s => pool(s.get()))};
+  SH = {sb: sbNew(ROSTER.map(s => s.n)), cur: null, theme: pk ? {titre: pk.titre, photo: pk.photo, c: pk.couleur} : null, teams, cols: cols.map(s => s.c), rows, tiles, turn: 0, played: {}, timer: OPT.stimer, hist: [], over: false, pools: cols.map(s => pool(s.get()))};
 }
 function show(){
   if (!SH) { location.hash = '#jeux'; return; }
@@ -844,10 +999,11 @@ function show(){
   const th = SH.theme;
   $('#app').innerHTML = `<section class="gx sh${th ? ' themed' : ''}" id="gx" ${th ? `style="--sc:${th.c};background:linear-gradient(180deg,rgba(24,10,32,.82),rgba(14,8,24,.94)),url('${esc(th.photo)}') center/cover"` : ''}>
     <div class="gxtop"><span style="font-size:24px">🎤</span><span class="ttl">Showtime! Team Quiz${th ? ' · ' + esc(th.titre) : ''}</span><span class="sp"></span>
-      <button type="button" id="shundo" title="Annuler le dernier score">↩ Annuler</button><button type="button" id="shend" title="Terminer la partie">🏁 Terminer</button><button type="button" id="shfull">⛶ Plein écran</button><button type="button" id="shquit" title="Retour aux jeux">✕</button></div>
+      ${sbBtn}<button type="button" id="shundo" title="Annuler le dernier score">↩ Annuler</button><button type="button" id="shend" title="Terminer la partie">🏁 Terminer</button><button type="button" id="shfull">⛶ Plein écran</button><button type="button" id="shquit" title="Retour aux jeux">✕</button></div>
     <div class="shstage"><div class="shcats" style="--n:${SH.cols.length}">${SH.cols.map(c => `<div>${esc(c)}</div>`).join('')}</div>
       <div class="shgrid" id="shgrid" style="--n:${SH.cols.length};--r:${SH.rows}"></div><div class="gxov" id="shov" hidden></div></div>
-    <div class="shteams" id="shteams" style="--t:${SH.teams.length}"></div></section>`;
+    <div class="shteams" id="shteams" style="--t:${SH.teams.length}"></div><aside class="gxsb" id="gxsb" hidden></aside></section>`;
+  sbWire(() => SH);
   $('#shfull').addEventListener('click', () => toggleFull($('#gx')));
   $('#shquit').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
   $('#shend').addEventListener('click', () => { if (confirm('Terminer la partie et afficher le podium ?')) { SH.over = true; shEnd(); } });
@@ -859,6 +1015,7 @@ function shPaint(){
   SH.tiles.forEach((t, i) => byPos[t.ri * SH.cols.length + t.ci] = i);
   g.innerHTML = byPos.map(i => { const t = SH.tiles[i]; return `<button type="button" data-t="${i}" ${t.used ? 'disabled' : ''}>${t.used ? '' : t.pts}</button>`; }).join('');
   g.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => shOpen(+b.dataset.t)));
+  sbPaint(SH.sb, SH.cur);
   $('#shteams').innerHTML = SH.teams.map((t, i) => `<div class="shteam ${i === SH.turn ? 'on' : ''}" style="--c:${t.c}"><span class="em">${t.e}</span><span class="nm">${esc(t.n)}<small>${i === SH.turn ? '▶ Your turn to choose!' : t.m.length ? t.m.length + ' players' : ''}</small></span><span class="sc">${t.pts}</span></div>`).join('');
 }
 function shWho(team, d){
@@ -870,13 +1027,13 @@ function shOpen(i){
   const t = SH.tiles[i], team = SH.teams[SH.turn], ov = $('#shov');
   if (!t.q) t.q = take(SH.pools[t.ci], t.d);
   const go = () => {
-    const who = shWho(team, t.d), pts = t.pts * (t.dbl ? 2 : 1);
+    const who = shWho(team, t.d), pts = t.pts * (t.dbl ? 2 : 1); SH.cur = who; sbPaint(SH.sb, who);
     askCard(ov, {q: t.q, double: t.dbl, pts, who: `${team.e} ${esc(team.n)}${who ? ' · 🎤 ' + esc(who) : ''}`, timer: SH.timer ? Math.round(SH.timer * (who && lvOf(who) === 1 ? 1.5 : 1)) : 0,
       onSkip: () => { t.q = take(SH.pools[t.ci], t.d); go(); },
       onJudge: ok => {
-        SH.hist.push(JSON.stringify({tiles: SH.tiles.map(x => x.used), pts: SH.teams.map(x => x.pts), turn: SH.turn, played: SH.played}));
-        t.used = true; if (who) SH.played[who] = (SH.played[who] || 0) + 1;
-        const fin = () => { SH.turn = (SH.turn + 1) % SH.teams.length; ov.hidden = true; shPaint(); if (SH.tiles.every(x => x.used)) { SH.over = true; shEnd(); } };
+        SH.hist.push(JSON.stringify({tiles: SH.tiles.map(x => x.used), pts: SH.teams.map(x => x.pts), turn: SH.turn, played: SH.played, sb: SH.sb, ad: adSnap()}));
+        t.used = true; if (who) { SH.played[who] = (SH.played[who] || 0) + 1; adJudge(who, ok, false); sbAdd(SH.sb, who, ok, false); sbPaint(SH.sb, who, ok ? who : null); }
+        const fin = () => { SH.cur = null; SH.turn = (SH.turn + 1) % SH.teams.length; ov.hidden = true; shPaint(); if (SH.tiles.every(x => x.used)) { SH.over = true; shEnd(); } };
         if (ok) { team.pts += pts; $('#gxBtns').innerHTML = `<button type="button" class="go" id="shnext" data-p>+${pts} for ${esc(team.n)}! ➡</button>`; $('#shnext').addEventListener('click', fin, {once: true}); return; }
         const others = SH.teams.filter(x => x !== team);
         $('#gxBtns').innerHTML = `<div class="shsteal">🕵️ Steal! Another team can answer:${others.map(x => `<button type="button" style="--c:${x.c}" data-s="${SH.teams.indexOf(x)}">${x.e} ${esc(x.n)} +${pts}</button>`).join('')}<button type="button" class="sm" id="shnone" data-p>Nobody ➡</button></div>`;
@@ -889,14 +1046,14 @@ function shOpen(i){
 }
 function shUndo(){
   if (!SH.hist.length) return;
-  const s = JSON.parse(SH.hist.pop()); s.tiles.forEach((u, i) => SH.tiles[i].used = u); s.pts.forEach((p, i) => SH.teams[i].pts = p); SH.turn = s.turn; SH.played = s.played; SH.over = false;
+  const s = JSON.parse(SH.hist.pop()); s.tiles.forEach((u, i) => SH.tiles[i].used = u); s.pts.forEach((p, i) => SH.teams[i].pts = p); SH.turn = s.turn; SH.played = s.played; SH.over = false; if (s.sb) SH.sb = s.sb; adLoad(s.ad); SH.cur = null;
   stopClock(); $('#shov').hidden = true; shPaint();
 }
 function shEnd(){
   const ov = $('#shov'), rk = SH.teams.slice().sort((a, b) => b.pts - a.pts), top = rk[0], tie = rk[1] && rk[1].pts === top.pts;
   if (SFX) SFX('bigben-court');
   bigCard(ov, `<div class="em">🏆</div><h2>${tie ? 'It\'s a tie!' : `${top.e} ${esc(top.n)} wins!`}</h2><p>${tie ? 'What a show! Everybody played really well.' : `Congratulations, Team ${esc(top.n)}: ${top.pts} points!`}</p>
-    <div class="gxpod">${rk.map((t, i) => `<div style="box-shadow:0 3px 0 ${t.c}">${['🥇', '🥈', '🥉', '4.', '5.', '6.'][i]} ${t.e} ${esc(t.n)} · ${t.pts}</div>`).join('')}</div>
+    <div class="gxpod">${rk.map((t, i) => `<div style="box-shadow:0 3px 0 ${t.c}">${['🥇', '🥈', '🥉', '4.', '5.', '6.'][i]} ${t.e} ${esc(t.n)} · ${t.pts}</div>`).join('')}</div>${sbEnd(SH.sb)}
     <div class="gxbtns"><button type="button" id="shback">↩ Back to the board</button><button type="button" class="go" id="shmenu">🎲 Back to the games</button></div>`);
   $('#shback').addEventListener('click', () => { ov.hidden = true; });
   $('#shmenu').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
@@ -905,12 +1062,12 @@ function shEnd(){
 /* ================= The Time Machine (les temps) ================= */
 const DEST = {pret: ['📽️', '1953 · Hollywood', 'Marilyn Monroe <u>starred</u> in « Gentlemen Prefer Blondes ».'], pp: ['📸', 'Since 2016', 'Ashley Graham <u>has appeared</u> on many magazine covers.'],
   ps: ['📱', 'Every day', 'Millions of teenagers <u>scroll</u> through filtered photos.'], pc: ['👗', 'Right now', 'Fashion brands <u>are featuring</u> more and more diverse models.']};
-const TMLEN = {24: [3, 5], 36: [5, 7], 50: [7, 9]};
+const TMLEN = {12: [2, 4], 24: [3, 5], 36: [5, 7], 50: [7, 9]};
 const gear = (r, n) => { let d = ''; for (let i = 0; i < n * 4; i++) { const a = i / (n * 4) * Math.PI * 2, rr = (i % 4 < 2) ? r : r * .8; d += (i ? 'L' : 'M') + (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr).toFixed(1); } return d + 'Z'; };
 let TMG = null;
 function newTime(){
   const names = ROSTER.map(s => s.n), [need, pmax] = TMLEN[OPT.tlen] || TMLEN[36];
-  TMG = {names, bag: [], stars: Object.fromEntries(names.map(n => [n, 0])), need, pmax, par: 0, cells: {pret: 0, pp: 0, ps: 0, pc: 0}, timer: OPT.ttimer,
+  TMG = {names, bag: [], sb: sbNew(names), need, pmax, par: 0, cells: {pret: 0, pp: 0, ps: 0, pc: 0}, timer: OPT.ttimer,
     pools: Object.fromEntries(TNK.map(k => [k, pool(TENSES.filter(q => q.tn === k))])), cur: null, streak: 0, hist: [], asked: 0, right: 0, over: false, shown: []};
 }
 function timeView(){
@@ -919,7 +1076,7 @@ function timeView(){
   const ticks = Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${(Math.sin(a) * 58).toFixed(1)}" y1="${(-Math.cos(a) * 58).toFixed(1)}" x2="${(Math.sin(a) * (i % 3 ? 52 : 47)).toFixed(1)}" y2="${(-Math.cos(a) * (i % 3 ? 52 : 47)).toFixed(1)}" stroke="#cfd6ff" stroke-width="${i % 3 ? 1.5 : 3}" stroke-linecap="round"/>`; }).join('');
   $('#app').innerHTML = `<section class="gx tm" id="gx">
     <div class="gxtop"><span style="font-size:24px">⏳</span><span class="ttl">The Time Machine</span><div class="tmpar" id="tmpar"></div><span class="sp"></span>
-      <button type="button" id="tmundo">↩ Annuler</button><button type="button" id="tmfull">⛶ Plein écran</button><button type="button" id="tmquit" title="Retour aux jeux">✕</button></div>
+      ${sbBtn}<button type="button" id="tmundo">↩ Annuler</button><button type="button" id="tmfull">⛶ Plein écran</button><button type="button" id="tmquit" title="Retour aux jeux">✕</button></div>
     <div class="tmstage">
       <div class="tmmach" id="tmmach"><svg viewBox="-100 -100 200 200">
         <defs><radialGradient id="tmface"><stop offset="0" stop-color="#2c3477"/><stop offset="1" stop-color="#141a46"/></radialGradient>
@@ -944,7 +1101,8 @@ function timeView(){
       <path d="M676 52 q3.5 -9 7 0 t7 0 t7 0 t7 0" fill="none" stroke="${TN.pc[1]}" stroke-width="4"/><text x="740" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.pc[1]}">Present -ing</text>
       ${[810, 850, 890, 930].map(x => `<circle cx="${x}" cy="52" r="4.5" fill="${TN.ps[1]}"/>`).join('')}<text x="890" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="${TN.ps[1]}">Present simple</text><text x="890" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">every day · often</text>
       <text x="740" y="80" text-anchor="middle" font-size="12" fill="#cfd6ff">now · look!</text></svg></div>
-    <div class="r6bar tmbar"><div class="r6who" id="tmwho"></div><div class="r6act" id="tmact"></div><div class="r6mvp" id="tmmvp"></div></div></section>`;
+    <div class="r6bar tmbar"><div class="r6who" id="tmwho"></div><div class="r6act" id="tmact"></div><div class="r6mvp" id="tmmvp"></div></div><aside class="gxsb" id="gxsb" hidden></aside></section>`;
+  sbWire(() => TMG);
   $('#tmfull').addEventListener('click', () => toggleFull($('#gx')));
   $('#tmquit').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
   $('#tmundo').addEventListener('click', tmUndo);
@@ -961,11 +1119,11 @@ function tmPaint(){
   $('#tmpct').textContent = Math.round(tot * 100) + '%';
   $('#tmmach').style.setProperty('--spd', (6 - tot * 4.5).toFixed(2) + 's');
   $('#tmpar').innerHTML = `<span>⚠ Paradox</span>${Array.from({length: G.pmax}, (_, i) => `<i class="${i < G.par ? 'on' : ''}"></i>`).join('')}`;
-  const top = Object.entries(G.stars).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  $('#tmmvp').innerHTML = (top.length ? `⭐ ${top.map(([n, s]) => `<b>${esc(n)}</b> ${s}`).join(' · ')}<br>` : '') + (G.streak >= 2 ? `🔥 ${G.streak} in a row! · ` : '') + (G.asked ? `${G.right}/${G.asked} good answers` : 'Repair the Time Machine: charge the 4 tenses!');
+  $('#tmmvp').innerHTML = (G.streak >= 2 ? `🔥 <b>${G.streak} in a row!</b><br>` : '') + (G.asked ? `✅ <b>${G.right}/${G.asked}</b> good answers` : 'Repair the Time Machine:<br>charge the 4 tenses!');
+  sbPaint(G.sb, G.cur);
 }
 function tmBar(){
-  tmPaint();
+  TMG.cur = null; tmPaint();
   $('#tmwho').innerHTML = `<div><div class="lb">Next time traveler</div><div class="nm">${TMG.names.length ? '?' : 'A volunteer!'}</div></div>`;
   $('#tmact').innerHTML = `<button type="button" id="tmnext" data-p>🎯 Next player</button>`;
   $('#tmnext').addEventListener('click', tmDraw);
@@ -978,24 +1136,25 @@ async function tmDraw(){
     const nm = $('#tmwho .nm'); nm.classList.add('spin');
     for (let i = 0; i < 14; i++) { nm.textContent = pick(G.names); await wait(50 + i * 9); }
     G.cur = G.bag.pop(); busy = false; if (!document.body.contains(nm)) return;
-    nm.textContent = G.cur; nm.classList.remove('spin'); $('#tmwho .lb').textContent = 'Your turn!'; await wait(450);
+    nm.textContent = G.cur; nm.classList.remove('spin'); $('#tmwho .lb').textContent = 'Your turn!'; sbPaint(G.sb, G.cur); await wait(450);
   } else { G.cur = null; busy = false; }
   if ($('#tmov')) tmAsk();
 }
 function tmAsk(){
   const G = TMG, open = TNK.filter(k => G.cells[k] < G.need), lo = Math.min(...open.map(k => G.cells[k]));
-  const tn = pick(open.filter(k => G.cells[k] === lo)), L = G.cur ? lvOf(G.cur) : 0, q = take(G.pools[tn], L), ov = $('#tmov');
-  askCard(ov, {q, who: `<span class="tmtag" style="background:${TN[tn][1]}">${TN[tn][0]}</span>` + (G.cur ? '🎤 ' + esc(G.cur) : '🎤 A volunteer'), timer: G.timer ? Math.round(G.timer * (L === 1 ? 1.5 : 1)) : 0, absent: !!G.cur,
+  const tn = pick(open.filter(k => G.cells[k] === lo)), nx = nextLv(G.cur), q = take(G.pools[tn], nx.L), ov = $('#tmov');
+  askCard(ov, {q, who: `<span class="tmtag" style="background:${TN[tn][1]}">${TN[tn][0]}</span>` + (G.cur ? '🎤 ' + esc(G.cur) : '🎤 A volunteer'), timer: G.timer ? Math.round(G.timer * (G.cur && lvOf(G.cur) === 1 ? 1.5 : 1)) : 0, absent: !!G.cur, ch: nx.ch,
     onSkip: tmAsk,
-    onAbsent: () => { const n = G.cur; G.names = G.names.filter(x => x !== n); G.bag = G.bag.filter(x => x !== n); delete G.stars[n]; G.cur = null; ov.hidden = true; tmBar(); tmDraw(); },
+    onAbsent: () => { const n = G.cur; G.names = G.names.filter(x => x !== n); G.bag = G.bag.filter(x => x !== n); delete G.sb[n]; G.cur = null; ov.hidden = true; tmBar(); tmDraw(); },
     onJudge: ok => {
-      G.hist.push(JSON.stringify(Object.assign({}, G, {pools: null, hist: null}))); if (G.hist.length > 30) G.hist.shift();
+      G.hist.push(JSON.stringify(Object.assign({}, G, {pools: null, hist: null, ad: adSnap()}))); if (G.hist.length > 30) G.hist.shift();
       G.asked++; let bonus = null;
-      if (ok) { G.right++; G.streak++; G.cells[tn] = Math.min(G.need, G.cells[tn] + 1); if (G.cur && G.cur in G.stars) G.stars[G.cur]++;
+      if (G.cur) { adJudge(G.cur, ok, nx.ch); sbAdd(G.sb, G.cur, ok, nx.ch); sbPaint(G.sb, G.cur, ok ? G.cur : null); }
+      if (ok) { G.right++; G.streak++; G.cells[tn] = Math.min(G.need, G.cells[tn] + 1);
         if (G.streak % 3 === 0) { const op = TNK.filter(k => G.cells[k] < G.need); if (op.length) { const m = Math.min(...op.map(k => G.cells[k])); bonus = pick(op.filter(k => G.cells[k] === m)); G.cells[bonus]++; } } }
-      else { G.streak = 0; G.par++; }
+      else { G.streak = 0; if (!nx.ch) G.par++; }
       $('#gxBtns').innerHTML = (ok ? `<span class="tmgain" style="--c:${TN[tn][1]}">⚡ +1 ${TN[tn][0]}</span>` + (bonus ? `<span class="tmgain" style="--c:${TN[bonus][1]}">🔥 3 in a row! Turbo: +1 ${TN[bonus][0]}</span>` : '')
-        : `<span class="tmgain bad">⚠ +1 time paradox</span>`) + '<span class="sp"></span><button type="button" class="go" id="tmok" data-p>Continue ➡</button>';
+        : nx.ch ? `<span class="tmgain" style="--c:#7cf0ff">💪 Challenge question: no paradox!</span>` : `<span class="tmgain bad">⚠ +1 time paradox</span>`) + '<span class="sp"></span><button type="button" class="go" id="tmok" data-p>Continue ➡</button>';
       $('#tmok').addEventListener('click', tmAfter, {once: true});
     }});
 }
@@ -1014,19 +1173,17 @@ async function tmLaunch(){
   if (!$('#gx')) return; $('#gx').classList.remove('shake'); $('#gx').insertAdjacentHTML('beforeend', '<div class="tmflash"></div>'); await wait(600); tmEnd(true);
 }
 function tmEnd(win){
-  const G = TMG, ov = $('#tmov'); if (!ov) return;
-  const top = Object.entries(G.stars).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const G = TMG, ov = $('#tmov'); if (!ov) return; G.cur = null; sbPaint(G.sb, null);
   if (SFX) SFX(win ? 'bigben-court' : 'gong');
   bigCard(ov, `<div class="em">${win ? '🚀✨' : '💥🕰️'}</div><h2>${win ? 'Time travel successful!' : 'Time paradox!'}</h2>
-    <p>${win ? 'The class charged the 4 tenses and repaired the Time Machine. You are masters of time!' : 'Too many mistakes broke the Time Machine… Let\'s repair it next time!'}</p><p>${G.right} good answers out of ${G.asked} questions.</p>
-    ${top.length ? `<div class="gxpod">${top.map(([n, s], i) => `<div>${['🥇', '🥈', '🥉', '⭐', '⭐'][i]} ${esc(n)} · ${s}</div>`).join('')}</div>` : ''}
+    <p>${win ? 'The class charged the 4 tenses and repaired the Time Machine. You are masters of time!' : 'Too many mistakes broke the Time Machine… Let\'s repair it next time!'}</p><p>${G.right} good answers out of ${G.asked} questions.</p>${sbEnd(G.sb)}
     <div class="gxbtns"><button type="button" class="go" id="tmagain">🔁 Play again</button><button type="button" id="tmmenu">🎲 Back to the games</button></div>`);
-  $('#tmagain').addEventListener('click', () => { const keep = G.names; newTime(); TMG.names = keep; TMG.stars = Object.fromEntries(keep.map(n => [n, 0])); timeView(); });
+  $('#tmagain').addEventListener('click', () => { const keep = G.names; newTime(); TMG.names = keep; TMG.sb = sbNew(keep); timeView(); });
   $('#tmmenu').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); location.hash = '#jeux'; });
 }
 function tmUndo(){
   if (busy || !TMG.hist.length) return;
-  const p = TMG.pools, h = TMG.hist; Object.assign(TMG, JSON.parse(h.pop()), {pools: p, hist: h, over: false}); stopClock();
+  const p = TMG.pools, h = TMG.hist; Object.assign(TMG, JSON.parse(h.pop()), {pools: p, hist: h, over: false}); adLoad(TMG.ad); stopClock();
   $('#tmov').hidden = true; $('#tmmach').classList.remove('warp'); tmBar();
 }
 
