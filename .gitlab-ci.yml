@@ -4,7 +4,7 @@ pages:
   image: alpine:latest
   script:
     - mkdir -p .public
-    - cp -r index.html classgames.js data.js quest.js usmap.js robots.txt sitemap.xml audio documents img photos prive world .public/
+    - for f in *; do [ "$f" != public ] && cp -r "$f" .public/; done
     - rm -rf public && mv .public public
   artifacts:
     paths:
