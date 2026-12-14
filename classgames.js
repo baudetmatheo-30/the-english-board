@@ -1071,7 +1071,7 @@ async function next(){
 function end(){
   document.querySelectorAll('.r6post').forEach(x => x.remove());
   const win = R6.bus >= R6.N, ov = $('#r6ov'); R6.cur = null; sbPaint(R6.sb, null);
-  if (SFX) SFX(win ? 'bigben-court' : 'gong');
+  if (SFX && location.hash.startsWith('#jeux')) SFX(win ? 'bigben-court' : 'gong');
   bigCard(ov, `<div class="em">${win ? '🎉🌴🌊' : '🚗💨'}</div><h2>${win ? 'The class wins! Welcome to Santa Monica!' : 'The teacher wins this time!'}</h2>
     <p>${win ? 'You drove the whole Route 66: 2,448 miles from Chicago to the Pacific Ocean!' : 'The teacher\'s car got to Santa Monica first… Revenge next time? 😉'}</p><p>${R6.right} good answers out of ${R6.asked} questions.</p>${sbEnd(R6.sb)}
     <div class="gxbtns"><button type="button" class="go" id="r6again">🔁 Play again</button><button type="button" id="r6menu">🎲 Back to the games</button></div>`);
@@ -1223,7 +1223,7 @@ async function ttEnd(){
   await wait(250); if (!alive()) return;
   $('#ttp0').classList.add('show'); const w = $('#ttwin');
   w.textContent = tie ? 'It\'s a tie!' : `${rk[0].e} Team ${rk[0].n}!`; w.classList.add('on');
-  if (SFX) SFX('bigben-court');
+  if (SFX && location.hash.startsWith('#jeux')) SFX('bigben-court');
   const cols = ['#f2c14e', '#fff3c4', '#d9a93a', rk[0].c, '#ffffff'];
   $('#ttconf').innerHTML = Array.from({length: 90}, () => `<i style="left:${(Math.random() * 100).toFixed(1)}%;background:${pick(cols)};animation-duration:${(2.6 + Math.random() * 2.4).toFixed(2)}s;animation-delay:${(Math.random() * 1.2).toFixed(2)}s;transform:rotate(${Math.random() * 360 | 0}deg);width:${6 + Math.random() * 6 | 0}px"></i>`).join('');
   await wait(900); if (alive()) $('#ttafter').classList.add('show');
@@ -1344,7 +1344,7 @@ async function tmLaunch(){
 }
 function tmEnd(win){
   const G = TMG, ov = $('#tmov'); if (!ov) return; G.cur = null; sbPaint(G.sb, null);
-  if (SFX) SFX(win ? 'bigben-court' : 'gong');
+  if (SFX && location.hash.startsWith('#jeux')) SFX(win ? 'bigben-court' : 'gong');
   bigCard(ov, `<div class="em">${win ? '🚀✨' : '💥🕰️'}</div><h2>${win ? 'Time travel successful!' : 'Time paradox!'}</h2>
     <p>${win ? 'The class charged the 4 tenses and repaired the Time Machine. You are masters of time!' : 'Too many mistakes broke the Time Machine… Let\'s repair it next time!'}</p><p>${G.right} good answers out of ${G.asked} questions.</p>${sbEnd(G.sb)}
     <div class="gxbtns"><button type="button" class="go" id="tmagain">🔁 Play again</button><button type="button" id="tmmenu">🎲 Back to the games</button></div>`);
@@ -1359,7 +1359,7 @@ function tmUndo(){
 
 /* ================= Clavier & entrée ================= */
 addEventListener('keydown', e => {
-  const gx = $('#gx'); if (!gx || e.target.closest('input,textarea,select')) return;
+  if (typeof $ !== 'function') return; const gx = $('#gx'); if (!gx || e.target.closest('input,textarea,select')) return;
   const ov = gx.querySelector('.gxov');
   if (e.key === ' ' || e.key === 'Enter') {
     const b = (ov && !ov.hidden && ov.querySelector('[data-p]')) || (ov && ov.hidden && gx.querySelector('.r6act [data-p]'));

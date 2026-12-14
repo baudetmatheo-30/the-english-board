@@ -586,6 +586,7 @@ footer code{background:var(--card);padding:1px 6px;border-radius:6px}
 .trcorr{float:right;margin:0 0 .6em 1em;font:700 15px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid #00B050;background:#e6f7ec;color:#00703a;cursor:pointer}.tracev .trcorr{font-size:clamp(15px,1.3vw,20px)}
 a.globe{text-decoration:none}
 .pfgate{max-width:460px;margin:40px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}.pfgate form{display:flex;gap:8px;justify-content:center;margin:14px 0}.pfgate input{padding:10px 12px;border-radius:10px;border:1px solid var(--line);font:inherit}
+.pflv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:10px 0}.pflv summary{cursor:pointer;font-weight:800;font-size:17px;padding:4px 0}.pflv[open] summary{margin-bottom:4px}
 .pfsec h3{margin:18px 0 8px;font-size:16px}.ouvt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}.ouvt th,.ouvt td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.ouvt th{background:color-mix(in srgb,var(--accent) 12%,var(--card));font-size:13px}.ouvt tr.boss td{background:color-mix(in srgb,#f6c445 14%,var(--card));font-weight:700}
 .ouvc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ouvc select,.ouvc input{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--paper,#fff)}.ouvc small{color:var(--soft);font-size:12px}
 .ouvsave{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 16px}.ouvsave label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px}.ouvsave input[type=password]{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);width:220px}.ouvsave .pmsg,.ouvsave .soft{flex-basis:100%;margin:0}
@@ -1164,7 +1165,7 @@ html[data-theme=uk] body::before,html[data-theme=us] body::before,html[data-them
 <script src="data.js?v=29"></script>
 <script src="usmap.js?v=1"></script>
 <script src="quest.js?v=5"></script>
-<script src="classgames.js?v=5"></script>
+<script src="classgames.js?v=6"></script>
 <script src="audio/list.js?v=3"></script>
 <script>
 {
@@ -1300,7 +1301,7 @@ const visRes = list => profMode() ? list : (list || []).filter(r => !isKahoot(r)
 function renderNav(groupe){
   groupe = topG(groupe);
   $('#nav').innerHTML = B.groupes.filter(g => !g.dans).map(g => `<a href="#g-${esc(g.id)}" class="${groupe === g.id ? 'on' : ''}">${esc(g.titre)}</a>`).join('') +
-    `<a href="#tous" class="${groupe === 'tous' ? 'on' : ''}">Tous niveaux</a><a href="#outils" class="${groupe === 'outils' ? 'on' : ''}">Outils</a>` +
+    `<a href="#outils" class="${groupe === 'outils' ? 'on' : ''}">Outils</a>` +
     (profMode() ? `<a href="#prof" class="${groupe === 'prof' || groupe === 'jeux' ? 'on' : ''}">Espace prof</a>` : '');
 }
 
@@ -1414,7 +1415,7 @@ function seqView(c, ai, qi, tab){
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › ${esc(sq.titre)}</div>
     <section class="seqban" style="--c:${esc(col)}">${sq.photo ? `<img src="${esc(sq.photo)}" alt="" style="object-position:${esc(sq.photoPos || 'center')}">` : ''}<div class="scrim"></div>
       <div class="txt"><h1>${esc(sq.titre)}</h1>${sq.sousTitre ? `<p>${esc(sq.sousTitre)}</p>` : ''}${(sq.tags || []).length ? `<div class="sqtags">${sq.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div></section>
-    ${sq.prof ? `<div class="prof" style="--c:${esc(col)}"><button type="button" class="pbtn" id="profOpen">🔒 Espace prof</button>
+    ${sq.prof && profMode() ? `<div class="prof" style="--c:${esc(col)}"><button type="button" class="pbtn" id="profOpen">🔒 Espace prof</button>
       <form id="profForm" hidden><input type="password" name="code" placeholder="Code" aria-label="Code de l'espace prof" autocomplete="current-password"><button type="submit" class="primary">Ouvrir</button><span class="pmsg" id="profMsg"></span></form>
       <div class="profbox" id="profBox" hidden></div></div>` : ''}
     <nav class="sqtabs" style="--c:${esc(col)}" aria-label="Onglets de la séquence">
@@ -1422,7 +1423,7 @@ function seqView(c, ai, qi, tab){
       ${voc ? `<button type="button" data-st="vocab"><span class="ti">${TI.vocab}</span>Vocabulary Lab</button>` : ''}
       ${quizzes.length || kahoots.length ? `<button type="button" data-st="quiz"><span class="ti">${TI.quiz}</span>Quiz</button>` : ''}</nav>
     <div id="sqpane" style="--c:${esc(col)}"></div>`;
-  if (sq.prof) wireProf(sq.prof);
+  if (sq.prof && profMode()) { wireProf(sq.prof); if (sessionStorage.getItem('teb-prof')) $('#profOpen').click(); }
   const pane = $('#sqpane');
   function showTab(t){
     t = t || 'seances';
@@ -1530,7 +1531,6 @@ function profView(goOuv){
   const seqs = [];
   B.classes.forEach(c => c.axes.forEach((ax, ai) => (ax.sequences || []).forEach((sq, qi) => seqs.push({c, ai, qi, sq}))));
   const QW = ((window.QUEST || {}).worlds || []), qBy = {}; QW.forEach(w => w.quests.forEach(q => { if (q.seance) qBy[q.seance] = {w, q}; }));
-  const kah = seqs.map(x => ({x, k: (x.sq.seances || []).flatMap(s => s.ressources.filter(isKahoot).map(r => ({r, s})))})).filter(o => o.k.length);
   const rows = seqs.map(x => ({x, ss: (x.sq.seances || []).filter(s => s.trace || qBy[s.id]), w: QW.find(w => w.sq === 'sq-' + slug(x.c.id) + '-' + (x.ai + 1) + '-' + (x.qi + 1))})).filter(o => o.ss.length || (o.w && o.w.boss));
   const ctl = (kind, id, v) => { const mode = ouvOK(v) && !isDate(v) ? 'ouvert' : isDate(v) ? 'date' : 'bloqué';
     return `<span class="ouvc" data-kind="${kind}" data-id="${esc(id)}"><select aria-label="État">${[['bloqué', '🔒 Bloquée'], ['ouvert', '✅ Ouverte'], ['date', '📅 À partir du…']].map(([k, l]) => `<option value="${k}" ${k === mode ? 'selected' : ''}>${l}</option>`).join('')}</select><input type="date" value="${isDate(v) ? v : ''}" ${mode === 'date' ? '' : 'hidden'}><small>${isDate(v) ? (ouvOK(v) ? '✅ déjà ouverte' : '⏳ pas encore') : ''}</small></span>`; };
@@ -1538,15 +1538,21 @@ function profView(goOuv){
   $('#app').innerHTML = `
     <div class="crumbs"><a href="#accueil">Accueil</a> › Espace prof</div>
     <h1 class="pagehead"><small>The English Board</small>Espace prof</h1>
-    <p class="lead">Tout ce qui te sert à toi : les jeux à lancer en classe, les Kahoot, le QR code et le calendrier d'ouverture des traces écrites et des missions.</p>
+    <p class="lead">Tout ce qui te sert à toi : les jeux à lancer en classe, tes documents rangés par niveau, les Kahoot, le QR code et le calendrier d'ouverture des traces écrites et des missions.</p>
     <div class="tools">
       <a class="tool" href="#jeux"><span class="ti">${TI.games}</span><b>Jeux de classe</b><span>Route 66, Team Towers, Time Machine : révisions en fin d'heure.</span></a>
       <a class="tool" href="#prof-ouv" id="pfGoOuv"><span class="ti">📅</span><b>Ouvertures</b><span>Bloquer ou programmer les traces écrites, les missions et les boss.</span></a>
       <button type="button" class="tool" data-qr><span class="ti">${TI.qr}</span><b>QR code du site</b><span>À afficher au tableau pour que les élèves arrivent sur le site.</span></button>
+      <a class="tool" href="#prof-docs" id="pfGoDocs"><span class="ti">📁</span><b>Mes documents</b><span>Tous niveaux, puis classe par classe : documents, corrigés, Kahoot.</span></a>
       <a class="tool" href="#outils"><span class="ti">${TI.timer}</span><b>Outils de classe</b><span>Minuteur, tirage au sort, sonomètre, scores…</span></a>
     </div>
-    <section class="seq pfsec"><h2>🎯 Kahoot</h2><p class="lead">À projeter en classe (les élèves ne les voient plus dans les séances).</p>
-      ${kah.map(o => `<h3>${esc(o.x.c.nom)} · ${esc(o.x.sq.titre)}</h3><div class="tools">${o.k.map(({r, s}) => `<a class="tool" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="ti">${TI.games}</span><b>${esc(r.titre.replace(/^Kahoot\s*:\s*/i, ''))} ↗</b><span>${esc(s.titre.split(':')[0].trim())}</span></a>`).join('')}</div>`).join('') || '<p class="soft">Aucun Kahoot pour l\'instant.</p>'}</section>
+    <section class="seq pfsec" id="pfDocs"><h2>📁 Mes documents</h2><p class="lead">Rangés par niveau. Les élèves ne voient rien de cette partie.</p>
+      <details class="pflv" open><summary>🌐 Tous niveaux</summary>${(B.tous || []).map((g, gi) => `<h3>${esc(g.titre)}</h3><div data-g="${gi}">${resList(g.ressources)}</div>`).join('') || '<p class="soft">Rien pour l\'instant.</p>'}</details>
+      ${B.classes.map(c => { const sqs = seqs.filter(x => x.c === c && (x.sq.prof || (x.sq.seances || []).some(s => s.ressources.some(isKahoot)))); if (!sqs.length) return '';
+        return `<details class="pflv"><summary>🎓 ${esc(c.nom)}</summary>${sqs.map(x => { const k = (x.sq.seances || []).flatMap(s => s.ressources.filter(isKahoot).map(r => ({r, s})));
+          return `<h3>${esc(x.sq.titre)}</h3><div class="tools">${x.sq.prof ? `<a class="tool" href="#sq-${esc(slug(x.c.id))}-${x.ai + 1}-${x.qi + 1}"><span class="ti">📂</span><b>Documents de la séquence</b><span>Préparation, corrigés, barèmes (s'ouvrent avec ton code).</span></a>` : ''}
+            ${k.map(({r, s}) => `<a class="tool" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="ti">${TI.games}</span><b>Kahoot : ${esc(r.titre.replace(/^Kahoot\s*:\s*/i, ''))} ↗</b><span>${esc(s.titre.split(':')[0].trim())}</span></a>`).join('')}</div>`; }).join('')}</details>`; }).join('')}
+    </section>
     <section class="seq pfsec" id="pfOuv"><h2>📅 Ouvertures</h2><p class="lead">Choisis ce que les élèves peuvent voir. <b>Toi, en mode prof, tu vois toujours tout</b> (pratique pour projeter avant d'ouvrir).</p>
       ${rows.map(o => `<h3>${esc(o.x.c.nom)} · ${esc(o.x.sq.titre)}</h3><table class="ouvt"><thead><tr><th>Séance</th><th>Trace écrite</th><th>Mission English Quest</th></tr></thead><tbody>
         ${o.ss.map(s => `<tr><td><a href="#s-${esc(slug(s.id))}">${esc(s.titre)}</a></td><td>${s.trace ? ctl('traces', s.id, OUV.traces[s.id]) : '<span class="soft">–</span>'}</td><td>${qBy[s.id] ? ctl('missions', s.id, OUV.missions[s.id] !== undefined ? OUV.missions[s.id] : (qBy[s.id].w.ouvert != null && qBy[s.id].w.quests.indexOf(qBy[s.id].q) >= qBy[s.id].w.ouvert ? 'bloqué' : 'ouvert')) : '<span class="soft">–</span>'}</td></tr>`).join('')}
@@ -1560,6 +1566,8 @@ function profView(goOuv){
   $('#app').querySelectorAll('[data-qr]').forEach(b => b.addEventListener('click', () => { $('#qrOv').hidden = false; }));
   $('#app').querySelectorAll('.ouvc select').forEach(sel => sel.addEventListener('change', () => { const d = sel.nextElementSibling; d.hidden = sel.value !== 'date'; if (!d.hidden && !d.value) { const t = new Date(Date.now() + 864e5); d.value = t.toISOString().slice(0, 10); } }));
   $('#pfGoOuv').addEventListener('click', e => { e.preventDefault(); $('#pfOuv').scrollIntoView({behavior: 'smooth'}); history.replaceState(null, '', '#prof-ouv'); });
+  $('#pfGoDocs').addEventListener('click', e => { e.preventDefault(); $('#pfDocs').scrollIntoView({behavior: 'smooth'}); history.replaceState(null, '', '#prof-docs'); });
+  $('#app').querySelectorAll('#pfDocs [data-g]').forEach(box => box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openProj(B.tous[+box.dataset.g], +b.dataset.i, {couleur: '#a52f52'}))));
   $('#pfOut').addEventListener('click', () => { try { sessionStorage.removeItem('teb-prof'); sessionStorage.removeItem('teb-qprof'); } catch(_) {} location.hash = '#accueil'; });
   $('#pfSave').addEventListener('click', async () => {
     const msg = $('#pfSMsg'), t = $('#pfTok').value.trim();
@@ -1578,7 +1586,7 @@ function profView(goOuv){
       OUV = o; msg.textContent = '✅ Enregistré ! Les élèves verront le changement d\'ici 1 à 2 minutes.';
     } catch(e) { msg.textContent = '❌ ' + (e.message || 'Pas de connexion à la Forge.'); }
   });
-  if (goOuv) setTimeout(() => $('#pfOuv').scrollIntoView(), 50); else window.scrollTo(0, 0);
+  if (goOuv) setTimeout(() => $(goOuv === 'docs' ? '#pfDocs' : '#pfOuv').scrollIntoView(), 50); else window.scrollTo(0, 0);
 }
 /* ---------- Mode d'emploi ---------- */
 function aideView(){
@@ -1970,11 +1978,18 @@ function quizPlay(q){
 let zTop = 60;
 const bringFront = el => { el.style.zIndex = ++zTop; };
 const SFX = (() => {
-  const C = {}, get = k => C[k] || (C[k] = Object.assign(new Audio('audio/fx/' + k + '.mp3?v=1'), {preload: 'auto'}));
-  let ok = false;
-  const unlock = () => { if (ok) return; ok = true; ['bigben', 'bigben-court', 'bip', 'shh', 'gong', 'alerte'].forEach(k => { const a = get(k); if (a._real) return; a.muted = true; const p = a.play(); if (p) p.then(() => { if (!a._real) { a.pause(); a.currentTime = 0; } a.muted = false; }).catch(() => { a.muted = false; ok = false; }); }); };
-  ['pointerup', 'touchend', 'click', 'keydown'].forEach(e => addEventListener(e, unlock, {passive: true, capture: true}));
-  return (k, fb) => { const a = get(k); a._real = 1; a.muted = false; a.volume = 1; try { a.currentTime = 0; } catch(e) {} const p = a.play(); if (p) p.catch(() => { if (fb) fb(); }); };
+  /* Sons via Web Audio : rien n'est joué tant qu'on ne le demande pas (plus d'amorçage « muet » des fichiers). */
+  const AC = window.AudioContext || window.webkitAudioContext, buf = {};
+  let ctx = null;
+  const getCtx = () => { if (!ctx && AC) { try { ctx = new AC(); } catch(e) {} } return ctx; };
+  const load = k => buf[k] || (buf[k] = fetch('audio/fx/' + k + '.mp3?v=1').then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => getCtx().decodeAudioData(b, ok, ko))).catch(e => { delete buf[k]; throw e; }));
+  const unlock = () => { const c = getCtx(); if (c && c.state === 'suspended') c.resume().catch(() => {}); };
+  ['pointerdown', 'touchend', 'keydown'].forEach(e => addEventListener(e, unlock, {passive: true, capture: true}));
+  return (k, fb) => {
+    const c = getCtx(); if (!c) { if (fb) fb(); return; }
+    if (c.state === 'suspended') c.resume().catch(() => {});
+    load(k).then(b => { if (c.state !== 'running') { if (fb) fb(); return; } const src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.start(); }).catch(() => { if (fb) fb(); });
+  };
 })();
 const toggleFull = el => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); };
 function addGrip(el, st, save, onResize){
@@ -3576,7 +3591,7 @@ function route(){
   if (h === 'game' || h.startsWith('game-')) { GQ.show(h); window.scrollTo(0, 0); return; }
   if (h === 'outils') { toolsView(); window.scrollTo(0, 0); return; }
   if (h === 'aide') { aideView(); window.scrollTo(0, 0); return; }
-  if (h === 'prof' || h === 'prof-ouv') { profView(h === 'prof-ouv'); return; }
+  if (h === 'prof' || h === 'prof-ouv' || h === 'prof-docs') { profView(h.slice(5) || ''); return; }
   if (h === 'nuage') { toolsView(); WC.show(); window.scrollTo(0, 0); return; }
   if (h === 'quiz' || h === 'games') { gamesView(); window.scrollTo(0, 0); return; }
   if (h === 'vocab') { vocabHome(); window.scrollTo(0, 0); return; }
@@ -3586,7 +3601,7 @@ function route(){
   if (h === 'notes') { toolsView(); NT.show(); window.scrollTo(0, 0); return; }
   if (h === 'volume') { toolsView(); NZ.show(); window.scrollTo(0, 0); return; }
   if (h.startsWith('v-')) { const r = h.slice(2), v = (B.vocab || []).find(v => r === v.id || r.startsWith(v.id + '-')); if (v) { vocabView(v, r.slice(v.id.length + 1)); window.scrollTo(0, 0); return; } }
-  if (h === 'tous') { tousView(); window.scrollTo(0, 0); return; }
+  if (h === 'tous') { location.replace('#prof-docs'); return; }
   if (h.startsWith('sq-')) { const m = h.slice(3).match(/^(.*)-(\d+)-(\d+)(?:-(vocab|quiz))?$/); const c = m && B.classes.find(c => slug(c.id) === m[1]);
     if (c && c.axes[m[2] - 1] && (c.axes[m[2] - 1].sequences || [])[m[3] - 1]) { seqView(c, m[2] - 1, m[3] - 1, m[4]); window.scrollTo(0, 0); return; } }
   if (h.startsWith('q-')) { const q = (B.quiz || []).find(q => slug(q.id) === h.slice(2)); if (q) { quizPlay(q); window.scrollTo(0, 0); return; } }
