@@ -1,0 +1,13 @@
+# Publication du site avec GitLab Pages (La Forge des communs numériques éducatifs)
+# Le site est statique : on copie simplement les fichiers dans le dossier "public".
+pages:
+  image: alpine:latest
+  script:
+    - mkdir -p .public
+    - cp -r index.html classgames.js data.js quest.js usmap.js robots.txt sitemap.xml audio documents img photos prive world .public/
+    - rm -rf public && mv .public public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
