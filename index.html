@@ -581,6 +581,9 @@ footer code{background:var(--card);padding:1px 6px;border-radius:6px}
 .trh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .trh h2{margin:0;font-size:24px;text-decoration:underline;text-underline-offset:5px;color:var(--ink)}
 .trpage{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:22px 26px;font-size:19px;line-height:1.6;box-shadow:0 2px 10px #a52f5210}
+.ans{display:none;font-weight:700;color:#00873c;background:#e6f7ec;border-bottom:2px solid #00B050;border-radius:6px 6px 0 0;padding:0 .25em;margin:0 .1em;font-family:inherit}
+.showcorr input.blank{display:none}.showcorr .ans{display:inline;animation:ansIn .35s ease both}@keyframes ansIn{from{opacity:0;transform:translateY(4px)}}
+.trcorr{float:right;margin:0 0 .6em 1em;font:700 15px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid #00B050;background:#e6f7ec;color:#00703a;cursor:pointer}.tracev .trcorr{font-size:clamp(15px,1.3vw,20px)}
 .trace .r,.tracev .r{color:#FF0000}.trace .g,.tracev .g{color:#00B050}.trace .b,.tracev .b{color:#0070C0}
 p.trc{font-style:italic;color:#555}
 .vfall{position:absolute;left:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
@@ -1143,7 +1146,7 @@ html[data-theme=uk] body::before,html[data-theme=us] body::before,html[data-them
   </div>
 </section>
 
-<script src="data.js?v=28"></script>
+<script src="data.js?v=29"></script>
 <script src="usmap.js?v=1"></script>
 <script src="quest.js?v=5"></script>
 <script src="classgames.js?v=5"></script>
@@ -1471,10 +1474,11 @@ function tousView(){
   $('#app').querySelectorAll('[data-g]').forEach(box => box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openProj(T0[+box.dataset.g], +b.dataset.i, {couleur: col}))));
 }
 const traceHTML = (t, sid) => { let k = 0;
-  const fill = x => t.fill ? x.replace(/_{3,}/g, m => `<input class="blank" data-sid="${esc(sid)}" data-k="${k++}" style="width:${Math.max(4, Math.min(10, m.length * .45)).toFixed(1)}em" autocomplete="off" spellcheck="false" aria-label="Mot à compléter">`) : x;
-  return `${t.consigne ? `<p class="trc">${esc(t.consigne)}</p>` : ''}${(t.p || []).map(x => `<p>${fill(x)}</p>`).join('')}`; };
+  const fill = x => t.fill ? x.replace(/_{3,}/g, m => { const c = t.corr && t.corr[k]; return `<input class="blank" data-sid="${esc(sid)}" data-k="${k++}" style="width:${Math.max(4, Math.min(10, m.length * .45)).toFixed(1)}em" autocomplete="off" spellcheck="false" aria-label="Mot à compléter">${c ? `<b class="ans">${esc(c)}</b>` : ''}`; }) : x;
+  return `${t.corr ? '<button type="button" class="trcorr">✅ Afficher la correction</button>' : ''}${t.consigne ? `<p class="trc">${esc(t.consigne)}</p>` : ''}${(t.p || []).map(x => `<p>${fill(x)}</p>`).join('')}`; };
 const blankKey = sid => 'teb-trace-' + sid;
 function wireBlanks(root){
+  root.querySelectorAll('.trcorr').forEach(b => b.addEventListener('click', () => { const box = b.closest('.trpage,.tin'), on = box.classList.toggle('showcorr'); b.textContent = on ? '✏️ Masquer la correction' : '✅ Afficher la correction'; }));
   root.querySelectorAll('input.blank').forEach(i => {
     const K = blankKey(i.dataset.sid), get = () => { try { return JSON.parse(store.get(K) || '{}'); } catch(e) { return {}; } };
     const base = parseFloat(i.style.width), grow = x => { x.style.width = Math.max(base, x.value.length * .58 + 1).toFixed(1) + 'em'; };
