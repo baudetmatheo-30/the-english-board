@@ -584,6 +584,14 @@ footer code{background:var(--card);padding:1px 6px;border-radius:6px}
 .ans{display:none;font-weight:700;color:#00873c;background:#e6f7ec;border-bottom:2px solid #00B050;border-radius:6px 6px 0 0;padding:0 .25em;margin:0 .1em;font-family:inherit}
 .showcorr input.blank{display:none}.showcorr .ans{display:inline;animation:ansIn .35s ease both}@keyframes ansIn{from{opacity:0;transform:translateY(4px)}}
 .trcorr{float:right;margin:0 0 .6em 1em;font:700 15px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid #00B050;background:#e6f7ec;color:#00703a;cursor:pointer}.tracev .trcorr{font-size:clamp(15px,1.3vw,20px)}
+a.globe{text-decoration:none}
+.hlpnav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}.hlpnav a{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}.hlpnav a:hover{border-color:var(--accent-ink)}
+.hlps{display:grid;gap:16px}.hlp{display:grid;grid-template-columns:64px 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;box-shadow:0 2px 10px #0000000a;scroll-margin-top:90px}
+.hlpi{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:34px;background:color-mix(in srgb,var(--accent) 22%,var(--card))}
+.hlp h2{margin:2px 0 8px;font-size:22px}.hlp p,.hlp li{line-height:1.6;font-size:16px}.hlp ol,.hlp ul{margin:6px 0;padding-left:1.3em}.hlp li{margin-bottom:4px}
+.hlp .tip{background:color-mix(in srgb,var(--accent) 14%,var(--card));border-radius:12px;padding:10px 14px;margin:10px 0 0}
+.hlpteach{margin-top:22px;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:14px 20px}.hlpteach summary{cursor:pointer;font-weight:800}.hlpteach li,.hlpteach p{line-height:1.6;font-size:15px}
+@media(max-width:600px){.hlp{grid-template-columns:1fr;padding:16px}.hlpi{width:48px;height:48px;font-size:26px}}
 .trace .r,.tracev .r{color:#FF0000}.trace .g,.tracev .g{color:#00B050}.trace .b,.tracev .b{color:#0070C0}
 p.trc{font-style:italic;color:#555}
 .vfall{position:absolute;left:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
@@ -961,6 +969,7 @@ html[data-theme=uk] body::before,html[data-theme=us] body::before,html[data-them
 <circle cx="49" cy="52" r="4.2" fill="#ffcf3f"/></g></svg><span><em>The</em><b>English Board</b></span></a>
   <nav id="nav"></nav>
   <button type="button" class="globe" id="wmBtn" title="World map" aria-label="Carte du monde"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#5bb4e8"/><path d="M7 9c3-1 5 1 7 0s2-3 5-2 2 4 0 5-4 0-5 2 2 4 0 6-5 1-6-1-1-4-3-5-1-4 2-5zM20 17c2 0 4 1 4 3s-2 5-4 5-2-3-1-5 0-3 1-3zM22 7c2 1 4 2 5 4-2 0-4-1-5-2s-1-2 0-2z" fill="#7cc576"/><circle cx="16" cy="16" r="14" fill="none" stroke="#2a6f9a" stroke-width="1.6"/><ellipse cx="11" cy="9" rx="4" ry="2" fill="#fff" opacity=".35" transform="rotate(-30 11 9)"/></svg></button>
+  <a class="globe qrb" href="#aide" title="Mode d'emploi du site" aria-label="Mode d'emploi du site">❓</a>
   <button type="button" class="globe qrb" id="qrBtn" title="QR code du site" aria-label="Afficher le QR code du site">📱</button>
 </header>
 <div id="qrOv" hidden role="dialog" aria-label="QR code du site"><b>Scanne pour ouvrir le site 📱</b><img src="img/qr.svg" alt="QR code vers le site"><small>Clique n'importe où pour fermer</small></div>
@@ -1488,6 +1497,55 @@ function wireBlanks(root){
       document.querySelectorAll('input.blank').forEach(o => { if (o !== i && o.dataset.sid === i.dataset.sid && o.dataset.k === i.dataset.k) { o.value = i.value; grow(o); } });
     });
   });
+}
+/* ---------- Mode d'emploi ---------- */
+function aideView(){
+  renderNav('aide');
+  const step = (ic, t, body) => `<section class="hlp"><div class="hlpi">${ic}</div><div><h2>${t}</h2>${body}</div></section>`;
+  $('#app').innerHTML = `
+    <div class="crumbs"><a href="#accueil">Accueil</a> › Mode d'emploi</div>
+    <h1 class="pagehead"><small>The English Board</small>Mode d'emploi</h1>
+    <p class="lead">Tout ce qu'il faut savoir pour utiliser le site, en classe ou à la maison. Pas de compte, pas d'inscription : on ouvre et on utilise.</p>
+    <nav class="hlpnav"><a href="#aide-cours">📚 Les cours</a><a href="#aide-prof">🔒 Espace prof</a><a href="#aide-quest">🎮 English Quest</a><a href="#aide-monde">🌍 La carte du monde</a><a href="#aide-plus">✨ Les petits plus</a><a href="#aide-info">ℹ️ À savoir</a></nav>
+    <div class="hlps">
+    <a id="aide-cours"></a>${step('📚', 'Retrouver ses cours', `<ol>
+      <li>En haut, choisis <b>Collège</b> ou <b>Lycée</b>, puis <b>ta classe</b>.</li>
+      <li>Ouvre la <b>séquence</b> en cours (par exemple <i>#everyBODY</i> en 2nde).</li>
+      <li>Onglet <b>Séances</b> : pour chaque séance, tu retrouves les <b>vidéos</b>, les <b>documents</b>, les <b>Kahoot</b> et la <b>trace écrite</b>, la leçon à retenir.</li>
+      <li>Onglet <b>Vocabulary Lab</b> : les mots de la séquence, avec le son, et des jeux pour les apprendre.</li>
+      <li>Onglet <b>Quiz</b> : pour vérifier que tu as compris et retenu.</li></ol>
+      <p class="tip">💡 Tu as été absent ? Tout ce qui a été fait en classe est dans la séance : regarde la vidéo et recopie la trace écrite dans ton cahier.</p>`)}
+    <a id="aide-prof"></a>${step('🔒', 'Des contenus réservés au professeur', `<p>Certains boutons portent un cadenas : <b>🔒 Espace prof</b>, les <b>Jeux de classe</b>… Ils demandent un code que seul ton professeur connaît : ce sont ses documents de préparation, les corrections ou les jeux qu'il lance en classe.</p>
+      <p class="tip">✅ C'est <b>normal</b> que ce soit bloqué pour toi : tu n'en as pas besoin pour travailler, et tu ne perds rien.</p>`)}
+    <a id="aide-quest"></a>${step('🎮', 'English Quest, le mode jeu vidéo', `<p>Clique sur la <b>manette 🎮</b> en haut à droite. English Quest transforme les révisions en jeu : des mondes, des missions et des boss à battre, liés à ce qu'on fait en classe.</p>
+      <ul><li><b>Pour jouer</b>, choisis un <b>pseudo</b> (pas ton vrai nom !). Le site te donne un <b>code joueur à 6 chiffres</b> : note-le pour retrouver ta partie.</li>
+      <li><b>Les points (XP)</b> : +10 XP par bonne réponse, des bonus pour un sans-faute, pour une activité terminée la première fois et pour un boss vaincu. Les quiz et le Vocab Lab rapportent aussi de l'XP.</li>
+      <li><b>Les niveaux</b> : avec l'XP, tu montes de niveau et tu débloques des <b>avatars</b>, des <b>badges</b> et des <b>thèmes</b> pour changer les couleurs du site.</li>
+      <li><b>L'énergie ⚡</b> : quelques activités par jour seulement. Mieux vaut un peu chaque jour que tout d'un coup ! Une activité déjà faite revient <b>en révision</b> quelques jours plus tard, pour bien mémoriser.</li></ul>
+      <p class="tip">💾 Ta partie est enregistrée <b>sur l'ordinateur ou le téléphone où tu joues</b>. Sur un ordinateur partagé, pense à te <b>déconnecter</b> à la fin. Pour changer d'appareil, utilise le <b>code de sauvegarde</b> (onglet Profil).</p>`)}
+    <a id="aide-monde"></a>${step('🌍', 'La carte du monde', `<p>Clique sur le <b>globe 🌍</b> en haut à droite. Clique sur un pays pour voir son <b>drapeau</b>, sa <b>capitale</b>, ses <b>langues</b>, sa <b>monnaie</b> et une photo.</p>
+      <ul><li>Les pays <b style="color:#d6456d">en rose</b> ont l'anglais comme langue officielle.</li>
+      <li>Pour les <b>États-Unis</b>, le <b>Royaume-Uni</b>, le <b>Canada</b>, l'<b>Australie</b> et l'<b>Irlande</b>, on peut explorer les États, les nations et les grandes villes.</li>
+      <li>Le bouton <b>🌐 Globe</b> transforme la carte en globe que l'on fait tourner. Il y a aussi des <b>quiz de géographie</b>.</li>
+      <li><b>Défi Explorer</b> : visite tous les pays anglophones en mode globe pour débloquer un thème secret 🧭.</li></ul>`)}
+    <a id="aide-plus"></a>${step('✨', 'Les petits plus', `<ul><li><b>🎨 Thèmes</b> : en bas de chaque page, change les couleurs du site (certains se débloquent en jouant).</li>
+      <li><b>📱 QR code</b> : en haut à droite, pour ouvrir le site sur un téléphone en un clin d'œil.</li>
+      <li><b>🔊 Le son</b> : dans le Vocab Lab, clique sur un mot pour l'entendre prononcé par une voix anglaise.</li></ul>`)}
+    <a id="aide-info"></a>${step('ℹ️', 'À savoir', `<ul><li><b>Le site n'est pas noté et rien n'est envoyé à ton professeur.</b> C'est un outil pour réviser et s'entraîner, à ton rythme.</li>
+      <li>Quand un exercice te demande d'<b>écrire un texte</b>, ton professeur peut te demander de le recopier sur une feuille ou de le lui envoyer par Pronote : il te le dira en classe.</li>
+      <li><b>Aucune donnée personnelle</b> : pas de compte, pas de nom, pas d'adresse mail. Ta progression reste dans ton navigateur, sur ton appareil.</li></ul>`)}
+    </div>
+    <details class="hlpteach"><summary>👩‍🏫 Pour les collègues et l'inspection : présentation de l'outil</summary>
+      <p><b>The English Board</b> est un site de cours d'anglais conçu et utilisé en classe, du collège au lycée. Il est hébergé sur <b>La Forge des communs numériques éducatifs</b> (apps.education.fr).</p>
+      <ul><li><b>En classe</b> : support projeté des séances (documents, vidéos, traces écrites à compléter puis corrigées), outils du professeur (minuteur, tirage au sort, sonomètre, scores d'équipes) et jeux de classe pour les révisions en fin d'heure.</li>
+      <li><b>Hors de la classe</b> : les élèves retrouvent chaque séance, révisent le vocabulaire avec le son et s'entraînent avec des quiz. Utile en cas d'absence.</li>
+      <li><b>Motivation</b> : English Quest gamifie l'entraînement (XP, niveaux, badges) avec une <b>répétition espacée</b> (révisions à 1, 3 puis 7 jours) et une limite d'activités par jour pour favoriser la régularité.</li>
+      <li><b>Différenciation</b> : dans les jeux de classe, les questions s'adaptent au niveau de chaque élève, sans que ce niveau ne soit jamais affiché.</li>
+      <li><b>Ouverture culturelle</b> : carte interactive du monde anglophone (pays, capitales, États et nations).</li>
+      <li><b>RGPD</b> : aucun compte, aucune donnée personnelle collectée, aucun traceur. La progression est stockée uniquement dans le navigateur de l'élève. Les listes de classe des jeux ne sont jamais enregistrées.</li></ul>
+    </details>
+    <p class="soft" style="margin-top:22px"><a href="#accueil">← Retour à l'accueil</a></p>`;
+  $('#app').querySelectorAll('.hlpnav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.nextElementSibling.scrollIntoView({behavior: 'smooth', block: 'start'}); }));
 }
 function seanceView(x){
   const {c, ai, sq, s} = x, col = sq.couleur || c.couleur;
@@ -3100,7 +3158,7 @@ const GQ = (() => {
             return `<div class="${n < L ? 'ok' : n === L ? 'me' : ''}" title="Niveau ${n} : ${at(n)} XP"><i>${n === L ? P.av : n}</i><small>${at(n)} XP</small><em>${n > 1 ? AV_LVL[n - 2] || '' : ''}${THEMES.some(t => t[3] === n) ? `<span title="Thème ${esc(THEMES.find(t => t[3] === n)[1])}">🎨</span>` : ''}</em></div>`; }).join('')}</div></div></li>`; }).join('')}</ol>
       <h3 class="gqh">Mes avatars <small>(${AV.filter(a => avOK(P, a)).length} / ${AV.length} débloqués)</small></h3><div class="gqavs big">${AV.map(a => { const ok = avOK(P, a), n = avNeed(a);
         return `<button type="button" data-a="${a}" class="${a === P.av ? 'on' : ''}${n.b ? ' bav' : ''}" ${ok ? '' : 'disabled'} title="${ok ? 'Choisir cet avatar' : n.b ? 'Badge « ' + n.b[2] + ' » : ' + n.b[3] : 'Débloqué au niveau ' + n.L}">${ok ? a : `<span class="lk">${n.b ? n.b[1] : '🔒'}<small>${n.b ? 'badge' : 'Lv ' + n.L}</small></span>`}</button>`; }).join('')}</div>
-      <h3 class="gqh">Comment gagner de l'XP ?</h3><ul class="gqrules"><li><b>+10 XP</b> par bonne réponse (et par paire trouvée du premier coup)</li><li><b>+20 XP</b> pour un sans-faute, <b>+30 XP</b> la première fois que tu termines une activité, <b>+100 XP</b> pour un boss vaincu</li><li><b>${RULES.energie} activités par jour</b> ⚡. Une activité se <b>révise</b> plus tard (1 jour, puis 3, puis 7) : <b>+10 XP</b> de révision, et <b>+15 XP</b> si tu bats ton record</li><li>Les <b>quiz</b> et le <b>Vocab Lab</b> rapportent aussi de l'XP quand tu es connecté</li><li>Ton <b>prof</b> peut t'envoyer un message avec des XP en bonus</li></ul>`;
+      <h3 class="gqh">Comment gagner de l'XP ?</h3><ul class="gqrules"><li><b>+10 XP</b> par bonne réponse (et par paire trouvée du premier coup)</li><li><b>+20 XP</b> pour un sans-faute, <b>+30 XP</b> la première fois que tu termines une activité, <b>+100 XP</b> pour un boss vaincu</li><li><b>${RULES.energie} activités par jour</b> ⚡. Une activité se <b>révise</b> plus tard (1 jour, puis 3, puis 7) : <b>+10 XP</b> de révision, et <b>+15 XP</b> si tu bats ton record</li><li>Les <b>quiz</b> et le <b>Vocab Lab</b> rapportent aussi de l'XP quand tu es connecté</li></ul>`;
     el.querySelectorAll('.gqavs button:not([disabled])').forEach(b => b.addEventListener('click', () => { P.av = b.dataset.a; save(); hud(); hub('levels'); toast('Avatar changé !'); }));
   }
   function badges(P, el){
@@ -3110,24 +3168,10 @@ const GQ = (() => {
     el.innerHTML = `<div class="gqcols"><section class="gqcard"><h2>Mon code joueur</h2><div class="gqbigcode sm">${P.code.split('').map(d => `<span>${d}</span>`).join('')}</div><p>Pseudo : <b>${esc(P.pseudo)}</b> · joueur depuis le ${new Date(P.created).toLocaleDateString('fr-FR')}</p>
         <div class="gqbtns"><button type="button" class="primary" id="gqOut">Se déconnecter</button><button type="button" id="gqDel" class="danger">Supprimer ma partie</button></div>
         <p class="soft">Ta partie est enregistrée <b>sur cet ordinateur</b>. Pense à te déconnecter à la fin.</p></section>
-      <section class="gqcard"><h2>📤 Envoyer ma progression à mon prof</h2><p>Clique, puis colle le code dans un message à ton prof (messagerie de l'ENT ou Pronote). Il verra tes scores, tes erreurs et tes productions écrites.</p>
-        <button type="button" class="primary" id="gqRep">Copier mon rapport</button><textarea class="gqcode" id="gqRepT" readonly rows="3" hidden></textarea></section>
-      <section class="gqcard"><h2>📩 Un code de mon prof</h2><form id="gqMsg"><textarea rows="2" placeholder="Colle ici le code envoyé par ton prof" spellcheck="false"></textarea><button type="submit">Ouvrir le message</button></form>
-        ${P.msgs.length ? `<ul class="gqmsgs">${P.msgs.slice().reverse().map(m => `<li><small>${new Date(m.d).toLocaleDateString('fr-FR')}</small> « ${esc(m.m)} »${m.x ? ` <em>+${m.x} XP</em>` : ''}</li>`).join('')}</ul>` : ''}</section>
       <section class="gqcard"><h2>💻 Changer d'ordinateur</h2><p>Sur un autre ordinateur, ton code à 6 chiffres ne suffit pas : copie ce <b>code de sauvegarde</b> (envoie-le-toi par mail, par exemple), puis colle-le dans « Je change d'ordinateur ».</p>
         <textarea class="gqcode" readonly rows="3">${encode(P)}</textarea><button type="button" id="gqCopy">Copier le code de sauvegarde</button></section></div>`;
     const copy = t => { t.hidden = false; t.select(); return (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() => document.execCommand('copy')); };
-    $('#gqCopy').addEventListener('click', () => copy(el.querySelectorAll('.gqcode')[1]).then(() => toast('Code copié !')));
-    $('#gqRep').addEventListener('click', async () => { const t = $('#gqRepT'); t.value = await report(P); copy(t).then(() => toast('Rapport copié : colle-le dans un message à ton prof')); });
-    $('#gqMsg').addEventListener('submit', e => {
-      e.preventDefault(); const o = readMsg(e.target.querySelector('textarea').value);
-      if (!o) return toast('Ce code ne marche pas : vérifie que tu l\'as copié en entier.', 'mute');
-      if (o.k !== P.code) return toast('Ce message est pour un autre joueur.', 'mute');
-      P.used = P.used || []; if (P.used.includes(o.n)) return toast('Tu as déjà ouvert ce message.', 'mute');
-      P.used.push(o.n); const before = P.xp, out = []; P.msgs.push({m: o.m, x: o.x || 0, d: Date.now()}); gain(P, o.x || 0, 'Bonus de ton prof', out);
-      const r = commit(P, before, out); hub('profile'); toast(o.x ? `📩 Message de ton prof · +${o.x} XP` : '📩 Message de ton prof');
-      if (r.up || r.fresh.length) setTimeout(() => celebrate(r), 700);
-    });
+    $('#gqCopy').addEventListener('click', () => copy(el.querySelector('.gqcode')).then(() => toast('Code copié !')));
     $('#gqOut').addEventListener('click', () => { ss.del(KC); const t = THEMES.find(t => t[0] === (document.documentElement.dataset.theme || '')); if (t && !themeOK(t, null)) setTheme(''); else dispatchEvent(new Event('teb-theme')); hud(); home(); });
     $('#gqDel').addEventListener('click', () => { if (prompt(`Pour supprimer définitivement ta partie, tape ton code (${fmt(P.code)}) :`)?.replace(/\D/g, '') !== P.code) return; delete DB.p[P.code]; ss.del(KC); save(); hud(); home(); });
   }
@@ -3336,7 +3380,7 @@ const GQ = (() => {
           ta.readOnly = true; $('#gqVal').disabled = true; bump(got);
           prodSave = {txt: ta.value.trim(), q: it.q, res: r.res.map(c => [c.l, c.ok]), len: r.n, at: Date.now()};
           r.res.filter(c => !c.ok).forEach(c => rec.push(`✍️ ${esc(c.l)}`));
-          $('#qW').innerHTML = `<div class="why ${got === MAX ? 'ok' : 'ko'}"><p>${got === MAX ? '<span class="r">✓</span> Tous les critères sont remplis, bravo !' : `${got} critère${got > 1 ? 's' : ''} sur ${MAX}. Regarde ce qui manque dans la liste, tu pourras réécrire ton texte en rejouant.`}</p>${it.exemple ? `<p class="tip">💡 Un exemple de texte réussi : <i>${esc(it.exemple)}</i></p>` : ''}<p class="tip">📤 Ton prof pourra lire ton texte : envoie-lui ton rapport depuis l'onglet Profil.</p></div>`;
+          $('#qW').innerHTML = `<div class="why ${got === MAX ? 'ok' : 'ko'}"><p>${got === MAX ? '<span class="r">✓</span> Tous les critères sont remplis, bravo !' : `${got} critère${got > 1 ? 's' : ''} sur ${MAX}. Regarde ce qui manque dans la liste, tu pourras réécrire ton texte en rejouant.`}</p>${it.exemple ? `<p class="tip">💡 Un exemple de texte réussi : <i>${esc(it.exemple)}</i></p>` : ''}<p class="tip">📝 Si ton prof te le demande, recopie ton texte sur une feuille.</p></div>`;
           $('#fb').textContent = 'Texte enregistré !'; $('#fb').className = 'fb ok'; showNext();
         });
       }
@@ -3420,7 +3464,7 @@ const GQ = (() => {
 
   function show(h){
     if (h === 'game' || h === 'game-quests') return hub('quests');
-    if (h === 'game-prof') return prof();
+    /* espace prof (rapports par code) désactivé : pas de ramassage via le site */
     if (h.startsWith('game-w-')) return hub('quests', h.slice(7));
     if (h.startsWith('game-play-')) return play(h.slice(10));
     const t = h.slice(5); if (TABS.some(x => x[0] === t)) return hub(t);
@@ -3448,6 +3492,7 @@ function route(){
   if (h.startsWith('g-')) { home(h.slice(2)); return; }
   if (h === 'game' || h.startsWith('game-')) { GQ.show(h); window.scrollTo(0, 0); return; }
   if (h === 'outils') { toolsView(); window.scrollTo(0, 0); return; }
+  if (h === 'aide') { aideView(); window.scrollTo(0, 0); return; }
   if (h === 'nuage') { toolsView(); WC.show(); window.scrollTo(0, 0); return; }
   if (h === 'quiz' || h === 'games') { gamesView(); window.scrollTo(0, 0); return; }
   if (h === 'vocab') { vocabHome(); window.scrollTo(0, 0); return; }
