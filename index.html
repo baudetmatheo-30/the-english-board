@@ -196,6 +196,10 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .lead{color:var(--soft);margin:.4em 0 1.6em;max-width:65ch}
 .seq{margin-top:30px}.seq h2{font-size:26px;margin-bottom:14px}
 .seance{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;padding:16px 18px;margin-bottom:12px;text-decoration:none}
+.pfaxe{margin-top:26px}.pfaxe h3{display:flex;align-items:baseline;gap:10px;font-size:20px}.pfaxe h3 span{font:800 13px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}.pfaxe .seqs{margin-top:10px}
+.ouvbig{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:18px 0}.ouvbig b{font-size:18px}.ouvbig>small{flex-basis:100%;color:var(--soft)}
+.ouvst{font-weight:800;color:#b45309}.ouvst.ok{color:#15803d}.linkb{all:unset;cursor:pointer;text-decoration:underline;font-weight:700}.pfhelp{margin:8px 0}.pfhelp summary{cursor:pointer;font-weight:700}.pfhelp p{font-size:14.5px;line-height:1.5}
+@media(max-width:700px){.ouvt thead{display:none}.ouvt,.ouvt tbody,.ouvt tr,.ouvt td{display:block;width:100%}.ouvt tr{border-bottom:1px solid var(--line);padding:8px 10px}.ouvt td{border:0!important;padding:3px 0!important}.ouvt td[data-l]{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap}.ouvt td[data-l]:before{content:attr(data-l);font-size:13px;font-weight:700;color:var(--soft);display:inline-block;min-width:96px}}
 .ouvsq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.ouvsqc{font:600 14px Outfit,sans-serif;color:var(--soft);display:inline-flex;align-items:center;gap:8px}
 .seance.selock{opacity:.7;border-style:dashed;cursor:default}
 .seance:hover{transform:translateX(3px)}.seance small{color:var(--soft);display:block}
@@ -1517,7 +1521,7 @@ function seqView(c, ai, qi, tab){
   const voc = (B.vocab || []).find(v => v.sq === base), quizzes = (B.quiz || []).filter(q => q.sq === base);
   const kahoots = !profMode() ? [] : (sq.seances || []).flatMap(s => s.ressources.filter(r => r.type === 'lien' && /kahoot/i.test(r.url)).map(r => ({...r, seance: s.titre.split(':')[0].trim()})));
   $('#app').innerHTML = `
-    <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › ${esc(sq.titre)}</div>${!sqOpen(base) ? `<p class="trprof">👀 Tu es en mode prof : les élèves ne voient pas cette séquence (${esc(ouvTxt(sqV))}). <a href="#prof-ouv">Régler les ouvertures</a></p>` : ''}
+    <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › ${esc(sq.titre)}</div>${!sqOpen(base) ? `<p class="trprof">👀 Tu es en mode prof : les élèves ne voient pas cette séquence (${esc(ouvTxt(sqV))}). <a href="#prof-ouv-${esc(slug(c.id))}-${ai + 1}-${qi + 1}">Régler les ouvertures</a></p>` : ''}
     <section class="seqban" style="--c:${esc(col)}">${sq.photo ? `<img src="${esc(sq.photo)}" alt="" style="object-position:${esc(sq.photoPos || 'center')}">` : ''}<div class="scrim"></div>
       <div class="txt"><h1>${esc(sq.titre)}</h1>${sq.sousTitre ? `<p>${esc(sq.sousTitre)}</p>` : ''}${(sq.tags || []).length ? `<div class="sqtags">${sq.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div></section>
     ${sq.prof && profMode() ? `<div class="prof" style="--c:${esc(col)}"><button type="button" class="pbtn" id="profOpen">🔒 Espace prof</button>
@@ -1623,76 +1627,143 @@ function wireBlanks(root){
 }
 /* ---------- Espace prof (section réservée) ---------- */
 const FORGE = {api: 'https://forge.apps.education.fr/api/v4/projects/26007', file: 'ouvertures.json'};
-function profView(goOuv){
+function profView(h){
+  h = h || 'prof';
   renderNav('prof');
   if (!profMode()) {
     $('#app').innerHTML = `<div class="pfgate"><div style="font-size:50px">🔒</div><h1>Espace prof</h1><p>Réservé au professeur. Entre ton code prof.</p>
       <form id="pfForm"><input type="password" name="c" placeholder="Code prof" autocomplete="off" aria-label="Code prof"><button type="submit" class="primary">Entrer</button></form><p class="pmsg" id="pfMsg"></p>
       <p class="soft">Tu es élève ? Cet espace ne te concerne pas, c'est normal qu'il soit bloqué. <a href="#accueil">← Retour à l'accueil</a></p></div>`;
     $('#pfForm').c.focus();
-    $('#pfForm').addEventListener('submit', e => { e.preventDefault(); const c = e.target.c.value.trim(); if (GQ.profOK(c)) { GQ.profSet(); try { sessionStorage.setItem('teb-prof', c); } catch(_) {} profView(goOuv); } else $('#pfMsg').textContent = 'Code incorrect.'; });
+    $('#pfForm').addEventListener('submit', e => { e.preventDefault(); const c = e.target.c.value.trim(); if (GQ.profOK(c)) { GQ.profSet(); try { sessionStorage.setItem('teb-prof', c); } catch(_) {} profView(h); } else $('#pfMsg').textContent = 'Code incorrect.'; });
     window.scrollTo(0, 0); return;
   }
   const seqs = [];
-  B.classes.forEach(c => c.axes.forEach((ax, ai) => (ax.sequences || []).forEach((sq, qi) => seqs.push({c, ai, qi, sq}))));
+  B.classes.forEach(c => c.axes.forEach((ax, ai) => (ax.sequences || []).forEach((sq, qi) => seqs.push({c, ax, ai, qi, sq, k: 'sq-' + slug(c.id) + '-' + (ai + 1) + '-' + (qi + 1)}))));
   const QW = ((window.QUEST || {}).worlds || []), qBy = {}; QW.forEach(w => w.quests.forEach(q => { if (q.seance) qBy[q.seance] = {w, q}; }));
-  const rows = seqs.map(x => ({x, k: 'sq-' + slug(x.c.id) + '-' + (x.ai + 1) + '-' + (x.qi + 1), ss: x.sq.seances || [], w: QW.find(w => w.sq === 'sq-' + slug(x.c.id) + '-' + (x.ai + 1) + '-' + (x.qi + 1))})).filter(o => o.ss.length || (o.w && o.w.boss));
-  const ctl = (kind, id, v) => { const mode = ouvOK(v) && !isDate(v) ? 'ouvert' : isDate(v) ? 'date' : 'bloqué';
-    return `<span class="ouvc" data-kind="${kind}" data-id="${esc(id)}"><select aria-label="État">${[['bloqué', '🔒 Bloquée'], ['ouvert', '✅ Ouverte'], ['date', '📅 À partir du…']].map(([k, l]) => `<option value="${k}" ${k === mode ? 'selected' : ''}>${l}</option>`).join('')}</select><input type="date" value="${isDate(v) ? v : ''}" ${mode === 'date' ? '' : 'hidden'}><small>${isDate(v) ? (ouvOK(v) ? '✅ déjà ouverte' : '⏳ pas encore') : ''}</small></span>`; };
-  const tok = () => localStorage.getItem('teb-forge-tok') || sessionStorage.getItem('teb-forge-tok') || '';
-  $('#app').innerHTML = `
-    <div class="crumbs"><a href="#accueil">Accueil</a> › Espace prof</div>
-    <h1 class="pagehead"><small>The English Board</small>Espace prof</h1>
-    <p class="lead">Tout ce qui te sert à toi : les jeux à lancer en classe, tes documents rangés par niveau, les Kahoot, le QR code et le calendrier d'ouverture des traces écrites et des missions.</p>
-    <div class="tools">
-      <a class="tool" href="#jeux"><span class="ti">${TI.games}</span><b>Jeux de classe</b><span>Route 66, Team Towers, Time Machine : révisions en fin d'heure.</span></a>
-      <a class="tool" href="#prof-ouv" id="pfGoOuv"><span class="ti">📅</span><b>Ouvertures</b><span>Bloquer ou programmer les séquences, les séances entières, les traces écrites, les missions et les boss.</span></a>
-      <button type="button" class="tool" data-qr><span class="ti">${TI.qr}</span><b>QR code du site</b><span>À afficher au tableau pour que les élèves arrivent sur le site.</span></button>
-      <a class="tool" href="#prof-suivi"><span class="ti">📷</span><b>Suivi des élèves</b><span>Scanne les cartes de progression English Quest avec ton téléphone.</span></a>
-      <a class="tool" href="#prof-docs" id="pfGoDocs"><span class="ti">📁</span><b>Mes documents</b><span>Tous niveaux, puis classe par classe : documents, corrigés, Kahoot.</span></a>
-      <a class="tool" href="#outils"><span class="ti">${TI.timer}</span><b>Outils de classe</b><span>Minuteur, tirage au sort, sonomètre, scores…</span></a>
-    </div>
-    <section class="seq pfsec" id="pfDocs"><h2>📁 Mes documents</h2><p class="lead">Rangés par niveau. Les élèves ne voient rien de cette partie.</p>
-      <details class="pflv" open><summary>🌐 Tous niveaux</summary>${(B.tous || []).map((g, gi) => `<h3>${esc(g.titre)}</h3><div data-g="${gi}">${resList(g.ressources)}</div>`).join('') || '<p class="soft">Rien pour l\'instant.</p>'}</details>
-      ${B.classes.map(c => { const sqs = seqs.filter(x => x.c === c && (x.sq.prof || (x.sq.seances || []).some(s => s.ressources.some(isKahoot)))); if (!sqs.length) return '';
-        return `<details class="pflv"><summary>🎓 ${esc(c.nom)}</summary>${sqs.map(x => { const k = (x.sq.seances || []).flatMap(s => s.ressources.filter(isKahoot).map(r => ({r, s})));
-          return `<h3>${esc(x.sq.titre)}</h3><div class="tools">${x.sq.prof ? `<a class="tool" href="#sq-${esc(slug(x.c.id))}-${x.ai + 1}-${x.qi + 1}"><span class="ti">📂</span><b>Documents de la séquence</b><span>Préparation, corrigés, barèmes (s'ouvrent avec ton code).</span></a>` : ''}
-            ${k.map(({r, s}) => `<a class="tool" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="ti">${TI.games}</span><b>Kahoot : ${esc(r.titre.replace(/^Kahoot\s*:\s*/i, ''))} ↗</b><span>${esc(s.titre.split(':')[0].trim())}</span></a>`).join('')}</div>`; }).join('')}</details>`; }).join('')}
-    </section>
-    <section class="seq pfsec" id="pfOuv"><h2>📅 Ouvertures</h2><p class="lead">Choisis ce que les élèves peuvent voir. <b>Toi, en mode prof, tu vois toujours tout</b> (pratique pour projeter avant d'ouvrir).</p>
-      ${rows.map(o => `<h3 class="ouvsq">${esc(o.x.c.nom)} · ${esc(o.x.sq.titre)} <span class="ouvsqc">Séquence entière : ${ctl('sequences', o.k, OUV.sequences[o.k] === undefined ? 'ouvert' : OUV.sequences[o.k])}</span></h3><table class="ouvt"><thead><tr><th>Séance</th><th>Cours entier</th><th>Trace écrite</th><th>Mission English Quest</th></tr></thead><tbody>
-        ${o.ss.map(s => `<tr><td><a href="#s-${esc(slug(s.id))}">${esc(s.titre)}</a></td><td>${ctl('seances', s.id, OUV.seances[s.id] === undefined ? 'ouvert' : OUV.seances[s.id])}</td><td>${s.trace ? ctl('traces', s.id, OUV.traces[s.id]) : '<span class="soft">–</span>'}</td><td>${qBy[s.id] ? ctl('missions', s.id, OUV.missions[s.id] !== undefined ? OUV.missions[s.id] : (qBy[s.id].w.ouvert != null && qBy[s.id].w.quests.indexOf(qBy[s.id].q) >= qBy[s.id].w.ouvert ? 'bloqué' : 'ouvert')) : '<span class="soft">–</span>'}</td></tr>`).join('')}
-        ${o.w && o.w.boss ? `<tr class="boss"><td>👑 ${esc(o.w.boss.titre)}</td><td></td><td></td><td>${ctl('boss', o.w.id, OUV.boss[o.w.id] !== undefined ? OUV.boss[o.w.id] : (o.w.bossOuvert === false ? 'bloqué' : 'ouvert'))}</td></tr>` : ''}
-        </tbody></table>`).join('')}
-      <div class="ouvsave"><label>Clé de la Forge <input type="password" id="pfTok" placeholder="glpat-…" value="${esc(tok())}" autocomplete="off"></label>
-        <label class="chk"><input type="checkbox" id="pfMem" ${localStorage.getItem('teb-forge-tok') ? 'checked' : ''}> Se souvenir sur cet ordinateur</label>
-        <button type="button" class="primary" id="pfSave">💾 Enregistrer</button><p class="pmsg" id="pfSMsg"></p>
-        <p class="soft">La clé (jeton de la Forge, portée <b>api</b>) n'est demandée qu'une fois. Les élèves voient les changements 1 à 2 minutes après l'enregistrement.</p></div></section>
-    <p class="soft"><button type="button" id="pfOut">🔒 Quitter le mode prof</button></p>`;
-  $('#app').querySelectorAll('[data-qr]').forEach(b => b.addEventListener('click', () => { $('#qrOv').hidden = false; }));
-  $('#app').querySelectorAll('.ouvc select').forEach(sel => sel.addEventListener('change', () => { const d = sel.nextElementSibling; d.hidden = sel.value !== 'date'; if (!d.hidden && !d.value) { const t = new Date(Date.now() + 864e5); d.value = t.toISOString().slice(0, 10); } }));
-  $('#pfGoOuv').addEventListener('click', e => { e.preventDefault(); $('#pfOuv').scrollIntoView({behavior: 'smooth'}); history.replaceState(null, '', '#prof-ouv'); });
-  $('#pfGoDocs').addEventListener('click', e => { e.preventDefault(); $('#pfDocs').scrollIntoView({behavior: 'smooth'}); history.replaceState(null, '', '#prof-docs'); });
-  $('#app').querySelectorAll('#pfDocs [data-g]').forEach(box => box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openProj(B.tous[+box.dataset.g], +b.dataset.i, {couleur: '#a52f52'}))));
-  $('#pfOut').addEventListener('click', () => { try { sessionStorage.removeItem('teb-prof'); sessionStorage.removeItem('teb-qprof'); } catch(_) {} location.hash = '#accueil'; });
-  $('#pfSave').addEventListener('click', async () => {
-    const msg = $('#pfSMsg'), t = $('#pfTok').value.trim();
-    if (!t) { msg.textContent = 'Colle d\'abord ta clé de la Forge.'; $('#pfTok').focus(); return; }
-    const o = {sequences: Object.assign({}, OUV.sequences), seances: Object.assign({}, OUV.seances), traces: Object.assign({}, OUV.traces), missions: Object.assign({}, OUV.missions), boss: Object.assign({}, OUV.boss)};
-    for (const c of $('#app').querySelectorAll('.ouvc')) { const m = c.querySelector('select').value, d = c.querySelector('input').value;
-      if (m === 'date' && !isDate(d)) { msg.textContent = 'Choisis une date pour chaque ligne « À partir du… ».'; return; }
-      o[c.dataset.kind][c.dataset.id] = m === 'date' ? d : m; }
-    if ($('#pfMem').checked) { localStorage.setItem('teb-forge-tok', t); sessionStorage.removeItem('teb-forge-tok'); } else { localStorage.removeItem('teb-forge-tok'); sessionStorage.setItem('teb-forge-tok', t); }
-    msg.textContent = 'Enregistrement…';
-    try {
-      const r = await fetch(`${FORGE.api}/repository/files/${encodeURIComponent(FORGE.file)}`, {method: 'PUT', headers: {'PRIVATE-TOKEN': t, 'Content-Type': 'application/json'},
-        body: JSON.stringify({branch: 'main', content: JSON.stringify(o, null, 2) + '\n', commit_message: 'Ouvertures mises à jour depuis l\'espace prof'})});
-      if (r.status === 401 || r.status === 403) throw new Error('La Forge refuse la clé : vérifie qu\'elle est valide et qu\'elle a la portée « api ».');
-      if (!r.ok) throw new Error('La Forge a répondu une erreur (' + r.status + '). Réessaie dans un instant.');
-      OUV = o; msg.textContent = '✅ Enregistré ! Les élèves verront le changement d\'ici 1 à 2 minutes.';
-    } catch(e) { msg.textContent = '❌ ' + (e.message || 'Pas de connexion à la Forge.'); }
-  });
-  if (goOuv) setTimeout(() => $(goOuv === 'docs' ? '#pfDocs' : '#pfOuv').scrollIntoView(), 50); else window.scrollTo(0, 0);
+  const kah = x => (x.sq.seances || []).flatMap(s => s.ressources.filter(isKahoot).map(r => ({r, s})));
+  const hasDocs = x => x.sq.prof || kah(x).length;
+  const crumbs = (...p) => `<div class="crumbs"><a href="#accueil">Accueil</a> › ${p.map(([t, l]) => l ? `<a href="${l}">${esc(t)}</a>` : esc(t)).join(' › ')}</div>`;
+  const bub = (href, c, nm, b, sm, photo) => `<a class="bub" href="${href}" style="--c:${esc(c)};--d:${(Math.random() * 3).toFixed(2)}s"><span class="ball">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : ''}<span class="nm">${esc(nm)}</span></span><b>${esc(b)}</b><small>${sm}</small></a>`;
+  const card = (href, x, meta) => `<a class="seqcard" href="${href}" style="--c:${esc(x.sq.couleur || x.c.couleur)}"><div class="pic">${x.sq.photo ? `<img src="${esc(x.sq.photo)}" alt="" style="object-position:${esc(x.sq.photoPos || 'center')}">` : ''}<b>${esc(x.sq.titre)}</b></div>
+    <div class="tx"><span>${esc(motAxe(x.c))} ${x.ai + 1}${x.ax.titre ? ' · ' + esc(x.ax.titre) : ''}</span><span class="meta">${meta}</span></div></a>`;
+  const sqState = x => { const v = OUV.sequences[x.k]; return sqOpen(x.k) ? '✅ Ouverte aux élèves' : isDate(v) ? '📅 Ouvre ' + esc(ouvTxt(v).replace('ouverte ', '')) : '🔒 Cachée aux élèves'; };
+  const m = h.match(/^prof-(docs|ouv)(?:-(.+?)(?:-(\d+)-(\d+))?)?$/), part = m ? m[1] : '', cl = m && m[2] ? B.classes.find(c => slug(c.id) === m[2]) : null;
+  const X = cl && m[3] ? seqs.find(x => x.c === cl && x.ai === m[3] - 1 && x.qi === m[4] - 1) : null;
+  const fin = () => { dropMissingPhotos($('#app')); window.scrollTo(0, 0); };
+
+  /* ---- Accueil de l'espace prof ---- */
+  if (!part) {
+    $('#app').innerHTML = `${crumbs(['Espace prof'])}
+      <h1 class="pagehead"><small>The English Board</small>Espace prof</h1>
+      <p class="lead">Tout ce qui te sert à toi. Les élèves ne voient rien de cet espace.</p>
+      <div class="tools">
+        <a class="tool" href="#prof-docs"><span class="ti">📁</span><b>Mes documents</b><span>Rangés par niveau puis par séquence : documents, corrigés, Kahoot.</span></a>
+        <a class="tool" href="#prof-ouv"><span class="ti">📅</span><b>Ouvertures</b><span>Choisir ce que les élèves voient : séquences, séances, traces écrites, missions.</span></a>
+        <a class="tool" href="#jeux"><span class="ti">${TI.games}</span><b>Jeux de classe</b><span>Route 66, Team Towers, Time Machine : révisions en fin d'heure.</span></a>
+        <a class="tool" href="#prof-suivi"><span class="ti">📷</span><b>Suivi des élèves</b><span>Scanne les cartes de progression English Quest avec ton téléphone.</span></a>
+        <button type="button" class="tool" data-qr><span class="ti">${TI.qr}</span><b>QR code du site</b><span>À afficher au tableau pour que les élèves arrivent sur le site.</span></button>
+        <a class="tool" href="#outils"><span class="ti">${TI.timer}</span><b>Outils de classe</b><span>Minuteur, tirage au sort, sonomètre, scores…</span></a>
+      </div>
+      <p class="soft" style="margin-top:26px"><button type="button" id="pfOut">🔒 Quitter le mode prof</button></p>`;
+    $('#app').querySelector('[data-qr]').addEventListener('click', () => { $('#qrOv').hidden = false; });
+    $('#pfOut').addEventListener('click', () => { try { sessionStorage.removeItem('teb-prof'); sessionStorage.removeItem('teb-qprof'); } catch(_) {} location.hash = '#accueil'; });
+    return fin();
+  }
+
+  /* ---- Mes documents ---- */
+  if (part === 'docs') {
+    if (m[2] === 'tous') {
+      $('#app').innerHTML = `${crumbs(['Espace prof', '#prof'], ['Mes documents', '#prof-docs'], ['Tous niveaux'])}
+        <h1 class="pagehead"><small>Mes documents</small>Tous niveaux</h1>
+        ${(B.tous || []).map((g, gi) => `<section class="seq pfsec"><h2>${esc(g.titre)}</h2><div data-g="${gi}">${resList(g.ressources)}</div></section>`).join('') || '<p class="soft">Rien pour l\'instant.</p>'}`;
+      $('#app').querySelectorAll('[data-g]').forEach(box => box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openProj(B.tous[+box.dataset.g], +b.dataset.i, {couleur: '#a52f52'}))));
+      return fin();
+    }
+    if (X) {
+      const k = kah(X);
+      $('#app').innerHTML = `${crumbs(['Espace prof', '#prof'], ['Mes documents', '#prof-docs'], [X.c.nom, '#prof-docs-' + slug(X.c.id)], [X.sq.titre])}
+        <h1 class="pagehead" style="--c:${esc(X.sq.couleur || X.c.couleur)}"><small>Mes documents · ${esc(X.c.nom)}</small>${esc(X.sq.titre)}</h1>
+        <div class="tools">${X.sq.prof ? `<a class="tool" href="#${X.k}"><span class="ti">📂</span><b>Documents de la séquence</b><span>Préparation, corrigés, barèmes (s'ouvrent avec ton code).</span></a>` : ''}
+          ${k.map(({r, s}) => `<a class="tool" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="ti">${TI.games}</span><b>Kahoot : ${esc(r.titre.replace(/^Kahoot\s*:\s*/i, ''))} ↗</b><span>${esc(s.titre.split(':')[0].trim())}</span></a>`).join('')}
+          <a class="tool" href="#prof-ouv-${slug(X.c.id)}-${X.ai + 1}-${X.qi + 1}"><span class="ti">📅</span><b>Ouvertures de cette séquence</b><span>Ce que les élèves peuvent voir.</span></a></div>`;
+      return fin();
+    }
+    if (cl) {
+      const L = seqs.filter(x => x.c === cl && hasDocs(x));
+      $('#app').innerHTML = `${crumbs(['Espace prof', '#prof'], ['Mes documents', '#prof-docs'], [cl.nom])}
+        <h1 class="pagehead" style="--c:${esc(cl.couleur)}"><small>Mes documents</small>${esc(cl.nom)}</h1>
+        <p class="lead">Choisis une séquence.</p>
+        <div class="seqs">${L.map(x => card(`#prof-docs-${slug(cl.id)}-${x.ai + 1}-${x.qi + 1}`, x, [x.sq.prof ? '📂 documents' : '', kah(x).length ? plural(kah(x).length, 'Kahoot') : ''].filter(Boolean).join(' · ') + ' ›')).join('') || '<p class="soft">Pas encore de documents pour ce niveau.</p>'}</div>`;
+      return fin();
+    }
+    const CL = B.classes.filter(c => seqs.some(x => x.c === c && hasDocs(x)));
+    $('#app').innerHTML = `${crumbs(['Espace prof', '#prof'], ['Mes documents'])}
+      <h1 class="pagehead"><small>Espace prof</small>Mes documents</h1>
+      <p class="lead">Choisis un niveau, puis une séquence. Les élèves ne voient rien de cette partie.</p>
+      <div class="bubs">${(B.tous || []).length ? bub('#prof-docs-tous', '#a52f52', '🌐', 'Tous niveaux', plural((B.tous || []).reduce((n, g) => n + g.ressources.length, 0), 'document')) : ''}
+        ${CL.map(c => { const n = seqs.filter(x => x.c === c && hasDocs(x)).length; return bub('#prof-docs-' + slug(c.id), c.couleur, c.nom, c.sousTitre || '', plural(n, 'séquence'), c.photo); }).join('')}</div>`;
+    return fin();
+  }
+
+  /* ---- Ouvertures ---- */
+  if (X) {
+    const w = QW.find(w => w.sq === X.k), ss = X.sq.seances || [];
+    const ctl = (kind, id, v) => { const mode = ouvOK(v) && !isDate(v) ? 'ouvert' : isDate(v) ? 'date' : 'bloqué';
+      return `<span class="ouvc" data-kind="${kind}" data-id="${esc(id)}"><select aria-label="État">${[['bloqué', '🔒 Bloquée'], ['ouvert', '✅ Ouverte'], ['date', '📅 À partir du…']].map(([k, l]) => `<option value="${k}" ${k === mode ? 'selected' : ''}>${l}</option>`).join('')}</select><input type="date" value="${isDate(v) ? v : ''}" ${mode === 'date' ? '' : 'hidden'}><small>${isDate(v) ? (ouvOK(v) ? '✅ déjà ouverte' : '⏳ pas encore') : ''}</small></span>`; };
+    const misV = s => OUV.missions[s.id] !== undefined ? OUV.missions[s.id] : (qBy[s.id].w.ouvert != null && qBy[s.id].w.quests.indexOf(qBy[s.id].q) >= qBy[s.id].w.ouvert ? 'bloqué' : 'ouvert');
+    const tok = localStorage.getItem('teb-forge-tok') || sessionStorage.getItem('teb-forge-tok') || '';
+    $('#app').innerHTML = `${crumbs(['Espace prof', '#prof'], ['Ouvertures', '#prof-ouv'], [X.c.nom, '#prof-ouv-' + slug(X.c.id)], [X.sq.titre])}
+      <h1 class="pagehead" style="--c:${esc(X.sq.couleur || X.c.couleur)}"><small>Ouvertures · ${esc(X.c.nom)}</small>${esc(X.sq.titre)}</h1>
+      <p class="lead">Choisis ce que les élèves peuvent voir. <b>Toi, en mode prof, tu vois toujours tout</b> (pratique pour projeter avant d'ouvrir).</p>
+      <section class="ouvbig"><b>Toute la séquence</b>${ctl('sequences', X.k, OUV.sequences[X.k] === undefined ? 'ouvert' : OUV.sequences[X.k])}<small>Si elle est bloquée, les élèves ne voient aucune séance, quels que soient les réglages ci-dessous.</small></section>
+      <table class="ouvt"><thead><tr><th>Séance</th><th>Cours</th><th>Trace écrite</th><th>Mission English Quest</th></tr></thead><tbody>
+        ${ss.map(s => `<tr><td><a href="#s-${esc(slug(s.id))}">${esc(s.titre)}</a></td><td data-l="Cours">${ctl('seances', s.id, OUV.seances[s.id] === undefined ? 'ouvert' : OUV.seances[s.id])}</td><td data-l="Trace écrite">${s.trace ? ctl('traces', s.id, OUV.traces[s.id]) : '<span class="soft">–</span>'}</td><td data-l="Mission">${qBy[s.id] ? ctl('missions', s.id, misV(s)) : '<span class="soft">–</span>'}</td></tr>`).join('')}
+        ${w && w.boss ? `<tr class="boss"><td>👑 ${esc(w.boss.titre)}</td><td></td><td></td><td data-l="Boss">${ctl('boss', w.id, OUV.boss[w.id] !== undefined ? OUV.boss[w.id] : (w.bossOuvert === false ? 'bloqué' : 'ouvert'))}</td></tr>` : ''}
+      </tbody></table>
+      <div class="ouvsave"><button type="button" class="primary" id="pfSave">💾 Enregistrer</button><p class="pmsg" id="pfSMsg"></p>
+        <div id="pfKey" ${tok ? 'hidden' : ''}><label>Clé de la Forge <input type="password" id="pfTok" placeholder="glpat-…" value="${esc(tok)}" autocomplete="off"></label>
+          <label class="chk"><input type="checkbox" id="pfMem" ${!tok || localStorage.getItem('teb-forge-tok') ? 'checked' : ''}> Se souvenir sur cet ordinateur</label>
+          <details class="pfhelp"><summary>C'est quoi, cette clé ?</summary><p>C'est elle qui autorise le site à enregistrer tes choix. Tu la crées <b>une seule fois</b> sur la Forge : projet <b>the-english-board</b> › <b>Paramètres</b> › <b>Jetons d'accès</b> › <b>Ajouter un nouveau jeton</b>. Nom : <i>site</i>, rôle : <b>Maintainer</b>, portée : coche <b>api</b>, date d'expiration : la plus lointaine possible. Copie le code qui commence par <b>glpat-</b>, colle-le ici, laisse « Se souvenir » coché : tu n'auras plus à le remettre sur cet ordinateur.</p></details></div>
+        ${tok ? '<p class="soft">🔑 Clé enregistrée sur cet ordinateur. <button type="button" class="linkb" id="pfKeyB">Changer</button></p>' : ''}
+        <p class="soft">Les élèves voient les changements 1 à 2 minutes après l'enregistrement.</p></div>`;
+    $('#app').querySelectorAll('.ouvc select').forEach(sel => sel.addEventListener('change', () => { const d = sel.nextElementSibling; d.hidden = sel.value !== 'date'; if (!d.hidden && !d.value) { const t = new Date(Date.now() + 864e5); d.value = t.toISOString().slice(0, 10); } }));
+    if ($('#pfKeyB')) $('#pfKeyB').addEventListener('click', () => { $('#pfKey').hidden = false; $('#pfTok').focus(); });
+    $('#pfSave').addEventListener('click', async () => {
+      const msg = $('#pfSMsg'), t = $('#pfTok').value.trim();
+      if (!t) { msg.textContent = 'Il faut d\'abord coller ta clé de la Forge (voir « C\'est quoi, cette clé ? »).'; $('#pfKey').hidden = false; $('#pfTok').focus(); return; }
+      const o = {sequences: Object.assign({}, OUV.sequences), seances: Object.assign({}, OUV.seances), traces: Object.assign({}, OUV.traces), missions: Object.assign({}, OUV.missions), boss: Object.assign({}, OUV.boss)};
+      for (const c of $('#app').querySelectorAll('.ouvc')) { const mo = c.querySelector('select').value, d = c.querySelector('input').value;
+        if (mo === 'date' && !isDate(d)) { msg.textContent = 'Choisis une date pour chaque ligne « À partir du… ».'; return; }
+        o[c.dataset.kind][c.dataset.id] = mo === 'date' ? d : mo; }
+      if ($('#pfMem').checked) { localStorage.setItem('teb-forge-tok', t); sessionStorage.removeItem('teb-forge-tok'); } else { localStorage.removeItem('teb-forge-tok'); sessionStorage.setItem('teb-forge-tok', t); }
+      msg.textContent = 'Enregistrement…';
+      try {
+        const r = await fetch(`${FORGE.api}/repository/files/${encodeURIComponent(FORGE.file)}`, {method: 'PUT', headers: {'PRIVATE-TOKEN': t, 'Content-Type': 'application/json'},
+          body: JSON.stringify({branch: 'main', content: JSON.stringify(o, null, 2) + '\n', commit_message: 'Ouvertures mises à jour depuis l\'espace prof'})});
+        if (r.status === 401 || r.status === 403) throw new Error('La Forge refuse la clé : vérifie qu\'elle est valide et qu\'elle a la portée « api ».');
+        if (!r.ok) throw new Error('La Forge a répondu une erreur (' + r.status + '). Réessaie dans un instant.');
+        OUV = o; msg.textContent = '✅ Enregistré ! Les élèves verront le changement d\'ici 1 à 2 minutes.';
+      } catch(e) { msg.textContent = '❌ ' + (e.message || 'Pas de connexion à la Forge.'); }
+    });
+    return fin();
+  }
+  if (cl) {
+    const L = seqs.filter(x => x.c === cl), axes = [...new Set(L.map(x => x.ai))];
+    const nb = x => (x.sq.seances || []).filter(s => seOK(s.id)).length;
+    $('#app').innerHTML = `${crumbs(['Espace prof', '#prof'], ['Ouvertures', '#prof-ouv'], [cl.nom])}
+      <h1 class="pagehead" style="--c:${esc(cl.couleur)}"><small>Ouvertures</small>${esc(cl.nom)}</h1>
+      <p class="lead">Choisis une séquence pour régler ce que les élèves voient.</p>
+      ${axes.map(ai => `<section class="pfaxe"><h3><span>${esc(motAxe(cl))} ${ai + 1}</span>${cl.axes[ai].titre ? esc(cl.axes[ai].titre) : ''}</h3>
+        <div class="seqs">${L.filter(x => x.ai === ai).map(x => card(`#prof-ouv-${slug(cl.id)}-${ai + 1}-${x.qi + 1}`, x, `<b class="ouvst ${sqOpen(x.k) ? 'ok' : ''}">${sqState(x)}</b>${sqOpen(x.k) ? ' · ' + nb(x) + ' / ' + plural((x.sq.seances || []).length, 'séance') + ' ouverte' + (nb(x) > 1 ? 's' : '') : ''} ›`)).join('')}</div></section>`).join('') || '<p class="soft">Pas encore de séquence pour ce niveau.</p>'}`;
+    return fin();
+  }
+  const CL = B.classes.filter(c => seqs.some(x => x.c === c));
+  $('#app').innerHTML = `${crumbs(['Espace prof', '#prof'], ['Ouvertures'])}
+    <h1 class="pagehead"><small>Espace prof</small>Ouvertures</h1>
+    <p class="lead">Choisis un niveau, puis une séquence : tu pourras y bloquer ou programmer la séquence entière, chaque séance, les traces écrites et les missions English Quest.</p>
+    <div class="bubs">${CL.map(c => { const L = seqs.filter(x => x.c === c), o = L.filter(x => sqOpen(x.k)).length; return bub('#prof-ouv-' + slug(c.id), c.couleur, c.nom, c.sousTitre || '', `${plural(L.length, 'séquence')}${o < L.length ? ' · 🔒 ' + (L.length - o) + ' cachée' + (L.length - o > 1 ? 's' : '') : ''}`, c.photo); }).join('')}</div>`;
+  return fin();
 }
 /* ---------- Mode d'emploi ---------- */
 function aideView(){
@@ -1713,9 +1784,9 @@ function aideView(){
       <p class="tip">💡 Tu as été absent ? Tout ce qui a été fait en classe est dans la séance : regarde la vidéo et recopie la trace écrite dans ton cahier.</p>`)}
     <a id="aide-prof"></a>${step('🔒', 'Des contenus réservés au professeur', `<p>Certaines parties portent un cadenas 🔒 : l'<b>Espace prof</b>, une <b>trace écrite</b> pas encore ouverte… L'Espace prof demande un code que seul ton professeur connaît : ce sont ses documents de préparation, les corrections et les jeux qu'il lance en classe. Une trace écrite s'ouvre après la séance, ou à la date indiquée.</p>
       <p class="tip">✅ C'est <b>normal</b> que ce soit bloqué pour toi : tu n'en as pas besoin pour travailler, et tu ne perds rien.</p>`)}
-    <a id="aide-quest"></a>${step('🎮', 'English Quest, le mode jeu vidéo', `<p>Clique sur la <b>manette 🎮</b> en haut à droite. English Quest transforme les révisions en jeu : chaque séquence est un monde, avec une <b>mission</b> par séance (vocabulaire, leçon, prononciation…) et un <b>boss final</b> à battre à la fin de la séquence.</p>
+    <a id="aide-quest"></a>${step('🎮', 'English Quest, le mode jeu vidéo', `<p>Clique sur la <b>manette 🎮</b> en haut à droite. English Quest transforme les révisions en jeu : chaque séquence est un monde, avec une <b>mission</b> par séance (vocabulaire, leçon, prononciation…).</p>
       <ul><li><b>Pour jouer</b>, choisis un <b>pseudo</b> (pas ton vrai nom !). Le site te donne un <b>code joueur à 6 chiffres</b>.</li>
-      <li><b>Les points (XP)</b> : +10 XP par bonne réponse, des bonus pour un sans-faute, pour une activité terminée la première fois et pour un boss vaincu. Les quiz et le Vocab Lab rapportent aussi de l'XP.</li>
+      <li><b>Les points (XP)</b> : +10 XP par bonne réponse, des bonus pour un sans-faute et pour une activité terminée la première fois. Les quiz et le Vocab Lab rapportent aussi de l'XP.</li>
       <li><b>Les niveaux</b> : avec l'XP, tu montes de niveau et tu débloques des <b>avatars</b>, des <b>badges</b> et des <b>thèmes</b> pour changer les couleurs du site.</li>
       <li><b>L'énergie ⚡</b> : quelques activités par jour seulement. Mieux vaut un peu chaque jour que tout d'un coup ! Une activité déjà faite revient <b>en révision</b> quelques jours plus tard, pour bien mémoriser.</li></ul>
       <p class="tip warn">⚠️ <b>Ton code joueur est primordial : note-le tout de suite</b> dans ton agenda ou ton cahier. Sans lui, impossible de retrouver ta partie, et personne ne peut le retrouver à ta place.</p>
@@ -1756,10 +1827,10 @@ function seanceView(x){
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › <a href="#sq-${esc(slug(c.id))}-${ai + 1}-${x.qi + 1}">${esc(sq.titre)}</a></div>
     <h1 class="pagehead" style="--c:${esc(col)}"><small>${esc(sq.titre)}</small>${esc(s.titre)}</h1>
     <p class="lead">${esc(s.objectif || '')}</p>
-    ${!seOK(s.id) ? `<p class="trprof">👀 Tu es en mode prof : les élèves ne voient pas cette séance (${esc(ouvTxt(sV))}). <a href="#prof-ouv">Régler les ouvertures</a></p>` : ''}
+    ${!seOK(s.id) ? `<p class="trprof">👀 Tu es en mode prof : les élèves ne voient pas cette séance (${esc(ouvTxt(sV))}). <a href="#prof-ouv-${esc(slug(c.id))}-${ai + 1}-${x.qi + 1}">Régler les ouvertures</a></p>` : ''}
     <div style="--c:${esc(col)}">${resList(visRes(s.ressources))}</div>
     ${s.trace && !trOpen ? `<section class="trace trlock" style="--c:${esc(col)}"><div class="trh"><h2>Trace écrite</h2></div><div class="trpage"><p>🔒 La trace écrite sera disponible ${isDate(trV) ? '<b>le ' + esc(ouvTxt(trV).replace('ouverte le ', '')) + '</b>' : 'après la séance en classe'}.</p></div></section>` : ''}
-    ${s.trace && trOpen ? `${profMode() && !ouvOK(trV) ? `<p class="trprof">👀 Tu es en mode prof : les élèves ne voient pas encore cette trace (${esc(ouvTxt(trV))}). <a href="#prof-ouv">Régler les ouvertures</a></p>` : ''}<section class="trace" style="--c:${esc(col)}"><div class="trh"><h2>Trace écrite</h2><button type="button" class="primary" id="trProj">Projeter</button>${s.trace.fill ? '<button type="button" class="sp" id="trClear">Effacer les réponses</button>' : ''}</div><div class="trpage">${traceHTML(s.trace, s.id)}</div></section>` : ''}`;
+    ${s.trace && trOpen ? `${profMode() && !ouvOK(trV) ? `<p class="trprof">👀 Tu es en mode prof : les élèves ne voient pas encore cette trace (${esc(ouvTxt(trV))}). <a href="#prof-ouv-${esc(slug(c.id))}-${ai + 1}-${x.qi + 1}">Régler les ouvertures</a></p>` : ''}<section class="trace" style="--c:${esc(col)}"><div class="trh"><h2>Trace écrite</h2><button type="button" class="primary" id="trProj">Projeter</button>${s.trace.fill ? '<button type="button" class="sp" id="trClear">Effacer les réponses</button>' : ''}</div><div class="trpage">${traceHTML(s.trace, s.id)}</div></section>` : ''}`;
   const sv = Object.assign({}, s, {ressources: visRes(s.ressources)});
   $('#app').querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => openProj(sv, +b.dataset.i, {couleur: col})));
   const tp = $('#trProj');
@@ -2974,7 +3045,7 @@ const GQ = (() => {
     ['verbs', '🧱', 'Verb master', 'Fais les 4 tests de verbes irréguliers.', '🥷'],
     ['sounds', '🎧', 'Good ears', 'Termine 5 activités de prononciation.', '🧜'],
     ['speaker', '🎤', 'Speaker', 'Obtiens 3 étoiles dans « Say it! ».', '🦹'],
-    ['boss', '👑', 'Boss slayer', 'Bats un boss final.', '👑'],
+    ['boss', '👑', 'Hard worker', 'Termine 25 activités.', '👑'],
     ['world', '🌟', 'World champion', 'Termine toutes les activités ouvertes d\'un monde.', '🧝'],
     ['lab', '📚', 'Vocab fan', 'Termine 5 jeux du Vocab Lab en étant connecté.', '🐈‍⬛'],
     ['quiz', '🧠', 'Quiz fan', 'Termine 3 quiz de séquence en étant connecté.', '🐇'],
@@ -3131,6 +3202,9 @@ const GQ = (() => {
     for (const w of worlds) {
       if (w.type === 'seq' && w.units.some(u => !u.soon && u.acts.every(a => D[a.id]))) add('full');
       if (w.boss && D[w.boss.id]) add('boss');
+    }
+    if (ids.length >= 25) add('boss');
+    for (const w of worlds) {
       const open = w.units.filter(u => !u.soon).flatMap(u => u.acts);
       if (open.length && open.every(a => D[a.id])) add('world');
     }
@@ -3459,7 +3533,7 @@ const GQ = (() => {
             return `<div class="${n < L ? 'ok' : n === L ? 'me' : ''}" title="Niveau ${n} : ${at(n)} XP"><i>${n === L ? P.av : n}</i><small>${at(n)} XP</small><em>${n > 1 ? AV_LVL[n - 2] || '' : ''}${THEMES.some(t => t[3] === n) ? `<span title="Thème ${esc(THEMES.find(t => t[3] === n)[1])}">🎨</span>` : ''}</em></div>`; }).join('')}</div></div></li>`; }).join('')}</ol>
       <h3 class="gqh">Mes avatars <small>(${AV.filter(a => avOK(P, a)).length} / ${AV.length} débloqués)</small></h3><div class="gqavs big">${AV.map(a => { const ok = avOK(P, a), n = avNeed(a);
         return `<button type="button" data-a="${a}" class="${a === P.av ? 'on' : ''}${n.b ? ' bav' : ''}" ${ok ? '' : 'disabled'} title="${ok ? 'Choisir cet avatar' : n.b ? 'Badge « ' + n.b[2] + ' » : ' + n.b[3] : 'Débloqué au niveau ' + n.L}">${ok ? a : `<span class="lk">${n.b ? n.b[1] : '🔒'}<small>${n.b ? 'badge' : 'Lv ' + n.L}</small></span>`}</button>`; }).join('')}</div>
-      <h3 class="gqh">Comment gagner de l'XP ?</h3><ul class="gqrules"><li><b>+10 XP</b> par bonne réponse (et par paire trouvée du premier coup)</li><li><b>+20 XP</b> pour un sans-faute, <b>+30 XP</b> la première fois que tu termines une activité, <b>+100 XP</b> pour un boss vaincu</li><li><b>${RULES.energie} activités par jour</b> ⚡. Une activité se <b>révise</b> plus tard (1 jour, puis 3, puis 7) : <b>+10 XP</b> de révision, et <b>+15 XP</b> si tu bats ton record</li><li>Les <b>quiz</b> et le <b>Vocab Lab</b> rapportent aussi de l'XP quand tu es connecté</li></ul>`;
+      <h3 class="gqh">Comment gagner de l'XP ?</h3><ul class="gqrules"><li><b>+10 XP</b> par bonne réponse (et par paire trouvée du premier coup)</li><li><b>+20 XP</b> pour un sans-faute, <b>+30 XP</b> la première fois que tu termines une activité</li><li><b>${RULES.energie} activités par jour</b> ⚡. Une activité se <b>révise</b> plus tard (1 jour, puis 3, puis 7) : <b>+10 XP</b> de révision, et <b>+15 XP</b> si tu bats ton record</li><li>Les <b>quiz</b> et le <b>Vocab Lab</b> rapportent aussi de l'XP quand tu es connecté</li></ul>`;
     el.querySelectorAll('.gqavs button:not([disabled])').forEach(b => b.addEventListener('click', () => { P.av = b.dataset.a; save(); hud(); hub('levels'); toast('Avatar changé !'); }));
   }
   function badges(P, el){
@@ -3798,7 +3872,7 @@ function route(){
   if (h === 'outils') { toolsView(); window.scrollTo(0, 0); return; }
   if (h === 'aide') { aideView(); window.scrollTo(0, 0); return; }
   if (h === 'prof-suivi') { if (profMode()) GQ.suivi(); else profView(''); return; }
-  if (h === 'prof' || h === 'prof-ouv' || h === 'prof-docs') { profView(h.slice(5) || ''); return; }
+  if (h === 'prof' || h.startsWith('prof-')) { profView(h); return; }
   if (h === 'nuage') { toolsView(); WC.show(); window.scrollTo(0, 0); return; }
   if (h === 'quiz' || h === 'games') { gamesView(); window.scrollTo(0, 0); return; }
   if (h === 'vocab') { vocabHome(); window.scrollTo(0, 0); return; }

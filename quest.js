@@ -9,7 +9,6 @@ window.QUEST = {
     { id: 'everybody', titre: '#everyBODY', sousTitre: 'Beauty standards in the USA', classe: '2nde', couleur: '#e0607f',
       photo: 'documents/beauty/good-american.jpg', sq: 'sq-2nde-1-1', vocab: 'everybody', quiz: 'beauty-2nde',
       ouvert: 4, // séances jouables (les suivantes s'affichent « bientôt »)
-      bossOuvert: false,
       quests: [
         { id: 'eb-1', seance: '2nde-bs-1', icon: '💖', titre: "What's beautiful about you?", questions: [
           { t: 'mcq', q: 'Kindness and personality are examples of…', c: ['inner beauty', 'outer beauty', 'body shape', 'fashion'], a: 0,
@@ -159,35 +158,7 @@ window.QUEST = {
             w: 'as well as = ainsi que : on AJOUTE une information.',
             f: { 'whereas': 'whereas = alors que : il OPPOSE deux idées.', 'despite': 'despite = malgré.', 'because': 'because = parce que : une cause.' } }
         ]}
-      ],
-      boss: { id: 'eb-boss', icon: '👑', titre: 'Final boss: the Teen Vogue challenge', questions: [
-        { t: 'order', q: 'Remets la phrase dans l\'ordre.', a: 'Back then beauty standards were very strict',
-          w: 'Back then = à l\'époque → prétérit : were.' },
-        { t: 'mcq', q: 'Nowadays, many brands ___ diversity.', c: ['promote', 'promoted', 'promoting', 'has promote'], a: 0,
-          w: 'Nowadays = aujourd\'hui, une habitude → présent simple ; brands = they → promote.',
-          f: { 'promoted': 'Le prétérit ne va pas avec nowadays.', 'promoting': 'Il manque l\'auxiliaire (are promoting).', 'has promote': '« has promote » n\'existe pas.' } },
-        { t: 'mcq', q: 'Which example shows inclusivity?', c: ['the Good American campaign', 'Brandy Melville\'s one size', 'filtered photos', 'retouched ads'], a: 0,
-          w: 'La campagne Good American montre des corps et des origines variés.',
-          f: { 'Brandy Melville\'s one size': 'Une seule taille, c\'est exclure.', 'filtered photos': 'Les filtres imposent un idéal irréaliste.', 'retouched ads': 'Les pubs retouchées imposent un idéal irréaliste.' } },
-        { t: 'type', q: 'Marilyn Monroe ___ traditional beauty standards. (to defy, past)', a: ['defied'], h: 'défier, au prétérit',
-          w: 'defy → defied : consonne + y → ied.' },
-        { t: 'mcq', q: 'How do you pronounce the final -s in "models"?', c: ['/z/', '/s/', '/ɪz/'], a: 0,
-          w: 'Après un son voisé (ici /l/), le -s se prononce /z/.',
-          f: { '/s/': '/s/, c\'est après un son sourd : hats, books.', '/ɪz/': '/ɪz/, c\'est après s, z, sh, ch : sizes, brushes.' } },
-        { t: 'mcq', q: 'Which one is a NEGATIVE impact of beauty standards?', c: ['anxiety', 'self-acceptance', 'inclusivity', 'diversity'], a: 0,
-          w: 'anxiety = l\'anxiété : c\'est un effet négatif.',
-          f: { 'self-acceptance': 'L\'acceptation de soi est un effet positif.', 'inclusivity': 'L\'inclusivité est un effet positif.', 'diversity': 'La diversité est un effet positif.' } },
-        { t: 'tf', q: 'In American English, "homely" means attractive.', a: false,
-          w: 'Piège ! En anglais américain, homely = peu attirant (plain, unattractive).' },
-        { t: 'mcq', q: '"Body positivity" means…', c: ['accepting all kinds of bodies', 'criticizing bodies', 'going on a diet', 'using filters'], a: 0,
-          w: 'body positivity = accepter tous les corps, avoir une image positive de son corps.',
-          f: { 'criticizing bodies': 'Ça, c\'est le body shaming.', 'going on a diet': 'to go on a diet = faire un régime.', 'using filters': 'Les filtres vont plutôt contre la body positivity.' } },
-        { t: 'mcq', q: 'In your Teen Vogue article, how many precise examples must you give at least?', c: ['2', '1', '5', '10'], a: 0,
-          w: 'Au moins 2 exemples précis : Marilyn Monroe, Good American, Ashley Graham, Timothée Chalamet ou Billie Eilish.',
-          f: { '1': 'Il en faut au moins 2.', '5': '5, c\'est le nombre de mots de vocabulaire à utiliser.', '10': 'Il en faut au moins 2.' } },
-        { t: 'type', q: 'Teen Vogue is a ___ for teenagers.', a: ['magazine'], h: 'un magazine',
-          w: 'magazine = un magazine (même mot qu\'en français, mais prononcé /ˌmæɡəˈziːn/).' }
-      ]}
+      ]
     }
   ]
 };
