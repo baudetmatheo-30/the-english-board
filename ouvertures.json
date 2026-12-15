@@ -1,4 +1,5 @@
 {
+  "seances": {"2nde-bs-5": "bloqué"},
   "traces": {"2nde-bs-1": "ouvert", "2nde-bs-2": "ouvert", "2nde-bs-3": "ouvert", "2nde-bs-4": "ouvert"},
   "missions": {"2nde-bs-1": "ouvert", "2nde-bs-2": "ouvert", "2nde-bs-3": "ouvert", "2nde-bs-4": "ouvert"},
   "boss": {"everybody": "bloqué"}
