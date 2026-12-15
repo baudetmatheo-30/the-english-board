@@ -586,6 +586,20 @@ footer code{background:var(--card);padding:1px 6px;border-radius:6px}
 .trcorr{float:right;margin:0 0 .6em 1em;font:700 15px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid #00B050;background:#e6f7ec;color:#00703a;cursor:pointer}.tracev .trcorr{font-size:clamp(15px,1.3vw,20px)}
 a.globe{text-decoration:none}
 .pfgate{max-width:460px;margin:40px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}.pfgate form{display:flex;gap:8px;justify-content:center;margin:14px 0}.pfgate input{padding:10px 12px;border-radius:10px;border:1px solid var(--line);font:inherit}
+.gqcardbtn{margin-top:10px;padding:9px 16px;border-radius:999px;border:0;background:#fff;color:#3a2430;font-weight:800;cursor:pointer;box-shadow:0 2px 8px #0002}
+.gqcardov{position:fixed;inset:0;z-index:9000;background:#1c2230cc;display:grid;place-items:center;padding:16px;overflow:auto}.gqcardov .box{position:relative;background:#fff;color:#1c2230;border-radius:22px;padding:22px 24px;width:min(440px,100%);text-align:center;box-shadow:0 20px 60px #0006}
+.gqcardov .x{position:absolute;top:10px;right:12px;border:0;background:#f2f2f5;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}.gqcardov small{color:#777;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.gqcardov h2{margin:4px 0 2px;display:flex;gap:10px;justify-content:center;align-items:center}.gqcardov h2 span{font-size:34px}.gqcardov .meta{margin:0 0 12px;color:#555}
+.gqcardov .cw{display:grid;gap:10px;text-align:left;margin-bottom:12px}.gqcardov .cw small{text-transform:none;letter-spacing:0;font-weight:600}.gqcardov .gqbar{display:block;height:9px;border-radius:9px;background:#eee;overflow:hidden;margin:4px 0}.gqcardov .gqbar i{display:block;height:100%;background:linear-gradient(90deg,#f0a3b6,#a52f52)}
+.gqcardov .qr{width:min(260px,70vw);margin:0 auto}.gqcardov .qr svg{width:100%;height:auto;display:block}.gqcardov .hint{font-size:13px;color:#555;margin:10px 0 0}
+.suscan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0 18px}.suscan video{width:100%;max-width:420px;border-radius:14px;display:block;margin:10px 0;background:#000}.suscan .pmsg{margin-left:10px;font-weight:700}
+.sutab{overflow-x:auto}.sutab td small{display:block;color:var(--soft);font-size:12px}.sutab td.who{white-space:nowrap}.sutab td.who span{font-size:22px;margin-right:6px}.sutab td.who small{display:inline;margin-left:6px}.sutab em{font-style:normal}.sutab em.up{color:#1d8a4a;font-weight:700}
+.sutab .gqbar.sm{display:block;width:90px;height:7px;border-radius:7px;background:#eee;overflow:hidden}.sutab .gqbar.sm i{display:block;height:100%;background:#a52f52}.sunote{width:110px;font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px}.sudel{border:0;background:none;cursor:pointer;font-size:16px}
+.supc{display:block;font-size:14px;white-space:nowrap}.sutab th small{display:block;font-weight:500;color:var(--soft);font-size:11px}.gqcardov .big{margin:2px 0;font-size:15px}
+.sufoot{display:flex;gap:10px;margin:12px 0}
+.sucards{display:none;gap:12px}.sucard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.suh{display:flex;align-items:center;gap:8px}.suh .av{font-size:26px}.suh small{color:var(--soft)}.suh .sudel{margin-left:auto}
+.sucard .sunote{width:100%;margin:8px 0 4px;box-sizing:border-box}.sulv{margin:6px 0;font-size:14px}.suw{margin:8px 0}.suw b{display:block;font-size:16px}.suw small{display:block;color:var(--soft);font-size:12.5px}.suw .gqbar.sm{display:block;width:100%;height:8px;border-radius:8px;background:#eee;overflow:hidden;margin:4px 0}.suw .gqbar.sm i{display:block;height:100%;background:#a52f52}.sud{margin:6px 0 0;font-size:13px;color:var(--soft)}
+@media(max-width:760px){.sutab{display:none}.sucards{display:grid}}
 .pflv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:10px 0}.pflv summary{cursor:pointer;font-weight:800;font-size:17px;padding:4px 0}.pflv[open] summary{margin-bottom:4px}
 .pfsec h3{margin:18px 0 8px;font-size:16px}.ouvt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}.ouvt th,.ouvt td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.ouvt th{background:color-mix(in srgb,var(--accent) 12%,var(--card));font-size:13px}.ouvt tr.boss td{background:color-mix(in srgb,#f6c445 14%,var(--card));font-weight:700}
 .ouvc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ouvc select,.ouvc input{font:inherit;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--paper,#fff)}.ouvc small{color:var(--soft);font-size:12px}
@@ -1543,6 +1557,7 @@ function profView(goOuv){
       <a class="tool" href="#jeux"><span class="ti">${TI.games}</span><b>Jeux de classe</b><span>Route 66, Team Towers, Time Machine : révisions en fin d'heure.</span></a>
       <a class="tool" href="#prof-ouv" id="pfGoOuv"><span class="ti">📅</span><b>Ouvertures</b><span>Bloquer ou programmer les traces écrites, les missions et les boss.</span></a>
       <button type="button" class="tool" data-qr><span class="ti">${TI.qr}</span><b>QR code du site</b><span>À afficher au tableau pour que les élèves arrivent sur le site.</span></button>
+      <a class="tool" href="#prof-suivi"><span class="ti">📷</span><b>Suivi des élèves</b><span>Scanne les cartes de progression English Quest avec ton téléphone.</span></a>
       <a class="tool" href="#prof-docs" id="pfGoDocs"><span class="ti">📁</span><b>Mes documents</b><span>Tous niveaux, puis classe par classe : documents, corrigés, Kahoot.</span></a>
       <a class="tool" href="#outils"><span class="ti">${TI.timer}</span><b>Outils de classe</b><span>Minuteur, tirage au sort, sonomètre, scores…</span></a>
     </div>
@@ -1613,6 +1628,7 @@ function aideView(){
       <li><b>Les niveaux</b> : avec l'XP, tu montes de niveau et tu débloques des <b>avatars</b>, des <b>badges</b> et des <b>thèmes</b> pour changer les couleurs du site.</li>
       <li><b>L'énergie ⚡</b> : quelques activités par jour seulement. Mieux vaut un peu chaque jour que tout d'un coup ! Une activité déjà faite revient <b>en révision</b> quelques jours plus tard, pour bien mémoriser.</li></ul>
       <p class="tip warn">⚠️ <b>Ton code joueur est primordial : note-le tout de suite</b> dans ton agenda ou ton cahier. Sans lui, impossible de retrouver ta partie, et personne ne peut le retrouver à ta place.</p>
+      <p class="tip">📊 <b>Ta carte de progression</b> : dans English Quest, clique sur <b>« 📊 Ma carte de progression »</b> (sous ton avatar). Elle affiche ce que tu as fait (par exemple <i>6 activités sur 10, soit 60 %</i>) et un <b>QR code</b>. Quand ton professeur te le demande en classe, montre-lui ton écran : il scanne le QR code avec son téléphone, et c'est tout.</p>
       <p class="tip">💾 Ta partie est enregistrée <b>sur l'ordinateur ou le téléphone où tu joues</b>. Sur un ordinateur partagé, pense à te <b>déconnecter</b> à la fin. Pour changer d'appareil, utilise le <b>code de sauvegarde</b> (onglet Profil).</p>`)}
     <a id="aide-monde"></a>${step('🌍', 'La carte du monde', `<p>Pour devenir <b>expert de la géographie des pays anglophones, et plus encore</b> ! Clique sur le <b>globe 🌍</b> en haut à droite, puis sur un pays pour voir son <b>drapeau</b>, sa <b>capitale</b>, ses <b>langues</b>, sa <b>monnaie</b> et une photo.</p>
       <ul><li>Les pays <b style="color:#d6456d">en rose</b> ont l'anglais comme langue officielle.</li>
@@ -3091,6 +3107,90 @@ const GQ = (() => {
   }
   const starsH = n => `<span class="gqst">${[0,1,2].map(k => `<i class="${k < n ? 'on' : ''}">★</i>`).join('')}</span>`;
 
+  /* ---------- Carte de progression : QR code montré au prof, scanné dans l'Espace prof ---------- */
+  const loadJS = src => new Promise((ok, ko) => { if (document.querySelector(`script[data-lib="${src}"]`)) return ok(); const t = document.createElement('script'); t.src = src; t.dataset.lib = src; t.onload = ok; t.onerror = ko; document.head.appendChild(t); });
+  function cardData(P){
+    const ws = W().filter(w => w.type === 'seq').map(w => {
+      const open = w.units.filter(u => !u.soon).flatMap(u => u.acts), ba = w.boss && w.boss.acts[0];
+      const dn = open.filter(a => P.done[a.id]), r = dn.length ? Math.round(dn.reduce((n, a) => n + P.done[a.id].best / (P.done[a.id].total || 1), 0) / dn.length * 100) : 0;
+      return {id: w.id, n: dn.length, N: open.length, b: ba && P.done[ba.id] ? 1 : 0, s: open.reduce((n, a) => n + ((P.done[a.id] || {}).stars || 0), 0), r};
+    }).filter(w => w.N || w.n);
+    const t = Math.max(0, ...Object.values(P.done).map(d => d.last || 0));
+    return {k: P.code, p: P.pseudo, a: P.av, x: P.xp, t, w: ws};
+  }
+  const cardEnc = d => { const b = ['TEB1', d.k, encodeURIComponent(String(d.p).slice(0, 20)), Math.max(0, AV.indexOf(d.a)), d.x, Math.round(d.t / 6e4).toString(36), d.w.map(w => [w.id, w.n, w.N, w.b, w.s, w.r].join(':')).join(';')].join('|'); return b + '|' + hash('teb-card:' + b).slice(0, 5); };
+  const cardDec = str => { const f = String(str).split('|'); if (f.length !== 8 || f[0] !== 'TEB1' || !/^\d{6}$/.test(f[1])) return null; const b = f.slice(0, 7).join('|'); if (hash('teb-card:' + b).slice(0, 5) !== f[7]) return null;
+    let p = f[2]; try { p = decodeURIComponent(p); } catch(e) {} return {k: f[1], p, a: AV[+f[3]] || AV[0], x: +f[4] || 0, t: parseInt(f[5], 36) * 6e4 || 0, w: f[6] ? f[6].split(';').map(x => { const [id, n, N, b, st, r] = x.split(':'); return {id, n: +n, N: +N, b: +b, s: +st, r: +r || 0}; }) : []}; };
+  const pc = w => w.N ? Math.round(w.n / w.N * 100) : 0;
+  const wName = id => { const w = W().find(w => w.id === id); return w ? w.titre : id; };
+  const dShort = t => t ? new Date(t).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) : '–';
+  async function showCard(P){
+    const d = cardData(P), l = lvl(d.x);
+    const ov = document.createElement('div'); ov.className = 'gqcardov';
+    ov.innerHTML = `<div class="box"><button type="button" class="x" aria-label="Fermer">✕</button><small>Ma carte de progression</small>
+      <h2><span>${P.av}</span>${esc(P.pseudo)}</h2><p class="meta">Code ${fmt(P.code)} · <b>Level ${l.L}</b> · ${d.x} XP</p>
+      <div class="cw">${d.w.map(w => `<div><b>${esc(wName(w.id))}</b><span class="gqbar"><i style="width:${pc(w)}%"></i></span><p class="big"><b>${w.n} / ${w.N}</b> activités faites · <b>${pc(w)} %</b></p><small>${w.n ? `Réussite moyenne : <b>${w.r} %</b> · ` : ''}${w.b ? '👑 boss vaincu' : 'boss pas encore vaincu'}</small></div>`).join('') || '<p class="hint">Pas encore d\'activité.</p>'}</div>
+      <div class="qr" id="gqQR"></div><p class="hint">Montre ce QR code à ton prof. Dernière activité : <b>${d.t ? new Date(d.t).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) : 'aucune'}</b></p></div>`;
+    document.body.appendChild(ov);
+    const close = () => ov.remove(); ov.querySelector('.x').addEventListener('click', close); ov.addEventListener('click', e => { if (e.target === ov) close(); });
+    try { await loadJS('libs/qrcode.js'); const q = qrcode(0, 'M'); q.addData(cardEnc(d)); q.make(); ov.querySelector('#gqQR').innerHTML = q.createSvgTag({cellSize: 6, margin: 2, scalable: true}); }
+    catch(e) { ov.querySelector('#gqQR').textContent = 'QR code indisponible (vérifie la connexion).'; }
+  }
+  const KS = 'teb-suivi';
+  function suivi(){
+    renderNav('prof');
+    let S; try { S = JSON.parse(store.get(KS) || '{}'); } catch(e) { S = {}; }
+    const saveS = () => store.set(KS, JSON.stringify(S));
+    const wids = [...new Set(Object.values(S).flatMap(o => (o.h[o.h.length - 1] || {w: []}).w.map(w => w.id)))];
+    const rows = Object.values(S).sort((a, b) => (a.note || a.p).localeCompare(b.note || b.p, 'fr'));
+    const cell = (o) => { const c = o.h[o.h.length - 1], pv = o.h.length > 1 ? o.h[o.h.length - 2] : null, L = lvl(c.x).L;
+      return `<tr><td class="who"><span>${esc(o.a)}</span><b>${esc(o.p)}</b><small>${fmt(o.k)}</small></td><td><input class="sunote" data-k="${o.k}" value="${esc(o.note || '')}" placeholder="note…" aria-label="Note"></td>
+        <td><b>Lv ${L}</b><small>${c.x} XP${pv ? ` <em class="${c.x > pv.x ? 'up' : ''}">${c.x > pv.x ? '+' + (c.x - pv.x) : '='} depuis le ${dShort(pv.s)}</em>` : ''}</small></td>
+        ${wids.map(id => { const w = c.w.find(w => w.id === id); return `<td>${w ? `<b class="supc">${w.n} / ${w.N} · ${pc(w)} %</b><span class="gqbar sm"><i style="width:${pc(w)}%"></i></span><small>${w.n ? `réussite ${w.r} %` : 'rien fait'}${w.b ? ' · 👑 boss' : ''}</small>` : '–'}</td>`; }).join('')}
+        <td>${dShort(c.t)}</td><td>${dShort(c.s)}</td><td><button type="button" class="sudel" data-k="${o.k}" title="Retirer">🗑</button></td></tr>`; };
+    const card = o => { const c = o.h[o.h.length - 1], pv = o.h.length > 1 ? o.h[o.h.length - 2] : null;
+      return `<div class="sucard"><div class="suh"><span class="av">${esc(o.a)}</span><b>${esc(o.p)}</b><small>${fmt(o.k)}</small><button type="button" class="sudel" data-k="${o.k}" title="Retirer">🗑</button></div>
+        <input class="sunote" data-k="${o.k}" value="${esc(o.note || '')}" placeholder="Ta note (ex. prénom, remarque)…" aria-label="Note">
+        <p class="sulv"><b>Level ${lvl(c.x).L}</b> · ${c.x} XP${pv ? ` · <em class="${c.x > pv.x ? 'up' : ''}">${c.x > pv.x ? '+' + (c.x - pv.x) + ' XP' : 'pas de nouvel XP'} depuis le ${dShort(pv.s)}</em>` : ''}</p>
+        ${c.w.map(w => `<div class="suw"><small>${esc(wName(w.id))}</small><b>${w.n} / ${w.N} activités · ${pc(w)} %</b><span class="gqbar sm"><i style="width:${pc(w)}%"></i></span><small>${w.n ? `Réussite moyenne : ${w.r} %` : 'Rien fait pour l\'instant'}${w.b ? ' · 👑 boss vaincu' : ''}</small></div>`).join('')}
+        <p class="sud">Dernière activité : <b>${dShort(c.t)}</b> · scanné le ${dShort(c.s)}</p></div>`; };
+    $('#app').innerHTML = `<div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#prof">Espace prof</a> › Suivi des élèves</div>
+      <h1 class="pagehead"><small>Espace prof</small>Suivi des élèves</h1>
+      <p class="lead">En classe, chaque élève ouvre <b>English Quest › 📊 Ma carte de progression</b>. Scanne son QR code avec la caméra : sa progression s'ajoute au tableau. À chaque nouveau scan, tu vois ce qui a changé depuis la fois précédente.</p>
+      <div class="suscan"><button type="button" class="primary" id="suGo">📷 Scanner les cartes</button><span id="suMsg" class="pmsg"></span>
+        <div id="suCam" hidden><video id="suVid" playsinline muted></video><canvas id="suCv" hidden></canvas><p class="soft">Vise le QR code de l'élève. Les cartes s'ajoutent les unes après les autres.</p><button type="button" id="suStop">⏹ Arrêter la caméra</button></div></div>
+      ${rows.length ? `<div class="sutab"><table class="ouvt"><thead><tr><th>Élève</th><th>Note</th><th>Niveau</th>${wids.map(id => `<th>${esc(wName(id))}<small>activités faites · réussite</small></th>`).join('')}<th>Dernière activité</th><th>Scanné le</th><th></th></tr></thead><tbody>${rows.map(cell).join('')}</tbody></table></div><div class="sucards">${rows.map(card).join('')}</div>
+        <p class="sufoot"><button type="button" id="suCsv">⬇ Exporter (tableur)</button><button type="button" class="danger" id="suClr">Tout effacer</button></p>` : '<p class="soft">Aucune carte scannée pour l\'instant.</p>'}
+      <p class="soft">🔒 Ce tableau est enregistré <b>uniquement sur cet appareil</b> (pseudos et codes, sans nom). Rien n'est envoyé ailleurs.</p>`;
+    let stream = null, raf = 0, lastK = '', lastT = 0;
+    const msg = t => { $('#suMsg').textContent = t; };
+    const stop = () => { cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; const c = $('#suCam'); if (c) c.hidden = true; const g = $('#suGo'); if (g) g.hidden = false; };
+    const add = d => { const o = S[d.k] || (S[d.k] = {k: d.k, h: []}); o.p = d.p; o.a = d.a; const last = o.h[o.h.length - 1];
+      const e = {s: Date.now(), x: d.x, t: d.t, w: d.w}; if (last && dayN(last.s) === dayN()) o.h[o.h.length - 1] = e; else o.h.push(e); o.h = o.h.slice(-20); saveS(); };
+    $('#suGo').addEventListener('click', async () => {
+      msg('Ouverture de la caméra…');
+      try { await loadJS('libs/jsQR.js'); stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment'}, audio: false}); }
+      catch(e) { msg('Impossible d\'ouvrir la caméra : autorise-la dans le navigateur (ou utilise un téléphone).'); return; }
+      const v = $('#suVid'), cv = $('#suCv'), cx = cv.getContext('2d', {willReadFrequently: true}); v.srcObject = stream; await v.play().catch(() => {});
+      $('#suCam').hidden = false; $('#suGo').hidden = true; msg(''); let n = 0;
+      const tick = () => { if (!stream) return; if (v.readyState >= 2) { const w = 480, h = Math.round(v.videoHeight / v.videoWidth * w) || 360; cv.width = w; cv.height = h; cx.drawImage(v, 0, 0, w, h);
+          const r = jsQR(cx.getImageData(0, 0, w, h).data, w, h, {inversionAttempts: 'dontInvert'});
+          if (r && r.data) { const d = cardDec(r.data); if (!d) { if (Date.now() - lastT > 2500) { msg('⚠️ Ce QR code n\'est pas une carte English Quest.'); lastT = Date.now(); } }
+            else if (d.k !== lastK || Date.now() - lastT > 4000) { lastK = d.k; lastT = Date.now(); add(d); n++; if (navigator.vibrate) navigator.vibrate(80); msg(`✅ ${d.a} ${d.p} ajouté (${n} carte${n > 1 ? 's' : ''} scannée${n > 1 ? 's' : ''})`); } } }
+        raf = requestAnimationFrame(tick); };
+      tick();
+    });
+    $('#suStop').addEventListener('click', () => { stop(); suivi(); });
+    addEventListener('hashchange', stop, {once: true});
+    $('#app').querySelectorAll('.sunote').forEach(i => i.addEventListener('change', () => { S[i.dataset.k].note = i.value.trim(); saveS(); }));
+    $('#app').querySelectorAll('.sudel').forEach(b => b.addEventListener('click', () => { if (confirm('Retirer cet élève du tableau ?')) { delete S[b.dataset.k]; saveS(); suivi(); } }));
+    const clr = $('#suClr'); if (clr) clr.addEventListener('click', () => { if (confirm('Effacer tout le tableau de suivi de cet appareil ?')) { S = {}; saveS(); suivi(); } });
+    const csv = $('#suCsv'); if (csv) csv.addEventListener('click', () => {
+      const q = v => '"' + String(v).replace(/"/g, '""') + '"', L = [['Pseudo', 'Code', 'Note', 'Niveau', 'XP', ...wids.flatMap(id => [wName(id) + ' : activités', wName(id) + ' : % fait', wName(id) + ' : % réussite']), 'Dernière activité', 'Scanné le'].map(q).join(';')];
+      rows.forEach(o => { const c = o.h[o.h.length - 1]; L.push([o.p, fmt(o.k), o.note || '', lvl(c.x).L, c.x, ...wids.flatMap(id => { const w = c.w.find(w => w.id === id); return w ? [w.n + '/' + w.N, pc(w), w.n ? w.r : ''] : ['', '', '']; }), c.t ? new Date(c.t).toLocaleDateString('fr-FR') : '', new Date(c.s).toLocaleDateString('fr-FR')].map(q).join(';')); });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + L.join('\r\n')], {type: 'text/csv'})); a.download = 'suivi-english-quest-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+    window.scrollTo(0, 0);
+  }
   /* ---------- Connexion : un code à 6 chiffres ---------- */
   const home = () => { if (location.hash === '#game') route(); else location.hash = '#game'; };
   function enter(c){ const P = DB.p[c]; P.last = Date.now(); save(); ss.set(KC, c); const t = THEMES.find(t => t[0] === P.theme); if (P.theme != null && t && themeOK(t, P)) setTheme(P.theme); else dispatchEvent(new Event('teb-theme')); hud(); home(); }
@@ -3186,10 +3286,12 @@ const GQ = (() => {
         <div class="gqid"><small>${rk[1]} ${rk[0]}</small><h1>${esc(P.pseudo)}</h1>
           <div class="gqxp"><b>Level ${l.L}</b><span class="gqbar"><i style="width:${l.cur / l.max * 100}%"></i></span><small>${l.L < MAXL ? `encore ${l.max - l.cur} XP avant le niveau ${l.L + 1}` : 'niveau maximum !'}</small></div></div>
         <div class="gqstats"><span><b>${P.xp}</b>XP</span><span><b>${energy(P)} / ${RULES.energie}</b>⚡ aujourd'hui</span><span><b>${nStars} ★</b>étoiles</span><span><b>${P.badges.length}</b>badges</span></div>
+        <button type="button" class="gqcardbtn" id="gqCardB">📊 Ma carte de progression</button>
       </section>
       ${unread.length ? `<section class="gqmail"><b>📩 ${unread.length > 1 ? 'Nouveaux messages' : 'Nouveau message'} de ton prof</b>${unread.map(m => `<p>« ${esc(m.m)} »${m.x ? ` <em>+${m.x} XP</em>` : ''}</p>`).join('')}</section>` : ''}
       <nav class="gqtabs">${TABS.map(t => `<a href="#game-${t[0]}" class="${t[0] === tab ? 'on' : ''}">${t[1]}</a>`).join('')}</nav>
       <div id="gqBody"></div></div>`;
+    $('#gqCardB').addEventListener('click', () => showCard(P));
     if (unread.length) { unread.forEach(m => m.seen = true); save(); }
     if (tab === 'quests' && !wid) return bubbles(P, $('#gqBody'));
     ({quests, levels, badges, themes, profile})[tab](P, $('#gqBody'), wid);
@@ -3210,7 +3312,7 @@ const GQ = (() => {
     const bm = (h, em, t, sub, c) => `<a class="gqtile" href="${h}" style="--c:${c}"><span class="ic">${em}</span><span><b>${t}</b><small>${sub}</small></span><span class="ar">›</span></a>`;
     el.innerHTML = `<p class="gqhow gqbubhow">Choisis une bulle pour jouer. ⚡ <b>${energy(P)} activité${energy(P) > 1 ? 's' : ''}</b> possible${energy(P) > 1 ? 's' : ''} aujourd'hui.</p>
       <div class="bubs gqbubs">${WS.map(bw).join('')}</div>
-      <h3 class="gqh gqmenuh">Mon espace joueur</h3><div class="gqtiles">${bm('#game-levels', '📈', 'Levels', `niveau ${lvl(P.xp).L} / ${MAXL}`, '#f2a93b', 0)}${bm('#game-badges', '🏅', 'Badges', `${P.badges.length} / ${BADGES.length}`, '#e0607f', 1)}${bm('#game-themes', '🎨', 'Thèmes', `${nTh} / ${THEMES.length} débloqués`, '#8a66d6', 2)}${bm('#game-profile', '👤', 'Profil', 'code, rapport au prof', '#4a86e0', 3)}</div>`;
+      <h3 class="gqh gqmenuh">Mon espace joueur</h3><div class="gqtiles">${bm('#game-levels', '📈', 'Levels', `niveau ${lvl(P.xp).L} / ${MAXL}`, '#f2a93b', 0)}${bm('#game-badges', '🏅', 'Badges', `${P.badges.length} / ${BADGES.length}`, '#e0607f', 1)}${bm('#game-themes', '🎨', 'Thèmes', `${nTh} / ${THEMES.length} débloqués`, '#8a66d6', 2)}${bm('#game-profile', '👤', 'Profil', 'code, carte de progression', '#4a86e0', 3)}</div>`;
   }
   function themes(P, el){
     const cur = document.documentElement.dataset.theme || '', g = (P.geo || []).length, N = P.geoN || EN_N;
@@ -3266,9 +3368,11 @@ const GQ = (() => {
     el.innerHTML = `<div class="gqcols"><section class="gqcard"><h2>Mon code joueur</h2><div class="gqbigcode sm">${P.code.split('').map(d => `<span>${d}</span>`).join('')}</div><p>Pseudo : <b>${esc(P.pseudo)}</b> · joueur depuis le ${new Date(P.created).toLocaleDateString('fr-FR')}</p>
         <div class="gqbtns"><button type="button" class="primary" id="gqOut">Se déconnecter</button><button type="button" id="gqDel" class="danger">Supprimer ma partie</button></div>
         <p class="soft">Ta partie est enregistrée <b>sur cet ordinateur</b>. Pense à te déconnecter à la fin.</p></section>
+      <section class="gqcard"><h2>📊 Ma carte de progression</h2><p>Ton prof peut te demander de la montrer en classe : il scanne le QR code avec son téléphone pour voir où tu en es.</p><button type="button" class="primary" id="gqCardP">Afficher ma carte</button></section>
       <section class="gqcard"><h2>💻 Changer d'ordinateur</h2><p>Sur un autre ordinateur, ton code à 6 chiffres ne suffit pas : copie ce <b>code de sauvegarde</b> (envoie-le-toi par mail, par exemple), puis colle-le dans « Je change d'ordinateur ».</p>
         <textarea class="gqcode" readonly rows="3">${encode(P)}</textarea><button type="button" id="gqCopy">Copier le code de sauvegarde</button></section></div>`;
     const copy = t => { t.hidden = false; t.select(); return (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() => document.execCommand('copy')); };
+    $('#gqCardP').addEventListener('click', () => showCard(P));
     $('#gqCopy').addEventListener('click', () => copy(el.querySelector('.gqcode')).then(() => toast('Code copié !')));
     $('#gqOut').addEventListener('click', () => { ss.del(KC); const t = THEMES.find(t => t[0] === (document.documentElement.dataset.theme || '')); if (t && !themeOK(t, null)) setTheme(''); else dispatchEvent(new Event('teb-theme')); hud(); home(); });
     $('#gqDel').addEventListener('click', () => { if (prompt(`Pour supprimer définitivement ta partie, tape ton code (${fmt(P.code)}) :`)?.replace(/\D/g, '') !== P.code) return; delete DB.p[P.code]; ss.del(KC); save(); hud(); home(); });
@@ -3572,6 +3676,7 @@ const GQ = (() => {
   addEventListener('teb-theme', () => { const P = me(), t = document.documentElement.dataset.theme || ''; if (P && P.theme !== t) { P.theme = t; save(); } });
   const mapLeft = () => { const P = me(); if (!P) return 0; dayReset(P); return Math.max(0, 2 - (P.daily.map || 0)); };
   return {show, award, me, themeOK, visit, mapLeft,
+    suivi, cardEnc, cardData,
     profOK: c => hash('teb-prof:' + String(c).trim()) === PROF, profOn: () => ss.get('teb-qprof') === '1',
     profSet: () => { ss.set('teb-qprof', '1'); store.set('teb-themes-all', '1'); dispatchEvent(new Event('teb-theme')); }};
 })();
@@ -3591,6 +3696,7 @@ function route(){
   if (h === 'game' || h.startsWith('game-')) { GQ.show(h); window.scrollTo(0, 0); return; }
   if (h === 'outils') { toolsView(); window.scrollTo(0, 0); return; }
   if (h === 'aide') { aideView(); window.scrollTo(0, 0); return; }
+  if (h === 'prof-suivi') { if (profMode()) GQ.suivi(); else profView(''); return; }
   if (h === 'prof' || h === 'prof-ouv' || h === 'prof-docs') { profView(h.slice(5) || ''); return; }
   if (h === 'nuage') { toolsView(); WC.show(); window.scrollTo(0, 0); return; }
   if (h === 'quiz' || h === 'games') { gamesView(); window.scrollTo(0, 0); return; }
