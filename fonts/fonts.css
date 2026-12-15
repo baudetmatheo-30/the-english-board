@@ -1,0 +1,6 @@
+/* Polices hébergées sur le site (licence SIL OFL) — pour les pages de documents */
+@font-face{font-family:'Atkinson Hyperlegible';src:url(atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible';src:url(atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(fraunces-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(fraunces-latin-800-normal.woff2) format('woff2');font-weight:700 800;font-display:swap}
+@font-face{font-family:'Patrick Hand';src:url(patrick-hand-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}

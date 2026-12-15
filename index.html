@@ -196,6 +196,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .lead{color:var(--soft);margin:.4em 0 1.6em;max-width:65ch}
 .seq{margin-top:30px}.seq h2{font-size:26px;margin-bottom:14px}
 .seance{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;padding:16px 18px;margin-bottom:12px;text-decoration:none}
+.ouvsq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.ouvsqc{font:600 14px Outfit,sans-serif;color:var(--soft);display:inline-flex;align-items:center;gap:8px}
 .seance.selock{opacity:.7;border-style:dashed;cursor:default}
 .seance:hover{transform:translateX(3px)}.seance small{color:var(--soft);display:block}
 .count{font-size:14px;color:var(--soft);white-space:nowrap}
@@ -1383,12 +1384,17 @@ const motAxe = c => c.motAxe || 'Axe';
 
 const topG = id => (B.groupes.find(g => g.id === id) || {}).dans || id;
 /* ---------- Ouvertures programmées (ouvertures.json, réglées depuis l'espace prof) ---------- */
-let OUV = {seances: {}, traces: {}, missions: {}, boss: {}};
-const ouvLoad = () => fetch('ouvertures.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).then(o => { OUV = Object.assign({seances: {}, traces: {}, missions: {}, boss: {}}, o); }).catch(() => {});
+let OUV = {sequences: {}, seances: {}, traces: {}, missions: {}, boss: {}};
+const ouvLoad = () => fetch('ouvertures.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).then(o => { OUV = Object.assign({sequences: {}, seances: {}, traces: {}, missions: {}, boss: {}}, o); }).catch(() => {});
 const isDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
 const ouvOK = v => v === 'ouvert' || v === true || (isDate(v) && new Date() >= new Date(v + 'T00:00:00'));
 const ouvTxt = v => ouvOK(v) ? 'ouverte' : isDate(v) ? 'ouverte le ' + new Date(v + 'T12:00:00').toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) : 'bloquée';
-const seOK = id => OUV.seances[id] === undefined || ouvOK(OUV.seances[id]);
+const sqOpen = k => !k || OUV.sequences[k] === undefined || ouvOK(OUV.sequences[k]);
+let SEQOF = null;
+const seqOf = id => { if (!SEQOF) { SEQOF = {}; B.classes.forEach(c => c.axes.forEach((ax, ai) => (ax.sequences || []).forEach((sq, qi) => (sq.seances || []).forEach(s => { SEQOF[s.id] = 'sq-' + slug(c.id) + '-' + (ai + 1) + '-' + (qi + 1); })))); } return SEQOF[id]; };
+const seOK = id => (OUV.seances[id] === undefined || ouvOK(OUV.seances[id])) && sqOpen(seqOf(id));
+const seVal = id => !sqOpen(seqOf(id)) ? OUV.sequences[seqOf(id)] : OUV.seances[id];
+const visSq = x => profMode() || sqOpen(x.sq);
 const profMode = () => { try { return sessionStorage.getItem('teb-qprof') === '1' || !!sessionStorage.getItem('teb-prof'); } catch(e) { return false; } };
 const isKahoot = r => r.type === 'lien' && /kahoot/i.test(r.url || '');
 const visRes = list => profMode() ? list : (list || []).filter(r => !isKahoot(r));
@@ -1494,7 +1500,7 @@ function axeView(c, i){
     : `<h1 class="pagehead" style="--c:${esc(c.couleur)}"><small>${esc(c.nom)} · ${esc(motAxe(c))} ${i + 1}</small>${esc(ax.titre)}</h1>`}
     ${seqs.length ? `<div class="seqs">${seqs.map((sq, qi) => `<a class="seqcard" href="#sq-${esc(slug(c.id))}-${i + 1}-${qi + 1}" style="--c:${esc(sq.couleur || c.couleur)}">
       <div class="pic">${sq.photo ? `<img src="${esc(sq.photo)}" alt="" style="object-position:${esc(sq.photoPos || 'center')}">` : ''}<b>${esc(sq.titre)}</b></div>
-      <div class="tx">${sq.sousTitre ? `<span>${esc(sq.sousTitre)}</span>` : ''}<span class="meta">${plural((sq.seances || []).length, 'séance')} ›</span></div></a>`).join('')}</div>`
+      <div class="tx">${sq.sousTitre ? `<span>${esc(sq.sousTitre)}</span>` : ''}<span class="meta">${sqOpen(`sq-${slug(c.id)}-${i + 1}-${qi + 1}`) ? '' : profMode() ? '🔒 cachée aux élèves · ' : '🔒 Bientôt · '}${plural((sq.seances || []).length, 'séance')} ›</span></div></a>`).join('')}</div>`
     : `<div class="wmintro"><div class="mini">${art(c)}</div><div><h3>Pas encore de séquence ici</h3>
         <p>Les séquences de cet axe apparaîtront ici. Revenez bientôt !</p></div></div>`}`;
   dropMissingPhotos($('#app'));
@@ -1502,11 +1508,16 @@ function axeView(c, i){
 
 function seqView(c, ai, qi, tab){
   renderNav(c.groupe);
-  const sq = c.axes[ai].sequences[qi], col = sq.couleur || c.couleur, base = `sq-${slug(c.id)}-${ai + 1}-${qi + 1}`;
+  const sq = c.axes[ai].sequences[qi], col = sq.couleur || c.couleur, base = `sq-${slug(c.id)}-${ai + 1}-${qi + 1}`, sqV = OUV.sequences[base];
+  if (!sqOpen(base) && !profMode()) { $('#app').innerHTML = `
+    <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a></div>
+    <h1 class="pagehead" style="--c:${esc(col)}"><small>${esc(c.nom)}</small>${esc(sq.titre)}</h1>
+    <section class="trace trlock" style="--c:${esc(col)}"><div class="trpage"><p>🔒 Cette séquence n'a pas encore commencé${isDate(sqV) ? ' : elle sera disponible <b>le ' + esc(ouvTxt(sqV).replace('ouverte le ', '')) + '</b>' : ''}. Tu la découvriras en classe.</p></div></section>
+    <p><a href="#c-${esc(slug(c.id))}">← Retour à la classe</a></p>`; return; }
   const voc = (B.vocab || []).find(v => v.sq === base), quizzes = (B.quiz || []).filter(q => q.sq === base);
   const kahoots = !profMode() ? [] : (sq.seances || []).flatMap(s => s.ressources.filter(r => r.type === 'lien' && /kahoot/i.test(r.url)).map(r => ({...r, seance: s.titre.split(':')[0].trim()})));
   $('#app').innerHTML = `
-    <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › ${esc(sq.titre)}</div>
+    <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#a-${esc(slug(c.id))}-${ai + 1}">${esc(motAxe(c))} ${ai + 1}</a> › ${esc(sq.titre)}</div>${!sqOpen(base) ? `<p class="trprof">👀 Tu es en mode prof : les élèves ne voient pas cette séquence (${esc(ouvTxt(sqV))}). <a href="#prof-ouv">Régler les ouvertures</a></p>` : ''}
     <section class="seqban" style="--c:${esc(col)}">${sq.photo ? `<img src="${esc(sq.photo)}" alt="" style="object-position:${esc(sq.photoPos || 'center')}">` : ''}<div class="scrim"></div>
       <div class="txt"><h1>${esc(sq.titre)}</h1>${sq.sousTitre ? `<p>${esc(sq.sousTitre)}</p>` : ''}${(sq.tags || []).length ? `<div class="sqtags">${sq.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div></section>
     ${sq.prof && profMode() ? `<div class="prof" style="--c:${esc(col)}"><button type="button" class="pbtn" id="profOpen">🔒 Espace prof</button>
@@ -1533,7 +1544,7 @@ function seqView(c, ai, qi, tab){
     }
     pane.innerHTML = `<section class="seq">
       ${(sq.seances || []).map(s => seOK(s.id) || profMode() ? `<a class="seance" href="#s-${esc(slug(s.id))}"><span><b>${esc(s.titre)}</b><small>${esc(s.objectif || '')}</small></span>
-        <span class="count">${!seOK(s.id) ? '🔒 cachée aux élèves · ' : ''}${visRes(s.ressources).length ? plural(visRes(s.ressources).length, 'ressource') : ''} ›</span></a>` : `<div class="seance selock"><span><b>${esc(s.titre.split(':')[0].trim())}</b><small>🔒 Pas encore ouverte${isDate(OUV.seances[s.id]) ? ' : disponible le ' + esc(ouvTxt(OUV.seances[s.id]).replace('ouverte le ', '')) : ''}.</small></span></div>`).join('') || '<p class="lead">Aucune séance pour l\'instant.</p>'}
+        <span class="count">${!seOK(s.id) ? '🔒 cachée aux élèves · ' : ''}${visRes(s.ressources).length ? plural(visRes(s.ressources).length, 'ressource') : ''} ›</span></a>` : `<div class="seance selock"><span><b>${esc(s.titre.split(':')[0].trim())}</b><small>🔒 Pas encore ouverte${isDate(seVal(s.id)) ? ' : disponible le ' + esc(ouvTxt(seVal(s.id)).replace('ouverte le ', '')) : ''}.</small></span></div>`).join('') || '<p class="lead">Aucune séance pour l\'instant.</p>'}
     </section>`;
   }
   $('#app').querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.st)));
@@ -1625,7 +1636,7 @@ function profView(goOuv){
   const seqs = [];
   B.classes.forEach(c => c.axes.forEach((ax, ai) => (ax.sequences || []).forEach((sq, qi) => seqs.push({c, ai, qi, sq}))));
   const QW = ((window.QUEST || {}).worlds || []), qBy = {}; QW.forEach(w => w.quests.forEach(q => { if (q.seance) qBy[q.seance] = {w, q}; }));
-  const rows = seqs.map(x => ({x, ss: x.sq.seances || [], w: QW.find(w => w.sq === 'sq-' + slug(x.c.id) + '-' + (x.ai + 1) + '-' + (x.qi + 1))})).filter(o => o.ss.length || (o.w && o.w.boss));
+  const rows = seqs.map(x => ({x, k: 'sq-' + slug(x.c.id) + '-' + (x.ai + 1) + '-' + (x.qi + 1), ss: x.sq.seances || [], w: QW.find(w => w.sq === 'sq-' + slug(x.c.id) + '-' + (x.ai + 1) + '-' + (x.qi + 1))})).filter(o => o.ss.length || (o.w && o.w.boss));
   const ctl = (kind, id, v) => { const mode = ouvOK(v) && !isDate(v) ? 'ouvert' : isDate(v) ? 'date' : 'bloqué';
     return `<span class="ouvc" data-kind="${kind}" data-id="${esc(id)}"><select aria-label="État">${[['bloqué', '🔒 Bloquée'], ['ouvert', '✅ Ouverte'], ['date', '📅 À partir du…']].map(([k, l]) => `<option value="${k}" ${k === mode ? 'selected' : ''}>${l}</option>`).join('')}</select><input type="date" value="${isDate(v) ? v : ''}" ${mode === 'date' ? '' : 'hidden'}><small>${isDate(v) ? (ouvOK(v) ? '✅ déjà ouverte' : '⏳ pas encore') : ''}</small></span>`; };
   const tok = () => localStorage.getItem('teb-forge-tok') || sessionStorage.getItem('teb-forge-tok') || '';
@@ -1635,7 +1646,7 @@ function profView(goOuv){
     <p class="lead">Tout ce qui te sert à toi : les jeux à lancer en classe, tes documents rangés par niveau, les Kahoot, le QR code et le calendrier d'ouverture des traces écrites et des missions.</p>
     <div class="tools">
       <a class="tool" href="#jeux"><span class="ti">${TI.games}</span><b>Jeux de classe</b><span>Route 66, Team Towers, Time Machine : révisions en fin d'heure.</span></a>
-      <a class="tool" href="#prof-ouv" id="pfGoOuv"><span class="ti">📅</span><b>Ouvertures</b><span>Bloquer ou programmer les séances entières, les traces écrites, les missions et les boss.</span></a>
+      <a class="tool" href="#prof-ouv" id="pfGoOuv"><span class="ti">📅</span><b>Ouvertures</b><span>Bloquer ou programmer les séquences, les séances entières, les traces écrites, les missions et les boss.</span></a>
       <button type="button" class="tool" data-qr><span class="ti">${TI.qr}</span><b>QR code du site</b><span>À afficher au tableau pour que les élèves arrivent sur le site.</span></button>
       <a class="tool" href="#prof-suivi"><span class="ti">📷</span><b>Suivi des élèves</b><span>Scanne les cartes de progression English Quest avec ton téléphone.</span></a>
       <a class="tool" href="#prof-docs" id="pfGoDocs"><span class="ti">📁</span><b>Mes documents</b><span>Tous niveaux, puis classe par classe : documents, corrigés, Kahoot.</span></a>
@@ -1649,7 +1660,7 @@ function profView(goOuv){
             ${k.map(({r, s}) => `<a class="tool" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="ti">${TI.games}</span><b>Kahoot : ${esc(r.titre.replace(/^Kahoot\s*:\s*/i, ''))} ↗</b><span>${esc(s.titre.split(':')[0].trim())}</span></a>`).join('')}</div>`; }).join('')}</details>`; }).join('')}
     </section>
     <section class="seq pfsec" id="pfOuv"><h2>📅 Ouvertures</h2><p class="lead">Choisis ce que les élèves peuvent voir. <b>Toi, en mode prof, tu vois toujours tout</b> (pratique pour projeter avant d'ouvrir).</p>
-      ${rows.map(o => `<h3>${esc(o.x.c.nom)} · ${esc(o.x.sq.titre)}</h3><table class="ouvt"><thead><tr><th>Séance</th><th>Cours entier</th><th>Trace écrite</th><th>Mission English Quest</th></tr></thead><tbody>
+      ${rows.map(o => `<h3 class="ouvsq">${esc(o.x.c.nom)} · ${esc(o.x.sq.titre)} <span class="ouvsqc">Séquence entière : ${ctl('sequences', o.k, OUV.sequences[o.k] === undefined ? 'ouvert' : OUV.sequences[o.k])}</span></h3><table class="ouvt"><thead><tr><th>Séance</th><th>Cours entier</th><th>Trace écrite</th><th>Mission English Quest</th></tr></thead><tbody>
         ${o.ss.map(s => `<tr><td><a href="#s-${esc(slug(s.id))}">${esc(s.titre)}</a></td><td>${ctl('seances', s.id, OUV.seances[s.id] === undefined ? 'ouvert' : OUV.seances[s.id])}</td><td>${s.trace ? ctl('traces', s.id, OUV.traces[s.id]) : '<span class="soft">–</span>'}</td><td>${qBy[s.id] ? ctl('missions', s.id, OUV.missions[s.id] !== undefined ? OUV.missions[s.id] : (qBy[s.id].w.ouvert != null && qBy[s.id].w.quests.indexOf(qBy[s.id].q) >= qBy[s.id].w.ouvert ? 'bloqué' : 'ouvert')) : '<span class="soft">–</span>'}</td></tr>`).join('')}
         ${o.w && o.w.boss ? `<tr class="boss"><td>👑 ${esc(o.w.boss.titre)}</td><td></td><td></td><td>${ctl('boss', o.w.id, OUV.boss[o.w.id] !== undefined ? OUV.boss[o.w.id] : (o.w.bossOuvert === false ? 'bloqué' : 'ouvert'))}</td></tr>` : ''}
         </tbody></table>`).join('')}
@@ -1667,7 +1678,7 @@ function profView(goOuv){
   $('#pfSave').addEventListener('click', async () => {
     const msg = $('#pfSMsg'), t = $('#pfTok').value.trim();
     if (!t) { msg.textContent = 'Colle d\'abord ta clé de la Forge.'; $('#pfTok').focus(); return; }
-    const o = {seances: Object.assign({}, OUV.seances), traces: Object.assign({}, OUV.traces), missions: Object.assign({}, OUV.missions), boss: Object.assign({}, OUV.boss)};
+    const o = {sequences: Object.assign({}, OUV.sequences), seances: Object.assign({}, OUV.seances), traces: Object.assign({}, OUV.traces), missions: Object.assign({}, OUV.missions), boss: Object.assign({}, OUV.boss)};
     for (const c of $('#app').querySelectorAll('.ouvc')) { const m = c.querySelector('select').value, d = c.querySelector('input').value;
       if (m === 'date' && !isDate(d)) { msg.textContent = 'Choisis une date pour chaque ligne « À partir du… ».'; return; }
       o[c.dataset.kind][c.dataset.id] = m === 'date' ? d : m; }
@@ -1734,7 +1745,7 @@ function aideView(){
   $('#app').querySelectorAll('.hlpnav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.nextElementSibling.scrollIntoView({behavior: 'smooth', block: 'start'}); }));
 }
 function seanceView(x){
-  const {c, ai, sq, s} = x, col = sq.couleur || c.couleur, trV = OUV.traces[s.id], trOpen = profMode() || ouvOK(trV), sV = OUV.seances[s.id];
+  const {c, ai, sq, s} = x, col = sq.couleur || c.couleur, trV = OUV.traces[s.id], trOpen = profMode() || ouvOK(trV), sV = seVal(s.id);
   renderNav(c.groupe);
   if (!seOK(s.id) && !profMode()) { $('#app').innerHTML = `
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › <a href="#sq-${esc(slug(c.id))}-${ai + 1}-${x.qi + 1}">${esc(sq.titre)}</a></div>
@@ -1823,7 +1834,7 @@ const VTABS = [['liste', 'Lexique'], ['flash', 'Flashcards'], ['match', 'Associe
 const VGAMES = {flash: 'Retourner les cartes pour mémoriser les mots.', match: 'Relier chaque mot anglais à sa traduction.', sort: 'Ranger les mots dans le bon thème.', gap: 'Retrouver le mot qui manque dans la phrase.'};
 function gamesView(){
   renderNav('games');
-  const Q = B.quiz || [], V = B.vocab || [];
+  const Q = (B.quiz || []).filter(visSq), V = (B.vocab || []).filter(visSq);
   $('#app').innerHTML = `
     <h1 class="pagehead" style="margin-top:32px">Games</h1>
     <p class="lead">Des quiz et des jeux pour réviser en classe ou en autonomie.</p>
@@ -1846,7 +1857,7 @@ function findWord(w){
 const exHTML = (w, mid) => { const f = findWord(w); return f ? esc(w.ex.slice(0, f.i)) + (mid ? mid(f.t) : `<mark>${esc(f.t)}</mark>`) + esc(w.ex.slice(f.i + f.t.length)) : esc(w.ex); };
 function vocabHome(){
   renderNav('vocab');
-  const V = B.vocab || [];
+  const V = (B.vocab || []).filter(visSq);
   const tiles = mix(V.flatMap(vWords).filter(w => w.en.length <= 12 && !w.en.includes('/'))).slice(0, 6);
   $('#app').innerHTML = `
     <section class="vlhero"><div class="tiles" aria-hidden="true">${tiles.map((w, i) => `<span class="tile" style="--r:${[-5, 4, -2, 6, -4, 3][i]}deg">${esc(w.en)}</span>`).join('')}</div>
@@ -3023,7 +3034,7 @@ const GQ = (() => {
         if (p) A.push(mk(q.id + '-write', 'write', () => [Object.assign({t: 'write'}, p)], 1));
         return {id: q.id, icon: q.icon, titre: q.titre, num: i + 1, acts: A, soon: q0.seance && !seOK(q0.seance) ? true : q0.seance && OUV.missions[q0.seance] !== undefined ? !ouvOK(OUV.missions[q0.seance]) : (w.ouvert != null && i >= w.ouvert)};
       });
-      const boss = w.boss ? {id: w.boss.id, icon: w.boss.icon, titre: w.boss.titre, boss: true, soon: OUV.boss[w.id] !== undefined ? !ouvOK(OUV.boss[w.id]) : w.bossOuvert === false, acts: [Object.assign(mk(w.boss.id, 'quest', () => w.boss.questions.slice(), w.boss.questions.length), {icon: '👑', label: 'Boss final', desc: `${w.boss.questions.length} questions · +100 XP de bonus`})]} : null;
+      const boss = w.boss ? {id: w.boss.id, icon: w.boss.icon, titre: w.boss.titre, boss: true, soon: !sqOpen(w.sq) ? true : OUV.boss[w.id] !== undefined ? !ouvOK(OUV.boss[w.id]) : w.bossOuvert === false, acts: [Object.assign(mk(w.boss.id, 'quest', () => w.boss.questions.slice(), w.boss.questions.length), {icon: '👑', label: 'Boss final', desc: `${w.boss.questions.length} questions · +100 XP de bonus`})]} : null;
       return Object.assign({}, w, {type: 'seq', units, boss});
     });
     const train = (window.QUEST_TRAIN || []).map(w => Object.assign({}, w, {type: 'train', units: w.units.map(u => Object.assign({}, u, {acts: trainActs(u)}))}));
@@ -3796,11 +3807,11 @@ function route(){
   if (h === 'jeux' || h.startsWith('jeux-')) { CG.show({B, $, esc, store, renderNav, toggleFull, SFX, GQ}, h); window.scrollTo(0, 0); return; }
   if (h === 'notes') { toolsView(); NT.show(); window.scrollTo(0, 0); return; }
   if (h === 'volume') { toolsView(); NZ.show(); window.scrollTo(0, 0); return; }
-  if (h.startsWith('v-')) { const r = h.slice(2), v = (B.vocab || []).find(v => r === v.id || r.startsWith(v.id + '-')); if (v) { vocabView(v, r.slice(v.id.length + 1)); window.scrollTo(0, 0); return; } }
+  if (h.startsWith('v-')) { const r = h.slice(2), v = (B.vocab || []).find(v => r === v.id || r.startsWith(v.id + '-')); if (v && !visSq(v)) { location.replace('#' + v.sq); return; } if (v) { vocabView(v, r.slice(v.id.length + 1)); window.scrollTo(0, 0); return; } }
   if (h === 'tous') { location.replace('#prof-docs'); return; }
   if (h.startsWith('sq-')) { const m = h.slice(3).match(/^(.*)-(\d+)-(\d+)(?:-(vocab|quiz))?$/); const c = m && B.classes.find(c => slug(c.id) === m[1]);
     if (c && c.axes[m[2] - 1] && (c.axes[m[2] - 1].sequences || [])[m[3] - 1]) { seqView(c, m[2] - 1, m[3] - 1, m[4]); window.scrollTo(0, 0); return; } }
-  if (h.startsWith('q-')) { const q = (B.quiz || []).find(q => slug(q.id) === h.slice(2)); if (q) { quizPlay(q); window.scrollTo(0, 0); return; } }
+  if (h.startsWith('q-')) { const q = (B.quiz || []).find(q => slug(q.id) === h.slice(2)); if (q && !visSq(q)) { location.replace('#' + q.sq); return; } if (q) { quizPlay(q); window.scrollTo(0, 0); return; } }
   if (h.startsWith('c-')) { const c = B.classes.find(c => slug(c.id) === h.slice(2)); if (c) { classView(c); ok = true; } }
   else if (h.startsWith('a-')) {
     const m = h.slice(2).match(/^(.*)-(\d+)$/);
