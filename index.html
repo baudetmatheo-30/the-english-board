@@ -1899,6 +1899,14 @@ function toolsView(){
   wireWR();
 }
 
+/* Phrases à remettre dans l'ordre : « the body and the face » = « the face and the body » */
+const DETS = new Set(['the', 'a', 'an', 'my', 'your', 'his', 'her', 'its', 'our', 'their', 'this', 'that', 'some']);
+const andSwaps = a => { const t = a.split(' '), out = [];
+  t.forEach((w, i) => { if (w.toLowerCase() !== 'and' || !i || i === t.length - 1) return;
+    const l0 = i >= 2 && DETS.has(t[i - 2].toLowerCase()) ? i - 2 : i - 1, r1 = DETS.has(t[i + 1].toLowerCase()) && i + 2 < t.length ? i + 2 : i + 1;
+    const L = t.slice(l0, i), R = t.slice(i + 1, r1 + 1).map(x => x.replace(/[.!?]$/, '')), end = (t[r1].match(/[.!?]$/) || [''])[0];
+    out.push([...t.slice(0, l0), ...R, 'and', ...L.slice(0, -1), L[L.length - 1] + end, ...t.slice(r1 + 1)].join(' ')); });
+  return out; };
 /* ---------- Games ---------- */
 const mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
 const VTABS = [['liste', 'Lexique'], ['flash', 'Flashcards'], ['match', 'Associer'], ['sort', 'Classer'], ['gap', 'Phrases à trous']];
@@ -3708,7 +3716,7 @@ const GQ = (() => {
         draw();
         $('#gqClr').addEventListener('click', () => { pick.length = 0; draw(); });
         $('#gqChk').addEventListener('click', () => {
-          const s = pick.map(x => x.t).join(' '), ok = norm(s) === norm(it.a);
+          const s = pick.map(x => x.t).join(' '), ok = [it.a, ...(it.alt || []), ...andSwaps(it.a)].some(a => norm(s) === norm(a));
           line.classList.add(ok ? 'ok' : 'ko'); document.querySelectorAll('.gqline button,.gqpool button,#gqClr,#gqChk').forEach(b => b.disabled = true);
           feedback(ok, it, ok ? null : s, it.a);
         });
