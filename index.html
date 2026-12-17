@@ -611,6 +611,8 @@ a.globe{text-decoration:none}
 .gqcardbtn{margin-top:10px;padding:9px 16px;border-radius:999px;border:0;background:#fff;color:#3a2430;font-weight:800;cursor:pointer;box-shadow:0 2px 8px #0002}
 .gqcardov{position:fixed;inset:0;z-index:9000;background:#1c2230cc;display:grid;place-items:center;padding:16px;overflow:auto}.gqcardov .box{position:relative;background:#fff;color:#1c2230;border-radius:22px;padding:22px 24px;width:min(440px,100%);text-align:center;box-shadow:0 20px 60px #0006}
 .gqcardov .x{position:absolute;top:10px;right:12px;border:0;background:#f2f2f5;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}.gqcardov small{color:#777;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.gqcardov #gqXQR{width:min(80vw,360px)}
+.gqxcam{width:min(100%,360px);margin:6px auto;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}.gqxcam video{width:100%;height:100%;object-fit:cover;display:block}.gqximp{margin:10px 0 6px;font-size:14.5px}.gqxsteps{padding-left:20px;font-size:14.5px;margin:6px 0 10px}#gqXScan{margin-bottom:4px}
 .gqcardov h2{margin:4px 0 2px;display:flex;gap:10px;justify-content:center;align-items:center}.gqcardov h2 span{font-size:34px}.gqcardov .meta{margin:0 0 12px;color:#555}
 .gqcardov .cw{display:grid;gap:10px;text-align:left;margin-bottom:12px}.gqcardov .cw small{text-transform:none;letter-spacing:0;font-weight:600}.gqcardov .gqbar{display:block;height:9px;border-radius:9px;background:#eee;overflow:hidden;margin:4px 0}.gqcardov .gqbar i{display:block;height:100%;background:linear-gradient(90deg,#f0a3b6,#a52f52)}
 .gqcardov .qr{width:min(260px,70vw);margin:0 auto}.gqcardov .qr svg{width:100%;height:auto;display:block}.gqcardov .hint{font-size:13px;color:#555;margin:10px 0 0}
@@ -1773,7 +1775,7 @@ function aideView(){
     <div class="crumbs"><a href="#accueil">Accueil</a> › Mode d'emploi</div>
     <h1 class="pagehead"><small>The English Board</small>Mode d'emploi</h1>
     <p class="lead">Tout ce qu'il faut savoir pour utiliser le site, en classe ou à la maison. Pas de compte, pas d'inscription : on ouvre et on utilise.</p>
-    <nav class="hlpnav"><a href="#aide-cours">📚 Les cours</a><a href="#aide-prof">🔒 Espace prof</a><a href="#aide-quest">🎮 English Quest</a><a href="#aide-monde">🌍 La carte du monde</a><a href="#aide-plus">✨ Les petits plus</a><a href="#aide-info">ℹ️ À savoir</a></nav>
+    <nav class="hlpnav"><a href="#aide-cours">📚 Les cours</a><a href="#aide-prof">🔒 Espace prof</a><a href="#aide-quest">🎮 English Quest</a><a href="#aide-appareil">📲 Changer d'appareil</a><a href="#aide-monde">🌍 La carte du monde</a><a href="#aide-plus">✨ Les petits plus</a><a href="#aide-info">ℹ️ À savoir</a></nav>
     <div class="hlps">
     <a id="aide-cours"></a>${step('📚', 'Retrouver ses cours', `<ol>
       <li>En haut, choisis <b>Collège</b> ou <b>Lycée</b>, puis <b>ta classe</b>.</li>
@@ -1791,7 +1793,13 @@ function aideView(){
       <li><b>L'énergie ⚡</b> : quelques activités par jour seulement. Mieux vaut un peu chaque jour que tout d'un coup ! Une activité déjà faite revient <b>en révision</b> quelques jours plus tard, pour bien mémoriser.</li></ul>
       <p class="tip warn">⚠️ <b>Ton code joueur est primordial : note-le tout de suite</b> dans ton agenda ou ton cahier. Sans lui, impossible de retrouver ta partie, et personne ne peut le retrouver à ta place.</p>
       <p class="tip">📊 <b>Ta carte de progression</b> : dans English Quest, clique sur <b>« 📊 Ma carte de progression »</b> (sous ton avatar). Elle affiche ce que tu as fait (par exemple <i>6 activités sur 10, soit 60 %</i>) et un <b>QR code</b>. Quand ton professeur te le demande en classe, montre-lui ton écran : il scanne le QR code avec son téléphone, et c'est tout.</p>
-      <p class="tip">💾 Ta partie est enregistrée <b>sur l'ordinateur ou le téléphone où tu joues</b>. Sur un ordinateur partagé, pense à te <b>déconnecter</b> à la fin. Pour changer d'appareil, utilise le <b>code de sauvegarde</b> (onglet Profil).</p>`)}
+      <p class="tip">💾 Ta partie est enregistrée <b>uniquement sur l'appareil où tu joues</b> (rien n'est envoyé sur Internet). Sur un ordinateur partagé, pense à te <b>déconnecter</b> à la fin.</p>`)}
+    <a id="aide-appareil"></a>${step('📲', 'Jouer sur un autre appareil (téléphone ↔ Chromebook)', `<p>Ta partie reste sur l'appareil où tu l'as commencée. Sur un autre appareil, <b>ton code à 6 chiffres ne suffit pas</b> : le site te dira « Ce code n'existe pas sur cet appareil ». Pas de panique, <b>tu ne perds rien</b> : il suffit de transférer ta partie, en 1 minute.</p>
+      <ol><li>Sur le <b>nouvel appareil</b> (par exemple ton Chromebook) : ouvre English Quest, clique sur <b>« 📲 Je change d'appareil »</b>, puis sur <b>📷 Scanner le QR de mon ancien appareil</b>. Autorise la caméra.</li>
+      <li>Sur l'<b>ancien appareil</b> (par exemple ton téléphone) : English Quest › onglet <b>Profil</b> › <b>« Afficher le QR de transfert »</b>.</li>
+      <li>Montre l'écran de l'ancien appareil à la caméra du nouveau. S'il y a plusieurs QR codes, ils <b>défilent tout seuls</b> : garde l'écran devant la caméra jusqu'à ce que ta partie s'ouvre.</li></ol>
+      <p class="tip warn">⚠️ Les deux appareils ne se synchronisent pas ensuite. Le plus simple : <b>choisis un appareil principal</b> pour jouer. Si tu changes, refais le transfert.</p>
+      <p class="tip">Pas de caméra ? Dans <b>Profil</b>, ouvre « Code de sauvegarde », copie le code, envoie-le-toi (mail, ENT), puis colle-le dans « Je change d'appareil ».</p>`)}
     <a id="aide-monde"></a>${step('🌍', 'La carte du monde', `<p>Pour devenir <b>expert de la géographie des pays anglophones, et plus encore</b> ! Clique sur le <b>globe 🌍</b> en haut à droite, puis sur un pays pour voir son <b>drapeau</b>, sa <b>capitale</b>, ses <b>langues</b>, sa <b>monnaie</b> et une photo.</p>
       <ul><li>Les pays <b style="color:#d6456d">en rose</b> ont l'anglais comme langue officielle.</li>
       <li>Pour les <b>États-Unis</b>, le <b>Royaume-Uni</b>, le <b>Canada</b>, l'<b>Australie</b> et l'<b>Irlande</b>, on peut explorer les États, les nations et les grandes villes.</li>
@@ -3312,7 +3320,7 @@ const GQ = (() => {
     const ov = document.createElement('div'); ov.className = 'gqcardov';
     ov.innerHTML = `<div class="box"><button type="button" class="x" aria-label="Fermer">✕</button><small>Ma carte de progression</small>
       <h2><span>${P.av}</span>${esc(P.pseudo)}</h2><p class="meta">Code ${fmt(P.code)} · <b>Level ${l.L}</b> · ${d.x} XP</p>
-      <div class="cw">${d.w.map(w => `<div><b>${esc(wName(w.id))}</b><span class="gqbar"><i style="width:${pc(w)}%"></i></span><p class="big"><b>${w.n} / ${w.N}</b> activités faites · <b>${pc(w)} %</b></p><small>${w.n ? `Réussite moyenne : <b>${w.r} %</b> · ` : ''}${w.b ? '👑 boss vaincu' : 'boss pas encore vaincu'}</small></div>`).join('') || '<p class="hint">Pas encore d\'activité.</p>'}</div>
+      <div class="cw">${d.w.map(w => `<div><b>${esc(wName(w.id))}</b><span class="gqbar"><i style="width:${pc(w)}%"></i></span><p class="big"><b>${w.n} / ${w.N}</b> activités faites · <b>${pc(w)} %</b></p><small>${w.n ? `Réussite moyenne : <b>${w.r} %</b> · ` : ''}${(W().find(x => x.id === w.id) || {}).boss ? (w.b ? '👑 boss vaincu' : 'boss pas encore vaincu') : ''}</small></div>`).join('') || '<p class="hint">Pas encore d\'activité.</p>'}</div>
       <div class="qr" id="gqQR"></div><p class="hint">Montre ce QR code à ton prof. Dernière activité : <b>${d.t ? new Date(d.t).toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) : 'aucune'}</b></p></div>`;
     document.body.appendChild(ov);
     const close = () => ov.remove(); ov.querySelector('.x').addEventListener('click', close); ov.addEventListener('click', e => { if (e.target === ov) close(); });
@@ -3383,7 +3391,7 @@ const GQ = (() => {
       ${msg ? `<p class="gqmsg">${esc(msg)}</p>` : ''}
       <div class="gqcols">
       <section class="gqcard"><h2>J'ai déjà mon code</h2><form id="gqIn"><label>Mon code à 6 chiffres<input name="c" class="gqcodein" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" required></label><button type="submit" class="primary">Jouer ▶</button></form>
-        <details class="gqimp"><summary>Je change d'ordinateur (code de sauvegarde)</summary><form id="gqImp"><textarea placeholder="Colle ici ton code de sauvegarde (onglet Profil sur l'autre ordinateur)" rows="3" spellcheck="false"></textarea><button type="submit">Récupérer ma partie</button></form></details></section>
+        <details class="gqimp"><summary>📲 Je change d'appareil (téléphone, Chromebook…)</summary><p class="gqximp">Ta partie est sur un autre appareil ? Sur l'ancien : <b>Profil › « Afficher le QR de transfert »</b>. Ici :</p><button type="button" class="primary" id="gqXScan">📷 Scanner le QR de mon ancien appareil</button><p class="soft gqximp">Pas de caméra ? Colle ton code de sauvegarde :</p><form id="gqImp"><textarea placeholder="Colle ici ton code de sauvegarde (onglet Profil sur l'autre ordinateur)" rows="3" spellcheck="false"></textarea><button type="submit">Récupérer ma partie</button></form></details></section>
       <section class="gqcard"><h2>Nouveau joueur</h2><form id="gqNew">
         <label>Ton pseudo<input name="ps" maxlength="16" minlength="2" required autocomplete="off" spellcheck="false" placeholder="ex. SkyRunner27"></label>
         <p class="gqwarn">⚠️ Un pseudo, <b>pas ton vrai nom</b>.</p>
@@ -3394,7 +3402,7 @@ const GQ = (() => {
     document.querySelectorAll('.gqavs button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.gqavs button').forEach(x => x.classList.toggle('on', x === b)); av = b.dataset.a; }));
     $('#gqIn').addEventListener('submit', e => {
       e.preventDefault(); const c = e.target.c.value.replace(/\D/g, '');
-      if (!DB.p[c]) return login(c.length === 6 ? 'Ce code n\'existe pas sur cet ordinateur. Vérifie les chiffres, ou utilise ton code de sauvegarde si tu as joué sur un autre ordinateur.' : 'Le code doit avoir 6 chiffres.');
+      if (!DB.p[c]) return login(c.length === 6 ? 'Ce code n\'existe pas sur cet appareil. Vérifie les chiffres. Si tu as joué sur un autre appareil (téléphone, ordinateur…), ouvre « 📲 Je change d\'appareil » juste en dessous.' : 'Le code doit avoir 6 chiffres.');
       enter(c);
     });
     $('#gqNew').addEventListener('submit', e => {
@@ -3407,12 +3415,9 @@ const GQ = (() => {
     $('#gqImp').addEventListener('submit', e => {
       e.preventDefault(); const P = decode(e.target.querySelector('textarea').value);
       if (!P) return login('Ce code de sauvegarde ne fonctionne pas : vérifie que tu l\'as copié en entier.');
-      let c = P.code, moved = false;
-      if (DB.p[c] && DB.p[c].pseudo !== P.pseudo) { c = newCode(); moved = true; }
-      else if (DB.p[c] && DB.p[c].xp > P.xp && !confirm(`Cette partie existe déjà ici avec plus d'XP (${DB.p[c].xp} XP contre ${P.xp}). Remplacer quand même ?`)) return;
-      P.code = c; DB.p[c] = P; save();
-      if (moved) showCode(c, 'Ta partie est récupérée, mais ton ancien code est déjà pris sur cet ordinateur. Ton nouveau code ici :'); else enter(c);
+      importP(P);
     });
+    $('#gqXScan').addEventListener('click', () => scanXfer(importP));
     setTimeout(() => { const i = $('.gqcodein'); if (i) i.focus(); }, 50);
   }
   function showCode(c, txt){
@@ -3436,6 +3441,65 @@ const GQ = (() => {
       const o = unb64(m[2]); if (!o.p || typeof o.x !== 'number') return null;
       return unpack(o);
     } catch(e) { return null; }
+  }
+  /* ---------- Changer d'appareil par QR codes (plusieurs QR qui défilent, rien ne passe par Internet) ---------- */
+  const XCH = 230;
+  const b2s = u => { let t = ''; for (let i = 0; i < u.length; i += 8192) t += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return t; };
+  async function xZip(t){ if (!window.CompressionStream) return ['0', t];
+    try { const b = await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return ['1', btoa(b2s(new Uint8Array(b)))]; } catch(e) { return ['0', t]; } }
+  async function xUnzip(z, t){ if (z !== '1') return t; if (!window.DecompressionStream) throw new Error('old');
+    const u = Uint8Array.from(atob(t), c => c.charCodeAt(0)); return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); }
+  async function showXfer(P){
+    const [z, data] = await xZip(encode(P)), id = Math.random().toString(36).slice(2, 6), n = Math.ceil(data.length / XCH);
+    const parts = [...Array(n).keys()].map(i => ['TEBX', id, i, n, z, data.slice(i * XCH, (i + 1) * XCH)].join('|'));
+    const ov = document.createElement('div'); ov.className = 'gqcardov';
+    ov.innerHTML = `<div class="box"><button type="button" class="x" aria-label="Fermer">✕</button><small>Changer d'appareil</small><h2><span>${P.av}</span>${esc(P.pseudo)}</h2>
+      <div class="qr" id="gqXQR"></div><p class="meta" id="gqXN">${n > 1 ? `QR code <b>1</b> / ${n}` : ''}</p>
+      <p class="hint">Sur ton <b>nouvel appareil</b> : English Quest › <b>« Je change d'appareil »</b> › <b>📷 Scanner</b>, puis montre cet écran à sa caméra${n > 1 ? '. <b>Les QR codes défilent tout seuls</b> : garde l\'écran devant la caméra jusqu\'à la fin' : ''}.</p></div>`;
+    document.body.appendChild(ov);
+    let tm = 0; const close = () => { clearInterval(tm); ov.remove(); };
+    ov.querySelector('.x').addEventListener('click', close); ov.addEventListener('click', e => { if (e.target === ov) close(); }); addEventListener('hashchange', close, {once: true});
+    try { await loadJS('libs/qrcode.js'); } catch(e) { ov.querySelector('#gqXQR').textContent = 'QR code indisponible (vérifie la connexion).'; return; }
+    const svg = parts.map(t => { const q = qrcode(0, 'L'); q.addData(t); q.make(); return q.createSvgTag({cellSize: 6, margin: 2, scalable: true}); });
+    let i = 0; const draw = () => { ov.querySelector('#gqXQR').innerHTML = svg[i]; if (n > 1) ov.querySelector('#gqXN').innerHTML = `QR code <b>${i + 1}</b> / ${n}`; i = (i + 1) % n; };
+    draw(); if (n > 1) tm = setInterval(draw, 1100);
+  }
+  function scanXfer(done){
+    const ov = document.createElement('div'); ov.className = 'gqcardov';
+    ov.innerHTML = `<div class="box"><button type="button" class="x" aria-label="Fermer">✕</button><small>Je change d'appareil</small><h2>📷 Scanne ta partie</h2>
+      <div class="gqxcam"><video playsinline muted></video></div><canvas hidden></canvas><p class="meta" id="gqXS">Ouverture de la caméra…</p>
+      <p class="hint">Sur ton <b>ancien appareil</b> : English Quest › <b>Profil</b> › <b>« Afficher le QR de transfert »</b>, puis montre l'écran à cette caméra.</p></div>`;
+    document.body.appendChild(ov);
+    let stream = null, raf = 0; const got = {}, msg = t => { ov.querySelector('#gqXS').innerHTML = t; };
+    const close = () => { cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; ov.remove(); };
+    ov.querySelector('.x').addEventListener('click', close); addEventListener('hashchange', close, {once: true});
+    (async () => {
+      try { await loadJS('libs/jsQR.js'); stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}}, audio: false}); }
+      catch(e) { msg('❌ Impossible d\'ouvrir la caméra : autorise-la dans le navigateur, ou utilise le code de sauvegarde.'); return; }
+      const v = ov.querySelector('video'), cv = ov.querySelector('canvas'), cx = cv.getContext('2d', {willReadFrequently: true}); v.srcObject = stream; await v.play().catch(() => {});
+      msg('Montre le QR code de ton ancien appareil à la caméra.'); let cur = '', busy = false;
+      const tick = () => { if (!stream) return;
+        if (v.readyState >= 2 && !busy) { const w = 640, h = Math.round(v.videoHeight / v.videoWidth * w) || 480; cv.width = w; cv.height = h; cx.drawImage(v, 0, 0, w, h);
+          const r = jsQR(cx.getImageData(0, 0, w, h).data, w, h, {inversionAttempts: 'attemptBoth'}), f = r && r.data ? r.data.split('|') : null;
+          if (f && f[0] === 'TEBX' && f.length === 6) {
+            if (f[1] !== cur) { cur = f[1]; for (const k in got) delete got[k]; }
+            if (!(f[2] in got)) { got[f[2]] = f[5]; if (navigator.vibrate) navigator.vibrate(40); }
+            const n = +f[3], k = Object.keys(got).length;
+            if (k < n) msg(`✅ ${k} / ${n} QR codes reçus… garde l'écran devant la caméra.`);
+            else { busy = true; msg('Récupération de ta partie…');
+              xUnzip(f[4], [...Array(n).keys()].map(i => got[i]).join('')).then(code => { const P = decode(code); if (!P) throw new Error('bad'); close(); done(P); })
+                .catch(e => { busy = false; for (const k in got) delete got[k]; cur = ''; msg(e.message === 'old' ? '❌ Ce navigateur est trop ancien : mets-le à jour, ou utilise le code de sauvegarde.' : '⚠️ Lecture ratée, on recommence : garde l\'écran devant la caméra.'); }); }
+          } else if (f) msg('⚠️ Ce QR code n\'est pas un QR de transfert English Quest.'); }
+        raf = requestAnimationFrame(tick); };
+      tick();
+    })();
+  }
+  function importP(P){
+    let c = P.code, moved = false;
+    if (DB.p[c] && DB.p[c].pseudo !== P.pseudo) { c = newCode(); moved = true; }
+    else if (DB.p[c] && DB.p[c].xp > P.xp && !confirm(`Cette partie existe déjà ici avec plus d'XP (${DB.p[c].xp} XP contre ${P.xp}). Remplacer quand même ?`)) return;
+    P.code = c; DB.p[c] = P; save();
+    if (moved) showCode(c, 'Ta partie est récupérée, mais ton ancien code est déjà pris sur cet appareil. Ton nouveau code ici :'); else enter(c);
   }
   /* rapport pour le prof (compressé quand le navigateur le permet) */
   async function zip(str){
@@ -3550,12 +3614,16 @@ const GQ = (() => {
   function profile(P, el){
     el.innerHTML = `<div class="gqcols"><section class="gqcard"><h2>Mon code joueur</h2><div class="gqbigcode sm">${P.code.split('').map(d => `<span>${d}</span>`).join('')}</div><p>Pseudo : <b>${esc(P.pseudo)}</b> · joueur depuis le ${new Date(P.created).toLocaleDateString('fr-FR')}</p>
         <div class="gqbtns"><button type="button" class="primary" id="gqOut">Se déconnecter</button><button type="button" id="gqDel" class="danger">Supprimer ma partie</button></div>
-        <p class="soft">Ta partie est enregistrée <b>sur cet ordinateur</b>. Pense à te déconnecter à la fin.</p></section>
+        <p class="soft">Ta partie est enregistrée <b>sur cet appareil</b>. Pense à te déconnecter à la fin.</p></section>
       <section class="gqcard"><h2>📊 Ma carte de progression</h2><p>Ton prof peut te demander de la montrer en classe : il scanne le QR code avec son téléphone pour voir où tu en es.</p><button type="button" class="primary" id="gqCardP">Afficher ma carte</button></section>
-      <section class="gqcard"><h2>💻 Changer d'ordinateur</h2><p>Sur un autre ordinateur, ton code à 6 chiffres ne suffit pas : copie ce <b>code de sauvegarde</b> (envoie-le-toi par mail, par exemple), puis colle-le dans « Je change d'ordinateur ».</p>
-        <textarea class="gqcode" readonly rows="3">${encode(P)}</textarea><button type="button" id="gqCopy">Copier le code de sauvegarde</button></section></div>`;
+      <section class="gqcard"><h2>📲 Changer d'appareil</h2><p>Tu veux jouer sur un autre appareil (téléphone ↔ Chromebook) ? Ton code à 6 chiffres ne suffit pas : il faut <b>transférer ta partie</b>.</p>
+        <ol class="gqxsteps"><li>Sur le <b>nouvel appareil</b> : English Quest › <b>« 📲 Je change d'appareil »</b> › <b>📷 Scanner</b>.</li><li>Ici : clique sur le bouton ci-dessous et montre ton écran à sa caméra.</li></ol>
+        <button type="button" class="primary" id="gqXShow">Afficher le QR de transfert</button>
+        <details class="gqimp"><summary>Pas de caméra ? Code de sauvegarde</summary><p class="soft">Copie ce code, envoie-le-toi (mail, ENT…), puis colle-le dans « Je change d'appareil » sur l'autre appareil.</p>
+        <textarea class="gqcode" readonly rows="3">${encode(P)}</textarea><button type="button" id="gqCopy">Copier le code de sauvegarde</button></details></section></div>`;
     const copy = t => { t.hidden = false; t.select(); return (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() => document.execCommand('copy')); };
     $('#gqCardP').addEventListener('click', () => showCard(P));
+    $('#gqXShow').addEventListener('click', () => showXfer(P));
     $('#gqCopy').addEventListener('click', () => copy(el.querySelector('.gqcode')).then(() => toast('Code copié !')));
     $('#gqOut').addEventListener('click', () => { ss.del(KC); const t = THEMES.find(t => t[0] === (document.documentElement.dataset.theme || '')); if (t && !themeOK(t, null)) setTheme(''); else dispatchEvent(new Event('teb-theme')); hud(); home(); });
     $('#gqDel').addEventListener('click', () => { if (prompt(`Pour supprimer définitivement ta partie, tape ton code (${fmt(P.code)}) :`)?.replace(/\D/g, '') !== P.code) return; delete DB.p[P.code]; ss.del(KC); save(); hud(); home(); });
