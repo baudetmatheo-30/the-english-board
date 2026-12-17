@@ -1392,7 +1392,7 @@ const RT_CSS = `
 .rtlist button[data-c]{border-left:6px solid var(--c)}
 .rtgc{position:relative;width:min(1200px,96vw);height:calc(100vh - 110px);min-height:460px;border-radius:26px;overflow:hidden;border:1px solid #e6dfd0;box-shadow:0 24px 50px -24px rgba(29,53,87,.35);background:#cfe6f2}
 .rtgm{position:absolute;inset:0;width:100%;height:100%}.rtgm path{fill:#efe9dc;stroke:#fff;stroke-width:.4;vector-effect:non-scaling-stroke}.rtgm .sph{fill:#cfe6f2;stroke:none}.rtgm .tg.on{fill:#e63946;stroke:#7a1020;stroke-width:1.5}
-.rtgm .zn{fill:rgba(255,209,102,.25);stroke:#e09f00;stroke-width:3;stroke-dasharray:10 7;vector-effect:non-scaling-stroke}
+.rtgm .mk{fill:none;stroke:#e63946;stroke-width:4;vector-effect:non-scaling-stroke}.rtgm .zn{fill:rgba(255,209,102,.25);stroke:#e09f00;stroke-width:3;stroke-dasharray:10 7;vector-effect:non-scaling-stroke}
 .rtgp{position:absolute;left:18px;top:18px;width:min(430px,calc(100% - 36px));max-height:calc(100% - 128px);overflow:auto;background:rgba(255,253,248,.93);border:1px solid #e6dfd0;border-radius:20px;padding:18px 20px;color:#1d3557;box-shadow:0 14px 30px -18px rgba(29,53,87,.5)}
 .rtgp .kick{color:#1d6f8f;font:800 13px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase}.rtgp h2{font:800 clamp(24px,2.6vw,36px)/1.15 Fraunces,serif;margin:6px 0 4px}.rtgp .help{margin:0 0 10px;font-size:17px}
 .rtgq{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px;counter-reset:g}.rtgq li{display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center;counter-increment:g}.rtgq b{width:100%;font:800 14px Outfit,sans-serif;color:#1d6f8f}.rtgq b::before{content:counter(g) '. ';color:#e09f00}.rtgq span{background:#eef6f9;border:1px solid #cfe1ea;border-radius:999px;padding:3px 9px;font:600 13.5px Outfit,sans-serif}
@@ -1413,9 +1413,20 @@ const RT_TWIST = ['She sells seashells by the seashore.', 'Red lorry, yellow lor
 const RT_WYR = [['be invisible', 'be able to fly'], ['live in London', 'live in New York'], ['speak every language', 'play every instrument'], ['have a cat', 'have a dog'], ['eat pizza every day', 'never eat pizza again'], ['travel to the past', 'travel to the future'], ['be a famous singer', 'be a famous actor'], ['live by the sea', 'live in the mountains'], ['have no phone for a week', 'have no TV for a month'], ['meet your favourite singer', 'meet your favourite sportsperson'], ['be very rich', 'be very famous'], ['read minds', 'see the future'], ['visit Australia', 'visit Canada'], ['always be too hot', 'always be too cold'], ['have homework every day', 'have a test every week'], ['be a teacher', 'be a student forever']];
 const RT_WORDS = [['brave', 'courageux', 'She was brave and helped the little boy.'], ['to share', 'partager', 'I share my sandwich with my friend.'], ['awesome', 'génial', 'This film is awesome!'], ['to wonder', 'se demander', 'I wonder what the weather will be like tomorrow.'], ['proud', 'fier', 'My parents are proud of me.'], ['a challenge', 'un défi', 'Learning English is a fun challenge.'], ['to look forward to', 'avoir hâte de', 'I look forward to the holidays.'], ['actually', 'en fait', 'Actually, I prefer tea.']];
 const RT_PLUS = {wyr: ['🤔', 'Would you rather…?'], word: ['💬', 'Word of the day'], fact: ['🌍', 'Did you know?'], twist: ['👅', 'Tongue twister'], guess: ['🕵️', 'Guess the country']};
-const RT_AUTO = ['wyr', 'wyr', 'word', 'fact', 'twist', 'guess', 'fact'];
 /* Guess the country : [code, nom, continent, capitale] */
 const RT_GUESS = [['GB', 'the United Kingdom', 'Europe', 'London'], ['IE', 'Ireland', 'Europe', 'Dublin'], ['US', 'the USA', 'North America', 'Washington, D.C.'], ['CA', 'Canada', 'North America', 'Ottawa'], ['AU', 'Australia', 'Oceania', 'Canberra'], ['NZ', 'New Zealand', 'Oceania', 'Wellington'], ['IN', 'India', 'Asia', 'New Delhi'], ['ZA', 'South Africa', 'Africa', 'Pretoria'], ['JM', 'Jamaica', 'North America (the Caribbean)', 'Kingston'], ['NG', 'Nigeria', 'Africa', 'Abuja'], ['KE', 'Kenya', 'Africa', 'Nairobi'], ['GH', 'Ghana', 'Africa', 'Accra'], ['FR', 'France', 'Europe', 'Paris'], ['ES', 'Spain', 'Europe', 'Madrid'], ['IT', 'Italy', 'Europe', 'Rome'], ['DE', 'Germany', 'Europe', 'Berlin'], ['PT', 'Portugal', 'Europe', 'Lisbon'], ['GR', 'Greece', 'Europe', 'Athens'], ['SE', 'Sweden', 'Europe', 'Stockholm'], ['NO', 'Norway', 'Europe', 'Oslo'], ['BR', 'Brazil', 'South America', 'Brasília'], ['AR', 'Argentina', 'South America', 'Buenos Aires'], ['PE', 'Peru', 'South America', 'Lima'], ['MX', 'Mexico', 'North America', 'Mexico City'], ['JP', 'Japan', 'Asia', 'Tokyo'], ['CN', 'China', 'Asia', 'Beijing'], ['TH', 'Thailand', 'Asia', 'Bangkok'], ['RU', 'Russia', 'Europe and Asia', 'Moscow'], ['EG', 'Egypt', 'Africa', 'Cairo'], ['MA', 'Morocco', 'Africa', 'Rabat']];
+const RT_CW = 'BW CM GA GM GH KE LS MW MU MZ NA NG RW SC SL ZA SZ TG UG TZ ZM BD BN IN MY MV PK SG LK AG BS BB BZ CA DM GD GY JM KN LC VC TT CY MT GB AU FJ KI NR NZ PG WS SB TO TV VU'.split(' ');
+const RT_GP = {all: ['🌍 Tous les pays', 'le monde entier'], cw: ['👑 Commonwealth', 'les pays membres'], known: ['⭐ Les plus connus', '30 pays, plus facile']};
+/* liste des pays selon le réglage : tous, Commonwealth ou les plus connus (la carte doit être chargée pour les deux premiers) */
+function rtGuessPool(){
+  if (RTO.gp === 'known' || !window.WMAP) return RTO.gp === 'cw' ? RT_GUESS.filter(x => RT_CW.includes(x[0])) : RT_GUESS;
+  const M = window.WMAP, nm = {}; RT_GUESS.forEach(x => nm[x[0]] = x[1]);
+  return M.C.filter(c => M.I['c-' + c.i] && (RTO.gp !== 'cw' || RT_CW.includes(c.i))).map(c => { const I = M.I['c-' + c.i];
+    let ct = (I.ct || []).map(x => x.replace('Insular ', '')).filter(x => x !== 'Eurasia'); ct = [...new Set(ct)];
+    let n = nm[c.i] || I.n.replace(/^The /, 'the '); if (/^(Seychelles|Philippines|Netherlands|Maldives|Comoros|Marshall Islands|Solomon Islands|United Arab Emirates|Central African Republic|Dominican Republic|Czech Republic|Republic of|Democratic Republic|Vatican|United States)/.test(n)) n = 'the ' + n;
+    return [c.i, n, ct.join(' and ') || '—', (I.cap || [])[0] || '—']; });
+}
+const rtWM = cb => { if (window.WMAP) return cb(); const sc = document.createElement('script'); sc.src = 'world/world.js?v=6'; sc.onload = cb; document.head.appendChild(sc); };
 const RT_GQS = [['🌍', 'Where is it?', ['Is it in Europe?', 'Is it in Africa?', 'Is it in Asia?', 'Is it in America?', 'Is it in Oceania?', 'Is it in the north / the south?', 'Is it near France?']],
   ['🏝️', 'What is it like?', ['Is it an island?', 'Is it near the sea?', 'Is it a big country?', 'Is it bigger than France?', 'Is it hot there?', 'Are there mountains / deserts?']],
   ['🗣️', 'People and culture', ['Do people speak English there?', 'Do they speak Spanish / French?', 'Is it in the Commonwealth?', 'Do they drive on the left?', 'Is it famous for its food / sport?']],
@@ -1423,8 +1434,8 @@ const RT_GQS = [['🌍', 'Where is it?', ['Is it in Europe?', 'Is it in Africa?'
   ['🎯', 'Your guess', ['Does its name start with…?', 'Is it…?']]];
 const KRT = 'teb-rt', KRJ = 'teb-rituels';
 let RTO = null, RTS = null;
-const rtOpt = () => { if (!RTO) { RTO = {cls: '', sq: '', mode: 'one', ses: [], src: [], n: 3, ch: 'hide', plus: 'auto', date: true, dur: 5}; try { Object.assign(RTO, JSON.parse(store.get(KRT) || '{}')); } catch(e) {} } return RTO; };
-const rtSave = () => store.set(KRT, JSON.stringify({ch: RTO.ch, cls: RTO.cls, sq: RTO.sq, mode: RTO.mode, ses: RTO.ses, src: RTO.src, n: RTO.n, plus: RTO.plus, date: RTO.date, dur: RTO.dur}));
+const rtOpt = () => { if (!RTO) { RTO = {cls: '', sq: '', mode: 'one', ses: [], src: [], n: 3, ch: 'hide', gp: 'all', plus: 'wyr', date: true, dur: 5}; try { Object.assign(RTO, JSON.parse(store.get(KRT) || '{}')); } catch(e) {} if (RTO.plus === 'auto') RTO.plus = 'wyr'; } return RTO; };
+const rtSave = () => store.set(KRT, JSON.stringify({gp: RTO.gp, ch: RTO.ch, cls: RTO.cls, sq: RTO.sq, mode: RTO.mode, ses: RTO.ses, src: RTO.src, n: RTO.n, plus: RTO.plus, date: RTO.date, dur: RTO.dur}));
 const rtJ = () => { try { return JSON.parse(store.get(KRJ) || '[]'); } catch(e) { return []; } };
 const rtSrcOK = (s, cls) => !cls || !s.cl || s.cl === cls;
 function rtWords(cls){
@@ -1437,11 +1448,11 @@ function rtPlusItem(type, cls){
   if (type === 'word') return pick(rtWords(cls));
   if (type === 'fact') return pick(RT_FACTS);
   if (type === 'twist') return pick(RT_TWIST);
-  if (type === 'guess') return pick(RT_GUESS);
+  if (type === 'guess') return pick(rtGuessPool());
   if (type === 'wyr') return pick(RT_WYR);
   return null;
 }
-const rtPlusType = () => RTO.plus === 'auto' ? RT_AUTO[new Date().getDay()] : RTO.plus;
+const rtPlusType = () => RTO.plus === 'auto' || !RTO.plus ? 'wyr' : RTO.plus;
 const rtAnsTxt = q => q.k === 'mcq' ? q.c[q.a] : q.k === 'tf' ? (q.a ? 'True' : 'False') : q.ans || '';
 function rtDraw(all, n, keep){ const pl = pool(all), out = (keep || []).slice(); let guard = 0; while (out.length < n && guard++ < 60) { const q = take(pl, Math.random() < .5 ? 1 : 2); if (!q) break; if (!out.some(x => x.q === q.q)) out.push(q); } return out; }
 /* séquences et séances du site, pour le warm-up */
@@ -1475,6 +1486,7 @@ function rtSetup(){
   else RTO.src = RTO.src.filter(id => G.some(s => s.id === id));
   const all = rtPools(), key = RTO.ses.join(',') + '|' + RTO.src.join(',') + '|' + RTO.n;
   if (!RTS || RTS.key !== key) RTS = {key, qs: rtDraw(all, RTO.n)};
+  if (rtPlusType() === 'guess' && RTO.gp !== 'known' && !window.WMAP) rtWM(() => { if (RTS && RTS.plusT === 'guess') { RTS.plus = rtPlusItem('guess'); if (location.hash === '#jeux-rituel') { const y = scrollY; rtSetup(); scrollTo(0, y); } } });
   if (!RTS.plus || RTS.plusT !== rtPlusType()) { RTS.plusT = rtPlusType(); RTS.plus = rtPlusItem(RTS.plusT, RTO.cls); }
   const plusTxt = () => { const t = RTS.plusT, x = RTS.plus; if (!x) return '<span class="soft">Pas de petit plus.</span>';
     return `<span><b>${RT_PLUS[t][0]} ${RT_PLUS[t][1]}</b> · ${t === 'word' ? `${esc(x[0])} = ${esc(x[1])}` : t === 'fact' ? `${x[0]} ${esc(x[1])}` : t === 'twist' ? esc(x) : t === 'guess' ? `pays secret : <img src="world/flags/${x[0].toLowerCase()}.svg" alt="" style="height:1em;vertical-align:-2px;border-radius:2px"> <b>${esc(x[1])}</b> <small class="soft">(${esc(x[2])} · ${esc(x[3])})</small>` : `${esc(x[0])} or ${esc(x[1])}?`}</span>`; };
@@ -1502,7 +1514,8 @@ function rtSetup(){
       <p class="sub" style="margin:-4px 0 10px">${RTO.ch === 'show' ? 'Les choix s\'affichent directement à l\'écran.' : 'Les choix restent cachés : un bouton « 💡 Show the choices » permet de les montrer en cas de blocage.'}</p>
       <div class="rtqs" id="rtQs">${!nSel ? '<p class="soft">Choisis d\'abord une séance à l\'étape 3.</p>' : RTS.qs.map((q, i) => `<div class="rtq" style="--k:${KIND[q.k][1]}"><span class="k">${esc(KIND[q.k][0])}</span><span class="t">${esc(q.q)}${q.k === 'mcq' ? ` <small class="soft">(${q.c.map(esc).join(' / ')})</small>` : ''}${q.k === 'order' ? ` <small class="soft">(${q.words.map(esc).join(' / ')})</small>` : ''}</span><span class="bt"><button type="button" data-sw="${i}" title="Une autre question">🔄</button><button type="button" data-rm="${i}" title="Retirer">✕</button></span><span class="a">✅ ${esc(rtAnsTxt(q))}</span></div>`).join('') || '<p class="soft">Pas de question disponible.</p>'}</div></section>
     <section class="cgstep"><h2><span class="cgnum">5</span>Le petit plus</h2>
-      ${seg('plus', [['auto', 'Selon le jour', RT_PLUS[RT_AUTO[new Date().getDay()]][1]], ['wyr', '🤔 Would you rather'], ['word', '💬 Word of the day'], ['fact', '🌍 Did you know?'], ['twist', '👅 Tongue twister'], ['guess', '🕵️ Guess the country'], ['none', 'Aucun']])}
+      ${seg('plus', [['wyr', '🤔 Would you rather'], ['word', '💬 Word of the day'], ['fact', '🌍 Did you know?'], ['twist', '👅 Tongue twister'], ['guess', '🕵️ Guess the country'], ['none', 'Aucun']])}
+      ${RTS.plusT === 'guess' ? `<div class="rtrow" style="margin-top:10px"><span>Pays possibles</span>${seg('gp', Object.entries(RT_GP).map(([k, v]) => [k, v[0], v[1]]))}</div>` : ''}
       <div class="rtplus">${plusTxt()}${RTS.plus ? '<button type="button" id="rtPl">🔄 Un autre</button>' : ''}</div></section>
     <section class="cgstep"><h2><span class="cgnum">6</span>C'est parti</h2>
       <div class="rtrow"><label><input type="checkbox" id="rtDate" ${RTO.date ? 'checked' : ''}> 📅 Date et météo au début</label><span>Durée visée</span>${seg('dur', [[3, '3 min'], [5, '5 min'], [8, '8 min']])}</div>
@@ -1514,7 +1527,7 @@ function rtSetup(){
     RTO.ses = RTO.mode === 'one' ? [id] : RTO.ses.includes(id) ? RTO.ses.filter(x => x !== id) : [...RTO.ses, id]; rtSave(); redraw(); }));
   if ($('#rtAllSe')) $('#rtAllSe').addEventListener('click', () => { RTO.ses = X.ses.filter(s => rtSeQs(s.id).length).map(s => s.id); rtSave(); redraw(); });
   $('#app').querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.s; RTO.src = RTO.src.includes(id) ? RTO.src.filter(x => x !== id) : [...RTO.src, id]; rtSave(); redraw(); }));
-  $('#app').querySelectorAll('[data-rt] button').forEach(b => b.addEventListener('click', () => { const k = b.closest('[data-rt]').dataset.rt; RTO[k] = ['plus', 'mode', 'ch'].includes(k) ? b.dataset.v : +b.dataset.v; if (k === 'plus') RTS.plus = null; rtSave(); redraw(); }));
+  $('#app').querySelectorAll('[data-rt] button').forEach(b => b.addEventListener('click', () => { const k = b.closest('[data-rt]').dataset.rt; RTO[k] = ['plus', 'mode', 'ch', 'gp'].includes(k) ? b.dataset.v : +b.dataset.v; if (k === 'plus' || k === 'gp') RTS.plus = null; rtSave(); redraw(); }));
   $('#rtRe').addEventListener('click', () => { RTS.qs = rtDraw(all, RTO.n); redraw(); });
   $('#app').querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.sw, others = all.filter(q => !RTS.qs.some(x => x.q === q.q)); if (others.length) RTS.qs[i] = rtDraw(others, 1)[0] || RTS.qs[i]; redraw(); }));
   $('#app').querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { RTS.qs.splice(+b.dataset.rm, 1); redraw(); }));
@@ -1553,7 +1566,8 @@ function rtGuess(box, x, wire){
     anim(fit(cx, cy, w * 1.5)); hint(`🌍 It's in <b>${esc(cont)}</b>.`); $('#rtGz').remove(); });
   $('#rtGf').addEventListener('click', () => { hint(`<img src="${fl}" alt="flag" class="rtgfl">`); $('#rtGf').remove(); });
   $('#rtGk').addEventListener('click', () => { hint(`🏛️ The capital city is <b>${esc(cap)}</b>.`); $('#rtGk').remove(); });
-  $('#rtGr').addEventListener('click', () => { if (tgt) { tgt.classList.add('on'); const z = svg.querySelector('.zn'); if (z) z.remove(); const b = tgt.getBBox(); anim(fit(b.x + b.width / 2, b.y + b.height / 2, Math.max(b.width, b.height * 2.25) * 2.2 + 30)); }
+  $('#rtGr').addEventListener('click', () => { if (tgt) { tgt.classList.add('on'); const z = svg.querySelector('.zn'); if (z) z.remove(); const b = tgt.getBBox();
+      if (b.width < 8 && b.height < 8) { const m = document.createElementNS(NS, 'circle'); m.setAttribute('class', 'mk'); m.setAttribute('cx', b.x + b.width / 2); m.setAttribute('cy', b.y + b.height / 2); m.setAttribute('r', 5); svg.appendChild(m); } anim(fit(b.x + b.width / 2, b.y + b.height / 2, Math.max(300, Math.max(b.width, b.height * 2.25) * 2.2 + 30))); }
     $('#rtGh').innerHTML = `<div class="rtgrv"><img src="${fl}" alt="" class="rtgfl"><span>It's <b>${esc(name)}</b>!<small>${nq ? `Found in ${nq} question${nq > 1 ? 's' : ''}` : ''}</small></span></div>`;
     ['rtGz', 'rtGf', 'rtGk', 'rtGr'].forEach(i => { if ($('#' + i)) $('#' + i).remove(); }); $('.rtgb .lb').remove(); if (SFX) SFX('gong'); });
   return wire();
