@@ -1357,6 +1357,199 @@ function tmUndo(){
   $('#tmov').hidden = true; $('#tmmach').classList.remove('warp'); tmBar();
 }
 
+/* ================= Rituel de début de cours ================= */
+const RT_CSS = `
+.rthero{background:radial-gradient(600px 300px at 90% -20%,#ffb703 0,transparent 60%),radial-gradient(500px 300px at 0 120%,#e0607f 0,transparent 60%),linear-gradient(135deg,#1d3557,#14213d)}
+.rtlist{display:flex;flex-wrap:wrap;gap:8px}.rtlist button{min-height:0;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:15px;text-align:left;display:grid;gap:1px}
+.rtlist button small{font-weight:600;color:var(--soft);font-size:12.5px}.rtlist button.on{border-color:#2a9d8f;background:color-mix(in srgb,#2a9d8f 12%,var(--paper));box-shadow:0 6px 16px -10px #2a9d8f}
+.rtcat{margin:12px 0 6px;font:800 13px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.rtqs{display:grid;gap:8px;margin:10px 0}.rtq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rtq .k{font:800 11px/1 Outfit,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--k);padding:5px 8px;border-radius:8px}
+.rtq .t{font-weight:700}.rtq .a{grid-column:2;color:#15803d;font-size:14px}.rtq .bt{display:flex;gap:6px;grid-row:span 2}.rtq .bt button{min-height:34px;padding:2px 10px;font-size:14px}
+.rtplus{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cg [data-rt]{display:flex!important;flex-wrap:wrap;gap:6px;grid-template-columns:none}.cg [data-rt] button{flex:0 0 auto;min-width:64px}
+.rtrow{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}.rtgo{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.gx.rt{background:radial-gradient(900px 500px at 85% -10%,#2a9d8f55,transparent 60%),radial-gradient(800px 500px at 0 110%,#e0607f44,transparent 60%),linear-gradient(160deg,#14213d,#1d3557)}
+.rtclock{display:flex;align-items:center;gap:10px;font:800 16px/1 system-ui,sans-serif}.rtclock .bar{width:min(22vw,220px);height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.rtclock .bar i{display:block;height:100%;width:0;background:#52d68a;transition:width .5s}
+.rtclock.over .bar i{background:#ffb703}.rtdots{display:flex;gap:6px}.rtdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}.rtdots i.on{background:#ffb703}.rtdots i.ok{background:#52d68a}
+.rtbody{position:relative;min-height:0;display:grid;place-items:center;padding:2vh 3vw;overflow:auto}
+.rtbig{width:min(1080px,100%);background:var(--cream);border-radius:28px;padding:clamp(20px,3vw,40px);box-shadow:0 40px 90px -20px rgba(0,0,0,.6);text-align:center;animation:gxpop .28s cubic-bezier(.2,1.4,.4,1)}
+.rtbig .em{font-size:clamp(44px,6vw,72px);line-height:1}.rtbig h2{font-size:clamp(30px,4vw,54px);margin:10px 0}.rtbig .kick{font:800 14px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#2a9d8f}
+.rtbig .rev{font:800 clamp(28px,3.6vw,48px)/1.15 Fraunces,Georgia,serif;color:#1d3557;margin:12px 0}.rtbig .help{color:#555;font-size:clamp(16px,1.6vw,21px)}
+.rtw{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0}.rtw button{min-height:0;padding:10px 16px;border-radius:16px;font-size:clamp(16px,1.6vw,22px);border:2px solid #d7d2c3;background:#fff;color:#1b1f2a}
+.rtw button.on{border-color:#2a9d8f;background:#e3f5f2}.rtw button span{font-size:1.4em}
+.rtsay{font:800 clamp(24px,3vw,40px)/1.2 Fraunces,Georgia,serif;color:#e63946;min-height:1.2em;margin:8px 0}
+.rtbig .gxbtns{justify-content:center;margin-top:18px}.rtqw{width:100%;display:grid;place-items:center}.rtqw .gxov{position:static;background:none;backdrop-filter:none;padding:0;inset:auto}
+.rtcal{width:74px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px -8px rgba(0,0,0,.35);background:#fff;display:grid}.rtcal b{background:#e63946;color:#fff;font:800 14px/1.6 Outfit,sans-serif;text-transform:uppercase;letter-spacing:.08em}.rtcal span{font:800 34px/1.5 Fraunces,Georgia,serif;color:#1d3557}
+.rtnext{margin-top:12px}.rtj{display:grid;gap:14px;text-align:left;max-width:640px;margin:10px auto 0}.rtj .rtw{justify-content:flex-start;margin:4px 0}.rtj textarea{width:100%;font:inherit;border-radius:12px;border:2px solid #d7d2c3;padding:8px 10px}
+.rtjt td,.rtjt th{white-space:nowrap}.rtjt td.nt{white-space:normal;min-width:180px}`;
+document.head.insertAdjacentHTML('beforeend', '<style>' + RT_CSS + '</style>');
+const RT_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const RT_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const RT_ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth', 'twenty-first', 'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth', 'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth', 'thirtieth', 'thirty-first'];
+const rtSfx = n => n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th';
+const RT_WEATHER = [['☀️', 'sunny'], ['⛅', 'cloudy'], ['🌧️', 'rainy'], ['💨', 'windy'], ['❄️', 'snowy'], ['🌫️', 'foggy'], ['⛈️', 'stormy'], ['🥶', 'cold'], ['🥵', 'hot']];
+const RT_FACTS = [['🇬🇧', 'The UK is made of four nations: England, Scotland, Wales and Northern Ireland.'], ['🇺🇸', 'The USA has 50 states. Alaska is the biggest one.'], ['🇨🇦', 'Canada has two official languages: English and French.'], ['🇦🇺', 'There are more kangaroos than people in Australia!'], ['🇮🇪', 'Ireland is called "the Emerald Isle" because it is very green.'], ['🇳🇿', 'In New Zealand, there are about five sheep for every person.'], ['🏴', 'The national animal of Scotland is the unicorn.'], ['🏴', 'Wales has more castles per square mile than any other country in Europe.'], ['🇮🇳', 'India has more English speakers than the UK.'], ['🇯🇲', 'Usain Bolt, the fastest man in the world, comes from Jamaica.'], ['🇿🇦', 'South Africa has 12 official languages, and English is one of them.'], ['🇺🇸', 'The Statue of Liberty was a gift from France to the USA in 1886.'], ['🇬🇧', 'Big Ben is not the name of the tower: it is the name of the bell!'], ['🇨🇦', 'Canada has the longest coastline in the world.'], ['🇦🇺', 'The Great Barrier Reef in Australia can be seen from space.'], ['🇸🇬', 'Singapore is a country, an island and a city at the same time.'], ['🇺🇸', 'Hollywood is a district of Los Angeles, California.'], ['🇬🇧', 'London has the oldest underground railway in the world: the Tube (1863).'], ['🇮🇪', 'Halloween comes from an old Irish festival called Samhain.'], ['🇳🇬', 'Nigeria is the African country with the most English speakers.']];
+const RT_TWIST = ['She sells seashells by the seashore.', 'Red lorry, yellow lorry.', 'Peter Piper picked a peck of pickled peppers.', 'How much wood would a woodchuck chuck if a woodchuck could chuck wood?', 'I scream, you scream, we all scream for ice cream!', 'Three free throws.', 'Fred fed Ted bread, and Ted fed Fred bread.', 'A big black bug bit a big black bear.', 'Six slippery snails slid slowly seaward.', 'Fresh French fried fish.', 'Which witch is which?', 'Thirty-three thirsty, thundering thoroughbreds.', 'Unique New York, unique New York.', 'Betty bought a bit of butter.'];
+const RT_WYR = [['be invisible', 'be able to fly'], ['live in London', 'live in New York'], ['speak every language', 'play every instrument'], ['have a cat', 'have a dog'], ['eat pizza every day', 'never eat pizza again'], ['travel to the past', 'travel to the future'], ['be a famous singer', 'be a famous actor'], ['live by the sea', 'live in the mountains'], ['have no phone for a week', 'have no TV for a month'], ['meet your favourite singer', 'meet your favourite sportsperson'], ['be very rich', 'be very famous'], ['read minds', 'see the future'], ['visit Australia', 'visit Canada'], ['always be too hot', 'always be too cold'], ['have homework every day', 'have a test every week'], ['be a teacher', 'be a student forever']];
+const RT_WORDS = [['brave', 'courageux', 'She was brave and helped the little boy.'], ['to share', 'partager', 'I share my sandwich with my friend.'], ['awesome', 'génial', 'This film is awesome!'], ['to wonder', 'se demander', 'I wonder what the weather will be like tomorrow.'], ['proud', 'fier', 'My parents are proud of me.'], ['a challenge', 'un défi', 'Learning English is a fun challenge.'], ['to look forward to', 'avoir hâte de', 'I look forward to the holidays.'], ['actually', 'en fait', 'Actually, I prefer tea.']];
+const RT_PLUS = {wyr: ['🤔', 'Would you rather…?'], word: ['💬', 'Word of the day'], fact: ['🌍', 'Did you know?'], twist: ['👅', 'Tongue twister']};
+const RT_AUTO = ['wyr', 'wyr', 'word', 'fact', 'twist', 'word', 'fact'];
+const KRT = 'teb-rt', KRJ = 'teb-rituels';
+let RTO = null, RTS = null;
+const rtOpt = () => { if (!RTO) { RTO = {cls: '', src: [], n: 3, plus: 'auto', date: true, dur: 5}; try { Object.assign(RTO, JSON.parse(store.get(KRT) || '{}')); } catch(e) {} } return RTO; };
+const rtSave = () => store.set(KRT, JSON.stringify({cls: RTO.cls, src: RTO.src, n: RTO.n, plus: RTO.plus, date: RTO.date, dur: RTO.dur}));
+const rtJ = () => { try { return JSON.parse(store.get(KRJ) || '[]'); } catch(e) { return []; } };
+const rtSrcOK = (s, cls) => !cls || !s.cl || s.cl === cls;
+function rtWords(cls){
+  const out = [];
+  (B.vocab || []).filter(v => !cls || v.classe === cls).forEach(v => v.themes.forEach(t => t.mots.forEach(m => { if (m[0] && m[1]) out.push([m[0], m[1], m[2] || '']); })));
+  PACKS.filter(P => !cls || P.classe === cls).forEach(P => (P.vocab || []).forEach(m => { if (m[0] && m[1]) out.push([m[0], m[1], m[2] || '']); }));
+  return out.length ? out : RT_WORDS;
+}
+function rtPlusItem(type, cls){
+  if (type === 'word') return pick(rtWords(cls));
+  if (type === 'fact') return pick(RT_FACTS);
+  if (type === 'twist') return pick(RT_TWIST);
+  if (type === 'wyr') return pick(RT_WYR);
+  return null;
+}
+const rtPlusType = () => RTO.plus === 'auto' ? RT_AUTO[new Date().getDay()] : RTO.plus;
+const rtAnsTxt = q => q.k === 'mcq' ? q.c[q.a] : q.k === 'tf' ? (q.a ? 'True' : 'False') : q.ans || '';
+function rtPools(){ const S = sources().filter(s => RTO.src.includes(s.id)); const all = S.flatMap(s => { try { return s.get(); } catch(e) { return []; } }).filter(q => q.k !== 'speak'); return all; }
+function rtDraw(all, n, keep){ const pl = pool(all), out = (keep || []).slice(); let guard = 0; while (out.length < n && guard++ < 60) { const q = take(pl, Math.random() < .5 ? 1 : 2); if (!q) break; if (!out.some(x => x.q === q.q)) out.push(q); } return out; }
+function rtSetup(){
+  rtOpt(); renderNav('jeux');
+  const S = sources(), clsL = [...new Set(S.map(s => s.cl).filter(Boolean))], J = rtJ();
+  if (RTO.cls && !clsL.includes(RTO.cls)) RTO.cls = '';
+  const vis = S.filter(s => rtSrcOK(s, RTO.cls) && s.n && !s.cats.includes('oral'));
+  RTO.src = RTO.src.filter(id => vis.some(s => s.id === id));
+  const all = rtPools();
+  if (!RTS || RTS.key !== RTO.src.join(',') + '|' + RTO.n) RTS = {key: RTO.src.join(',') + '|' + RTO.n, qs: rtDraw(all, RTO.n)};
+  if (!RTS.plus || RTS.plusT !== rtPlusType()) { RTS.plusT = rtPlusType(); RTS.plus = rtPlusItem(RTS.plusT, RTO.cls); }
+  const plusTxt = () => { const t = RTS.plusT, x = RTS.plus; if (!x) return '<span class="soft">Pas de petit plus.</span>';
+    return `<span><b>${RT_PLUS[t][0]} ${RT_PLUS[t][1]}</b> · ${t === 'word' ? `${esc(x[0])} = ${esc(x[1])}` : t === 'fact' ? `${x[0]} ${esc(x[1])}` : t === 'twist' ? esc(x) : `${esc(x[0])} or ${esc(x[1])}?`}</span>`; };
+  const seg = (k, list) => `<div class="cgseg" data-rt="${k}">${list.map(([v, a, b]) => `<button type="button" data-v="${v}" class="${String(RTO[k]) === String(v) ? 'on' : ''}"><span>${a}</span>${b ? `<small>${b}</small>` : ''}</button>`).join('')}</div>`;
+  $('#app').innerHTML = `<div class="cg">
+    <div class="cghero rthero"><div class="deco" aria-hidden="true"><span>🔔</span><span>☀️</span><span>💬</span></div>
+      <h1>Rituel de début de cours</h1><p>5 minutes pour lancer le cours : toujours le même cadre (date et météo, réactivation, petit plus), un contenu qui change. À projeter.</p>
+      <div class="cgsteps"><a class="cgsteps" href="#jeux-rituel-journal" style="text-decoration:none"><button type="button"><i>📓</i>Journal des rituels (${J.length})</button></a></div></div>
+    <section class="cgstep"><h2><span class="cgnum">1</span>La classe</h2>
+      <div class="rtlist" id="rtCls"><button type="button" data-c="" class="${RTO.cls ? '' : 'on'}">Toutes</button>${clsL.map(c => `<button type="button" data-c="${esc(c)}" class="${RTO.cls === c ? 'on' : ''}">${esc(c)}</button>`).join('')}</div></section>
+    <section class="cgstep"><h2><span class="cgnum">2</span>Le sujet à réactiver</h2><p class="sub">Choisis un ou plusieurs sujets : les questions seront tirées dedans.</p>
+      ${CATS.filter(c => vis.some(s => s.cats[0] === c.id)).map(c => `<div class="rtcat">${c.e} ${esc(c.t)}</div><div class="rtlist">${vis.filter(s => s.cats[0] === c.id).map(s => `<button type="button" data-s="${esc(s.id)}" class="${RTO.src.includes(s.id) ? 'on' : ''}">${s.e} ${esc(s.pack ? s.pack.titre + ' · ' + s.l : s.l)}<small>${esc(s.sub || '')}${s.cl ? ' · ' + esc(s.cl) : ''} · ${s.n} questions</small></button>`).join('')}</div>`).join('')}</section>
+    <section class="cgstep"><h2><span class="cgnum">3</span>Les questions</h2><p class="sub">Elles ne s'affichent que pour toi ici. Change celles qui ne te plaisent pas avant de lancer.</p>
+      <div class="rtrow"><span>Nombre de questions</span>${seg('n', [[2, '2'], [3, '3'], [5, '5']])}<button type="button" id="rtRe">🔀 Tirer d'autres questions</button></div>
+      <div class="rtqs" id="rtQs">${!RTO.src.length ? '<p class="soft">Choisis d\'abord un sujet à l\'étape 2.</p>' : RTS.qs.map((q, i) => `<div class="rtq" style="--k:${KIND[q.k][1]}"><span class="k">${esc(KIND[q.k][0])}</span><span class="t">${esc(q.q)}${q.k === 'mcq' ? ` <small class="soft">(${q.c.map(esc).join(' / ')})</small>` : ''}${q.k === 'order' ? ` <small class="soft">(${q.words.map(esc).join(' / ')})</small>` : ''}</span><span class="bt"><button type="button" data-sw="${i}" title="Une autre question">🔄</button><button type="button" data-rm="${i}" title="Retirer">✕</button></span><span class="a">✅ ${esc(rtAnsTxt(q))}</span></div>`).join('') || '<p class="soft">Pas de question disponible pour ce sujet.</p>'}</div></section>
+    <section class="cgstep"><h2><span class="cgnum">4</span>Le petit plus</h2>
+      ${seg('plus', [['auto', 'Selon le jour', RT_PLUS[RT_AUTO[new Date().getDay()]][1]], ['wyr', '🤔 Would you rather'], ['word', '💬 Word of the day'], ['fact', '🌍 Did you know?'], ['twist', '👅 Tongue twister'], ['none', 'Aucun']])}
+      <div class="rtplus">${plusTxt()}${RTS.plus ? '<button type="button" id="rtPl">🔄 Un autre</button>' : ''}</div></section>
+    <section class="cgstep"><h2><span class="cgnum">5</span>C'est parti</h2>
+      <div class="rtrow"><label><input type="checkbox" id="rtDate" ${RTO.date ? 'checked' : ''}> 📅 Date et météo au début</label><span>Durée visée</span>${seg('dur', [[3, '3 min'], [5, '5 min'], [8, '8 min']])}</div>
+      <div class="rtgo"><button type="button" class="cgplay" id="rtGo" ${RTO.src.length || RTO.date || RTS.plus ? '' : 'disabled'}>▶ Lancer le rituel</button><span class="soft">Astuce : passe en plein écran avec le bouton ⛶ en haut du rituel.</span></div></section></div>`;
+  $('#app').querySelectorAll('#rtCls [data-c]').forEach(b => b.addEventListener('click', () => { RTO.cls = b.dataset.c; RTS = null; rtSave(); rtSetup(); }));
+  $('#app').querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.s; RTO.src = RTO.src.includes(id) ? RTO.src.filter(x => x !== id) : [...RTO.src, id]; rtSave(); const y = scrollY; rtSetup(); scrollTo(0, y); }));
+  $('#app').querySelectorAll('[data-rt] button').forEach(b => b.addEventListener('click', () => { const k = b.closest('[data-rt]').dataset.rt; RTO[k] = k === 'plus' ? b.dataset.v : +b.dataset.v; if (k === 'plus') RTS.plus = null; rtSave(); const y = scrollY; rtSetup(); scrollTo(0, y); }));
+  $('#rtRe').addEventListener('click', () => { RTS.qs = rtDraw(all, RTO.n); const y = scrollY; rtSetup(); scrollTo(0, y); });
+  $('#app').querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.sw, others = all.filter(q => !RTS.qs.some(x => x.q === q.q)); if (others.length) RTS.qs[i] = rtDraw(others, 1)[0] || RTS.qs[i]; const y = scrollY; rtSetup(); scrollTo(0, y); }));
+  $('#app').querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { RTS.qs.splice(+b.dataset.rm, 1); const y = scrollY; rtSetup(); scrollTo(0, y); }));
+  if ($('#rtPl')) $('#rtPl').addEventListener('click', () => { RTS.plus = rtPlusItem(RTS.plusT, RTO.cls); const y = scrollY; rtSetup(); scrollTo(0, y); });
+  $('#rtDate').addEventListener('change', e => { RTO.date = e.target.checked; rtSave(); });
+  $('#rtGo').addEventListener('click', () => rtRun());
+  window.scrollTo(0, 0);
+}
+let rtTick = 0;
+function rtRun(){
+  const steps = [...(RTO.date ? ['date'] : []), ...RTS.qs.map((q, i) => 'q' + i), ...(RTS.plus ? ['plus'] : []), 'end'];
+  const R = {t0: Date.now(), i: 0, right: 0, asked: 0, wx: []}, target = RTO.dur * 60;
+  renderNav('jeux');
+  $('#app').innerHTML = `<section class="gx rt" id="gx"><div class="gxtop"><span style="font-size:24px">🔔</span><span class="ttl">Warm-up</span><div class="rtdots" id="rtDots"></div><span class="sp"></span>
+    <div class="rtclock" id="rtClk"><span id="rtT">0:00</span><span class="bar"><i id="rtBar"></i></span><span style="opacity:.7">${RTO.dur}:00</span></div>
+    <button type="button" id="rtFull">⛶ Plein écran</button><button type="button" id="rtQuit" title="Retour">✕</button></div><div class="rtbody" id="rtB"></div></section>`;
+  const fmtT = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  clearInterval(rtTick); rtTick = setInterval(() => { const el = $('#rtT'); if (!el) { clearInterval(rtTick); return; } const s = Math.round((Date.now() - R.t0) / 1000); el.textContent = fmtT(s); $('#rtBar').style.width = Math.min(100, s / target * 100) + '%'; $('#rtClk').classList.toggle('over', s > target); }, 500);
+  $('#rtFull').addEventListener('click', () => toggleFull($('#gx')));
+  $('#rtQuit').addEventListener('click', () => { clearInterval(rtTick); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); rtSetup(); });
+  const next = () => { R.i++; show(); };
+  const nextBtn = (label = 'Next ➡') => `<div class="gxbtns"><button type="button" class="go" data-p id="rtN">${label}</button></div>`;
+  const wire = () => { const b = $('#rtN'); if (b) b.addEventListener('click', next); };
+  function show(){
+    const st = steps[R.i], box = $('#rtB'); if (!box) return;
+    $('#rtDots').innerHTML = steps.map((s, k) => `<i class="${k < R.i ? 'ok' : k === R.i ? 'on' : ''}"></i>`).join('');
+    if (st === 'date') {
+      const d = new Date(), n = d.getDate(), small = /^(6|5)e/.test(RTO.cls);
+      box.innerHTML = `<div class="rtbig"><div class="rtcal"><b>${RT_MONTHS[d.getMonth()].slice(0, 3)}</b><span>?</span></div><h2>What's the date today?</h2>
+        <div class="rev" id="rtDt" hidden>It's ${RT_DAYS[d.getDay()]} ${n}<sup>${rtSfx(n)}</sup> ${RT_MONTHS[d.getMonth()]}.</div><p class="help" id="rtDh" hidden>🗣️ We say: <i>“${RT_DAYS[d.getDay()]} the ${RT_ORD[n]} of ${RT_MONTHS[d.getMonth()]}”</i></p>
+        ${small ? `<p class="help">Today is … · <b>${RT_DAYS.slice(1).concat(RT_DAYS[0]).join(' · ')}</b></p>` : ''}
+        <div class="gxbtns" style="justify-content:center"><button type="button" id="rtDs">👀 Show the date</button></div>
+        <h2 style="margin-top:22px">What's the weather like?</h2><div class="rtw">${RT_WEATHER.map(([e, w], k) => `<button type="button" data-w="${k}"><span>${e}</span> ${w}</button>`).join('')}</div><div class="rtsay" id="rtSay"></div>${nextBtn()}</div>`;
+      $('#rtDs').addEventListener('click', () => { box.querySelector('.rtcal span').textContent = n; $('#rtDt').hidden = false; $('#rtDh').hidden = false; $('#rtDs').remove(); });
+      box.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => { b.classList.toggle('on'); const W = [...box.querySelectorAll('[data-w].on')].map(x => RT_WEATHER[+x.dataset.w][1]);
+        $('#rtSay').textContent = W.length ? 'It\'s ' + (W.length > 1 ? W.slice(0, -1).join(', ') + ' and ' + W[W.length - 1] : W[0]) + '.' : ''; R.wx = W; }));
+      return wire();
+    }
+    if (st[0] === 'q' && st !== 'end') {
+      const qi = +st.slice(1); box.innerHTML = `<div class="rtqw"><div class="kick" style="color:#ffd166;font:800 14px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px">🔁 Remember last lesson? · ${qi + 1} / ${RTS.qs.length}</div><div class="gxov" id="rtOv"></div></div>`;
+      const all = rtPools();
+      const ask = q => askCard($('#rtOv'), {q, onJudge: ok => { R.asked++; if (ok) R.right++; const bb = $('#gxBtns'); if (bb) { bb.insertAdjacentHTML('beforeend', '<button type="button" class="go" data-p id="rtN">Next ➡</button>'); wire(); } },
+        onSkip: () => { const o = all.filter(x => !RTS.qs.some(y => y.q === x.q)); const nq = rtDraw(o, 1)[0]; if (nq) { RTS.qs[qi] = nq; ask(nq); } else next(); }});
+      return ask(RTS.qs[qi]);
+    }
+    if (st === 'plus') {
+      const t = RTS.plusT, x = RTS.plus, [em, ttl] = RT_PLUS[t];
+      box.innerHTML = `<div class="rtbig"><div class="kick">${ttl}</div><div class="em">${t === 'fact' ? x[0] : em}</div>
+        ${t === 'word' ? `<h2>${esc(x[0])}</h2>${x[2] ? `<p class="help">“${esc(x[2])}”</p>` : ''}<div class="rev" id="rtRv" hidden>= ${esc(x[1])}</div><p class="help">Can you use it in a sentence?</p>` : ''}
+        ${t === 'fact' ? `<h2 style="font-size:clamp(26px,3.2vw,44px);line-height:1.2">${esc(x[1])}</h2><p class="help">Did you know that? What else do you know about this country?</p>` : ''}
+        ${t === 'twist' ? `<h2 style="font-size:clamp(28px,3.6vw,50px);line-height:1.2">${esc(x)}</h2><p class="help">Say it three times, faster and faster!</p>` : ''}
+        ${t === 'wyr' ? `<h2 style="font-size:clamp(28px,3.4vw,48px);line-height:1.2">Would you rather <span style="color:#2a9d8f">${esc(x[0])}</span> or <span style="color:#e63946">${esc(x[1])}</span>?</h2><p class="help">🗣️ <i>I'd rather … because …</i></p>` : ''}
+        <div class="gxbtns" style="justify-content:center">${t === 'word' ? '<button type="button" id="rtRvB">👀 Show the meaning</button>' : ''}<button type="button" class="go" data-p id="rtN">Next ➡</button></div></div>`;
+      if ($('#rtRvB')) $('#rtRvB').addEventListener('click', () => { $('#rtRv').hidden = false; $('#rtRvB').remove(); });
+      return wire();
+    }
+    /* fin : message aux élèves + journal (pour le prof) */
+    const dur = Math.round((Date.now() - R.t0) / 1000); clearInterval(rtTick);
+    box.innerHTML = `<div class="rtbig"><div class="em">🚀</div><h2>Well done! Let's start the lesson.</h2>${R.asked ? `<p class="help">${R.right} / ${R.asked} good answers · ${fmtT(dur)}</p>` : `<p class="help">${fmtT(dur)}</p>`}
+      <details class="rtj"><summary style="cursor:pointer;font-weight:800">📓 Noter ce rituel dans mon journal</summary>
+        <div><b>Participation</b><div class="rtw" id="rtP">${[1, 2, 3, 4, 5].map(k => `<button type="button" data-v="${k}">${'⭐'.repeat(k)}</button>`).join('')}</div></div>
+        <div><b>Climat au début</b><div class="rtw" id="rtC">${[['😴', 'endormie'], ['🙂', 'calme'], ['😬', 'agitée']].map(([e, c]) => `<button type="button" data-v="${c}">${e} ${c}</button>`).join('')}</div></div>
+        <div><b>Remarque</b> <small class="soft">(sans nom d'élève)</small><textarea id="rtNt" rows="2"></textarea></div>
+        <div class="gxbtns"><button type="button" class="go" id="rtJs">💾 Enregistrer</button><span id="rtJm"></span></div></details>
+      <div class="gxbtns" style="justify-content:center"><button type="button" id="rtAgain">🔁 Retour aux réglages</button></div></div>`;
+    const one = id => { box.querySelectorAll('#' + id + ' button').forEach(b => b.addEventListener('click', () => { box.querySelectorAll('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); })); };
+    one('rtP'); one('rtC');
+    $('#rtJs').addEventListener('click', () => { const g = id => (box.querySelector('#' + id + ' button.on') || {}).dataset;
+      const J = rtJ(); J.push({d: R.t0, cls: RTO.cls || 'toutes', suj: sources().filter(s => RTO.src.includes(s.id)).map(s => s.pack ? s.pack.titre + ' · ' + s.l : s.l).join(' + '), nq: R.asked, ok: R.right, dur, plus: RTS.plus ? RT_PLUS[RTS.plusT][1] : '', date: RTO.date ? 1 : 0,
+        part: g('rtP') ? +g('rtP').v : null, clim: g('rtC') ? g('rtC').v : '', note: $('#rtNt').value.trim().slice(0, 500)});
+      store.set(KRJ, JSON.stringify(J)); $('#rtJm').textContent = '✅ Enregistré dans le journal.'; $('#rtJs').disabled = true; });
+    $('#rtAgain').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); RTS = null; rtSetup(); });
+  }
+  show();
+}
+function rtJournal(){
+  renderNav('jeux');
+  const J = rtJ().sort((a, b) => b.d - a.d), avg = a => a.length ? (a.reduce((s, x) => s + x, 0) / a.length) : null, f1 = v => v == null ? '–' : v.toFixed(1).replace('.', ',');
+  const cls = [...new Set(J.map(e => e.cls))];
+  const mmss = s => Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0');
+  $('#app').innerHTML = `<div class="cg"><div class="crumbs"><a href="#prof">Espace prof</a> › <a href="#jeux-rituel">Rituel</a> › Journal</div>
+    <h1 class="pagehead"><small>Rituel de début de cours</small>Journal des rituels</h1>
+    <p class="lead">Chaque rituel noté à la fin apparaît ici. Pratique pour ton mémoire : durée réelle, participation, climat de classe, sujets travaillés.</p>
+    ${J.length ? `<div class="tools">${cls.map(c => { const E = J.filter(e => e.cls === c), P = E.map(e => e.part).filter(x => x), Q = E.filter(e => e.nq);
+        return `<div class="tool"><b>${esc(c)}</b><span>${E.length} rituel${E.length > 1 ? 's' : ''} · durée moyenne ${mmss(Math.round(avg(E.map(e => e.dur))))}<br>participation moyenne ${f1(avg(P))} / 5${Q.length ? ` · réussite ${Math.round(avg(Q.map(e => e.ok / e.nq * 100)))} %` : ''}</span></div>`; }).join('')}</div>
+      <div class="sutab" style="margin-top:18px;overflow:auto"><table class="ouvt rtjt"><thead><tr><th>Date</th><th>Classe</th><th>Sujet</th><th>Réponses</th><th>Durée</th><th>Petit plus</th><th>Participation</th><th>Climat</th><th>Remarque</th><th></th></tr></thead><tbody>
+      ${J.map(e => `<tr><td>${new Date(e.d).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'})} ${new Date(e.d).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}</td><td>${esc(e.cls)}</td><td class="nt">${esc(e.suj || '–')}</td><td>${e.nq ? e.ok + ' / ' + e.nq : '–'}</td><td>${mmss(e.dur)}</td><td>${esc(e.plus || '–')}</td><td>${e.part ? '⭐'.repeat(e.part) : '–'}</td><td>${esc(e.clim || '–')}</td><td class="nt">${esc(e.note || '')}</td><td><button type="button" class="sm" data-del="${e.d}" title="Supprimer">✕</button></td></tr>`).join('')}</tbody></table></div>
+      <p class="sufoot"><button type="button" id="rjCsv">⬇ Exporter (tableur)</button><button type="button" class="danger" id="rjClr">Tout effacer</button></p>` : '<p class="soft">Aucun rituel noté pour l\'instant. À la fin d\'un rituel, ouvre « 📓 Noter ce rituel dans mon journal ».</p>'}
+    <p class="soft">🔒 Ce journal est enregistré <b>uniquement sur cet ordinateur</b>, sans aucun nom d'élève. Exporte-le de temps en temps pour le garder.</p>
+    <p><a href="#jeux-rituel">← Retour au rituel</a></p></div>`;
+  $('#app').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { if (!confirm('Supprimer ce rituel du journal ?')) return; store.set(KRJ, JSON.stringify(rtJ().filter(e => String(e.d) !== b.dataset.del))); rtJournal(); }));
+  const clr = $('#rjClr'); if (clr) clr.addEventListener('click', () => { if (confirm('Effacer tout le journal des rituels de cet ordinateur ?')) { store.set(KRJ, '[]'); rtJournal(); } });
+  const csv = $('#rjCsv'); if (csv) csv.addEventListener('click', () => {
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const L = [['Date', 'Heure', 'Classe', 'Sujet', 'Bonnes réponses', 'Questions', 'Durée (s)', 'Date et météo', 'Petit plus', 'Participation (1-5)', 'Climat', 'Remarque'].map(q).join(';'),
+      ...J.slice().reverse().map(e => [new Date(e.d).toLocaleDateString('fr-FR'), new Date(e.d).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}), e.cls, e.suj, e.nq ? e.ok : '', e.nq || '', e.dur, e.date ? 'oui' : 'non', e.plus, e.part || '', e.clim, e.note].map(q).join(';'))];
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + L.join('\r\n')], {type: 'text/csv'})); a.download = 'journal-rituels-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+  window.scrollTo(0, 0);
+}
+
 /* ================= Clavier & entrée ================= */
 addEventListener('keydown', e => {
   if (typeof $ !== 'function') return; const gx = $('#gx'); if (!gx || e.target.closest('input,textarea,select')) return;
@@ -1369,7 +1562,7 @@ addEventListener('keydown', e => {
 });
 window.CG = {show(ctx, h){
   ({B, $, esc, store, renderNav, toggleFull, SFX, GQ} = ctx);
-  const go = () => h === 'jeux-route66' ? road() : h === 'jeux-show' ? ttView() : h === 'jeux-time' ? timeView() : hub();
+  const go = () => h === 'jeux-rituel' ? rtSetup() : h === 'jeux-rituel-journal' ? rtJournal() : h === 'jeux-route66' ? road() : h === 'jeux-show' ? ttView() : h === 'jeux-time' ? timeView() : hub();
   if (!isProf()) gate(go); else go();
 }};
 })();
