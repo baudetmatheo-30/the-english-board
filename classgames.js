@@ -1366,7 +1366,7 @@ const RT_CSS = `
 .rtcat{margin:12px 0 6px;font:800 13px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .rtqs{display:grid;gap:8px;margin:10px 0}.rtq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .rtq .k{font:800 11px/1 Outfit,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--k);padding:5px 8px;border-radius:8px}
-.rtq .t{font-weight:700}.rtq .a{grid-column:2;color:#15803d;font-size:14px}.rtq .bt{display:flex;gap:6px;grid-row:span 2}.rtq .bt button{min-height:34px;padding:2px 10px;font-size:14px}
+.rtsec{filter:blur(7px);cursor:pointer;user-select:none;transition:filter .2s;border-radius:6px}.rtsec.on{filter:none;user-select:auto}.rtq .t{font-weight:700}.rtq .a{grid-column:2;color:#15803d;font-size:14px}.rtq .bt{display:flex;gap:6px;grid-row:span 2}.rtq .bt button{min-height:34px;padding:2px 10px;font-size:14px}
 .rtplus{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cg [data-rt]{display:flex!important;flex-wrap:wrap;gap:6px;grid-template-columns:none}.cg [data-rt] button{flex:0 0 auto;min-width:64px}
 .rtrow{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}.rtgo{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
@@ -1431,7 +1431,7 @@ const RT_GQS = [['🌍', 'Where is it?', 'continent · north or south · neighbo
   ['🏝️', 'What is it like?', 'size · island · sea · weather · landscape', 'Is it bigger than…? · Is it…? · Are there…?'],
   ['🗣️', 'People and culture', 'languages · food · sport · famous people', 'Do people…? · Is it famous for…?'],
   ['🏳️', 'The flag', 'colours · shapes', 'Is there… on the flag?'],
-  ['🎯', 'Your guess', 'first letter · name', 'Does its name start with…? · Is it…?']];
+  ['🎯', 'Your guess', 'only when you are sure!', 'Is it…?']];
 const KRT = 'teb-rt', KRJ = 'teb-rituels';
 let RTO = null, RTS = null;
 const rtOpt = () => { if (!RTO) { RTO = {cls: '', sq: '', mode: 'one', ses: [], src: [], n: 3, ch: 'hide', gp: 'all', plus: 'wyr', date: true, dur: 5}; try { Object.assign(RTO, JSON.parse(store.get(KRT) || '{}')); } catch(e) {} if (RTO.plus === 'auto') RTO.plus = 'wyr'; } return RTO; };
@@ -1489,7 +1489,7 @@ function rtSetup(){
   if (rtPlusType() === 'guess' && RTO.gp !== 'known' && !window.WMAP) rtWM(() => { if (RTS && RTS.plusT === 'guess') { RTS.plus = rtPlusItem('guess'); if (location.hash === '#jeux-rituel') { const y = scrollY; rtSetup(); scrollTo(0, y); } } });
   if (!RTS.plus || RTS.plusT !== rtPlusType()) { RTS.plusT = rtPlusType(); RTS.plus = rtPlusItem(RTS.plusT, RTO.cls); }
   const plusTxt = () => { const t = RTS.plusT, x = RTS.plus; if (!x) return '<span class="soft">Pas de petit plus.</span>';
-    return `<span><b>${RT_PLUS[t][0]} ${RT_PLUS[t][1]}</b> · ${t === 'word' ? `${esc(x[0])} = ${esc(x[1])}` : t === 'fact' ? `${x[0]} ${esc(x[1])}` : t === 'twist' ? esc(x) : t === 'guess' ? `pays secret : <img src="world/flags/${x[0].toLowerCase()}.svg" alt="" style="height:1em;vertical-align:-2px;border-radius:2px"> <b>${esc(x[1])}</b> <small class="soft">(${esc(x[2])} · ${esc(x[3])})</small>` : `${esc(x[0])} or ${esc(x[1])}?`}</span>`; };
+    return `<span><b>${RT_PLUS[t][0]} ${RT_PLUS[t][1]}</b> · ${t === 'word' ? `${esc(x[0])} = ${esc(x[1])}` : t === 'fact' ? `${x[0]} ${esc(x[1])}` : t === 'twist' ? esc(x) : t === 'guess' ? `pays secret : <span class="rtsec" title="Clique pour voir le pays"><img src="world/flags/${x[0].toLowerCase()}.svg" alt="" style="height:1em;vertical-align:-2px;border-radius:2px"> <b>${esc(x[1])}</b> <small class="soft">(${esc(x[2])} · ${esc(x[3])})</small></span>` : `${esc(x[0])} or ${esc(x[1])}?`}</span>`; };
   const seg = (k, list) => `<div class="cgseg" data-rt="${k}">${list.map(([v, a, b]) => `<button type="button" data-v="${v}" class="${String(RTO[k]) === String(v) ? 'on' : ''}"><span>${a}</span>${b ? `<small>${b}</small>` : ''}</button>`).join('')}</div>`;
   const nSel = RTO.ses.length + RTO.src.length;
   $('#app').innerHTML = `<div class="cg">
@@ -1508,11 +1508,11 @@ function rtSetup(){
       ${RTO.mode === 'mix' && X ? `<div class="gxbtns" style="margin:6px 0 0"><button type="button" id="rtAllSe">☑ Toutes les séances de la séquence</button></div>
         <details class="rtgen" ${RTO.src.length ? 'open' : ''}><summary>➕ Ajouter des révisions générales <small class="soft">(grammaire, verbes irréguliers, vocabulaire, culture…)</small></summary>
         ${CATS.filter(c => G.some(s => s.cats[0] === c.id)).map(c => `<div class="rtcat">${c.e} ${esc(c.t)}</div><div class="rtlist">${G.filter(s => s.cats[0] === c.id).map(s => `<button type="button" data-s="${esc(s.id)}" class="${RTO.src.includes(s.id) ? 'on' : ''}">${s.e} ${esc(s.l)}<small>${esc(s.sub || '')} · ${s.n} questions</small></button>`).join('')}</div>`).join('')}</details>` : ''}</section>
-    <section class="cgstep"><h2><span class="cgnum">4</span>Les questions</h2><p class="sub">Elles ne s'affichent que pour toi ici. Change celles qui ne te plaisent pas avant de lancer.</p>
+    <section class="cgstep"><h2><span class="cgnum">4</span>Les questions</h2><p class="sub">Change celles qui ne te plaisent pas avant de lancer. Les réponses sont floutées au cas où cet écran serait projeté : clique dessus pour les voir.</p>
       <div class="rtrow"><span>Nombre de questions</span>${seg('n', [[2, '2'], [3, '3'], [5, '5']])}<button type="button" id="rtRe" ${nSel ? '' : 'disabled'}>🔀 Tirer d'autres questions</button></div>
       <div class="rtrow"><span>Choix de réponses (QCM)</span>${seg('ch', [['hide', '🙈 Cachés', 'les élèves répondent seuls'], ['show', '👀 Affichés', 'plus facile']])}</div>
       <p class="sub" style="margin:-4px 0 10px">${RTO.ch === 'show' ? 'Les choix s\'affichent directement à l\'écran.' : 'Les choix restent cachés : un bouton « 💡 Show the choices » permet de les montrer en cas de blocage.'}</p>
-      <div class="rtqs" id="rtQs">${!nSel ? '<p class="soft">Choisis d\'abord une séance à l\'étape 3.</p>' : RTS.qs.map((q, i) => `<div class="rtq" style="--k:${KIND[q.k][1]}"><span class="k">${esc(KIND[q.k][0])}</span><span class="t">${esc(q.q)}${q.k === 'mcq' ? ` <small class="soft">(${q.c.map(esc).join(' / ')})</small>` : ''}${q.k === 'order' ? ` <small class="soft">(${q.words.map(esc).join(' / ')})</small>` : ''}</span><span class="bt"><button type="button" data-sw="${i}" title="Une autre question">🔄</button><button type="button" data-rm="${i}" title="Retirer">✕</button></span><span class="a">✅ ${esc(rtAnsTxt(q))}</span></div>`).join('') || '<p class="soft">Pas de question disponible.</p>'}</div></section>
+      <div class="rtqs" id="rtQs">${!nSel ? '<p class="soft">Choisis d\'abord une séance à l\'étape 3.</p>' : RTS.qs.map((q, i) => `<div class="rtq" style="--k:${KIND[q.k][1]}"><span class="k">${esc(KIND[q.k][0])}</span><span class="t">${esc(q.q)}${q.k === 'mcq' ? ` <small class="soft">(${q.c.map(esc).join(' / ')})</small>` : ''}${q.k === 'order' ? ` <small class="soft">(${q.words.map(esc).join(' / ')})</small>` : ''}</span><span class="bt"><button type="button" data-sw="${i}" title="Une autre question">🔄</button><button type="button" data-rm="${i}" title="Retirer">✕</button></span><span class="a">✅ <span class="rtsec" title="Clique pour voir la réponse">${esc(rtAnsTxt(q))}</span></span></div>`).join('') || '<p class="soft">Pas de question disponible.</p>'}</div></section>
     <section class="cgstep"><h2><span class="cgnum">5</span>Le petit plus</h2>
       ${seg('plus', [['wyr', '🤔 Would you rather'], ['word', '💬 Word of the day'], ['fact', '🌍 Did you know?'], ['twist', '👅 Tongue twister'], ['guess', '🕵️ Guess the country'], ['none', 'Aucun']])}
       ${RTS.plusT === 'guess' ? `<div class="rtrow" style="margin-top:10px"><span>Pays possibles</span>${seg('gp', Object.entries(RT_GP).map(([k, v]) => [k, v[0], v[1]]))}</div>` : ''}
@@ -1533,6 +1533,7 @@ function rtSetup(){
   $('#app').querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { RTS.qs.splice(+b.dataset.rm, 1); redraw(); }));
   if ($('#rtPl')) $('#rtPl').addEventListener('click', () => { RTS.plus = rtPlusItem(RTS.plusT, RTO.cls); redraw(); });
   $('#rtDate').addEventListener('change', e => { RTO.date = e.target.checked; rtSave(); });
+  $('#app').querySelectorAll('.rtsec').forEach(e => e.addEventListener('click', () => e.classList.toggle('on')));
   $('#rtGo').addEventListener('click', () => rtRun());
 }
 /* Guess the country : carte en fond, les élèves posent des questions fermées, le prof donne des indices */
