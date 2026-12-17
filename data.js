@@ -503,7 +503,9 @@ window.BOARD = {
             { id: "2nde-bs-5", titre: "Séance 5 : Ashley Graham (évaluation de CO)", objectif: "Test de compréhension de l'oral, puis reconstitution du sens du document en anglais.", ressources: [
               { type: "video", titre: "Ashley Graham", youtube: "Gw4Gk9GEEGM" }
             ]},
-            { id: "2nde-bs-6", titre: "Séance 6 : Accepting one's body", objectif: "Filtres et réseaux sociaux, puis Billie Eilish. Lexique : filtered, retouched, self-esteem, to embrace.", ressources: []},
+            { id: "2nde-bs-6", titre: "Séance 6 : Accepting one's body", objectif: "Filtres et réseaux sociaux, puis Billie Eilish. Lexique : filtered, retouched, self-esteem, to embrace.", ressources: [
+              { type: "lien", titre: "Kahoot : Accepting one's body", url: "https://create.kahoot.it/share/everybody-accepting-one-s-body/da434473-e090-464d-99bf-156e43a1d397" }
+            ]},
             { id: "2nde-bs-7", titre: "Séance 7 : Spot and fix the mistakes", objectif: "Remédiation à partir des copies de la tâche intermédiaire. Présentation de la tâche finale.", ressources: [
               { type: "image", titre: "Spot and fix the mistakes", fichier: "documents/beauty/spot-and-fix-the-mistakes.png" }
             ]},
