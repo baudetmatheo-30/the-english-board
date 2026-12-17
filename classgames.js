@@ -1393,12 +1393,12 @@ const RT_CSS = `
 .rtgc{position:relative;width:min(1200px,96vw);height:calc(100vh - 110px);min-height:460px;border-radius:26px;overflow:hidden;border:1px solid #e6dfd0;box-shadow:0 24px 50px -24px rgba(29,53,87,.35);background:#cfe6f2}
 .rtgm{position:absolute;inset:0;width:100%;height:100%}.rtgm path{fill:#efe9dc;stroke:#fff;stroke-width:.4;vector-effect:non-scaling-stroke}.rtgm .sph{fill:#cfe6f2;stroke:none}.rtgm .tg.on{fill:#e63946;stroke:#7a1020;stroke-width:1.5}
 .rtgm .mk{fill:none;stroke:#e63946;stroke-width:4;vector-effect:non-scaling-stroke}.rtgm .zn{fill:rgba(255,209,102,.25);stroke:#e09f00;stroke-width:3;stroke-dasharray:10 7;vector-effect:non-scaling-stroke}
-.rtgp{position:absolute;left:18px;top:18px;width:min(430px,calc(100% - 36px));max-height:calc(100% - 128px);overflow:auto;background:rgba(255,253,248,.93);border:1px solid #e6dfd0;border-radius:20px;padding:18px 20px;color:#1d3557;box-shadow:0 14px 30px -18px rgba(29,53,87,.5)}
+.rtgp{position:absolute;left:18px;top:18px;width:min(430px,calc(100% - 36px));max-height:calc(100% - 36px);overflow:auto;background:rgba(255,253,248,.93);border:1px solid #e6dfd0;border-radius:20px;padding:18px 20px;color:#1d3557;box-shadow:0 14px 30px -18px rgba(29,53,87,.5)}
 .rtgp .kick{color:#1d6f8f;font:800 13px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase}.rtgp h2{font:800 clamp(24px,2.6vw,36px)/1.15 Fraunces,serif;margin:6px 0 4px}.rtgp .help{margin:0 0 10px;font-size:17px}
-.rtgq{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px;counter-reset:g}.rtgq li{display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center;counter-increment:g}.rtgq b{width:100%;font:800 14px Outfit,sans-serif;color:#1d6f8f}.rtgq b::before{content:counter(g) '. ';color:#e09f00}.rtgq span{background:#eef6f9;border:1px solid #cfe1ea;border-radius:999px;padding:3px 9px;font:600 13.5px Outfit,sans-serif}
+.rtgq{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:12px;counter-reset:g}.rtgq li{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;counter-increment:g}.rtgq i{width:100%;font:500 15px Outfit,sans-serif;color:#5b6b7f;font-style:normal}.rtgq b{width:100%;font:800 17px Outfit,sans-serif;color:#1d6f8f}.rtgq b::before{content:counter(g) '. ';color:#e09f00}.rtgq span{background:#eef6f9;border:1px solid #cfe1ea;border-radius:999px;padding:3px 10px;font:600 15px Outfit,sans-serif;font-style:italic}
 .rtgt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.rtgt button{min-height:0;padding:6px 12px;border-radius:999px;font-weight:800;border:2px solid #2a9d8f;background:#fff;color:#2a9d8f}.rtgt button+button{border-color:#e63946;color:#e63946}.rtgt span{font:700 15px Outfit,sans-serif;color:#5b6b7f}.rtgt b{letter-spacing:.1em;color:#1d3557}
 .rtgh{position:absolute;right:18px;top:18px;display:grid;gap:10px;justify-items:start;background:rgba(255,253,248,.95);border:1px solid #e6dfd0;border-radius:20px;padding:16px 20px;font-size:22px;color:#1d3557;box-shadow:0 14px 30px -18px rgba(29,53,87,.5);max-width:calc(100% - 490px)}.rtgh:empty{display:none}
-.rtgb{position:absolute;left:18px;right:18px;bottom:18px;display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;background:rgba(255,253,248,.95);border:1px solid #e6dfd0;border-radius:20px;padding:10px 14px;box-shadow:0 14px 30px -18px rgba(29,53,87,.5)}.rtgb .rtgt{margin:0}.rtgb .gxbtns{margin:0;flex:1;justify-content:flex-end;align-items:center}.rtgb .lb{font:800 14px Outfit,sans-serif;color:#5b6b7f}.rtgfl{height:70px;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.2);display:block}
+.rtgb{position:absolute;left:470px;right:18px;bottom:18px;display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;background:rgba(255,253,248,.95);border:1px solid #e6dfd0;border-radius:20px;padding:10px 14px;box-shadow:0 14px 30px -18px rgba(29,53,87,.5)}.rtgb .rtgt{margin:0}.rtgb .gxbtns{margin:0;flex:1;justify-content:flex-end;align-items:center}.rtgb .lb{font:800 14px Outfit,sans-serif;color:#5b6b7f}.rtgfl{height:70px;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.2);display:block}
 .rtgrv{display:flex;gap:14px;align-items:center;font:800 clamp(24px,2.6vw,34px) Fraunces,serif}.rtgrv small{display:block;font:600 15px Outfit,sans-serif;color:#5b6b7f}
 @media(max-width:700px){.rtgb .gxbtns{justify-content:flex-start;flex:1 1 100%}.rtgb .gxbtns button{flex:1 1 auto}.rtgp,.rtgh,.rtgb{position:relative;left:0;right:0;top:0;bottom:0;width:auto;max-width:none;max-height:none;margin:10px}.rtgc{height:auto;min-height:0;overflow:visible}.rtgm{position:relative;height:260px}}
 .rtjt td,.rtjt th{white-space:nowrap}.rtjt td.nt{white-space:normal;min-width:180px}`;
@@ -1427,11 +1427,11 @@ function rtGuessPool(){
     return [c.i, n, ct.join(' and ') || '—', (I.cap || [])[0] || '—']; });
 }
 const rtWM = cb => { if (window.WMAP) return cb(); const sc = document.createElement('script'); sc.src = 'world/world.js?v=6'; sc.onload = cb; document.head.appendChild(sc); };
-const RT_GQS = [['🌍', 'Where is it?', ['Is it in Europe?', 'Is it in Africa?', 'Is it in Asia?', 'Is it in America?', 'Is it in Oceania?', 'Is it in the north / the south?', 'Is it near France?']],
-  ['🏝️', 'What is it like?', ['Is it an island?', 'Is it near the sea?', 'Is it a big country?', 'Is it bigger than France?', 'Is it hot there?', 'Are there mountains / deserts?']],
-  ['🗣️', 'People and culture', ['Do people speak English there?', 'Do they speak Spanish / French?', 'Is it in the Commonwealth?', 'Do they drive on the left?', 'Is it famous for its food / sport?']],
-  ['🏳️', 'The flag', ['Is there red / blue / green on the flag?', 'Is there a star on the flag?', 'Is there a cross on the flag?']],
-  ['🎯', 'Your guess', ['Does its name start with…?', 'Is it…?']]];
+const RT_GQS = [['🌍', 'Where is it?', 'continent · north or south · neighbours', 'Is it in…? · Is it near…?'],
+  ['🏝️', 'What is it like?', 'size · island · sea · weather · landscape', 'Is it bigger than…? · Is it…? · Are there…?'],
+  ['🗣️', 'People and culture', 'languages · food · sport · famous people', 'Do people…? · Is it famous for…?'],
+  ['🏳️', 'The flag', 'colours · shapes', 'Is there… on the flag?'],
+  ['🎯', 'Your guess', 'first letter · name', 'Does its name start with…? · Is it…?']];
 const KRT = 'teb-rt', KRJ = 'teb-rituels';
 let RTO = null, RTS = null;
 const rtOpt = () => { if (!RTO) { RTO = {cls: '', sq: '', mode: 'one', ses: [], src: [], n: 3, ch: 'hide', gp: 'all', plus: 'wyr', date: true, dur: 5}; try { Object.assign(RTO, JSON.parse(store.get(KRT) || '{}')); } catch(e) {} if (RTO.plus === 'auto') RTO.plus = 'wyr'; } return RTO; };
@@ -1541,15 +1541,11 @@ function rtGuess(box, x, wire){
   box.innerHTML = `<div class="rtgc"><svg class="rtgm" id="rtGm" viewBox="0 0 1000 444" preserveAspectRatio="xMidYMid slice"></svg>
     <div class="rtgp"><div class="kick">🕵️ Guess the country</div><h2>I'm thinking of a country…</h2>
       <p class="help">Ask <b>yes / no</b> questions. Start general, then be more precise!</p>
-      <ol class="rtgq">${RT_GQS.map(([e, t, qs]) => `<li><b>${e} ${esc(t)}</b><span>${qs.map(esc).join('</span><span>')}</span></li>`).join('')}</ol>
+      <ol class="rtgq">${RT_GQS.map(([e, t, k, st]) => `<li><b>${e} ${esc(t)}</b><i>${esc(k)}</i><span>${esc(st)}</span></li>`).join('')}</ol>
 </div>
     <div class="rtgh" id="rtGh"></div>
-    <div class="rtgb"><div class="rtgt"><button type="button" id="rtGy">✓ Yes</button><button type="button" id="rtGn">✗ No</button><span id="rtGc">0 questions</span></div>
-      <div class="gxbtns"><span class="lb">Hints:</span><button type="button" id="rtGz">🔎 The area</button><button type="button" id="rtGf">🏳️ The flag</button><button type="button" id="rtGk">🏛️ The capital</button><button type="button" id="rtGr">✅ Reveal</button><button type="button" class="go" data-p id="rtN">Next ➡</button></div></div></div>`;
-  let nq = 0, tl = '';
+    <div class="rtgb"><div class="gxbtns"><span class="lb">Hints:</span><button type="button" id="rtGz">🔎 The area</button><button type="button" id="rtGf">🏳️ The flag</button><button type="button" id="rtGk">🏛️ The capital</button><button type="button" id="rtGr">✅ Reveal</button><button type="button" class="go" data-p id="rtN">Next ➡</button></div></div></div>`;
   const hint = h => $('#rtGh').insertAdjacentHTML('beforeend', `<div>${h}</div>`);
-  const cnt = ok => { nq++; tl += ok ? '✓' : '✗'; $('#rtGc').innerHTML = `${nq} question${nq > 1 ? 's' : ''} <b>${tl.slice(-12)}</b>`; };
-  $('#rtGy').addEventListener('click', () => cnt(true)); $('#rtGn').addEventListener('click', () => cnt(false));
   const svg = $('#rtGm'), NS = 'http://www.w3.org/2000/svg';
   let vb = [0, 0, 1000, 444], tgt = null, raf = 0;
   const setVB = v => { vb = v; svg.setAttribute('viewBox', v.map(n => n.toFixed(1)).join(' ')); };
@@ -1568,7 +1564,7 @@ function rtGuess(box, x, wire){
   $('#rtGk').addEventListener('click', () => { hint(`🏛️ The capital city is <b>${esc(cap)}</b>.`); $('#rtGk').remove(); });
   $('#rtGr').addEventListener('click', () => { if (tgt) { tgt.classList.add('on'); const z = svg.querySelector('.zn'); if (z) z.remove(); const b = tgt.getBBox();
       if (b.width < 8 && b.height < 8) { const m = document.createElementNS(NS, 'circle'); m.setAttribute('class', 'mk'); m.setAttribute('cx', b.x + b.width / 2); m.setAttribute('cy', b.y + b.height / 2); m.setAttribute('r', 5); svg.appendChild(m); } anim(fit(b.x + b.width / 2, b.y + b.height / 2, Math.max(300, Math.max(b.width, b.height * 2.25) * 2.2 + 30))); }
-    $('#rtGh').innerHTML = `<div class="rtgrv"><img src="${fl}" alt="" class="rtgfl"><span>It's <b>${esc(name)}</b>!<small>${nq ? `Found in ${nq} question${nq > 1 ? 's' : ''}` : ''}</small></span></div>`;
+    $('#rtGh').innerHTML = `<div class="rtgrv"><img src="${fl}" alt="" class="rtgfl"><span>It's <b>${esc(name)}</b>!</span></div>`;
     ['rtGz', 'rtGf', 'rtGk', 'rtGr'].forEach(i => { if ($('#' + i)) $('#' + i).remove(); }); $('.rtgb .lb').remove(); if (SFX) SFX('gong'); });
   return wire();
 }
