@@ -1427,8 +1427,8 @@ function rtGuessPool(){
     return [c.i, n, ct.join(' and ') || '—', (I.cap || [])[0] || '—']; });
 }
 const rtWM = cb => { if (window.WMAP) return cb(); const sc = document.createElement('script'); sc.src = 'world/world.js?v=6'; sc.onload = cb; document.head.appendChild(sc); };
-const RT_GQS = [['🌍', 'Where is it?', 'continent · north or south · neighbours', 'Is it in…? · Is it near…?'],
-  ['🏝️', 'What is it like?', 'size · island · sea · weather · landscape', 'Is it bigger than…? · Is it…? · Are there…?'],
+const RT_GQS = [['🌍', 'Location', 'continent · north or south · neighbours', 'Is it in…? · Is it near…?'],
+  ['🏝️', 'Landscape', 'size · island · sea · weather · landscape', 'Is it bigger than…? · Is it…? · Are there…?'],
   ['🗣️', 'People and culture', 'languages · food · sport · famous people', 'Do people…? · Is it famous for…?'],
   ['🏳️', 'The flag', 'colours · shapes', 'Is there… on the flag?'],
   ['🎯', 'Your guess', 'only when you are sure!', 'Is it…?']];
