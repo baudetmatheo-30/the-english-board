@@ -1405,8 +1405,8 @@ const RT_PLUS = {wyr: ['🤔', 'Would you rather…?'], word: ['💬', 'Word of 
 const RT_AUTO = ['wyr', 'wyr', 'word', 'fact', 'twist', 'word', 'fact'];
 const KRT = 'teb-rt', KRJ = 'teb-rituels';
 let RTO = null, RTS = null;
-const rtOpt = () => { if (!RTO) { RTO = {cls: '', sq: '', mode: 'one', ses: [], src: [], n: 3, plus: 'auto', date: true, dur: 5}; try { Object.assign(RTO, JSON.parse(store.get(KRT) || '{}')); } catch(e) {} } return RTO; };
-const rtSave = () => store.set(KRT, JSON.stringify({cls: RTO.cls, sq: RTO.sq, mode: RTO.mode, ses: RTO.ses, src: RTO.src, n: RTO.n, plus: RTO.plus, date: RTO.date, dur: RTO.dur}));
+const rtOpt = () => { if (!RTO) { RTO = {cls: '', sq: '', mode: 'one', ses: [], src: [], n: 3, ch: 'hide', plus: 'auto', date: true, dur: 5}; try { Object.assign(RTO, JSON.parse(store.get(KRT) || '{}')); } catch(e) {} } return RTO; };
+const rtSave = () => store.set(KRT, JSON.stringify({ch: RTO.ch, cls: RTO.cls, sq: RTO.sq, mode: RTO.mode, ses: RTO.ses, src: RTO.src, n: RTO.n, plus: RTO.plus, date: RTO.date, dur: RTO.dur}));
 const rtJ = () => { try { return JSON.parse(store.get(KRJ) || '[]'); } catch(e) { return []; } };
 const rtSrcOK = (s, cls) => !cls || !s.cl || s.cl === cls;
 function rtWords(cls){
@@ -1479,6 +1479,8 @@ function rtSetup(){
         ${CATS.filter(c => G.some(s => s.cats[0] === c.id)).map(c => `<div class="rtcat">${c.e} ${esc(c.t)}</div><div class="rtlist">${G.filter(s => s.cats[0] === c.id).map(s => `<button type="button" data-s="${esc(s.id)}" class="${RTO.src.includes(s.id) ? 'on' : ''}">${s.e} ${esc(s.l)}<small>${esc(s.sub || '')} · ${s.n} questions</small></button>`).join('')}</div>`).join('')}</details>` : ''}</section>
     <section class="cgstep"><h2><span class="cgnum">4</span>Les questions</h2><p class="sub">Elles ne s'affichent que pour toi ici. Change celles qui ne te plaisent pas avant de lancer.</p>
       <div class="rtrow"><span>Nombre de questions</span>${seg('n', [[2, '2'], [3, '3'], [5, '5']])}<button type="button" id="rtRe" ${nSel ? '' : 'disabled'}>🔀 Tirer d'autres questions</button></div>
+      <div class="rtrow"><span>Choix de réponses (QCM)</span>${seg('ch', [['hide', '🙈 Cachés', 'les élèves répondent seuls'], ['show', '👀 Affichés', 'plus facile']])}</div>
+      <p class="sub" style="margin:-4px 0 10px">${RTO.ch === 'show' ? 'Les choix s\'affichent directement à l\'écran.' : 'Les choix restent cachés : un bouton « 💡 Show the choices » permet de les montrer en cas de blocage.'}</p>
       <div class="rtqs" id="rtQs">${!nSel ? '<p class="soft">Choisis d\'abord une séance à l\'étape 3.</p>' : RTS.qs.map((q, i) => `<div class="rtq" style="--k:${KIND[q.k][1]}"><span class="k">${esc(KIND[q.k][0])}</span><span class="t">${esc(q.q)}${q.k === 'mcq' ? ` <small class="soft">(${q.c.map(esc).join(' / ')})</small>` : ''}${q.k === 'order' ? ` <small class="soft">(${q.words.map(esc).join(' / ')})</small>` : ''}</span><span class="bt"><button type="button" data-sw="${i}" title="Une autre question">🔄</button><button type="button" data-rm="${i}" title="Retirer">✕</button></span><span class="a">✅ ${esc(rtAnsTxt(q))}</span></div>`).join('') || '<p class="soft">Pas de question disponible.</p>'}</div></section>
     <section class="cgstep"><h2><span class="cgnum">5</span>Le petit plus</h2>
       ${seg('plus', [['auto', 'Selon le jour', RT_PLUS[RT_AUTO[new Date().getDay()]][1]], ['wyr', '🤔 Would you rather'], ['word', '💬 Word of the day'], ['fact', '🌍 Did you know?'], ['twist', '👅 Tongue twister'], ['none', 'Aucun']])}
@@ -1493,7 +1495,7 @@ function rtSetup(){
     RTO.ses = RTO.mode === 'one' ? [id] : RTO.ses.includes(id) ? RTO.ses.filter(x => x !== id) : [...RTO.ses, id]; rtSave(); redraw(); }));
   if ($('#rtAllSe')) $('#rtAllSe').addEventListener('click', () => { RTO.ses = X.ses.filter(s => rtSeQs(s.id).length).map(s => s.id); rtSave(); redraw(); });
   $('#app').querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.s; RTO.src = RTO.src.includes(id) ? RTO.src.filter(x => x !== id) : [...RTO.src, id]; rtSave(); redraw(); }));
-  $('#app').querySelectorAll('[data-rt] button').forEach(b => b.addEventListener('click', () => { const k = b.closest('[data-rt]').dataset.rt; RTO[k] = k === 'plus' || k === 'mode' ? b.dataset.v : +b.dataset.v; if (k === 'plus') RTS.plus = null; rtSave(); redraw(); }));
+  $('#app').querySelectorAll('[data-rt] button').forEach(b => b.addEventListener('click', () => { const k = b.closest('[data-rt]').dataset.rt; RTO[k] = ['plus', 'mode', 'ch'].includes(k) ? b.dataset.v : +b.dataset.v; if (k === 'plus') RTS.plus = null; rtSave(); redraw(); }));
   $('#rtRe').addEventListener('click', () => { RTS.qs = rtDraw(all, RTO.n); redraw(); });
   $('#app').querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.sw, others = all.filter(q => !RTS.qs.some(x => x.q === q.q)); if (others.length) RTS.qs[i] = rtDraw(others, 1)[0] || RTS.qs[i]; redraw(); }));
   $('#app').querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { RTS.qs.splice(+b.dataset.rm, 1); redraw(); }));
@@ -1534,8 +1536,10 @@ function rtRun(){
     if (st[0] === 'q' && st !== 'end') {
       const qi = +st.slice(1); box.innerHTML = `<div class="rtqw"><div class="kick" style="color:#1d6f8f;font:800 14px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px">🔁 Remember last lesson? · ${qi + 1} / ${RTS.qs.length}</div><div class="gxov" id="rtOv"></div></div>`;
       const all = rtPools();
-      const ask = q => askCard($('#rtOv'), {q, onJudge: ok => { R.asked++; if (ok) R.right++; const bb = $('#gxBtns'); if (bb) { bb.insertAdjacentHTML('beforeend', '<button type="button" class="go" data-p id="rtN">Next ➡</button>'); wire(); } },
+      const ask = (q, show) => { const hide = q.k === 'mcq' && RTO.ch !== 'show' && !show;
+        askCard($('#rtOv'), {q: hide ? Object.assign({}, q, {k: 'open', ans: q.c[q.a]}) : q, onJudge: ok => { R.asked++; if (ok) R.right++; const bb = $('#gxBtns'); if (bb) { bb.insertAdjacentHTML('beforeend', '<button type="button" class="go" data-p id="rtN">Next ➡</button>'); wire(); } },
         onSkip: () => { const o = all.filter(x => !RTS.qs.some(y => y.q === x.q)); const nq = rtDraw(o, 1)[0]; if (nq) { RTS.qs[qi] = nq; ask(nq); } else next(); }});
+        if (hide && $('#gxShow')) { $('#gxShow').insertAdjacentHTML('afterend', '<button type="button" id="rtCh">💡 Show the choices</button>'); $('#rtCh').addEventListener('click', () => ask(q, true)); } };
       return ask(RTS.qs[qi]);
     }
     if (st === 'plus') {
