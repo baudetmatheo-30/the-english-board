@@ -484,49 +484,50 @@ const TENSES = [
   OT('pc', 'Translate: « Regarde ! Elle prend un selfie. »', 'Look! She is taking a selfie.'),
 ];
 /* ---------- Packs de séquence : seulement ce qui a été vu en classe ---------- */
+const SE = (ids, q) => Object.assign(q, {se: ids});
 const LESSON_EB = [
   // séance 1
-  M('Inner beauty is…', ['kindness, personality', 'your body, your face', 'your clothes', 'your hair']),
-  M('Outer beauty is…', ['your body, your face', 'kindness', 'personality', 'friendship']),
-  T('In the video « What\'s Beautiful About You? », most people talk about inner beauty.', true, 'Yes: they talk about kindness and personality, not about their body.'),
+  SE(['2nde-bs-1'], M('Inner beauty is…', ['kindness, personality', 'your body, your face', 'your clothes', 'your hair'])),
+  SE(['2nde-bs-1'], M('Outer beauty is…', ['your body, your face', 'kindness', 'personality', 'friendship'])),
+  SE(['2nde-bs-1'], T('In the video « What\'s Beautiful About You? », most people talk about inner beauty.', true, 'Yes: they talk about kindness and personality, not about their body.')),
   // séance 2
-  M('Good American is…', ['an inclusive fashion brand', 'a TV show', 'a magazine', 'a film']),
-  M('Who founded Good American with Emma Grede?', ['Khloé Kardashian', 'Marilyn Monroe', 'Ashley Graham', 'Billie Eilish']),
-  M('Good American worked with ___ on a big collaboration.', ['Zara', 'Nike', 'Gucci', 'Adidas'], null, 2),
-  M('The collaboration included…', ['larger sizes', 'only small sizes', 'only shoes', 'only men'], null, 2),
-  M('In the campaign, the girls have different…', ['body shapes, heights and skin colors', 'names', 'phones', 'cars']),
-  M('A plus-size model is also called…', ['a curve model', 'a skinny model', 'a role model', 'a top model'], null, 2),
-  T('Good American wants people to feel self-conscious.', false, 'No: it wants people to feel confident instead of self-conscious.', 2),
-  M('« By doing this » means…', ['en faisant cela', 'malgré cela', 'avant cela', 'à cause de cela'], null, 2),
-  O('Complete: « By doing this, Good American ___ traditional beauty standards. »', 'defies (to defy = défier)', null, 3),
+  SE(['2nde-bs-2'], M('Good American is…', ['an inclusive fashion brand', 'a TV show', 'a magazine', 'a film'])),
+  SE(['2nde-bs-2'], M('Who founded Good American with Emma Grede?', ['Khloé Kardashian', 'Marilyn Monroe', 'Ashley Graham', 'Billie Eilish'])),
+  SE(['2nde-bs-2'], M('Good American worked with ___ on a big collaboration.', ['Zara', 'Nike', 'Gucci', 'Adidas'], null, 2)),
+  SE(['2nde-bs-2'], M('The collaboration included…', ['larger sizes', 'only small sizes', 'only shoes', 'only men'], null, 2)),
+  SE(['2nde-bs-2'], M('In the campaign, the girls have different…', ['body shapes, heights and skin colors', 'names', 'phones', 'cars'])),
+  SE(['2nde-bs-2'], M('A plus-size model is also called…', ['a curve model', 'a skinny model', 'a role model', 'a top model'], null, 2)),
+  SE(['2nde-bs-2'], T('Good American wants people to feel self-conscious.', false, 'No: it wants people to feel confident instead of self-conscious.', 2)),
+  SE(['2nde-bs-2'], M('« By doing this » means…', ['en faisant cela', 'malgré cela', 'avant cela', 'à cause de cela'], null, 2)),
+  SE(['2nde-bs-2'], O('Complete: « By doing this, Good American ___ traditional beauty standards. »', 'defies (to defy = défier)', null, 3)),
   // séance 3
-  M('Marilyn Monroe was an icon in the…', ['1950s', '1990s', '1920s', '2010s']),
-  M('Many stars copied Marilyn Monroe because of her…', ['timeless beauty', 'cooking', 'music', 'sport']),
-  M('« Nowadays » means…', ['de nos jours', 'autrefois', 'demain', 'hier']),
-  M('Being iconic means…', ['lasting through generations', 'being famous for one day', 'being rich', 'being young'], null, 2),
-  O('Why is Marilyn Monroe still an icon today?', 'Because of her timeless beauty and her iconic style: she still defines beauty standards.', null, 3),
+  SE(['2nde-bs-3'], M('Marilyn Monroe was an icon in the…', ['1950s', '1990s', '1920s', '2010s'])),
+  SE(['2nde-bs-3'], M('Many stars copied Marilyn Monroe because of her…', ['timeless beauty', 'cooking', 'music', 'sport'])),
+  SE(['2nde-bs-3'], M('« Nowadays » means…', ['de nos jours', 'autrefois', 'demain', 'hier'])),
+  SE(['2nde-bs-3'], M('Being iconic means…', ['lasting through generations', 'being famous for one day', 'being rich', 'being young'], null, 2)),
+  SE(['2nde-bs-3'], O('Why is Marilyn Monroe still an icon today?', 'Because of her timeless beauty and her iconic style: she still defines beauty standards.', null, 3)),
   // séance 4
-  M('At the beginning of his career, agents thought Timothée Chalamet was too…', ['skinny', 'tall', 'old', 'loud']),
-  T('Agents rejected Timothée Chalamet for big action roles.', true, 'Yes: he was considered too skinny.'),
-  M('Instead, Timothée Chalamet tried…', ['indie projects', 'sport', 'music', 'politics'], null, 2),
-  M('Today, he stars in blockbusters like…', ['Dune', 'Titanic', 'Frozen', 'Jaws'], null, 2),
-  M('« Despite » means…', ['malgré', 'grâce à', 'parce que', 'depuis'], null, 2),
-  M('« Although » means…', ['bien que', 'parce que', 'donc', 'ensuite'], null, 2),
-  M('« To prove oneself » means…', ['faire ses preuves', 'se cacher', 'se maquiller', 'prendre du poids'], null, 3),
-  O('Tell Timothée Chalamet\'s story in one sentence: before → today.', 'e.g. Agents rejected him because he was too skinny, but today he has starred in blockbusters like Dune.', null, 3),
+  SE(['2nde-bs-4'], M('At the beginning of his career, agents thought Timothée Chalamet was too…', ['skinny', 'tall', 'old', 'loud'])),
+  SE(['2nde-bs-4'], T('Agents rejected Timothée Chalamet for big action roles.', true, 'Yes: he was considered too skinny.')),
+  SE(['2nde-bs-4'], M('Instead, Timothée Chalamet tried…', ['indie projects', 'sport', 'music', 'politics'], null, 2)),
+  SE(['2nde-bs-4'], M('Today, he stars in blockbusters like…', ['Dune', 'Titanic', 'Frozen', 'Jaws'], null, 2)),
+  SE(['2nde-bs-4'], M('« Despite » means…', ['malgré', 'grâce à', 'parce que', 'depuis'], null, 2)),
+  SE(['2nde-bs-4'], M('« Although » means…', ['bien que', 'parce que', 'donc', 'ensuite'], null, 2)),
+  SE(['2nde-bs-4'], M('« To prove oneself » means…', ['faire ses preuves', 'se cacher', 'se maquiller', 'prendre du poids'], null, 3)),
+  SE(['2nde-bs-4'], O('Tell Timothée Chalamet\'s story in one sentence: before → today.', 'e.g. Agents rejected him because he was too skinny, but today he has starred in blockbusters like Dune.', null, 3)),
   // séances 5 et 6
-  M('Ashley Graham is a famous…', ['plus-size model', 'singer', 'actress in Dune', 'politician']),
-  M('Billie Eilish is a…', ['singer', 'model', 'politician', 'tennis player']),
-  M('Which brand only had one size and hurt Billie Eilish\'s body image?', ['Brandy Melville', 'Good American', 'Zara', 'Nike'], null, 2),
-  M('A « filtered » photo is…', ['a photo with a filter', 'a funny photo', 'an old photo', 'a black and white photo']),
-  M('Filtered photos can hurt teenagers\'…', ['self-esteem', 'eyes', 'phones', 'grades'], null, 2),
-  M('« To embrace your body » means…', ['to accept it', 'to hide it', 'to change it', 'to forget it'], null, 2),
+  SE(['2nde-bs-5', '2nde-bs-6'], M('Ashley Graham is a famous…', ['plus-size model', 'singer', 'actress in Dune', 'politician'])),
+  SE(['2nde-bs-5', '2nde-bs-6'], M('Billie Eilish is a…', ['singer', 'model', 'politician', 'tennis player'])),
+  SE(['2nde-bs-5', '2nde-bs-6'], M('Which brand only had one size and hurt Billie Eilish\'s body image?', ['Brandy Melville', 'Good American', 'Zara', 'Nike'], null, 2)),
+  SE(['2nde-bs-5', '2nde-bs-6'], M('A « filtered » photo is…', ['a photo with a filter', 'a funny photo', 'an old photo', 'a black and white photo'])),
+  SE(['2nde-bs-5', '2nde-bs-6'], M('Filtered photos can hurt teenagers\'…', ['self-esteem', 'eyes', 'phones', 'grades'], null, 2)),
+  SE(['2nde-bs-5', '2nde-bs-6'], M('« To embrace your body » means…', ['to accept it', 'to hide it', 'to change it', 'to forget it'], null, 2)),
   // tâche finale
-  M('The final task is an article for…', ['Teen Vogue', 'The Guardian', 'Time', 'National Geographic']),
-  M('How many words for the final task?', ['100 words minimum', '10 words', '1,000 words', '50 words']),
-  M('In the final task, you need at least…', ['2 verbs in the preterit', '10 verbs in the preterit', 'no verb in the preterit', '5 verbs in the present perfect'], null, 2),
-  M('In the final task, you need…', ['2 precise examples', 'no example', '10 examples', 'one word'], null, 2),
-  O('Name 2 examples you can use in your Teen Vogue article.', 'Marilyn Monroe · Good American · Ashley Graham · Timothée Chalamet · Billie Eilish'),
+  SE(['2nde-bs-7', '2nde-bs-8'], M('The final task is an article for…', ['Teen Vogue', 'The Guardian', 'Time', 'National Geographic'])),
+  SE(['2nde-bs-7', '2nde-bs-8'], M('How many words for the final task?', ['100 words minimum', '10 words', '1,000 words', '50 words'])),
+  SE(['2nde-bs-7', '2nde-bs-8'], M('In the final task, you need at least…', ['2 verbs in the preterit', '10 verbs in the preterit', 'no verb in the preterit', '5 verbs in the present perfect'], null, 2)),
+  SE(['2nde-bs-7', '2nde-bs-8'], M('In the final task, you need…', ['2 precise examples', 'no example', '10 examples', 'one word'], null, 2)),
+  SE(['2nde-bs-7', '2nde-bs-8'], O('Name 2 examples you can use in your Teen Vogue article.', 'Marilyn Monroe · Good American · Ashley Graham · Timothée Chalamet · Billie Eilish')),
   // prononciation (-ed)
   M('How do you pronounce the -ed in « rejected »?', ['/ɪd/ (comme « id »)', '/t/', '/d/', 'on ne le prononce pas'], 'rejected, posted : après t ou d, on prononce /ɪd/.', 3),
   M('How do you pronounce the -ed in « changed »?', ['/d/', '/ɪd/ (comme « id »)', '/t/', 'on ne le prononce pas'], 'changed, embraced… : pas de syllabe en plus.', 3),
@@ -1369,7 +1370,8 @@ const RT_CSS = `
 .rtplus{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cg [data-rt]{display:flex!important;flex-wrap:wrap;gap:6px;grid-template-columns:none}.cg [data-rt] button{flex:0 0 auto;min-width:64px}
 .rtrow{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}.rtgo{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
-.gx.rt{background:radial-gradient(900px 500px at 85% -10%,#2a9d8f55,transparent 60%),radial-gradient(800px 500px at 0 110%,#e0607f44,transparent 60%),linear-gradient(160deg,#14213d,#1d3557)}
+.gx.rt{background:radial-gradient(900px 500px at 85% -10%,#bfe6e0,transparent 60%),radial-gradient(800px 500px at 0 110%,#fbd5df,transparent 60%),linear-gradient(160deg,#f3f8fc,#fdf6ee)}
+.gx.rt .rtbig,.gx.rt .gxcard{box-shadow:0 24px 50px -24px rgba(29,53,87,.35);border:1px solid #e6dfd0}
 .rtclock{display:flex;align-items:center;gap:10px;font:800 16px/1 system-ui,sans-serif}.rtclock .bar{width:min(22vw,220px);height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.rtclock .bar i{display:block;height:100%;width:0;background:#52d68a;transition:width .5s}
 .rtclock.over .bar i{background:#ffb703}.rtdots{display:flex;gap:6px}.rtdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}.rtdots i.on{background:#ffb703}.rtdots i.ok{background:#52d68a}
 .rtbody{position:relative;min-height:0;display:grid;place-items:center;padding:2vh 3vw;overflow:auto}
@@ -1382,6 +1384,12 @@ const RT_CSS = `
 .rtbig .gxbtns{justify-content:center;margin-top:18px}.rtqw{width:100%;display:grid;place-items:center}.rtqw .gxov{position:static;background:none;backdrop-filter:none;padding:0;inset:auto}
 .rtcal{width:74px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px -8px rgba(0,0,0,.35);background:#fff;display:grid}.rtcal b{background:#e63946;color:#fff;font:800 14px/1.6 Outfit,sans-serif;text-transform:uppercase;letter-spacing:.08em}.rtcal span{font:800 34px/1.5 Fraunces,Georgia,serif;color:#1d3557}
 .rtnext{margin-top:12px}.rtj{display:grid;gap:14px;text-align:left;max-width:640px;margin:10px auto 0}.rtj .rtw{justify-content:flex-start;margin:4px 0}.rtj textarea{width:100%;font:inherit;border-radius:12px;border:2px solid #d7d2c3;padding:8px 10px}
+.rtsqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.rtsq{min-height:0;padding:8px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink);display:flex;gap:12px;align-items:center;text-align:left}
+.rtsq img,.rtsq .ph{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--c)}.rtsq b{display:block;font-size:16px}.rtsq small{color:var(--soft);font-weight:600}.rtsq.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.rtses{display:grid;gap:6px;margin-top:12px}.rtse{min-height:0;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);display:flex;gap:12px;align-items:center;text-align:left;font-weight:600}
+.rtse i{font-style:normal;font-size:20px;color:#2a9d8f;width:22px}.rtse b{font-size:15px}.rtse small{display:block;color:var(--soft);font-size:12.5px}.rtse.on{border-color:#2a9d8f;background:color-mix(in srgb,#2a9d8f 10%,var(--paper))}.rtse:disabled{opacity:.5}
+.rtgen{margin-top:12px;border:1px dashed var(--line);border-radius:14px;padding:10px 14px}.rtgen summary{cursor:pointer;font-weight:800}
+.rtlist button[data-c]{border-left:6px solid var(--c)}
 .rtjt td,.rtjt th{white-space:nowrap}.rtjt td.nt{white-space:normal;min-width:180px}`;
 document.head.insertAdjacentHTML('beforeend', '<style>' + RT_CSS + '</style>');
 const RT_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -1397,8 +1405,8 @@ const RT_PLUS = {wyr: ['🤔', 'Would you rather…?'], word: ['💬', 'Word of 
 const RT_AUTO = ['wyr', 'wyr', 'word', 'fact', 'twist', 'word', 'fact'];
 const KRT = 'teb-rt', KRJ = 'teb-rituels';
 let RTO = null, RTS = null;
-const rtOpt = () => { if (!RTO) { RTO = {cls: '', src: [], n: 3, plus: 'auto', date: true, dur: 5}; try { Object.assign(RTO, JSON.parse(store.get(KRT) || '{}')); } catch(e) {} } return RTO; };
-const rtSave = () => store.set(KRT, JSON.stringify({cls: RTO.cls, src: RTO.src, n: RTO.n, plus: RTO.plus, date: RTO.date, dur: RTO.dur}));
+const rtOpt = () => { if (!RTO) { RTO = {cls: '', sq: '', mode: 'one', ses: [], src: [], n: 3, plus: 'auto', date: true, dur: 5}; try { Object.assign(RTO, JSON.parse(store.get(KRT) || '{}')); } catch(e) {} } return RTO; };
+const rtSave = () => store.set(KRT, JSON.stringify({cls: RTO.cls, sq: RTO.sq, mode: RTO.mode, ses: RTO.ses, src: RTO.src, n: RTO.n, plus: RTO.plus, date: RTO.date, dur: RTO.dur}));
 const rtJ = () => { try { return JSON.parse(store.get(KRJ) || '[]'); } catch(e) { return []; } };
 const rtSrcOK = (s, cls) => !cls || !s.cl || s.cl === cls;
 function rtWords(cls){
@@ -1416,47 +1424,82 @@ function rtPlusItem(type, cls){
 }
 const rtPlusType = () => RTO.plus === 'auto' ? RT_AUTO[new Date().getDay()] : RTO.plus;
 const rtAnsTxt = q => q.k === 'mcq' ? q.c[q.a] : q.k === 'tf' ? (q.a ? 'True' : 'False') : q.ans || '';
-function rtPools(){ const S = sources().filter(s => RTO.src.includes(s.id)); const all = S.flatMap(s => { try { return s.get(); } catch(e) { return []; } }).filter(q => q.k !== 'speak'); return all; }
 function rtDraw(all, n, keep){ const pl = pool(all), out = (keep || []).slice(); let guard = 0; while (out.length < n && guard++ < 60) { const q = take(pl, Math.random() < .5 ? 1 : 2); if (!q) break; if (!out.some(x => x.q === q.q)) out.push(q); } return out; }
+/* séquences et séances du site, pour le warm-up */
+function rtSeqs(){
+  const out = [];
+  B.classes.forEach(c => c.axes.forEach((ax, ai) => (ax.sequences || []).forEach((sq, qi) => out.push({k: c.id + '|' + ai + '|' + qi, c, ai, qi, sq, ses: sq.seances || []}))));
+  return out;
+}
+function rtSeQs(id){
+  const out = LESSON_EB.filter(q => (q.se || []).includes(id)).filter(q => q.k !== 'speak');
+  ((window.QUEST || {}).worlds || []).forEach(w => w.quests.filter(q => q.seance === id).forEach(q => out.push(...questQs({quests: [q]}))));
+  const seen = new Set(); return out.filter(q => !seen.has(q.q) && seen.add(q.q));
+}
+const rtSeName = s => s.titre.split(':')[0].trim();
+function rtPools(){
+  const S = sources().filter(s => RTO.src.includes(s.id));
+  return [...RTO.ses.flatMap(rtSeQs), ...S.flatMap(s => { try { return s.get(); } catch(e) { return []; } })].filter(q => q.k !== 'speak');
+}
+const rtSubject = () => { const SQ = rtSeqs(), names = []; SQ.forEach(x => x.ses.forEach(s => { if (RTO.ses.includes(s.id)) names.push(x.sq.titre + ' · ' + rtSeName(s)); }));
+  return [...names, ...sources().filter(s => RTO.src.includes(s.id)).map(s => s.pack ? s.pack.titre + ' · ' + s.l : s.l)].join(' + '); };
 function rtSetup(){
   rtOpt(); renderNav('jeux');
-  const S = sources(), clsL = [...new Set(S.map(s => s.cl).filter(Boolean))], J = rtJ();
-  if (RTO.cls && !clsL.includes(RTO.cls)) RTO.cls = '';
-  const vis = S.filter(s => rtSrcOK(s, RTO.cls) && s.n && !s.cats.includes('oral'));
-  RTO.src = RTO.src.filter(id => vis.some(s => s.id === id));
-  const all = rtPools();
-  if (!RTS || RTS.key !== RTO.src.join(',') + '|' + RTO.n) RTS = {key: RTO.src.join(',') + '|' + RTO.n, qs: rtDraw(all, RTO.n)};
+  RTO.ses = RTO.ses || []; RTO.mode = RTO.mode || 'one';
+  const SQ = rtSeqs(), CL = B.classes.filter(c => SQ.some(x => x.c === c)), J = rtJ();
+  if (!CL.some(c => c.id === RTO.cls)) { const w = CL.find(c => SQ.some(x => x.c === c && x.ses.some(se => rtSeQs(se.id).length))); RTO.cls = w ? w.id : CL.length ? CL[0].id : ''; }
+  const SQc = SQ.filter(x => x.c.id === RTO.cls);
+  if (!SQc.some(x => x.k === RTO.sq)) { const w = SQc.find(x => x.ses.some(se => rtSeQs(se.id).length)); RTO.sq = w ? w.k : SQc.length ? SQc[0].k : ''; }
+  const X = SQc.find(x => x.k === RTO.sq);
+  const G = sources().filter(s => (!s.cl || s.cl === RTO.cls) && s.n && !s.cats.includes('oral') && !s.cats.includes('seq'));
+  if (RTO.mode === 'one') { RTO.src = []; RTO.ses = RTO.ses.filter(id => X && X.ses.some(s => s.id === id)).slice(0, 1); if (!RTO.ses.length && X) { const w = X.ses.find(s => rtSeQs(s.id).length); if (w) RTO.ses = [w.id]; } }
+  else RTO.src = RTO.src.filter(id => G.some(s => s.id === id));
+  const all = rtPools(), key = RTO.ses.join(',') + '|' + RTO.src.join(',') + '|' + RTO.n;
+  if (!RTS || RTS.key !== key) RTS = {key, qs: rtDraw(all, RTO.n)};
   if (!RTS.plus || RTS.plusT !== rtPlusType()) { RTS.plusT = rtPlusType(); RTS.plus = rtPlusItem(RTS.plusT, RTO.cls); }
   const plusTxt = () => { const t = RTS.plusT, x = RTS.plus; if (!x) return '<span class="soft">Pas de petit plus.</span>';
     return `<span><b>${RT_PLUS[t][0]} ${RT_PLUS[t][1]}</b> · ${t === 'word' ? `${esc(x[0])} = ${esc(x[1])}` : t === 'fact' ? `${x[0]} ${esc(x[1])}` : t === 'twist' ? esc(x) : `${esc(x[0])} or ${esc(x[1])}?`}</span>`; };
   const seg = (k, list) => `<div class="cgseg" data-rt="${k}">${list.map(([v, a, b]) => `<button type="button" data-v="${v}" class="${String(RTO[k]) === String(v) ? 'on' : ''}"><span>${a}</span>${b ? `<small>${b}</small>` : ''}</button>`).join('')}</div>`;
+  const nSel = RTO.ses.length + RTO.src.length;
   $('#app').innerHTML = `<div class="cg">
+    <div class="crumbs"><a href="#prof">Espace prof</a> › Warm-up</div>
     <div class="cghero rthero"><div class="deco" aria-hidden="true"><span>🔔</span><span>☀️</span><span>💬</span></div>
-      <h1>Rituel de début de cours</h1><p>5 minutes pour lancer le cours : toujours le même cadre (date et météo, réactivation, petit plus), un contenu qui change. À projeter.</p>
-      <div class="cgsteps"><a class="cgsteps" href="#jeux-rituel-journal" style="text-decoration:none"><button type="button"><i>📓</i>Journal des rituels (${J.length})</button></a></div></div>
+      <h1>Warm-up</h1><p>Le rituel de début de cours : 5 minutes à projeter, toujours le même cadre (date et météo, réactivation, petit plus), un contenu qui change.</p>
+      <div class="cgsteps"><a href="#jeux-rituel-journal" style="text-decoration:none"><button type="button"><i>📓</i>Warm-up log : mon journal (${J.length})</button></a></div></div>
     <section class="cgstep"><h2><span class="cgnum">1</span>La classe</h2>
-      <div class="rtlist" id="rtCls"><button type="button" data-c="" class="${RTO.cls ? '' : 'on'}">Toutes</button>${clsL.map(c => `<button type="button" data-c="${esc(c)}" class="${RTO.cls === c ? 'on' : ''}">${esc(c)}</button>`).join('')}</div></section>
-    <section class="cgstep"><h2><span class="cgnum">2</span>Le sujet à réactiver</h2><p class="sub">Choisis un ou plusieurs sujets : les questions seront tirées dedans.</p>
-      ${CATS.filter(c => vis.some(s => s.cats[0] === c.id)).map(c => `<div class="rtcat">${c.e} ${esc(c.t)}</div><div class="rtlist">${vis.filter(s => s.cats[0] === c.id).map(s => `<button type="button" data-s="${esc(s.id)}" class="${RTO.src.includes(s.id) ? 'on' : ''}">${s.e} ${esc(s.pack ? s.pack.titre + ' · ' + s.l : s.l)}<small>${esc(s.sub || '')}${s.cl ? ' · ' + esc(s.cl) : ''} · ${s.n} questions</small></button>`).join('')}</div>`).join('')}</section>
-    <section class="cgstep"><h2><span class="cgnum">3</span>Les questions</h2><p class="sub">Elles ne s'affichent que pour toi ici. Change celles qui ne te plaisent pas avant de lancer.</p>
-      <div class="rtrow"><span>Nombre de questions</span>${seg('n', [[2, '2'], [3, '3'], [5, '5']])}<button type="button" id="rtRe">🔀 Tirer d'autres questions</button></div>
-      <div class="rtqs" id="rtQs">${!RTO.src.length ? '<p class="soft">Choisis d\'abord un sujet à l\'étape 2.</p>' : RTS.qs.map((q, i) => `<div class="rtq" style="--k:${KIND[q.k][1]}"><span class="k">${esc(KIND[q.k][0])}</span><span class="t">${esc(q.q)}${q.k === 'mcq' ? ` <small class="soft">(${q.c.map(esc).join(' / ')})</small>` : ''}${q.k === 'order' ? ` <small class="soft">(${q.words.map(esc).join(' / ')})</small>` : ''}</span><span class="bt"><button type="button" data-sw="${i}" title="Une autre question">🔄</button><button type="button" data-rm="${i}" title="Retirer">✕</button></span><span class="a">✅ ${esc(rtAnsTxt(q))}</span></div>`).join('') || '<p class="soft">Pas de question disponible pour ce sujet.</p>'}</div></section>
-    <section class="cgstep"><h2><span class="cgnum">4</span>Le petit plus</h2>
+      <div class="rtlist" id="rtCls">${CL.map(c => `<button type="button" data-c="${esc(c.id)}" class="${RTO.cls === c.id ? 'on' : ''}" style="--c:${esc(c.couleur)}">${esc(c.nom)}<small>${esc(c.sousTitre || '')}</small></button>`).join('')}</div></section>
+    <section class="cgstep"><h2><span class="cgnum">2</span>La séquence</h2>
+      <div class="rtsqs">${SQc.map(x => `<button type="button" class="rtsq ${x.k === RTO.sq ? 'on' : ''}" data-sq="${esc(x.k)}" style="--c:${esc(x.sq.couleur || x.c.couleur)}">${x.sq.photo ? `<img src="${esc(x.sq.photo)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<span><b>${esc(x.sq.titre)}</b><small>Axe ${x.ai + 1} · ${x.ses.length} séance${x.ses.length > 1 ? 's' : ''}</small></span></button>`).join('')}</div></section>
+    <section class="cgstep"><h2><span class="cgnum">3</span>Ce qu'on réactive</h2>
+      <div class="rtrow">${seg('mode', [['one', '🎯 Une séance', 'la dernière vue, par exemple'], ['mix', '🔀 Mix', 'plusieurs séances, + révisions']])}</div>
+      <div class="rtses">${X ? X.ses.map(s => { const n = rtSeQs(s.id).length, on = RTO.ses.includes(s.id);
+        return `<button type="button" class="rtse ${on ? 'on' : ''}" data-se="${esc(s.id)}" ${n ? '' : 'disabled'}><i>${RTO.mode === 'mix' ? (on ? '☑' : '☐') : (on ? '◉' : '○')}</i><span><b>${esc(s.titre)}</b><small>${n ? n + ' questions' : 'pas encore de questions pour cette séance'}</small></span></button>`; }).join('') : '<p class="soft">Pas de séquence pour cette classe.</p>'}</div>
+      ${RTO.mode === 'mix' && X ? `<div class="gxbtns" style="margin:6px 0 0"><button type="button" id="rtAllSe">☑ Toutes les séances de la séquence</button></div>
+        <details class="rtgen" ${RTO.src.length ? 'open' : ''}><summary>➕ Ajouter des révisions générales <small class="soft">(grammaire, verbes irréguliers, vocabulaire, culture…)</small></summary>
+        ${CATS.filter(c => G.some(s => s.cats[0] === c.id)).map(c => `<div class="rtcat">${c.e} ${esc(c.t)}</div><div class="rtlist">${G.filter(s => s.cats[0] === c.id).map(s => `<button type="button" data-s="${esc(s.id)}" class="${RTO.src.includes(s.id) ? 'on' : ''}">${s.e} ${esc(s.l)}<small>${esc(s.sub || '')} · ${s.n} questions</small></button>`).join('')}</div>`).join('')}</details>` : ''}</section>
+    <section class="cgstep"><h2><span class="cgnum">4</span>Les questions</h2><p class="sub">Elles ne s'affichent que pour toi ici. Change celles qui ne te plaisent pas avant de lancer.</p>
+      <div class="rtrow"><span>Nombre de questions</span>${seg('n', [[2, '2'], [3, '3'], [5, '5']])}<button type="button" id="rtRe" ${nSel ? '' : 'disabled'}>🔀 Tirer d'autres questions</button></div>
+      <div class="rtqs" id="rtQs">${!nSel ? '<p class="soft">Choisis d\'abord une séance à l\'étape 3.</p>' : RTS.qs.map((q, i) => `<div class="rtq" style="--k:${KIND[q.k][1]}"><span class="k">${esc(KIND[q.k][0])}</span><span class="t">${esc(q.q)}${q.k === 'mcq' ? ` <small class="soft">(${q.c.map(esc).join(' / ')})</small>` : ''}${q.k === 'order' ? ` <small class="soft">(${q.words.map(esc).join(' / ')})</small>` : ''}</span><span class="bt"><button type="button" data-sw="${i}" title="Une autre question">🔄</button><button type="button" data-rm="${i}" title="Retirer">✕</button></span><span class="a">✅ ${esc(rtAnsTxt(q))}</span></div>`).join('') || '<p class="soft">Pas de question disponible.</p>'}</div></section>
+    <section class="cgstep"><h2><span class="cgnum">5</span>Le petit plus</h2>
       ${seg('plus', [['auto', 'Selon le jour', RT_PLUS[RT_AUTO[new Date().getDay()]][1]], ['wyr', '🤔 Would you rather'], ['word', '💬 Word of the day'], ['fact', '🌍 Did you know?'], ['twist', '👅 Tongue twister'], ['none', 'Aucun']])}
       <div class="rtplus">${plusTxt()}${RTS.plus ? '<button type="button" id="rtPl">🔄 Un autre</button>' : ''}</div></section>
-    <section class="cgstep"><h2><span class="cgnum">5</span>C'est parti</h2>
+    <section class="cgstep"><h2><span class="cgnum">6</span>C'est parti</h2>
       <div class="rtrow"><label><input type="checkbox" id="rtDate" ${RTO.date ? 'checked' : ''}> 📅 Date et météo au début</label><span>Durée visée</span>${seg('dur', [[3, '3 min'], [5, '5 min'], [8, '8 min']])}</div>
-      <div class="rtgo"><button type="button" class="cgplay" id="rtGo" ${RTO.src.length || RTO.date || RTS.plus ? '' : 'disabled'}>▶ Lancer le rituel</button><span class="soft">Astuce : passe en plein écran avec le bouton ⛶ en haut du rituel.</span></div></section></div>`;
-  $('#app').querySelectorAll('#rtCls [data-c]').forEach(b => b.addEventListener('click', () => { RTO.cls = b.dataset.c; RTS = null; rtSave(); rtSetup(); }));
-  $('#app').querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.s; RTO.src = RTO.src.includes(id) ? RTO.src.filter(x => x !== id) : [...RTO.src, id]; rtSave(); const y = scrollY; rtSetup(); scrollTo(0, y); }));
-  $('#app').querySelectorAll('[data-rt] button').forEach(b => b.addEventListener('click', () => { const k = b.closest('[data-rt]').dataset.rt; RTO[k] = k === 'plus' ? b.dataset.v : +b.dataset.v; if (k === 'plus') RTS.plus = null; rtSave(); const y = scrollY; rtSetup(); scrollTo(0, y); }));
-  $('#rtRe').addEventListener('click', () => { RTS.qs = rtDraw(all, RTO.n); const y = scrollY; rtSetup(); scrollTo(0, y); });
-  $('#app').querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.sw, others = all.filter(q => !RTS.qs.some(x => x.q === q.q)); if (others.length) RTS.qs[i] = rtDraw(others, 1)[0] || RTS.qs[i]; const y = scrollY; rtSetup(); scrollTo(0, y); }));
-  $('#app').querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { RTS.qs.splice(+b.dataset.rm, 1); const y = scrollY; rtSetup(); scrollTo(0, y); }));
-  if ($('#rtPl')) $('#rtPl').addEventListener('click', () => { RTS.plus = rtPlusItem(RTS.plusT, RTO.cls); const y = scrollY; rtSetup(); scrollTo(0, y); });
+      <div class="rtgo"><button type="button" class="cgplay" id="rtGo">▶ Lancer le warm-up</button><span class="soft">Astuce : passe en plein écran avec le bouton ⛶ en haut.</span></div></section></div>`;
+  const redraw = () => { const y = scrollY; rtSetup(); scrollTo(0, y); };
+  $('#app').querySelectorAll('#rtCls [data-c]').forEach(b => b.addEventListener('click', () => { RTO.cls = b.dataset.c; RTO.sq = ''; RTO.ses = []; RTO.src = []; RTS = null; rtSave(); redraw(); }));
+  $('#app').querySelectorAll('[data-sq]').forEach(b => b.addEventListener('click', () => { RTO.sq = b.dataset.sq; RTO.ses = []; RTS = null; rtSave(); redraw(); }));
+  $('#app').querySelectorAll('[data-se]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.se;
+    RTO.ses = RTO.mode === 'one' ? [id] : RTO.ses.includes(id) ? RTO.ses.filter(x => x !== id) : [...RTO.ses, id]; rtSave(); redraw(); }));
+  if ($('#rtAllSe')) $('#rtAllSe').addEventListener('click', () => { RTO.ses = X.ses.filter(s => rtSeQs(s.id).length).map(s => s.id); rtSave(); redraw(); });
+  $('#app').querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.s; RTO.src = RTO.src.includes(id) ? RTO.src.filter(x => x !== id) : [...RTO.src, id]; rtSave(); redraw(); }));
+  $('#app').querySelectorAll('[data-rt] button').forEach(b => b.addEventListener('click', () => { const k = b.closest('[data-rt]').dataset.rt; RTO[k] = k === 'plus' || k === 'mode' ? b.dataset.v : +b.dataset.v; if (k === 'plus') RTS.plus = null; rtSave(); redraw(); }));
+  $('#rtRe').addEventListener('click', () => { RTS.qs = rtDraw(all, RTO.n); redraw(); });
+  $('#app').querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.sw, others = all.filter(q => !RTS.qs.some(x => x.q === q.q)); if (others.length) RTS.qs[i] = rtDraw(others, 1)[0] || RTS.qs[i]; redraw(); }));
+  $('#app').querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { RTS.qs.splice(+b.dataset.rm, 1); redraw(); }));
+  if ($('#rtPl')) $('#rtPl').addEventListener('click', () => { RTS.plus = rtPlusItem(RTS.plusT, RTO.cls); redraw(); });
   $('#rtDate').addEventListener('change', e => { RTO.date = e.target.checked; rtSave(); });
   $('#rtGo').addEventListener('click', () => rtRun());
-  window.scrollTo(0, 0);
 }
 let rtTick = 0;
 function rtRun(){
@@ -1489,7 +1532,7 @@ function rtRun(){
       return wire();
     }
     if (st[0] === 'q' && st !== 'end') {
-      const qi = +st.slice(1); box.innerHTML = `<div class="rtqw"><div class="kick" style="color:#ffd166;font:800 14px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px">🔁 Remember last lesson? · ${qi + 1} / ${RTS.qs.length}</div><div class="gxov" id="rtOv"></div></div>`;
+      const qi = +st.slice(1); box.innerHTML = `<div class="rtqw"><div class="kick" style="color:#1d6f8f;font:800 14px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px">🔁 Remember last lesson? · ${qi + 1} / ${RTS.qs.length}</div><div class="gxov" id="rtOv"></div></div>`;
       const all = rtPools();
       const ask = q => askCard($('#rtOv'), {q, onJudge: ok => { R.asked++; if (ok) R.right++; const bb = $('#gxBtns'); if (bb) { bb.insertAdjacentHTML('beforeend', '<button type="button" class="go" data-p id="rtN">Next ➡</button>'); wire(); } },
         onSkip: () => { const o = all.filter(x => !RTS.qs.some(y => y.q === x.q)); const nq = rtDraw(o, 1)[0]; if (nq) { RTS.qs[qi] = nq; ask(nq); } else next(); }});
@@ -1518,7 +1561,7 @@ function rtRun(){
     const one = id => { box.querySelectorAll('#' + id + ' button').forEach(b => b.addEventListener('click', () => { box.querySelectorAll('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); })); };
     one('rtP'); one('rtC');
     $('#rtJs').addEventListener('click', () => { const g = id => (box.querySelector('#' + id + ' button.on') || {}).dataset;
-      const J = rtJ(); J.push({d: R.t0, cls: RTO.cls || 'toutes', suj: sources().filter(s => RTO.src.includes(s.id)).map(s => s.pack ? s.pack.titre + ' · ' + s.l : s.l).join(' + '), nq: R.asked, ok: R.right, dur, plus: RTS.plus ? RT_PLUS[RTS.plusT][1] : '', date: RTO.date ? 1 : 0,
+      const J = rtJ(); J.push({d: R.t0, cls: RTO.cls || 'toutes', suj: rtSubject(), nq: R.asked, ok: R.right, dur, plus: RTS.plus ? RT_PLUS[RTS.plusT][1] : '', date: RTO.date ? 1 : 0,
         part: g('rtP') ? +g('rtP').v : null, clim: g('rtC') ? g('rtC').v : '', note: $('#rtNt').value.trim().slice(0, 500)});
       store.set(KRJ, JSON.stringify(J)); $('#rtJm').textContent = '✅ Enregistré dans le journal.'; $('#rtJs').disabled = true; });
     $('#rtAgain').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); RTS = null; rtSetup(); });
@@ -1530,8 +1573,8 @@ function rtJournal(){
   const J = rtJ().sort((a, b) => b.d - a.d), avg = a => a.length ? (a.reduce((s, x) => s + x, 0) / a.length) : null, f1 = v => v == null ? '–' : v.toFixed(1).replace('.', ',');
   const cls = [...new Set(J.map(e => e.cls))];
   const mmss = s => Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0');
-  $('#app').innerHTML = `<div class="cg"><div class="crumbs"><a href="#prof">Espace prof</a> › <a href="#jeux-rituel">Rituel</a> › Journal</div>
-    <h1 class="pagehead"><small>Rituel de début de cours</small>Journal des rituels</h1>
+  $('#app').innerHTML = `<div class="cg"><div class="crumbs"><a href="#prof">Espace prof</a> › <a href="#jeux-rituel">Warm-up</a> › Journal</div>
+    <h1 class="pagehead"><small>Warm-up · mon journal</small>Warm-up log</h1>
     <p class="lead">Chaque rituel noté à la fin apparaît ici. Pratique pour ton mémoire : durée réelle, participation, climat de classe, sujets travaillés.</p>
     ${J.length ? `<div class="tools">${cls.map(c => { const E = J.filter(e => e.cls === c), P = E.map(e => e.part).filter(x => x), Q = E.filter(e => e.nq);
         return `<div class="tool"><b>${esc(c)}</b><span>${E.length} rituel${E.length > 1 ? 's' : ''} · durée moyenne ${mmss(Math.round(avg(E.map(e => e.dur))))}<br>participation moyenne ${f1(avg(P))} / 5${Q.length ? ` · réussite ${Math.round(avg(Q.map(e => e.ok / e.nq * 100)))} %` : ''}</span></div>`; }).join('')}</div>
@@ -1539,7 +1582,7 @@ function rtJournal(){
       ${J.map(e => `<tr><td>${new Date(e.d).toLocaleDateString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short'})} ${new Date(e.d).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}</td><td>${esc(e.cls)}</td><td class="nt">${esc(e.suj || '–')}</td><td>${e.nq ? e.ok + ' / ' + e.nq : '–'}</td><td>${mmss(e.dur)}</td><td>${esc(e.plus || '–')}</td><td>${e.part ? '⭐'.repeat(e.part) : '–'}</td><td>${esc(e.clim || '–')}</td><td class="nt">${esc(e.note || '')}</td><td><button type="button" class="sm" data-del="${e.d}" title="Supprimer">✕</button></td></tr>`).join('')}</tbody></table></div>
       <p class="sufoot"><button type="button" id="rjCsv">⬇ Exporter (tableur)</button><button type="button" class="danger" id="rjClr">Tout effacer</button></p>` : '<p class="soft">Aucun rituel noté pour l\'instant. À la fin d\'un rituel, ouvre « 📓 Noter ce rituel dans mon journal ».</p>'}
     <p class="soft">🔒 Ce journal est enregistré <b>uniquement sur cet ordinateur</b>, sans aucun nom d'élève. Exporte-le de temps en temps pour le garder.</p>
-    <p><a href="#jeux-rituel">← Retour au rituel</a></p></div>`;
+    <p><a href="#jeux-rituel">← Retour au warm-up</a></p></div>`;
   $('#app').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { if (!confirm('Supprimer ce rituel du journal ?')) return; store.set(KRJ, JSON.stringify(rtJ().filter(e => String(e.d) !== b.dataset.del))); rtJournal(); }));
   const clr = $('#rjClr'); if (clr) clr.addEventListener('click', () => { if (confirm('Effacer tout le journal des rituels de cet ordinateur ?')) { store.set(KRJ, '[]'); rtJournal(); } });
   const csv = $('#rjCsv'); if (csv) csv.addEventListener('click', () => {
