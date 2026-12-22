@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numbers 1 to 20 · Révisions du primaire</title>
+<link rel="stylesheet" href="kids.css?v=1">
+<style>
+h1{color:#3a86ff;text-shadow:4px 4px 0 #ffd6e4}
+.tabs button.on{background:#3a86ff;box-shadow:0 5px 0 #2264c9}
+/* la grille des nombres */
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
+.num{aspect-ratio:1;border-radius:20px;font:400 clamp(28px,4.4vw,48px)/1 Bangers,cursive;letter-spacing:.02em;color:#fff;background:var(--k);box-shadow:0 6px 0 color-mix(in srgb,var(--k) 70%,#000);transition:transform .12s;display:flex;align-items:center;justify-content:center}
+.num:hover{transform:translateY(-3px) rotate(-2deg)}
+.num.on{transform:scale(1.12);outline:5px solid #ffd23f;outline-offset:2px}
+.show{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:20px;background:#f4f8ff;border-radius:24px;padding:16px 20px}
+.show .big{font:400 clamp(80px,14vw,150px)/.9 Bangers,cursive;color:var(--k,#3a86ff);text-shadow:5px 5px 0 #ffd6e4;text-align:center;min-width:1.3em}
+.show .word{font:400 clamp(40px,6vw,64px)/1 Bangers,cursive;letter-spacing:.05em;color:#22223b;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.objs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.objs .g{display:flex;flex-wrap:wrap;gap:2px;background:#fff;border-radius:14px;padding:4px 6px;box-shadow:0 3px 0 #e3e9f7}
+.objs span{font-size:clamp(28px,3.6vw,40px);animation:jump .5s both}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn{font:400 26px Bangers,cursive;letter-spacing:.04em;padding:10px 22px;border-radius:999px;background:#ffd23f;box-shadow:0 6px 0 #d4a800}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #d4a800}
+/* combien ? */
+.count{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;background:#f4f8ff;border-radius:24px;padding:18px;min-height:150px;align-items:center}
+.count .g{display:flex;flex-wrap:wrap;gap:4px;background:#fff;border-radius:16px;padding:6px 8px;box-shadow:0 4px 0 #e3e9f7}
+.count span{font-size:clamp(34px,5vw,52px)}
+.q{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.q p{margin:0;font:clamp(24px,3vw,30px)/1.25 'Patrick Hand',cursive;flex:1;min-width:200px}
+/* ballons */
+.sky{position:relative;height:clamp(320px,52vh,460px);border-radius:24px;overflow:hidden;background:linear-gradient(#8fd3ff,#e6f7ff)}
+.sky::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:130px;border-radius:50% 50% 0 0;background:#7bd17b}
+.bal{position:absolute;bottom:-40px;width:clamp(74px,11vw,100px);aspect-ratio:.85;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.65) 0 10%,transparent 11%),var(--k);font:400 clamp(34px,5vw,48px)/1 Bangers,cursive;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;animation:rise var(--t,7s) ease-in-out infinite alternate;z-index:1}
+.bal::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:60px;background:#6b6b80}
+.bal.popped{animation:pop .35s forwards}
+.bal.no{filter:grayscale(.8) opacity(.5)}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--h,240px)))}}
+/* nombre manquant */
+.seq{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.seq span{min-width:clamp(64px,10vw,100px);padding:12px 8px;border-radius:20px;text-align:center;font:400 clamp(44px,7vw,72px)/1 Bangers,cursive;color:#fff;background:var(--k);box-shadow:0 6px 0 color-mix(in srgb,var(--k) 70%,#000)}
+.seq span.hole{background:#fff;color:#c8c3dc;border:5px dashed #c8c3dc;box-shadow:none}
+.seq span.fill{animation:jump .5s}
+@media (max-width:700px){.bal{width:60px;font-size:30px}.sky{height:360px}.grid{grid-template-columns:repeat(5,1fr)}.show{grid-template-columns:1fr;text-align:center}.show .word{justify-content:center}.objs{justify-content:center}}
+</style></head>
+<body><div class="wrap">
+  <div class="top"><a href="../../#r-6e">← Révisions du primaire</a><span class="sp"></span><button type="button" id="full">⛶ Plein écran</button></div>
+  <h1><span class="e">🔢</span> Numbers 1 to 20</h1>
+  <p class="sub">Compter en anglais, de <i>one</i> à <i>twenty</i> !</p>
+  <nav class="tabs"><button type="button" data-t="learn">🌈 Discover</button><button type="button" data-t="howmany">🍎 How many?</button><button type="button" data-t="balloons">🎈 Pop the balloon</button><button type="button" data-t="missing">🧩 Missing number</button></nav>
+  <div class="panel" id="box"></div>
+</div>
+<script src="kids.js?v=1"></script>
+<script>
+const W = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+const Cap = n => W[n][0].toUpperCase() + W[n].slice(1);
+const COL = ['#ff5d8f', '#ff9f1c', '#ffbf00', '#2ec4b6', '#3a86ff', '#8338ec', '#06d6a0', '#ef476f', '#118ab2', '#f15bb5'];
+const col = n => COL[(n - 1) % COL.length];
+const OBJ = ['🍎', '🐱', '🐟', '⭐', '🐞', '🍓', '🦆', '🚗', '🌸', '🐸', '🍩', '⚽'];
+const box = document.getElementById('box');
+/* les objets, rangés par paquets de 5 pour compter facilement */
+const objs = (n, e) => { let h = ''; for (let i = 0; i < n; i += 5) h += `<div class="g">${Array.from({length: Math.min(5, n - i)}, (_, k) => `<span style="animation-delay:${(i + k) * 40}ms">${e}</span>`).join('')}</div>`; return h; };
+const next = go => { box.insertAdjacentHTML('beforeend', '<button type="button" class="next" id="nx">Next ➜</button>'); box.querySelector('#nx').addEventListener('click', go); };
+
+/* 1. Découvrir */
+let playing = false;
+function learn(n){
+  n = n || 1; const e = OBJ[(n - 1) % OBJ.length];
+  box.innerHTML = `<h2>🌈 Discover</h2><p class="fr">Clique sur un nombre pour l'écouter et compter les objets.</p>
+    <div class="grid">${Array.from({length: 20}, (_, i) => `<button type="button" class="num ${i + 1 === n ? 'on' : ''}" data-n="${i + 1}" style="--k:${col(i + 1)}">${i + 1}</button>`).join('')}</div>
+    <div class="show" style="--k:${col(n)}"><div class="big">${n}</div><div><div class="word">${Cap(n)} <button type="button" class="say" data-say="${W[n]}">🔊</button></div><div class="objs">${objs(n, e)}</div></div></div>
+    <div class="row"><button type="button" class="btn" id="all">▶ Count with me: 1 → 20</button><span class="fr">Le site compte, et toi tu répètes !</span></div>
+    <div class="help">💡 Attention aux <b>-teen</b> (13 à 19) : <b>thir<u>teen</u></b>, <b>four<u>teen</u></b>… On les entend bien à la fin. Et <b>twelve</b> (12) ne ressemble pas à <b>two</b> (2) !</div>`;
+  box.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { playing = false; learn(+b.dataset.n); K.say(W[+b.dataset.n]); }));
+  box.querySelector('[data-say]').addEventListener('click', e => K.say(e.currentTarget.dataset.say));
+  box.querySelector('#all').addEventListener('click', async () => {
+    playing = true;
+    for (let k = 1; k <= 20 && playing; k++) {
+      box.querySelectorAll('[data-n]').forEach(b => b.classList.toggle('on', +b.dataset.n === k));
+      await K.sayAll([W[k]], 350);
+    }
+    if (playing) { K.confetti(30); K.yay(); } playing = false;
+  });
+}
+
+/* 2. Combien ? */
+function howmany(){
+  const R = K.shuffle(Array.from({length: 20}, (_, i) => i + 1)).slice(0, 8); let i = 0;
+  const round = () => {
+    if (i >= R.length) return K.end(box, howmany);
+    const n = R[i], e = K.pick(OBJ), near = K.shuffle([n - 2, n - 1, n + 1, n + 2, n + 3].filter(x => x >= 1 && x <= 20)).slice(0, 2), opts = K.shuffle([n, ...near]);
+    box.innerHTML = `${K.dots(R.length, i)}<h2>🍎 How many?</h2><div class="q"><p>Compte bien ! Combien y en a-t-il ?</p></div>
+      <div class="count">${objs(n, e).replace(/class="g"/g, 'class="g"')}</div>
+      <div class="choices">${opts.map(o => `<button type="button" class="choice" data-n="${o}" style="--k:${col(o)}">${Cap(o)}</button>`).join('')}</div><div class="feedback" id="fb"></div>`;
+    const fb = box.querySelector('#fb');
+    box.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.n === n) { box.querySelectorAll('.choice').forEach(x => x.disabled = true); b.classList.add('ok'); b.textContent = `${n} · ${Cap(n)}`; K.yay(); K.confetti(14); K.say(W[n]); fb.className = 'feedback ok'; fb.textContent = K.pick(K.PRAISE); next(() => { i++; round(); }); }
+      else { K.oops(); K.say(W[+b.dataset.n]); b.classList.add('no'); b.disabled = true; fb.className = 'feedback no'; fb.textContent = 'Try again!'; }
+    }));
+  };
+  round(); K.say('How many?');
+}
+
+/* 3. Éclate le bon ballon */
+function balloons(){
+  const R = K.shuffle(Array.from({length: 20}, (_, i) => i + 1)).slice(0, 8); let i = 0;
+  const round = () => {
+    if (i >= R.length) return K.end(box, balloons);
+    const n = R[i], others = K.shuffle(Array.from({length: 20}, (_, k) => k + 1).filter(x => x !== n && Math.abs(x - n) !== 10)).slice(0, 4);
+    // on met souvent un "piège" (13/30 n'existe pas ici, mais 12/2, 3/13, 4/14…)
+    const trap = n > 10 ? n - 10 : n + 10 <= 20 ? n + 10 : null; if (trap && !others.includes(trap)) others[0] = trap;
+    const opts = K.shuffle([n, ...others]);
+    box.innerHTML = `${K.dots(R.length, i)}<h2>🎈 Pop the balloon</h2>
+      <div class="q"><button type="button" class="ear" id="ear" aria-label="Écouter">🔊</button><p>Écoute le nombre, puis éclate le bon ballon !</p></div>
+      <div class="sky">${opts.map((o, k) => `<button type="button" class="bal" data-n="${o}" style="--k:${col(o)};left:${4 + k * 19}%;--t:${5 + Math.random() * 3}s;--h:${150 + Math.random() * 140}px;animation-delay:-${Math.random() * 4}s">${o}</button>`).join('')}</div>
+      <div class="feedback" id="fb"></div>`;
+    const fb = box.querySelector('#fb'), play = () => K.say(W[n]);
+    box.querySelector('#ear').addEventListener('click', play); setTimeout(play, 300);
+    box.querySelectorAll('.bal').forEach(b => b.addEventListener('click', () => {
+      if (b.disabled) return;
+      if (+b.dataset.n === n) { box.querySelectorAll('.bal').forEach(x => x.disabled = true); b.classList.add('popped'); K.pop(); setTimeout(K.yay, 150); K.confetti(16); fb.className = 'feedback ok'; fb.textContent = `${Cap(n)}! ${K.pick(K.PRAISE)}`; next(() => { i++; round(); }); }
+      else { K.oops(); b.classList.add('no'); b.disabled = true; fb.className = 'feedback no'; fb.textContent = 'Try again!'; }
+    }));
+  };
+  round();
+}
+
+/* 4. Le nombre manquant */
+function missing(){
+  const R = K.shuffle(Array.from({length: 16}, (_, i) => i + 1)).slice(0, 8); let i = 0;
+  const round = () => {
+    if (i >= R.length) return K.end(box, missing);
+    const s = R[i], seq = [s, s + 1, s + 2, s + 3, s + 4].filter(x => x <= 20), h = 1 + Math.floor(Math.random() * (seq.length - 2)), n = seq[h];
+    const opts = K.shuffle([n, ...K.shuffle([n - 2, n + 2, n + 10, n - 10, n + 3].filter(x => x >= 1 && x <= 20 && !seq.includes(x))).slice(0, 2)]);
+    box.innerHTML = `${K.dots(R.length, i)}<h2>🧩 Missing number</h2><div class="q"><p>Quel nombre manque dans le train ? 🚂</p></div>
+      <div class="seq">${seq.map((x, k) => `<span class="${k === h ? 'hole' : ''}" style="--k:${col(x)}">${k === h ? '?' : x}</span>`).join('')}</div>
+      <div class="choices">${opts.map(o => `<button type="button" class="choice" data-n="${o}" style="--k:${col(o)}">${Cap(o)}</button>`).join('')}</div><div class="feedback" id="fb"></div>`;
+    const fb = box.querySelector('#fb');
+    box.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.n === n) {
+        box.querySelectorAll('.choice').forEach(x => x.disabled = true); b.classList.add('ok'); const hole = box.querySelector('.hole'); hole.className = 'fill'; hole.textContent = n;
+        K.yay(); K.confetti(14); fb.className = 'feedback ok'; fb.textContent = K.pick(K.PRAISE); K.sayAll(seq.map(x => W[x]), 120); next(() => { i++; round(); });
+      } else { K.oops(); b.classList.add('no'); b.disabled = true; fb.className = 'feedback no'; fb.textContent = 'Try again!'; }
+    }));
+  };
+  round(); K.say('Which number is missing?');
+}
+K.tabs(t => { playing = false; ({learn, howmany, balloons, missing})[t](); });
+</script>
+</body></html>

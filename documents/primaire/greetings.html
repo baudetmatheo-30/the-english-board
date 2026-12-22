@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hello! Good morning! · Révisions du primaire</title>
+<link rel="stylesheet" href="kids.css?v=1">
+<style>
+:root{--d:#f2668b}
+h1{color:#f2668b;text-shadow:4px 4px 0 #ffe08a}
+.tabs button.on{background:#f2668b;box-shadow:0 5px 0 #c4415f}
+/* le ciel qui change selon le moment de la journée */
+.sky{position:relative;overflow:hidden;border-radius:24px;min-height:220px;background:linear-gradient(#8fd3ff,#d8f1ff);transition:background .6s}
+.sky.dawn{background:linear-gradient(#ffb18f,#ffe3a8 60%,#fff4d6)}
+.sky.day{background:linear-gradient(#7ccdfa,#d4f0ff)}
+.sky.noon{background:linear-gradient(#45b4f5,#bfe8ff)}
+.sky.dusk{background:linear-gradient(#6b4fa3,#e76f8a 55%,#ffb36b)}
+.sky.night{background:linear-gradient(#0e1a40,#273a78)}
+.sky .sun{position:absolute;font-size:64px;line-height:1;transition:all .6s;filter:drop-shadow(0 0 18px rgba(255,220,120,.8))}
+.sky.dawn .sun{left:8%;top:52%}.sky.day .sun{left:22%;top:14%}.sky.noon .sun{left:46%;top:6%}.sky.dusk .sun{left:76%;top:50%}.sky.night .sun{left:78%;top:10%;filter:drop-shadow(0 0 16px rgba(255,255,220,.7))}
+.sky .stars{position:absolute;inset:0;opacity:0;transition:opacity .6s;background-image:radial-gradient(2px 2px at 12% 20%,#fff,transparent),radial-gradient(2px 2px at 30% 35%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fff,transparent),radial-gradient(2px 2px at 65% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 30%,#fff,transparent),radial-gradient(2px 2px at 42% 8%,#fff,transparent)}
+.sky.night .stars{opacity:1}
+.sky .cloud{position:absolute;top:22%;font-size:48px;opacity:.9;animation:drift 18s linear infinite}
+.sky.night .cloud{opacity:.25}
+@keyframes drift{from{left:-15%}to{left:110%}}
+.sky .hills{position:absolute;left:-10%;right:-10%;bottom:-60px;height:130px;border-radius:50% 50% 0 0;background:#6cc76c;box-shadow:120px -18px 0 -10px #57b45a}
+.sky.dusk .hills{background:#4f8f55;box-shadow:120px -18px 0 -10px #42804a}.sky.night .hills{background:#1d4a3a;box-shadow:120px -18px 0 -10px #173d30}
+.sky .house{position:absolute;bottom:22px;right:10%;font-size:58px}
+.sky .who{position:absolute;bottom:18px;left:8%;font-size:76px;line-height:1}
+.sky .bubble{position:absolute;bottom:96px;left:calc(8% + 70px);max-width:64%;white-space:nowrap;background:#fff;border-radius:22px;padding:10px 18px;font:400 clamp(26px,3.4vw,42px)/1.05 Bangers,cursive;letter-spacing:.04em;color:#22223b;box-shadow:0 6px 0 rgba(0,0,0,.12);cursor:pointer}
+.sky .bubble::after{content:"";position:absolute;left:18px;bottom:-14px;border:10px solid transparent;border-top:16px solid #fff;border-bottom:0}
+.sky .clock{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.88);border-radius:14px;padding:4px 12px;font:400 30px Bangers,cursive;letter-spacing:.06em;color:#22223b}
+/* les 6 cartes à découvrir */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:14px}
+.card{border-radius:22px;padding:14px 10px 12px;text-align:center;color:#22223b;box-shadow:0 7px 0 rgba(0,0,0,.12);transition:transform .15s}
+.card:hover{transform:translateY(-4px) rotate(-1deg)}
+.card .ic{font-size:52px;display:block}
+.card b{display:block;font:400 28px/1 Bangers,cursive;letter-spacing:.04em;margin-top:6px}
+.card small{font:19px 'Patrick Hand',cursive;color:#4a4a68}
+.card.dawn{background:linear-gradient(#ffc7a8,#fff1c9)}.card.day{background:linear-gradient(#a7dcff,#e6f6ff)}.card.noon{background:linear-gradient(#7cc8f8,#d9f1ff)}
+.card.dusk{background:linear-gradient(#c28cd6,#ffc59b);}.card.night{background:linear-gradient(#22336b,#3f5aa8);color:#fff}.card.night small{color:#dfe6ff}
+.card.on{outline:5px solid #f2668b;outline-offset:3px}
+.detail .sky{min-height:270px}.detail .sky .bubble{font-size:clamp(24px,2.6vw,32px)}
+.detail{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.info h2{color:#f2668b}
+.info p{margin:.3em 0}
+.ex{display:grid;gap:10px;margin-top:12px}
+.ex button{display:flex;gap:10px;align-items:center;text-align:left;background:#fff7fb;border:3px solid #ffd1df;border-radius:18px;padding:8px 12px;font:24px 'Patrick Hand',cursive}
+.ex button span:first-child{font-size:38px}
+.ex button:active{transform:translateY(2px)}
+/* jeu de l'ordre de la journée */
+.line{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.slot{min-height:120px;border:4px dashed #e3d9f3;border-radius:20px;display:flex;align-items:center;justify-content:center;font:400 22px Bangers,cursive;color:#b9b0cc;text-align:center}
+.slot.full{border-style:solid;border-color:transparent}
+.slot .card{width:100%;pointer-events:none}
+.pool{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,180px),1fr));gap:14px;margin-top:16px}
+.pics .card{border:4px solid transparent;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}.pics .card .ic{font-size:clamp(60px,8vw,84px)}
+.pics .card.ok{border-color:#4cc96b;animation:jump .5s}.pics .card.no{animation:shake .4s;opacity:.55}
+.pics .card b,.pics .card small{visibility:hidden}.pics .card.ok small,.pics.shown .card small{visibility:visible}
+.pics .card b{visibility:hidden}.pics .card.ok b,.pics.shown .card b{visibility:visible}
+.q{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.q p{margin:0;font:clamp(24px,3vw,30px)/1.25 'Patrick Hand',cursive;flex:1;min-width:220px}
+@media (max-width:760px){.detail{grid-template-columns:1fr}.line,.pool{grid-template-columns:repeat(2,1fr)}.sky{min-height:200px}.sky .who{font-size:60px}.sky .bubble{bottom:80px;left:calc(8% + 54px)}}
+</style></head>
+<body><div class="wrap">
+  <div class="top"><a href="../../#r-6e">← Révisions du primaire</a><span class="sp"></span><button type="button" id="full">⛶ Plein écran</button></div>
+  <h1><span class="e">👋</span> Hello! Good morning!</h1>
+  <p class="sub">Dire bonjour et au revoir, du matin jusqu'au soir.</p>
+  <nav class="tabs"><button type="button" data-t="learn">🌈 Discover</button><button type="button" data-t="order">🕐 My day</button><button type="button" data-t="situ">💬 What do you say?</button><button type="button" data-t="listen">👂 Listen and click</button></nav>
+  <div class="panel" id="box"></div>
+</div>
+<script src="kids.js?v=1"></script>
+<script>
+const G = [
+  {k: 'hello', en: 'Hello!', fr: 'Bonjour ! Salut !', when: "À n'importe quelle heure, quand on arrive.", sky: 'day', ic: '🙋', who: '🧒', ex: [['🧒', "Hello! I'm Tom."], ['👧', "Hello, Tom! I'm Mia."]]},
+  {k: 'morning', en: 'Good morning!', fr: 'Bonjour !', when: "Le matin (jusqu'à midi), quand on arrive.", sky: 'dawn', ic: '🌅', who: '👧', clock: '8:00', ex: [['👧', 'Good morning, Mum!'], ['👩‍🏫', 'Good morning, class!']]},
+  {k: 'afternoon', en: 'Good afternoon!', fr: 'Bonjour !', when: "L'après-midi, quand on arrive.", sky: 'noon', ic: '☀️', who: '👵', clock: '3:00', ex: [['👧', 'Good afternoon, Grandma!'], ['👵', 'Good afternoon, Mia! Come in!']]},
+  {k: 'evening', en: 'Good evening!', fr: 'Bonsoir !', when: 'Le soir, quand on arrive.', sky: 'dusk', ic: '🌆', who: '👨', clock: '7:00', ex: [['👨', 'Good evening, everybody!'], ['🧒', 'Good evening, Uncle Sam!']]},
+  {k: 'night', en: 'Good night!', fr: 'Bonne nuit !', when: "Le soir, avant d'aller dormir.", sky: 'night', ic: '🌙', who: '🧸', clock: '9:00', ex: [['👨', 'Good night, Tom! Sweet dreams!'], ['🧒', 'Good night, Dad!']]},
+  {k: 'bye', en: 'Goodbye!', fr: 'Au revoir !', when: "À n'importe quelle heure, quand on part.", sky: 'day', ic: '👋', who: '👧', ex: [['👧', 'Goodbye, Tom! See you tomorrow!'], ['🧒', 'Bye, Mia!']]}
+];
+const byK = k => G.find(g => g.k === k);
+const SITU = [
+  {g: 'morning', sky: 'dawn', em: '🏫', clock: '8:00', fr: "Tu arrives à l'école le matin. Tu dis bonjour à ta maîtresse."},
+  {g: 'morning', sky: 'dawn', em: '🥣', clock: '7:30', fr: 'Au petit déjeuner, tu dis bonjour à Maman.'},
+  {g: 'night', sky: 'night', em: '🛏️', clock: '9:00', fr: "C'est l'heure d'aller au lit. Tu dis à Papa…"},
+  {g: 'night', sky: 'night', em: '🧸', clock: '8:30', fr: 'Tu fais un câlin à ton doudou avant de dormir.'},
+  {g: 'bye', sky: 'day', em: '🎒', clock: '4:30', fr: "L'école est finie. Tu quittes ton copain."},
+  {g: 'bye', sky: 'day', em: '🚌', fr: 'Tu descends du bus. Tu dis au revoir au chauffeur.'},
+  {g: 'afternoon', sky: 'noon', em: '🍪', clock: '3:00', fr: "Tu arrives chez Mamie l'après-midi."},
+  {g: 'evening', sky: 'dusk', em: '🎉', clock: '7:00', fr: 'Tu arrives à une fête, le soir.'},
+  {g: 'evening', sky: 'dusk', em: '🍝', clock: '7:30', fr: 'Le soir, ton oncle arrive pour dîner.'},
+  {g: 'hello', sky: 'day', em: '🐶', fr: 'Tu rencontres ton ami au parc.'}
+];
+const box = document.getElementById('box');
+const scene = (g, sky, em, bubble, clock) => `<div class="sky ${sky}"><div class="stars"></div><span class="cloud">☁️</span>
+  <span class="sun">${sky === 'night' ? '🌙' : sky === 'dusk' ? '🌇' : '☀️'}</span><div class="hills"></div><span class="house">🏡</span>
+  ${clock ? `<span class="clock">🕐 ${clock}</span>` : ''}<span class="who">${em}</span>${bubble ? `<button type="button" class="bubble" data-say="${K.esc(bubble)}">${K.esc(bubble)} 🔊</button>` : ''}</div>`;
+const card = (g, cls) => `<button type="button" class="card ${g.sky} ${cls || ''}" data-k="${g.k}"><span class="ic">${g.ic}</span><b>${K.esc(g.en)}</b><small>${K.esc(g.fr)}</small></button>`;
+const wireSay = el => el.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => K.say(b.dataset.say)));
+
+/* 1. Découvrir */
+function learn(k){
+  const g = byK(k || 'morning');
+  box.innerHTML = `<h2>🌈 Discover</h2><p class="fr">Clique sur une carte, puis sur les bulles pour écouter.</p>
+    <div class="cards">${G.map(x => card(x, x.k === g.k ? 'on' : '')).join('')}</div>
+    <div class="detail">${scene(g, g.sky, g.who, g.en, g.clock)}
+      <div class="info"><h2>${g.ic} ${K.esc(g.en)}</h2><p><b>= ${K.esc(g.fr)}</b></p><p class="fr">🕐 ${K.esc(g.when)}</p>
+        <div class="ex">${g.ex.map(([w, t]) => `<button type="button" data-say="${K.esc(t)}"><span>${w}</span><span>${K.esc(t)} 🔊</span></button>`).join('')}</div></div></div>
+    <div class="help">💡 <b>Good evening</b> = Bonsoir, quand on <b>arrive</b>. <b>Good night</b> = Bonne nuit, quand on va <b>dormir</b>. Et pour aller vite, on dit souvent <b>Hi!</b> (Salut !) et <b>Bye!</b> (Salut ! en partant).</div>`;
+  box.querySelectorAll('.cards [data-k]').forEach(b => b.addEventListener('click', () => { learn(b.dataset.k); K.say(byK(b.dataset.k).en); }));
+  wireSay(box);
+}
+
+/* 2. Remettre la journée dans l'ordre */
+function order(){
+  const seq = ['morning', 'afternoon', 'evening', 'night'], WORD = {morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', night: 'Night'};
+  let n = 0;
+  const draw = () => {
+    box.innerHTML = `<h2>🕐 My day</h2><p class="fr">Remets la journée dans l'ordre : clique d'abord sur le <b>matin</b>, puis sur la suite !</p>
+      <div class="line">${seq.map((k, i) => `<div class="slot ${i < n ? 'full' : ''}">${i < n ? card(byK(k)) : i === n ? '?' : ''}</div>`).join('')}</div>
+      <div class="pool">${K.shuffle(seq.slice(n)).map(k => card(byK(k))).join('')}</div><div class="feedback" id="fb"></div>`;
+    box.querySelectorAll('.pool [data-k]').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.k === seq[n]) { K.say(WORD[seq[n]]); n++; K.yay(); if (n === seq.length) { setTimeout(() => K.end(box, order), 900); draw(); return; } draw(); }
+      else { K.oops(); b.classList.add('no'); b.style.animation = 'shake .4s'; setTimeout(() => b.style.animation = '', 400); box.querySelector('#fb').className = 'feedback no'; box.querySelector('#fb').textContent = 'Try again!'; }
+    }));
+  };
+  draw(); K.say('Put the day in order!');
+}
+
+/* 3. Que dis-tu ? */
+function situ(){
+  const R = K.shuffle(SITU).slice(0, 8); let i = 0;
+  const round = () => {
+    if (i >= R.length) return K.end(box, situ);
+    const s = R[i], good = byK(s.g), hi = ['hello', 'morning', 'afternoon', 'evening'], also = hi.includes(s.g) ? hi : [s.g];
+    const opts = K.shuffle([good, ...K.shuffle(G.filter(x => x.k !== s.g && (!also.includes(x.k) || (s.g !== 'hello' && x.k !== 'hello' && x.sky !== s.sky)))).slice(0, 2)]);
+    box.innerHTML = `${K.dots(R.length, i)}<h2>💬 What do you say?</h2>${scene(good, s.sky, s.em, '', s.clock)}
+      <div class="q"><p>${K.esc(s.fr)}</p></div>
+      <div class="choices">${opts.map(o => `<button type="button" class="choice" data-k="${o.k}">${K.esc(o.en)}</button>`).join('')}</div><div class="feedback" id="fb"></div>`;
+    const fb = box.querySelector('#fb');
+    box.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.k === s.g) {
+        box.querySelectorAll('.choice').forEach(x => x.disabled = true); b.classList.add('ok'); K.yay(); K.confetti(14); K.say(good.en);
+        fb.className = 'feedback ok'; fb.textContent = K.pick(K.PRAISE);
+        const sk = box.querySelector('.sky'); sk.insertAdjacentHTML('beforeend', `<button type="button" class="bubble" data-say="${K.esc(good.en)}">${K.esc(good.en)} 🔊</button>`); wireSay(sk);
+        box.insertAdjacentHTML('beforeend', '<button type="button" class="next" id="nx">Next ➜</button>'); box.querySelector('#nx').addEventListener('click', () => { i++; round(); });
+      } else { K.oops(); b.classList.add('no'); b.disabled = true; fb.className = 'feedback no'; fb.textContent = 'Try again!'; }
+    }));
+  };
+  round(); K.say('What do you say?');
+}
+
+/* 4. Écoute et clique */
+function listen(){
+  const R = [...K.shuffle(G), ...K.shuffle(G)].slice(0, 8); let i = 0;
+  const round = () => {
+    if (i >= R.length) return K.end(box, listen);
+    const g = R[i], opts = K.shuffle([g, ...K.shuffle(G.filter(x => x.k !== g.k)).slice(0, 3)]);
+    box.innerHTML = `${K.dots(R.length, i)}<h2>👂 Listen and click</h2>
+      <div class="q"><button type="button" class="ear" id="ear" aria-label="Écouter">🔊</button><p>Écoute bien, puis clique sur la bonne image !</p></div>
+      <div class="pics">${opts.map(o => card(o)).join('')}</div><div class="feedback" id="fb"></div>`;
+    const fb = box.querySelector('#fb'), play = () => K.say(g.en);
+    box.querySelector('#ear').addEventListener('click', play); setTimeout(play, 300);
+    box.querySelectorAll('.pics [data-k]').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.k === g.k) {
+        box.querySelectorAll('.pics [data-k]').forEach(x => x.disabled = true); b.classList.add('ok'); box.querySelector('.pics').classList.add('shown'); K.yay(); K.confetti(14);
+        fb.className = 'feedback ok'; fb.textContent = K.pick(K.PRAISE);
+        box.insertAdjacentHTML('beforeend', '<button type="button" class="next" id="nx">Next ➜</button>'); box.querySelector('#nx').addEventListener('click', () => { i++; round(); });
+      } else { K.oops(); b.classList.add('no'); b.disabled = true; fb.className = 'feedback no'; fb.textContent = 'Try again!'; }
+    }));
+  };
+  round();
+}
+K.tabs(t => ({learn, order, situ, listen})[t]());
+</script>
+</body></html>

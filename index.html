@@ -180,6 +180,16 @@ main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 72px}
 .axe .meta{grid-column:2}
 .axe.culture{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card))}
 .axe:hover{box-shadow:0 12px 28px -14px rgba(0,0,0,.35);transform:translateY(-2px)}
+.axe.rev .revem{grid-column:1/-1;font-size:44px;letter-spacing:8px;align-self:end;margin-top:auto}
+.axe.rev{background:linear-gradient(135deg,#fff1f5,#fff8e1 60%,#e8f6ff);border:2px dashed #f7a8bd}
+.revsub{color:var(--soft);font-size:18px;margin:-6px 0 18px}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.revc{display:grid;gap:6px;text-decoration:none;color:var(--ink);border-radius:26px;padding:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card));border:2px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 35%,transparent);transition:transform .15s}
+.revc:hover{transform:translateY(-4px) rotate(-.5deg)}
+.revc .em{font-size:64px;line-height:1}
+.revc b{font-size:28px;font-family:Fraunces,serif;color:var(--c)}
+.revc span{color:var(--soft)}
+.revc i{font-style:normal;font-weight:800;color:var(--c);margin-top:4px}
 .axe.hasph{grid-template-columns:minmax(0,1fr);padding:0 0 16px;gap:6px}
 .axe.hasph h3,.axe.hasph .meta{grid-column:1;padding:0 18px}
 .axe.hasph h3{margin-top:8px}
@@ -1262,7 +1272,7 @@ html:is([data-theme=uk],[data-theme=us],[data-theme=explorer],[data-theme=chalk]
   </div>
 </section>
 
-<script src="data.js?v=30"></script>
+<script src="data.js?v=31"></script>
 <script src="usmap.js?v=1"></script>
 <script src="quest.js?v=5"></script>
 <script src="classgames.js?v=14"></script>
@@ -1479,7 +1489,8 @@ function classView(c){
     <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#g-${esc(c.groupe)}">${esc(g ? g.titre : '')}</a> › ${esc(c.nom)}</div>
     <section class="banner" style="--c:${esc(c.couleur)}">${art(c)}<div class="scrim side"></div>
       <div class="txt"><h1>${esc(c.nom)}</h1><p>${esc(c.sousTitre)}</p></div></section>
-    <div class="axes">${c.axes.map((ax, i) => {
+    <div class="axes">${c.revision ? `<a class="axe rev" href="#r-${esc(slug(c.id))}" style="--c:#f2668b"><span class="n">0</span><h3>${esc(c.revision.titre)}</h3>
+        <span class="meta">Mode révision · ${plural(c.revision.activites.length, 'activité')}</span><span class="revem" aria-hidden="true">${c.revision.activites.map(a => a.emoji).join(' ')} 🎈 🌈</span></a>` : ''}${c.axes.map((ax, i) => {
       const nq = (ax.sequences || []).length, ns = countSeances(ax.sequences || []);
       const culture = c.axes.length === 6 && i === 5;
       return `<a class="axe${culture ? ' culture' : ''}${ax.photo ? ' hasph' : ''}" href="#a-${esc(slug(c.id))}-${i + 1}" style="--c:${esc(c.couleur)}">
@@ -1493,6 +1504,17 @@ function classView(c){
   dropMissingPhotos($('#app'));
   const gs = {id: 'galerie-' + c.id, ressources: (c.galerie || []).map(g => ({type: 'image', titre: g.legende, fichier: g.fichier}))};
   $('#app').querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => openProj(gs, +b.dataset.g, c)));
+}
+
+/* Révisions du primaire (l'axe « 0 ») : des activités ludiques, sans points ni sauvegarde */
+function revView(c){
+  renderNav(c.groupe);
+  const r = c.revision;
+  $('#app').innerHTML = `
+    <div class="crumbs"><a href="#accueil">Accueil</a> › <a href="#c-${esc(slug(c.id))}">${esc(c.nom)}</a> › ${esc(r.titre)}</div>
+    <h1 class="pagehead" style="--c:#f2668b"><small>${esc(c.nom)} · 0 · Mode révision</small>${esc(r.titre)}</h1>
+    <p class="revsub">${esc(r.sousTitre)}</p>
+    <div class="revs">${r.activites.map(a => `<a class="revc" href="${esc(a.fichier)}" style="--c:${esc(a.couleur)}"><span class="em">${a.emoji}</span><b>${esc(a.titre)}</b><span>${esc(a.texte)}</span><i>Jouer ›</i></a>`).join('')}</div>`;
 }
 
 function axeView(c, i){
@@ -3965,6 +3987,7 @@ function route(){
     if (c && c.axes[m[2] - 1] && (c.axes[m[2] - 1].sequences || [])[m[3] - 1]) { seqView(c, m[2] - 1, m[3] - 1, m[4]); window.scrollTo(0, 0); return; } }
   if (h.startsWith('q-')) { const q = (B.quiz || []).find(q => slug(q.id) === h.slice(2)); if (q && !visSq(q)) { location.replace('#' + q.sq); return; } if (q) { quizPlay(q); window.scrollTo(0, 0); return; } }
   if (h.startsWith('c-')) { const c = B.classes.find(c => slug(c.id) === h.slice(2)); if (c) { classView(c); ok = true; } }
+  else if (h.startsWith('r-')) { const c = B.classes.find(c => slug(c.id) === h.slice(2)); if (c && c.revision) { revView(c); ok = true; } }
   else if (h.startsWith('a-')) {
     const m = h.slice(2).match(/^(.*)-(\d+)$/);
     const c = m && B.classes.find(c => slug(c.id) === m[1]);

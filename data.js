@@ -377,6 +377,10 @@ window.BOARD = {
     {
       id: "6e", nom: "6e", groupe: "college", sousTitre: "Cycle 3", decor: "village", couleur: "#2f7d4f",
       photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Castle_combe_cotswolds.jpg/1280px-Castle_combe_cotswolds.jpg", credit: {"auteur": "Saffron Blaze", "licence": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/w/index.php?curid=18256670", "titre": "Castle combe cotswolds"},
+      revision: { titre: "Révisions du primaire", sousTitre: "Les bases vues du CE2 au CM2, pour réviser en s'amusant.", activites: [
+        { titre: "Hello! Good morning!", emoji: "👋", texte: "Dire bonjour et au revoir, du matin jusqu'au soir.", fichier: "documents/primaire/greetings.html", couleur: "#f2668b" },
+        { titre: "Numbers 1 to 20", emoji: "🔢", texte: "Compter de one à twenty, avec des ballons à éclater.", fichier: "documents/primaire/numbers.html", couleur: "#3a86ff" }
+      ]},
       axes: [
         { titre: "Personnes et personnages", sequences: [
           { titre: "Hello, nice to meet you!", seances: [
